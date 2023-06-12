@@ -8,47 +8,68 @@
 import Foundation
 
 class Meditation {
-    var meditationTimer: Timer?
     var delegate: MeditationDelegate?
-    var currentSessionNumber: Int = 0
+    
+    private var meditationTimer: Timer?
+    private var currentSessionNumber: Int = 0
+    private var _runs: Bool = false
+    
+    private var seconds: Int = 0
+    private var saveSeconds: Int = 0
+
+    var runs: Bool {
+        get {
+            return _runs
+        }
+    }
+
+    private var meditationSessions: [MeditationSession] = []
     
     func start(withSessions sessions: [MeditationSession]) {
-        if meditationTimer == nil {
-            var seconds = 0
-            
-            self.delegate?.meditation(self, timeString: Utils.secondsToClockFormat(sessions[currentSessionNumber].duration - seconds))
-            self.delegate?.meditation(self, sessionChanged: sessions[currentSessionNumber])
-            
-            meditationTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
-                if seconds < sessions[self.currentSessionNumber].duration {
-                    seconds += 1
-                    self.delegate?
-                        .meditation(self, timeString: Utils.secondsToClockFormat(sessions[self.currentSessionNumber].duration - seconds))
-                } else {
-                    // session ends
-                    if self.currentSessionNumber < sessions.count - 1 {
-                        seconds = 0
-                        self.currentSessionNumber += 1
-                        
-                        self.delegate?.meditation(self, sessionChanged: sessions[self.currentSessionNumber])
-                        
-                        self.delegate?.meditation(self, timeString: Utils.secondsToClockFormat(sessions[self.currentSessionNumber].duration - seconds))
-                    } else {
-                        print("Meditation Ends")
-                        timer.invalidate()
-                    }
-                    
-                    self.meditationTimer = nil
-                }
-            }
-        }
+        meditationSessions = sessions
+        resume()
     }
     
     func pause() {
-        
+        saveSeconds = seconds
+        meditationTimer?.invalidate()
+        _runs = false
     }
     
-    func changeState() {
-        
+    func resume() {
+        if !_runs {
+            self.seconds = saveSeconds
+            _runs = true
+            delegate?.meditation(self, isStarted: true)
+            
+            self.delegate?.meditation(self, timeString: Utils.secondsToClockFormat(meditationSessions[currentSessionNumber].duration - seconds))
+            self.delegate?.meditation(self, sessionChanged: meditationSessions[currentSessionNumber])
+            
+            meditationTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
+                if self.seconds < self.meditationSessions[self.currentSessionNumber].duration {
+                    self.seconds += 1
+                    self.delegate?
+                        .meditation(self, timeString: Utils.secondsToClockFormat(self.meditationSessions[self.currentSessionNumber].duration - self.seconds))
+                } else {
+                    // session ends
+                    if self.currentSessionNumber < self.meditationSessions.count - 1 {
+                        self.seconds = 0
+                        self.currentSessionNumber += 1
+                        
+                        self.delegate?.meditation(self, sessionChanged: self.meditationSessions[self.currentSessionNumber])
+                        
+                        self.delegate?.meditation(self, timeString: Utils.secondsToClockFormat(self.meditationSessions[self.currentSessionNumber].duration - self.seconds))
+                    } else {
+                        // We are at the end of all sessions
+                        print("Meditation Ends")
+                        timer.invalidate()
+                        
+                        self.currentSessionNumber = 0
+                        self._runs = false
+                        self.meditationTimer = nil
+                    }
+                }
+            }
+        }
     }
 }

@@ -29,10 +29,15 @@ class MeditationViewController: UIViewController {
     }
     
     @IBAction func meditationButtonPressed(_ sender: UIButton) {
-        startMeditation()
+        if !meditation.runs {
+            startMeditation()
+        } else {
+            pauseMeditation()
+        }
+      
     }
     
-    private func changeButtonText(text: String) {
+    private func setButtonText(_ text: String) {
         let attributes: [NSAttributedString.Key: Any] = [
             .font: UIFont(name: "System", size: 30) ?? UIFont.systemFont(ofSize: 30)
         ]
@@ -47,10 +52,20 @@ class MeditationViewController: UIViewController {
             MeditationSession(name: "Meditation", duration: 10)
         ])
     }
+    
+    func pauseMeditation() {
+        meditation.pause()
+    }
 }
 
 //MARK: - Meditation Delegate
 extension MeditationViewController: MeditationDelegate {
+    func meditation(_ meditation: Meditation, isStarted: Bool) {
+        if isStarted {
+            setButtonText("Pause")
+        }
+    }
+    
     func meditation(_ meditation: Meditation, sessionChanged: MeditationSession) {
         self.stateLabel.text = sessionChanged.name
     }
