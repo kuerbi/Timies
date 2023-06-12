@@ -8,7 +8,8 @@
 import Foundation
 
 struct MeditationSession {
-    let durationInSeconds: Int = 5 * 60
+    typealias Seconds = Int
     
-    
+    let duration: Seconds = 10
+    let prepare: Seconds = 5
 }
