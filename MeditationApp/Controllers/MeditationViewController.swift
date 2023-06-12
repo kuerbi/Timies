@@ -14,7 +14,6 @@ class MeditationViewController: UIViewController {
     
     var isMeditationRunning: Bool = false
     var meditationTimer: Timer?
-    var meditationSession = MeditationSession()
     
     var meditation = Meditation()
     
@@ -24,13 +23,13 @@ class MeditationViewController: UIViewController {
         meditation.delegate = self
 
         timeLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 70, weight: .medium)
-        timeLabel.text = Utils.secondsToClockFormat(meditationSession.duration)
+        timeLabel.text = Utils.secondsToClockFormat(10)
         
         stateLabel.text = ""
     }
     
     @IBAction func meditationButtonPressed(_ sender: UIButton) {
-        startMeditation(session: self.meditationSession)
+        startMeditation()
     }
     
     private func changeButtonText(text: String) {
@@ -42,14 +41,22 @@ class MeditationViewController: UIViewController {
         startButton.setAttributedTitle(attributedTitle, for: .normal)
     }
     
-    func startMeditation(session: MeditationSession) {
-        meditation.start(withSession: session)
+    func startMeditation() {
+        meditation.start(withSessions: [
+            MeditationSession(name: "Prepare", duration: 3),
+            MeditationSession(name: "Meditation", duration: 10)
+        ])
     }
 }
 
 //MARK: - Meditation Delegate
 extension MeditationViewController: MeditationDelegate {
-    func meditation(timeString: String) {
+    func meditation(_ meditation: Meditation, sessionChanged: MeditationSession) {
+        self.stateLabel.text = sessionChanged.name
+    }
+    
+    func meditation(_ meditation: Meditation, timeString: String) {
         self.timeLabel.text = timeString
     }
+    
 }

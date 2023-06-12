@@ -7,10 +7,9 @@
 
 import Foundation
 
-class MeditationSession {
+struct MeditationSession {
     typealias Seconds = Int
     
-    let duration: Seconds = 10
-    let prepare: Seconds = 5
-    let name: String = ""
+    let name: String
+    let duration: Seconds
 }
