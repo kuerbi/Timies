@@ -62,6 +62,7 @@ class Meditation {
                     } else {
                         // We are at the end of all sessions
                         print("Meditation Ends")
+                        self.delegate?.meditation(self, isStarted: false)
                         timer.invalidate()
                         
                         self.currentSessionNumber = 0

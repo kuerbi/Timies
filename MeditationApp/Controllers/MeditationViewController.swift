@@ -31,8 +31,12 @@ class MeditationViewController: UIViewController {
     @IBAction func meditationButtonPressed(_ sender: UIButton) {
         if !meditation.runs {
             startMeditation()
+            setButtonText("Pause")
+
         } else {
             pauseMeditation()
+            setButtonText("Weiter")
+
         }
       
     }
@@ -49,7 +53,8 @@ class MeditationViewController: UIViewController {
     func startMeditation() {
         meditation.start(withSessions: [
             MeditationSession(name: "Prepare", duration: 3),
-            MeditationSession(name: "Meditation", duration: 10)
+            MeditationSession(name: "Meditation", duration: 10),
+            MeditationSession(name: "", duration: 0)
         ])
     }
     
@@ -63,6 +68,8 @@ extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, isStarted: Bool) {
         if isStarted {
             setButtonText("Pause")
+        } else {
+            setButtonText("Start")
         }
     }
     
