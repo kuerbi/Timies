@@ -46,16 +46,24 @@
                                 <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ryb-2E-k5c">
+                                <rect key="frame" x="346" y="67" width="15" height="29"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="24"/>
+                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemTealColor"/>
                         <constraints>
                             <constraint firstItem="1c1-Xp-lcm" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="0Ug-R2-Dhx"/>
+                            <constraint firstItem="Ryb-2E-k5c" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="8" id="EKb-jr-qz2"/>
                             <constraint firstItem="Hnd-wN-jn7" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="Kdb-v5-Oma"/>
                             <constraint firstItem="3fz-VX-1cW" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="ODl-7j-eeK"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="3fz-VX-1cW" secondAttribute="bottom" constant="32" id="ORb-XG-YYx"/>
                             <constraint firstItem="1c1-Xp-lcm" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="Ywg-XF-8SE"/>
                             <constraint firstItem="1c1-Xp-lcm" firstAttribute="top" secondItem="Hnd-wN-jn7" secondAttribute="bottom" constant="16" id="fbX-Uq-QCp"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="Ryb-2E-k5c" secondAttribute="trailing" constant="32" id="ww1-Ad-uzE"/>
                         </constraints>
                     </view>
                     <connections>

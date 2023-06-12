@@ -15,7 +15,7 @@ class MeditationViewController: UIViewController {
     var isMeditationRunning: Bool = false
     var meditationTimer: Timer?
     
-    var meditation = Meditation()
+    var meditation = Meditation.shared
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -32,11 +32,9 @@ class MeditationViewController: UIViewController {
         if !meditation.runs {
             startMeditation()
             setButtonText("Pause")
-
         } else {
             pauseMeditation()
             setButtonText("Weiter")
-
         }
       
     }
@@ -52,8 +50,8 @@ class MeditationViewController: UIViewController {
     
     func startMeditation() {
         meditation.start(withSessions: [
-            MeditationSession(name: "Prepare", duration: 3),
-            MeditationSession(name: "Meditation", duration: 10),
+            MeditationSession(name: "Prepare", duration: 3, soundUrl: Bundle.main.url(forResource: "prepare", withExtension: "mp3")),
+            MeditationSession(name: "Meditation", duration: 10, soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3")),
             MeditationSession(name: "", duration: 0)
         ])
     }

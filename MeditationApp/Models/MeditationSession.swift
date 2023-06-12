@@ -12,4 +12,11 @@ struct MeditationSession {
     
     let name: String
     let duration: Seconds
+    let soundUrl: URL?
+    
+    init(name: String, duration: Seconds, soundUrl: URL? = nil) {
+        self.name = name
+        self.duration = duration
+        self.soundUrl = soundUrl
+    }
 }
