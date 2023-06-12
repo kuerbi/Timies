@@ -6,10 +6,14 @@
 //
 
 import UIKit
+import AVFoundation
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
+    var audioPlayer: AVAudioPlayer!
+    
+    let silentUrl = Bundle.main.url(forResource: "silent", withExtension: "mp3")!
 
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
@@ -39,12 +43,24 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func sceneWillEnterForeground(_ scene: UIScene) {
         // Called as the scene transitions from the background to the foreground.
         // Use this method to undo the changes made on entering the background.
+        print(#function)
+        
+        if self.audioPlayer != nil && self.audioPlayer.isPlaying {
+            self.audioPlayer.stop()
+        }
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {
         // Called as the scene transitions from the foreground to the background.
         // Use this method to save data, release shared resources, and store enough scene-specific state information
         // to restore the scene back to its current state.
+        
+        if Meditation.shared.runs {
+            self.audioPlayer = try! AVAudioPlayer(contentsOf: silentUrl, fileTypeHint: AVFileType.wav.rawValue)
+            self.audioPlayer.numberOfLoops = -1
+            self.audioPlayer.play()
+
+        }
     }
 
 

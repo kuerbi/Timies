@@ -21,17 +21,21 @@ class MeditationViewController: UIViewController {
         super.viewDidLoad()
         
         meditation.delegate = self
+        meditation.mainSession = MeditationSession(name: "Meditation", duration: 10 * 60, soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3"))
 
         timeLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 70, weight: .medium)
-        timeLabel.text = Utils.secondsToClockFormat(10)
+        timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
         
-        stateLabel.text = ""
+        stateLabel.text = meditation.mainSession?.name
     }
     
     @IBAction func meditationButtonPressed(_ sender: UIButton) {
         if !meditation.runs {
             startMeditation()
+            // UIScreen.main.brightness = 0.0
             setButtonText("Pause")
+            UIScreen.main.wantsSoftwareDimming = true
+            UIScreen.main.brightness = 0.0
         } else {
             pauseMeditation()
             setButtonText("Weiter")
@@ -50,9 +54,8 @@ class MeditationViewController: UIViewController {
     
     func startMeditation() {
         meditation.start(withSessions: [
-            MeditationSession(name: "Prepare", duration: 3, soundUrl: Bundle.main.url(forResource: "prepare", withExtension: "mp3")),
-            MeditationSession(name: "Meditation", duration: 10, soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3")),
-            MeditationSession(name: "", duration: 0)
+            MeditationSession(name: "Vorbereitung", duration: 5, soundUrl: Bundle.main.url(forResource: "prepare", withExtension: "mp3")),
+            meditation.mainSession!,
         ])
     }
     
@@ -68,6 +71,7 @@ extension MeditationViewController: MeditationDelegate {
             setButtonText("Pause")
         } else {
             setButtonText("Start")
+            timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
         }
     }
     

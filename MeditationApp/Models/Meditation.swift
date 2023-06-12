@@ -27,19 +27,35 @@ class Meditation {
     private var saveSeconds: Int = 0
     private var meditationSessions: [MeditationSession] = []
     
+    var mainSession: MeditationSession?
+    
     func start(withSessions sessions: [MeditationSession]) {
+        print(#function)
         meditationSessions = sessions
         resume()
     }
     
     func pause() {
+        print(#function)
         saveSeconds = seconds
         meditationTimer?.invalidate()
         self.audioPlayer?.pause()
         _runs = false
     }
     
+    private func playSound() {
+        do {
+            if let soundUrl = meditationSessions[self.currentSessionNumber].soundUrl {
+                self.audioPlayer = try AVAudioPlayer(contentsOf: soundUrl)
+                self.audioPlayer?.play()
+            }
+        } catch {
+            
+        }
+    }
+    
     func resume() {
+        print(#function)
         if !_runs {
             self.audioPlayer?.play()
             self.seconds = saveSeconds
@@ -52,38 +68,32 @@ class Meditation {
             meditationTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
                 if self.seconds < self.meditationSessions[self.currentSessionNumber].duration {
                     self.seconds += 1
+                    let timeLeftInSeconds = self.meditationSessions[self.currentSessionNumber].duration - self.seconds
                     self.delegate?
-                        .meditation(self, timeString: Utils.secondsToClockFormat(self.meditationSessions[self.currentSessionNumber].duration - self.seconds))
-                } else {
-                    // session ends
+                        .meditation(self, timeString: Utils.secondsToClockFormat(timeLeftInSeconds))
                     
-                    do {
-                        if let soundUrl = self.meditationSessions[self.currentSessionNumber].soundUrl {
-                            self.audioPlayer = try AVAudioPlayer(contentsOf: soundUrl)
-                            self.audioPlayer?.play()
-                        }
-                    } catch {
-                        
+                    if timeLeftInSeconds <= 0 {
+                        self.playSound()
                     }
-
-                    if self.currentSessionNumber < self.meditationSessions.count - 1 {
-                        self.seconds = 0
-                        self.currentSessionNumber += 1
-                        
-                        self.delegate?.meditation(self, sessionChanged: self.meditationSessions[self.currentSessionNumber])
-                        
-                        self.delegate?.meditation(self, timeString: Utils.secondsToClockFormat(self.meditationSessions[self.currentSessionNumber].duration - self.seconds))
                     } else {
-                        // We are at the end of all sessions
-                        self.delegate?.meditation(self, isStarted: false)
-                        
-                        timer.invalidate()
-                        
-                        self.currentSessionNumber = 0
-                        self.saveSeconds = 0
-                        self._runs = false
-                        self.meditationTimer = nil
-                    }
+                        if self.currentSessionNumber < self.meditationSessions.count - 1 {
+                            self.seconds = 0
+                            self.currentSessionNumber += 1
+                            
+                            self.delegate?.meditation(self, sessionChanged: self.meditationSessions[self.currentSessionNumber])
+                            
+                            self.delegate?.meditation(self, timeString: Utils.secondsToClockFormat(self.meditationSessions[self.currentSessionNumber].duration - self.seconds))
+                        } else {
+                            // We are at the end of all sessions
+                            self.delegate?.meditation(self, isStarted: false)
+                            
+                            timer.invalidate()
+                            
+                            self.currentSessionNumber = 0
+                            self.saveSeconds = 0
+                            self._runs = false
+                            self.meditationTimer = nil
+                        }
                 }
             }
         }

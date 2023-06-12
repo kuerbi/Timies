@@ -13,6 +13,7 @@
 		4C5747CB2A372C8E00D63C9C /* MeditationDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5747CA2A372C8E00D63C9C /* MeditationDelegate.swift */; };
 		4C5747D02A373CE900D63C9C /* gong.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 4C5747CF2A373CE900D63C9C /* gong.mp3 */; };
 		4C5747D22A37479C00D63C9C /* prepare.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 4C5747D12A37479C00D63C9C /* prepare.mp3 */; };
+		4C5747D42A37535500D63C9C /* silent.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 4C5747D32A37535500D63C9C /* silent.mp3 */; };
 		4C991E702A37169000C0102A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C991E6F2A37169000C0102A /* AppDelegate.swift */; };
 		4C991E722A37169000C0102A /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C991E712A37169000C0102A /* SceneDelegate.swift */; };
 		4C991E742A37169000C0102A /* MeditationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C991E732A37169000C0102A /* MeditationViewController.swift */; };
@@ -28,6 +29,7 @@
 		4C5747CA2A372C8E00D63C9C /* MeditationDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationDelegate.swift; sourceTree = "<group>"; };
 		4C5747CF2A373CE900D63C9C /* gong.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = gong.mp3; sourceTree = "<group>"; };
 		4C5747D12A37479C00D63C9C /* prepare.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = prepare.mp3; sourceTree = "<group>"; };
+		4C5747D32A37535500D63C9C /* silent.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = silent.mp3; sourceTree = "<group>"; };
 		4C991E6C2A37169000C0102A /* MeditationApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeditationApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C991E6F2A37169000C0102A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		4C991E712A37169000C0102A /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -77,6 +79,7 @@
 		4C5747CE2A373CDA00D63C9C /* Sounds */ = {
 			isa = PBXGroup;
 			children = (
+				4C5747D32A37535500D63C9C /* silent.mp3 */,
 				4C5747D12A37479C00D63C9C /* prepare.mp3 */,
 				4C5747CF2A373CE900D63C9C /* gong.mp3 */,
 			);
@@ -180,6 +183,7 @@
 				4C991E772A37169000C0102A /* Main.storyboard in Resources */,
 				4C5747D02A373CE900D63C9C /* gong.mp3 in Resources */,
 				4C5747D22A37479C00D63C9C /* prepare.mp3 in Resources */,
+				4C5747D42A37535500D63C9C /* silent.mp3 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -360,7 +364,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = de.michaelgolenia..MeditationApp;
+				PRODUCT_BUNDLE_IDENTIFIER = de.michaelgolenia.MeditationApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -392,7 +396,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = de.michaelgolenia..MeditationApp;
+				PRODUCT_BUNDLE_IDENTIFIER = de.michaelgolenia.MeditationApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
