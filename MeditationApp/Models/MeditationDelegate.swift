@@ -1,0 +1,12 @@
+//
+//  MeditationDelegate.swift
+//  MeditationApp
+//
+//  Created by Michael Golenia on 12.06.23.
+//
+
+import Foundation
+
+protocol MeditationDelegate {
+    func meditation(timeString: String)
+}
