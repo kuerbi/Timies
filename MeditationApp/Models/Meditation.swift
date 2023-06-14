@@ -43,7 +43,6 @@ class Meditation {
     func start(withSessions sessions: [MeditationSession]) {
         meditationSessions = sessions
         resume()
-        changeState(.runs)
     }
     
     func pause() {
@@ -83,7 +82,7 @@ class Meditation {
             self.audioPlayer?.play()
             self.seconds = saveSeconds
             _runs = true
-            delegate?.meditation(self, isStarted: true)
+            changeState(.runs)
             
             self.delegate?.meditation(self, timeString: Utils.secondsToClockFormat(meditationSessions[currentSessionNumber].duration - seconds))
             self.delegate?.meditation(self, sessionChanged: meditationSessions[currentSessionNumber])
@@ -108,7 +107,7 @@ class Meditation {
                             self.delegate?.meditation(self, timeString: Utils.secondsToClockFormat(self.meditationSessions[self.currentSessionNumber].duration - self.seconds))
                         } else {
                             // We are at the end of all sessions
-                            self.delegate?.meditation(self, isStarted: false)
+                            self.changeState(.finished)
                             
                             timer.invalidate()
                             

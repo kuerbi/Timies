@@ -96,12 +96,12 @@ class MeditationViewController: UIViewController {
 extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, changedState: MeditationState) {
         print("State: \(changedState)")
-    }
-    
-    func meditation(_ meditation: Meditation, isStarted: Bool) {
-        if isStarted {
+        
+        if changedState == .runs {
             setButtonText("Pause", button: pauseButton)
-        } else {
+        }
+        
+        if changedState == .finished {
             timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
             disablePauseButton()
             setButtonText("Starten", button: startButton)
