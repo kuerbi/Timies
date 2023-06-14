@@ -62,14 +62,11 @@ class MeditationViewController: UIViewController {
     
     @IBAction func pauseButtonPressed(_ sender: UIButton) {
         if meditation.runs {
-            pauseMeditation()
-            setButtonText("Weiter", button: sender)
+            meditation.pause()
         } else {
             startMeditation()
-            setButtonText("Pause", button: sender)
         }
     }
-    
     
     private func setButtonText(_ text: String, button: UIButton) {
         let attributes: [NSAttributedString.Key: Any] = [
@@ -86,10 +83,6 @@ class MeditationViewController: UIViewController {
             meditation.mainSession!,
         ])
     }
-    
-    func pauseMeditation() {
-        meditation.pause()
-    }
 }
 
 //MARK: - Meditation Delegate
@@ -99,7 +92,11 @@ extension MeditationViewController: MeditationDelegate {
         
         if changedState == .runs {
             setButtonText("Pause", button: pauseButton)
+        } else {
+            setButtonText("Weiter", button: pauseButton)
         }
+        
+        
         
         if changedState == .finished {
             timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
