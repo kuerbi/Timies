@@ -62,10 +62,12 @@ class Meditation {
         saveSeconds = 0
         currentSessionNumber = 0
         self.audioPlayer?.stop()
+        self.audioPlayer = nil
         changeState(.finished)
     }
     
     private func playSound() {
+        print(#function)
         do {
             if let soundUrl = meditationSessions[self.currentSessionNumber].soundUrl {
                 self.audioPlayer = try AVAudioPlayer(contentsOf: soundUrl)
