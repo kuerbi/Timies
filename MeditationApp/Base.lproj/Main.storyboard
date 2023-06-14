@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="9I1-kP-Hyo">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
@@ -17,19 +17,19 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <label opaque="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="00:00" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1c1-Xp-lcm">
-                                <rect key="frame" x="114" y="383" width="165" height="86"/>
+                            <label opaque="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="10:00" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1c1-Xp-lcm">
+                                <rect key="frame" x="119.66666666666667" y="383" width="153.66666666666663" height="86"/>
                                 <fontDescription key="fontDescription" name="Impact" family="Impact" pointSize="70"/>
                                 <color key="textColor" systemColor="systemBackgroundColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3fz-VX-1cW">
-                                <rect key="frame" x="132.66666666666666" y="658" width="127.99999999999997" height="128"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Fdx-Pe-soT">
+                                <rect key="frame" x="120.66666666666669" y="722" width="152" height="64"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="128" id="2dT-Mj-X8i"/>
-                                    <constraint firstAttribute="width" constant="128" id="jHx-5G-Mgp"/>
+                                    <constraint firstAttribute="width" constant="152" id="UEl-yf-Y5q"/>
+                                    <constraint firstAttribute="height" constant="64" id="eQT-Nr-78C"/>
                                 </constraints>
-                                <buttonConfiguration key="configuration" style="tinted" title="Start" cornerStyle="fixed">
+                                <buttonConfiguration key="configuration" style="tinted" title="Starten" cornerStyle="fixed">
                                     <backgroundConfiguration key="background" cornerRadius="128" strokeWidth="128" strokeOutset="128">
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     </backgroundConfiguration>
@@ -37,21 +37,38 @@
                                     <color key="baseForegroundColor" systemColor="labelColor"/>
                                 </buttonConfiguration>
                                 <connections>
-                                    <action selector="meditationButtonPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="auo-5W-0oD"/>
+                                    <action selector="meditationButtonPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="9Fz-fn-dpk"/>
                                 </connections>
                             </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Prepare" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Hnd-wN-jn7">
-                                <rect key="frame" x="156.66666666666666" y="338" width="80" height="29"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Meditation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Hnd-wN-jn7">
+                                <rect key="frame" x="141.33333333333334" y="338" width="110.33333333333334" height="29"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="24"/>
                                 <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ryb-2E-k5c">
-                                <rect key="frame" x="346" y="67" width="15" height="29"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0 min" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ryb-2E-k5c">
+                                <rect key="frame" x="167.66666666666666" y="111" width="58" height="29"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="24"/>
                                 <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" role="primary" translatesAutoresizingMaskIntoConstraints="NO" id="3fz-VX-1cW">
+                                <rect key="frame" x="120.66666666666669" y="642" width="152" height="64"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="64" id="2dT-Mj-X8i"/>
+                                    <constraint firstAttribute="width" constant="152" id="jHx-5G-Mgp"/>
+                                </constraints>
+                                <buttonConfiguration key="configuration" style="tinted" title="Pause" cornerStyle="fixed">
+                                    <backgroundConfiguration key="background" cornerRadius="128" strokeWidth="128" strokeOutset="0.0">
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    </backgroundConfiguration>
+                                    <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
+                                    <color key="baseForegroundColor" systemColor="labelColor"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="pauseButtonPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="M7N-EE-OME"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemTealColor"/>
@@ -59,25 +76,52 @@
                             <constraint firstItem="1c1-Xp-lcm" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="0Ug-R2-Dhx"/>
                             <constraint firstItem="Ryb-2E-k5c" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="8" id="EKb-jr-qz2"/>
                             <constraint firstItem="Hnd-wN-jn7" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="Kdb-v5-Oma"/>
-                            <constraint firstItem="3fz-VX-1cW" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="ODl-7j-eeK"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="3fz-VX-1cW" secondAttribute="bottom" constant="32" id="ORb-XG-YYx"/>
+                            <constraint firstItem="Fdx-Pe-soT" firstAttribute="top" secondItem="3fz-VX-1cW" secondAttribute="bottom" constant="16" id="QKe-ZW-7kN"/>
                             <constraint firstItem="1c1-Xp-lcm" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="Ywg-XF-8SE"/>
                             <constraint firstItem="1c1-Xp-lcm" firstAttribute="top" secondItem="Hnd-wN-jn7" secondAttribute="bottom" constant="16" id="fbX-Uq-QCp"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="Ryb-2E-k5c" secondAttribute="trailing" constant="32" id="ww1-Ad-uzE"/>
+                            <constraint firstItem="Ryb-2E-k5c" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="neJ-J3-Lcc"/>
+                            <constraint firstItem="3fz-VX-1cW" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="njm-ch-kG4"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="Fdx-Pe-soT" secondAttribute="bottom" constant="32" id="s1t-GM-tLC"/>
+                            <constraint firstItem="Fdx-Pe-soT" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="zcr-FK-pwx"/>
                         </constraints>
                     </view>
+                    <navigationItem key="navigationItem" id="1Of-Wc-fw8">
+                        <barButtonItem key="rightBarButtonItem" image="gearshape" catalog="system" id="jlo-hQ-0EV">
+                            <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </barButtonItem>
+                    </navigationItem>
                     <connections>
-                        <outlet property="startButton" destination="3fz-VX-1cW" id="wTc-ec-aWa"/>
+                        <outlet property="pauseButton" destination="3fz-VX-1cW" id="L2k-1z-9U3"/>
+                        <outlet property="startButton" destination="Fdx-Pe-soT" id="XAf-EU-WBr"/>
                         <outlet property="stateLabel" destination="Hnd-wN-jn7" id="rRN-g4-1ee"/>
                         <outlet property="timeLabel" destination="1c1-Xp-lcm" id="OL8-Zh-nMt"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="973.28244274809151" y="-2.1126760563380285"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="Kgq-yr-blU">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="9I1-kP-Hyo" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="32d-da-PKG">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="xa8-Tu-UpK"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Aad-Dq-5Pn" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
             <point key="canvasLocation" x="46.564885496183201" y="-2.1126760563380285"/>
         </scene>
     </scenes>
     <resources>
+        <image name="gearshape" catalog="system" width="128" height="123"/>
         <systemColor name="labelColor">
             <color red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>

@@ -43,6 +43,17 @@ class Meditation {
         _runs = false
     }
     
+    func finish() {
+        print(#function)
+        meditationTimer?.invalidate()
+        meditationTimer = nil
+        _runs = false
+        seconds = 0
+        saveSeconds = 0
+        currentSessionNumber = 0
+        self.audioPlayer?.stop()
+    }
+    
     private func playSound() {
         do {
             if let soundUrl = meditationSessions[self.currentSessionNumber].soundUrl {
