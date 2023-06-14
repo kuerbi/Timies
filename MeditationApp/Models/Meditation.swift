@@ -11,8 +11,6 @@ import AVFAudio
 class Meditation {
     var delegate: MeditationDelegate?
     
-    static var shared = Meditation()
-    
     private var meditationTimer: Timer?
     private var currentSessionNumber: Int = 0
     private var _runs: Bool = false
@@ -23,28 +21,40 @@ class Meditation {
             return _runs
         }
     }
+    
+    private var _state: MeditationState = .none
+    var state: MeditationState {
+        get {
+            return _state
+        }
+    }
+    
     private var seconds: Int = 0
     private var saveSeconds: Int = 0
     private var meditationSessions: [MeditationSession] = []
     
     var mainSession: MeditationSession?
     
+    private func changeState(_ meditationState: MeditationState) {
+        _state = meditationState
+        delegate?.meditation(self, changedState: _state)
+    }
+    
     func start(withSessions sessions: [MeditationSession]) {
-        print(#function)
         meditationSessions = sessions
         resume()
+        changeState(.runs)
     }
     
     func pause() {
-        print(#function)
         saveSeconds = seconds
         meditationTimer?.invalidate()
         self.audioPlayer?.pause()
         _runs = false
+        changeState(.pause)
     }
     
     func finish() {
-        print(#function)
         meditationTimer?.invalidate()
         meditationTimer = nil
         _runs = false
@@ -52,6 +62,7 @@ class Meditation {
         saveSeconds = 0
         currentSessionNumber = 0
         self.audioPlayer?.stop()
+        changeState(.finished)
     }
     
     private func playSound() {
@@ -66,7 +77,6 @@ class Meditation {
     }
     
     func resume() {
-        print(#function)
         if !_runs {
             self.audioPlayer?.play()
             self.seconds = saveSeconds

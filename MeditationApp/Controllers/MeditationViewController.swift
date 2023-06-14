@@ -16,10 +16,16 @@ class MeditationViewController: UIViewController {
     var isMeditationRunning: Bool = false
     var meditationTimer: Timer?
     
-    var meditation = Meditation.shared
+    var meditation = Meditation()
     
     func disablePauseButton() {
         pauseButton.isEnabled = false
+        pauseButton.isHidden = true
+    }
+    
+    func enablePauseButton() {
+        pauseButton.isEnabled = true
+        pauseButton.isHidden = false
     }
     
     override func viewDidLoad() {
@@ -28,6 +34,7 @@ class MeditationViewController: UIViewController {
         disablePauseButton()
         
         meditation.delegate = self
+        
         meditation.mainSession = MeditationSession(name: "Meditation", duration: 10, soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3"))
 
         timeLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 70, weight: .medium)
@@ -39,10 +46,8 @@ class MeditationViewController: UIViewController {
     @IBAction func meditationButtonPressed(_ sender: UIButton) {
         if !meditation.runs {
             startMeditation()
-            // UIScreen.main.brightness = 0.0
             setButtonText("Fertig", button: sender)
-            pauseButton.isEnabled = true
-            pauseButton.alpha = 1.0
+            enablePauseButton()
             //UIScreen.main.wantsSoftwareDimming = true
             //UIScreen.main.brightness = 0.0
         } else {
@@ -89,6 +94,10 @@ class MeditationViewController: UIViewController {
 
 //MARK: - Meditation Delegate
 extension MeditationViewController: MeditationDelegate {
+    func meditation(_ meditation: Meditation, changedState: MeditationState) {
+        print("State: \(changedState)")
+    }
+    
     func meditation(_ meditation: Meditation, isStarted: Bool) {
         if isStarted {
             setButtonText("Pause", button: pauseButton)

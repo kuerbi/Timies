@@ -1,0 +1,17 @@
+//
+//  MeditationState.swift
+//  MeditationApp
+//
+//  Created by Michael Golenia on 14.06.23.
+//
+
+import Foundation
+
+enum MeditationState {
+    case none
+    case runs
+    case pause
+    case resume
+    case finished
+    case canceled
+}

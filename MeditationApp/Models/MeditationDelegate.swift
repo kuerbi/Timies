@@ -11,4 +11,5 @@ protocol MeditationDelegate {
     func meditation(_ meditation: Meditation, timeString: String)
     func meditation(_ meditation: Meditation, sessionChanged: MeditationSession)
     func meditation(_ meditation: Meditation, isStarted: Bool)
+    func meditation(_ meditation: Meditation, changedState: MeditationState)
 }
