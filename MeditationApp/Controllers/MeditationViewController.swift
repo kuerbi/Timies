@@ -49,12 +49,13 @@ class MeditationViewController: UIViewController {
         labelB.text = "min"
 
         picker.setPickerLabels(labels: [0: labelA, 1: labelB], containedView: picker)
+        picker.selectRow(15, inComponent: 1, animated: false)
 
         disablePauseButton()
         
         meditation.delegate = self
         
-        meditation.mainSession = MeditationSession(name: "Meditation", duration: 60 * 30 * 2, soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3"))
+        meditation.mainSession = MeditationSession(name: "Meditation", duration: 60 * 60 * 1 + 10, soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3"))
 
         timeLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 70, weight: .thin)
         timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
@@ -184,11 +185,15 @@ extension MeditationViewController: UIPickerViewDelegate {
     func pickerView(_ pickerView: UIPickerView, rowHeightForComponent component: Int) -> CGFloat {
         return 64.0
     }
+    
+    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
+        print("Did select row \(row) \(component)")
+    }
 }
 
 extension MeditationViewController: UIPickerViewDataSource {
     func createPickerViewData() {
-        for n in 0...120 {
+        for n in 0...8 {
             pickerDataHours.append(n)
         }
         
