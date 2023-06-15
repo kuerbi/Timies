@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Bucket
+   uuid = "123A0191-24B3-4811-91CC-617EB94AB547"
+   type = "1"
+   version = "2.0">
+   <Breakpoints>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "487FF65A-769F-451A-A22D-00958BAABA15"
+            shouldBeEnabled = "No"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "MeditationApp/Controllers/MeditationViewController.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "15"
+            endingLineNumber = "15"
+            landmarkName = "MeditationViewController"
+            landmarkType = "3">
+            <Locations>
+               <Location
+                  uuid = "487FF65A-769F-451A-A22D-00958BAABA15 - 440754cf61a9db38"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "MeditationApp.MeditationViewController.picker.getter : Swift.Optional&lt;__C.UIPickerView&gt;"
+                  moduleName = "MeditationApp"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/michael/Developer/MeditationApp/MeditationApp/Controllers/MeditationViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "15"
+                  endingLineNumber = "15"
+                  offsetFromSymbolStart = "88">
+               </Location>
+               <Location
+                  uuid = "487FF65A-769F-451A-A22D-00958BAABA15 - a3bf4a0a14073b34"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "MeditationApp.MeditationViewController.picker.setter : Swift.Optional&lt;__C.UIPickerView&gt;"
+                  moduleName = "MeditationApp"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/michael/Developer/MeditationApp/MeditationApp/Controllers/MeditationViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "15"
+                  endingLineNumber = "15"
+                  offsetFromSymbolStart = "108">
+               </Location>
+               <Location
+                  uuid = "487FF65A-769F-451A-A22D-00958BAABA15 - 976587511c507307"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "MeditationApp.MeditationViewController.picker.modify : Swift.Optional&lt;__C.UIPickerView&gt;"
+                  moduleName = "MeditationApp"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/michael/Developer/MeditationApp/MeditationApp/Controllers/MeditationViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "15"
+                  endingLineNumber = "15"
+                  offsetFromSymbolStart = "0">
+               </Location>
+               <Location
+                  uuid = "487FF65A-769F-451A-A22D-00958BAABA15 - b8940e564d57318c"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "MeditationApp.MeditationViewController.picker.modify : Swift.Optional&lt;__C.UIPickerView&gt; with unmangled suffix &quot;.resume.0&quot;"
+                  moduleName = "MeditationApp"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/michael/Developer/MeditationApp/MeditationApp/Controllers/MeditationViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "15"
+                  endingLineNumber = "15"
+                  offsetFromSymbolStart = "28">
+               </Location>
+               <Location
+                  uuid = "487FF65A-769F-451A-A22D-00958BAABA15 - f2611ee2940c35e7"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "MeditationApp.MeditationViewController.init(nibName: Swift.Optional&lt;Swift.String&gt;, bundle: Swift.Optional&lt;__C.NSBundle&gt;) -&gt; MeditationApp.MeditationViewController"
+                  moduleName = "MeditationApp"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/michael/Developer/MeditationApp/MeditationApp/Controllers/MeditationViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "15"
+                  endingLineNumber = "15"
+                  offsetFromSymbolStart = "272">
+               </Location>
+               <Location
+                  uuid = "487FF65A-769F-451A-A22D-00958BAABA15 - c99db422fe8a8f00"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "MeditationApp.MeditationViewController.init(coder: __C.NSCoder) -&gt; Swift.Optional&lt;MeditationApp.MeditationViewController&gt;"
+                  moduleName = "MeditationApp"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/michael/Developer/MeditationApp/MeditationApp/Controllers/MeditationViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "15"
+                  endingLineNumber = "15"
+                  offsetFromSymbolStart = "248">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+   </Breakpoints>
+</Bucket>

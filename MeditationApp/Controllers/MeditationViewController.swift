@@ -8,19 +8,19 @@
 import UIKit
 
 class MeditationViewController: UIViewController {
+    // Outlets
     @IBOutlet weak var timeLabel: UILabel!
     @IBOutlet weak var stateLabel: UILabel!
-    @IBOutlet weak var startButton: CircularButton!
-//    @IBOutlet weak var pauseButton: UIButton!
+    @IBOutlet weak var primaryButton: CircularButton!
+    @IBOutlet weak var finishButton: CircularButton!
     @IBOutlet weak var picker: UIPickerView!
     
+    // UIKit Elements
     var minuteLabel: UILabel = UILabel()
-        
+    
     var pickerDataMinutes = [Int]()
 
-    var isMeditationRunning: Bool = false
-    var meditationTimer: Timer?
-    
+    // Meditation Logic
     var meditation = Meditation()
     
 //    func disablePauseButton() {
@@ -36,16 +36,11 @@ class MeditationViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        createPickerViewData()
-        
-        self.picker.delegate = self
-        self.picker.dataSource = self
-        
-        minuteLabel.text = "Minutes"
-        minuteLabel.textColor = UIColor.white
+        // Setup The Picker
+        setupPicker()
   
-        picker.setPickerLabels(labels: [0: minuteLabel], containedView: picker)
-        picker.selectRow(15, inComponent: 0, animated: false)
+        
+      
         
 //        timeLabel.isHidden = false
 //        picker.isHidden = true
@@ -66,7 +61,7 @@ class MeditationViewController: UIViewController {
         timeLabel.addGestureRecognizer(tapOnTimeLabel)
         
         
-        startButton.addTarget(self, action: #selector(buttonTapped), for: .touchUpInside)
+        primaryButton.addTarget(self, action: #selector(buttonTapped), for: .touchUpInside)
     }
     
     @objc private func buttonTapped() {
@@ -147,7 +142,7 @@ extension MeditationViewController: MeditationDelegate {
 //            disablePauseButton()
             timeLabel.isHidden = true
             picker.isHidden = false
-            setButtonText("Start", button: startButton)
+            setButtonText("Start", button: primaryButton)
         }
     }
     
@@ -194,7 +189,15 @@ extension MeditationViewController: UIPickerViewDelegate {
 }
 
 extension MeditationViewController: UIPickerViewDataSource {
-    func createPickerViewData() {
+    func setupPicker() {
+        self.picker.delegate = self
+        self.picker.dataSource = self
+        
+        minuteLabel.text = "Minutes"
+        minuteLabel.textColor = UIColor.white
+  
+        picker.setPickerLabels(labels: [0: minuteLabel], containedView: picker)
+    
         for n in 1...360 {
             pickerDataMinutes.append(n)
         }

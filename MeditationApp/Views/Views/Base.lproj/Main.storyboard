@@ -9,7 +9,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--Light Rose-->
+        <!--LightRose-->
         <scene sceneID="tne-QT-ifu">
             <objects>
                 <viewController id="BYZ-38-t0r" customClass="MeditationViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
@@ -103,7 +103,7 @@
                             <constraint firstItem="z6m-tQ-Qls" firstAttribute="top" secondItem="wIa-xy-bnf" secondAttribute="bottom" constant="8" id="lEM-gO-nhq"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Light Rose" largeTitleDisplayMode="always" id="1Of-Wc-fw8">
+                    <navigationItem key="navigationItem" title="LightRose" largeTitleDisplayMode="always" id="1Of-Wc-fw8">
                         <barButtonItem key="leftBarButtonItem" image="line.3.horizontal" catalog="system" id="3lX-89-InQ">
                             <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         </barButtonItem>
@@ -112,8 +112,9 @@
                         </barButtonItem>
                     </navigationItem>
                     <connections>
+                        <outlet property="finishButton" destination="wIa-xy-bnf" id="93c-ox-EPa"/>
                         <outlet property="picker" destination="zck-uN-ORk" id="Pdu-gG-7ff"/>
-                        <outlet property="startButton" destination="z6m-tQ-Qls" id="JLj-fh-ykk"/>
+                        <outlet property="primaryButton" destination="z6m-tQ-Qls" id="JLj-fh-ykk"/>
                         <outlet property="stateLabel" destination="Hnd-wN-jn7" id="rRN-g4-1ee"/>
                         <outlet property="timeLabel" destination="1c1-Xp-lcm" id="OL8-Zh-nMt"/>
                     </connections>
@@ -131,7 +132,7 @@
                         <rect key="frame" x="0.0" y="59" width="393" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <textAttributes key="titleTextAttributes">
-                            <fontDescription key="fontDescription" type="system" pointSize="24"/>
+                            <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
                             <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         </textAttributes>
                     </navigationBar>
