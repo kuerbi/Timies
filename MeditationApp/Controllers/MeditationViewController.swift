@@ -92,7 +92,7 @@ extension MeditationViewController: MeditationDelegate {
             timeLabel.isHidden = false
             picker.isHidden = true
             durationLabel.isHidden = true
-            finishButton.isHidden = true
+            finishButton.isHidden = false
         } else {
             setButtonText("Resume", button: primaryButton)
         }
@@ -110,7 +110,6 @@ extension MeditationViewController: MeditationDelegate {
     
     func meditation(_ meditation: Meditation, sessionChanged: MeditationSession) {
         self.stateLabel.text = sessionChanged.name
-        print("Session Changed \(sessionChanged)")
     }
     
     func meditation(_ meditation: Meditation, timeString: String) {

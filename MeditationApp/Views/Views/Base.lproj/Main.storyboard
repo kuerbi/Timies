@@ -53,10 +53,10 @@
                                 <rect key="frame" x="36.666666666666657" y="318" width="320" height="216"/>
                             </pickerView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="primary" translatesAutoresizingMaskIntoConstraints="NO" id="z6m-tQ-Qls" customClass="CircularButton" customModule="MeditationApp">
-                                <rect key="frame" x="132.66666666666666" y="658" width="127.99999999999997" height="128"/>
+                                <rect key="frame" x="132.66666666666666" y="730" width="127.99999999999997" height="56"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="128" id="3ZH-sr-9vk"/>
-                                    <constraint firstAttribute="height" constant="128" id="Qb1-81-OMA"/>
+                                    <constraint firstAttribute="height" constant="56" id="O6t-FX-dCT"/>
                                 </constraints>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <state key="normal" title="Button"/>
@@ -69,10 +69,10 @@
                                 </connections>
                             </button>
                             <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="primary" translatesAutoresizingMaskIntoConstraints="NO" id="wIa-xy-bnf" customClass="CircularButton" customModule="MeditationApp">
-                                <rect key="frame" x="132.66666666666666" y="522" width="127.99999999999997" height="128"/>
+                                <rect key="frame" x="132.66666666666666" y="658" width="127.99999999999997" height="56"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="128" id="K7O-DY-1FR"/>
-                                    <constraint firstAttribute="height" constant="128" id="gzI-8I-jI5"/>
+                                    <constraint firstAttribute="height" constant="56" id="gzI-8I-jI5"/>
                                 </constraints>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <state key="normal" title="Button"/>
@@ -101,7 +101,7 @@
                             <constraint firstItem="kNy-Fy-Gcm" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="jJn-pj-xEX"/>
                             <constraint firstItem="Hnd-wN-jn7" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="suH-zm-tch"/>
                             <constraint firstItem="wIa-xy-bnf" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="xw0-oB-kPc"/>
-                            <constraint firstItem="z6m-tQ-Qls" firstAttribute="top" secondItem="wIa-xy-bnf" secondAttribute="bottom" constant="8" id="yWr-Fr-0wb"/>
+                            <constraint firstItem="z6m-tQ-Qls" firstAttribute="top" secondItem="wIa-xy-bnf" secondAttribute="bottom" constant="16" id="yWr-Fr-0wb"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="LightRose" largeTitleDisplayMode="always" id="1Of-Wc-fw8">
