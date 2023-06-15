@@ -63,6 +63,7 @@ class Meditation {
     
     func pauseTimer() {
         saveSeconds = seconds
+        _runs = false
         meditationTimer?.invalidate()
     }
     

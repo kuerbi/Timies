@@ -70,12 +70,10 @@ class MeditationViewController: UIViewController {
         let alertController = UIAlertController(title: "Discard Session", message: "Do you want to cancel this timer?", preferredStyle: .alert)
         
         let actionYes = UIAlertAction(title: "Yes", style: .cancel) { action in
-            print("YES")
             self.meditation.cancel()
         }
         
         let actionNo = UIAlertAction(title: "No", style: .default) { action in
-            print("NO")
             self.meditation.resumeTimer()
         }
         
