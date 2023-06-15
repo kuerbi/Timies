@@ -15,6 +15,7 @@ class MeditationViewController: UIViewController {
     @IBOutlet weak var primaryButton: CircularButton!
     @IBOutlet weak var finishButton: CircularButton!
     @IBOutlet weak var picker: UIPickerView!
+    @IBOutlet weak var mainBarButton: UIBarButtonItem!
     
     // UIKit Elements
     var minuteLabel: UILabel = UILabel()
@@ -56,6 +57,34 @@ class MeditationViewController: UIViewController {
         ])
     }
     
+    
+    @IBAction func mainBarButtonPressed(_ sender: UIBarButtonItem) {
+        if meditation.runs {
+            showCancelAlert()
+        }
+    }
+    
+    func showCancelAlert() {
+        meditation.pause()
+
+        let alertController = UIAlertController(title: "Discard Session", message: "Do you want to cancel this timer?", preferredStyle: .alert)
+        
+        let actionYes = UIAlertAction(title: "Yes", style: .cancel) { action in
+            print("YES")
+            self.meditation.cancel()
+        }
+        
+        let actionNo = UIAlertAction(title: "No", style: .default) { action in
+            print("NO")
+            self.meditation.resume()
+        }
+                
+        alertController.addAction(actionYes)
+        alertController.addAction(actionNo)
+        
+        present(alertController, animated: true)
+    }
+    
     @objc func timeLabelPressed(sender:UITapGestureRecognizer) {
          print("tap working")
     }
@@ -93,18 +122,24 @@ extension MeditationViewController: MeditationDelegate {
             picker.isHidden = true
             durationLabel.isHidden = true
             finishButton.isHidden = false
+            mainBarButton.image = UIImage(systemName: "xmark.circle.fill")
         } else {
             setButtonText("Resume", button: primaryButton)
         }
         
-        if changedState == .finished {
+        if changedState == .finished || changedState == .canceled {
             timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
 //            disablePauseButton()
             timeLabel.isHidden = true
             picker.isHidden = false
             durationLabel.isHidden = false
             finishButton.isHidden = true
+            mainBarButton.image = UIImage(systemName: "line.3.horizontal")
             setButtonText("Start", button: primaryButton)
+        }
+        
+        if changedState == .canceled {
+            print("What else should happen when canceled")
         }
     }
     

@@ -70,6 +70,7 @@ class Meditation {
         self.audioPlayer?.stop()
         self.audioPlayer = nil
         changeState(.finished)
+        changeState(.none)
     }
     
     private func playSound() {
@@ -81,6 +82,17 @@ class Meditation {
         } catch {
             
         }
+    }
+    
+    func cancel() {
+        _runs = false
+        seconds = 0
+        saveSeconds = 0
+        currentSessionNumber = 0
+        self.audioPlayer?.stop()
+        self.audioPlayer = nil
+        changeState(.canceled)
+        changeState(.none)
     }
     
     func resume() {
