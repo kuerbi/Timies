@@ -16,6 +16,7 @@
 		4C6BC33F2A39C3F2001F3E79 /* MeditationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */; };
 		4C6BC3432A39F145001F3E79 /* CircularPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6BC3422A39F145001F3E79 /* CircularPickerView.swift */; };
 		4C6BC3452A39F985001F3E79 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6BC3442A39F985001F3E79 /* Extensions.swift */; };
+		4C6BC3472A3A2E95001F3E79 /* background.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 4C6BC3462A3A2E95001F3E79 /* background.jpg */; };
 		4C8FAE0C2A39C2C0000FBFE0 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4C8FAE082A39C2BF000FBFE0 /* LaunchScreen.storyboard */; };
 		4C8FAE0D2A39C2C0000FBFE0 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4C8FAE0A2A39C2C0000FBFE0 /* Main.storyboard */; };
 		4C991E702A37169000C0102A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C991E6F2A37169000C0102A /* AppDelegate.swift */; };
@@ -34,6 +35,7 @@
 		4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MeditationState.swift; sourceTree = "<group>"; };
 		4C6BC3422A39F145001F3E79 /* CircularPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularPickerView.swift; sourceTree = "<group>"; };
 		4C6BC3442A39F985001F3E79 /* Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extensions.swift; sourceTree = "<group>"; };
+		4C6BC3462A3A2E95001F3E79 /* background.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = background.jpg; sourceTree = "<group>"; };
 		4C8FAE092A39C2BF000FBFE0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Views/Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		4C8FAE0B2A39C2C0000FBFE0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Views/Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		4C991E6C2A37169000C0102A /* MeditationApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeditationApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -91,6 +93,14 @@
 			path = Sounds;
 			sourceTree = "<group>";
 		};
+		4C6BC3482A3A2EA0001F3E79 /* Images */ = {
+			isa = PBXGroup;
+			children = (
+				4C6BC3462A3A2E95001F3E79 /* background.jpg */,
+			);
+			path = Images;
+			sourceTree = "<group>";
+		};
 		4C8FAE0E2A39C2DE000FBFE0 /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -127,6 +137,7 @@
 				4C5747C22A3718A500D63C9C /* Components */,
 				4C5747BF2A37180900D63C9C /* Controllers */,
 				4C8FAE0E2A39C2DE000FBFE0 /* Views */,
+				4C6BC3482A3A2EA0001F3E79 /* Images */,
 				4C5747CE2A373CDA00D63C9C /* Sounds */,
 				4C991E782A37169300C0102A /* Assets.xcassets */,
 				4C991E7D2A37169300C0102A /* Info.plist */,
@@ -195,6 +206,7 @@
 				4C991E792A37169300C0102A /* Assets.xcassets in Resources */,
 				4C8FAE0D2A39C2C0000FBFE0 /* Main.storyboard in Resources */,
 				4C8FAE0C2A39C2C0000FBFE0 /* LaunchScreen.storyboard in Resources */,
+				4C6BC3472A3A2E95001F3E79 /* background.jpg in Resources */,
 				4C5747D02A373CE900D63C9C /* gong.mp3 in Resources */,
 				4C5747D22A37479C00D63C9C /* prepare.mp3 in Resources */,
 			);

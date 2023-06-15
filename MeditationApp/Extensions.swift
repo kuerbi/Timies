@@ -25,7 +25,7 @@ extension UIPickerView {
                     label.removeFromSuperview()
                 }
                 
-                label.frame = CGRect(x: x + labelWidth * CGFloat(i) + 20, y: y, width: labelWidth, height: fontSize)
+                label.frame = CGRect(x: x + labelWidth * CGFloat(i) + 40, y: y, width: labelWidth, height: fontSize)
                // label.font = UIFont.boldSystemFont(ofSize: fontSize)
                 label.backgroundColor = .clear
                 label.textAlignment = NSTextAlignment.center

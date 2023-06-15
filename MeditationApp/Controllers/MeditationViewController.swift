@@ -13,8 +13,9 @@ class MeditationViewController: UIViewController {
     @IBOutlet weak var startButton: UIButton!
     @IBOutlet weak var pauseButton: UIButton!
     @IBOutlet weak var picker: UIPickerView!
+    
+    var minuteLabel: UILabel = UILabel()
         
-    var pickerDataHours = [Int]()
     var pickerDataMinutes = [Int]()
 
     var isMeditationRunning: Bool = false
@@ -40,16 +41,14 @@ class MeditationViewController: UIViewController {
         self.picker.delegate = self
         self.picker.dataSource = self
         
-        let labelA = UILabel()
-        labelA.text = "hours"
-        labelA.textColor = UIColor.white
-
-        let labelB = UILabel()
-        labelB.textColor = UIColor.white
-        labelB.text = "min"
-
-        picker.setPickerLabels(labels: [0: labelA, 1: labelB], containedView: picker)
-        picker.selectRow(15, inComponent: 1, animated: false)
+        minuteLabel.text = "Minutes"
+        minuteLabel.textColor = UIColor.white
+  
+        picker.setPickerLabels(labels: [0: minuteLabel], containedView: picker)
+        picker.selectRow(15, inComponent: 0, animated: false)
+        
+//        timeLabel.isHidden = false
+//        picker.isHidden = true
 
         disablePauseButton()
         
@@ -155,11 +154,7 @@ extension MeditationViewController: MeditationDelegate {
 
 extension MeditationViewController: UIPickerViewDelegate {
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
-        if component == 0 {
-            return String(format: "%02d", pickerDataHours[row])
-        } else {
-            return String(format: "%02d", pickerDataMinutes[row])
-        }
+        return String(format: "%02d", pickerDataMinutes[row])
     }
 
     func pickerView(_ pickerView: UIPickerView, viewForRow row: Int, forComponent component: Int, reusing view: UIView?) -> UIView {
@@ -170,14 +165,9 @@ extension MeditationViewController: UIPickerViewDelegate {
         label.font = UIFont.monospacedDigitSystemFont(ofSize: 44, weight: .thin)
         label.textColor = UIColor.white
         
-        if component == 0 {
-            let hours = String(format: "%2d", pickerDataHours[row])
-            label.text = hours
-        } else {
-            let minutes = String(format: "%02d", pickerDataMinutes[row])
-            label.text = minutes
-        }
-        
+      
+        label.text = String(format: "%02d", pickerDataMinutes[row])
+     
         label.textAlignment = .center
         return label
     }
@@ -187,30 +177,26 @@ extension MeditationViewController: UIPickerViewDelegate {
     }
     
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
-        print("Did select row \(row) \(component)")
+        if pickerDataMinutes[row] == 1 {
+            self.minuteLabel.text = "Minute"
+        } else {
+            self.minuteLabel.text = "Minutes"
+        }
     }
 }
 
 extension MeditationViewController: UIPickerViewDataSource {
     func createPickerViewData() {
-        for n in 0...8 {
-            pickerDataHours.append(n)
-        }
-        
-        for n in 0...59 {
+        for n in 1...360 {
             pickerDataMinutes.append(n)
         }
     }
     
     func numberOfComponents(in pickerView: UIPickerView) -> Int {
-        return 2
+        return 1
     }
 
     func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
-        if component == 0 {
-            return pickerDataHours.count
-        } else {
-            return pickerDataMinutes.count
-        }
+        pickerDataMinutes.count
     }
 }
