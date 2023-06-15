@@ -23,6 +23,7 @@
 		4C991E722A37169000C0102A /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C991E712A37169000C0102A /* SceneDelegate.swift */; };
 		4C991E742A37169000C0102A /* MeditationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C991E732A37169000C0102A /* MeditationViewController.swift */; };
 		4C991E792A37169300C0102A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4C991E782A37169300C0102A /* Assets.xcassets */; };
+		4CDFB5462A3B3004006BEDC2 /* CircularButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDFB5452A3B3004006BEDC2 /* CircularButton.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -44,6 +45,7 @@
 		4C991E732A37169000C0102A /* MeditationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationViewController.swift; sourceTree = "<group>"; };
 		4C991E782A37169300C0102A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4C991E7D2A37169300C0102A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4CDFB5452A3B3004006BEDC2 /* CircularButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircularButton.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -69,6 +71,7 @@
 			isa = PBXGroup;
 			children = (
 				4C6BC3422A39F145001F3E79 /* CircularPickerView.swift */,
+				4CDFB5452A3B3004006BEDC2 /* CircularButton.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -227,6 +230,7 @@
 				4C6BC3452A39F985001F3E79 /* Extensions.swift in Sources */,
 				4C6BC3432A39F145001F3E79 /* CircularPickerView.swift in Sources */,
 				4C991E702A37169000C0102A /* AppDelegate.swift in Sources */,
+				4CDFB5462A3B3004006BEDC2 /* CircularButton.swift in Sources */,
 				4C991E722A37169000C0102A /* SceneDelegate.swift in Sources */,
 				4C6BC33F2A39C3F2001F3E79 /* MeditationState.swift in Sources */,
 			);

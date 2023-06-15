@@ -94,7 +94,7 @@ class MeditationViewController: UIViewController {
             
             timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
             stateLabel.text = meditation.mainSession?.name
-            setButtonText("Starten", button: sender)
+            setButtonText("Start", button: sender)
         }
     }
     
@@ -139,7 +139,7 @@ extension MeditationViewController: MeditationDelegate {
             disablePauseButton()
             timeLabel.isHidden = true
             picker.isHidden = false
-            setButtonText("Starten", button: startButton)
+            setButtonText("Start", button: startButton)
         }
     }
     
@@ -154,7 +154,7 @@ extension MeditationViewController: MeditationDelegate {
 
 extension MeditationViewController: UIPickerViewDelegate {
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
-        return String(format: "%02d", pickerDataMinutes[row])
+        return String(format: "%2d", pickerDataMinutes[row])
     }
 
     func pickerView(_ pickerView: UIPickerView, viewForRow row: Int, forComponent component: Int, reusing view: UIView?) -> UIView {
@@ -166,7 +166,7 @@ extension MeditationViewController: UIPickerViewDelegate {
         label.textColor = UIColor.white
         
       
-        label.text = String(format: "%02d", pickerDataMinutes[row])
+        label.text = String(format: "%2d", pickerDataMinutes[row])
      
         label.textAlignment = .center
         return label

@@ -2,16 +2,25 @@
 //  CircularButton.swift
 //  MeditationApp
 //
-//  Created by Michael Golenia on 12.06.23.
+//  Created by Michael Golenia on 15.06.23.
 //
 
-import Foundation
 import UIKit
 
 class CircularButton: UIButton {
     override func layoutSubviews() {
         super.layoutSubviews()
-        layer.cornerRadius = bounds.width / 2
-        clipsToBounds = true
+        
+        // Set the button's appearance
+        setupAppearance()
+    }
+    
+    private func setupAppearance() {
+        // Make the button circular
+        layer.cornerRadius = bounds.height / 2
+        
+        // Add a border stroke
+        layer.borderWidth = 2.0
+        layer.borderColor = tintColor.cgColor
     }
 }
