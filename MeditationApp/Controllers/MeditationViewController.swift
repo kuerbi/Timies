@@ -78,7 +78,7 @@ class MeditationViewController: UIViewController {
             print("NO")
             self.meditation.resumeTimer()
         }
-                
+        
         alertController.addAction(actionYes)
         alertController.addAction(actionNo)
         
