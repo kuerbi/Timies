@@ -124,7 +124,7 @@ class MeditationViewController: UIViewController {
 //MARK: - Meditation Delegate
 extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, changedState: MeditationState) {
-        if changedState == .runs {
+        if changedState == .runs && !meditation.isActive {
             setButtonText("Pause", button: primaryButton)
             
             // Time Label
@@ -156,12 +156,12 @@ extension MeditationViewController: MeditationDelegate {
             })
             
             // Main Bar Button
-            UIView.animate(withDuration: 0.5, animations: {
+            UIView.animate(withDuration: 0.25, animations: {
                 self.mainBarButton.alpha = 0.0
             }) { _ in
                 self.mainBarButton.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
 
-                UIView.animate(withDuration: 0.5, animations: {
+                UIView.animate(withDuration: 0.25, animations: {
                     self.mainBarButton.alpha = 1.0
                 })
             }
@@ -177,6 +177,13 @@ extension MeditationViewController: MeditationDelegate {
             
             timeLabel.isHidden = true
             
+            // Duration Label
+            self.durationLabel.alpha = 0.0
+            self.durationLabel.isHidden = false
+            UIView.animate(withDuration: 0.5, animations: {
+                self.durationLabel.alpha = 1.0
+            })
+            
             picker.isHidden = false
             UIView.animate(withDuration: 0.5, animations: {
                 self.picker.alpha = 1.0
@@ -184,7 +191,18 @@ extension MeditationViewController: MeditationDelegate {
             
             durationLabel.isHidden = false
             finishButton.isHidden = true
-            mainBarButtonItem.image = UIImage(systemName: "line.3.horizontal")
+            
+            // Main Bar Button
+            UIView.animate(withDuration: 0.5, animations: {
+                self.mainBarButton.alpha = 0.0
+            }) { _ in
+                self.mainBarButton.setImage(UIImage(systemName: "line.3.horizontal"), for: .normal)
+
+                UIView.animate(withDuration: 0.5, animations: {
+                    self.mainBarButton.alpha = 1.0
+                })
+            }
+            
             setButtonText("Start", button: primaryButton)
         }
         
