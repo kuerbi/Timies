@@ -52,7 +52,7 @@
                             <pickerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zck-uN-ORk">
                                 <rect key="frame" x="36.666666666666657" y="318" width="320" height="216"/>
                             </pickerView>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="primary" translatesAutoresizingMaskIntoConstraints="NO" id="z6m-tQ-Qls" customClass="CircularButton" customModule="MeditationApp">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="primary" translatesAutoresizingMaskIntoConstraints="NO" id="z6m-tQ-Qls" customClass="MyButton" customModule="MeditationApp">
                                 <rect key="frame" x="132.66666666666666" y="730" width="127.99999999999997" height="56"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="128" id="3ZH-sr-9vk"/>
@@ -68,7 +68,7 @@
                                     <action selector="primaryButtonPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="j5v-Lu-lQM"/>
                                 </connections>
                             </button>
-                            <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="primary" translatesAutoresizingMaskIntoConstraints="NO" id="wIa-xy-bnf" customClass="CircularButton" customModule="MeditationApp">
+                            <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wIa-xy-bnf" customClass="MyButton" customModule="MeditationApp">
                                 <rect key="frame" x="132.66666666666666" y="658" width="127.99999999999997" height="56"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="128" id="K7O-DY-1FR"/>

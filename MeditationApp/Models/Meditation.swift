@@ -16,6 +16,8 @@ class Meditation {
     private var _runs: Bool = false
     private var audioPlayer: AVAudioPlayer?
     
+    private var _isActive: Bool = false
+    
     var currentSession: MeditationSession {
         return meditationSessions[currentSessionNumber]
     }
@@ -23,6 +25,12 @@ class Meditation {
     var runs: Bool {
         get {
             return _runs
+        }
+    }
+    
+    var isActive: Bool {
+        get {
+            return _isActive
         }
     }
     
@@ -49,6 +57,17 @@ class Meditation {
     }
     
     func start() {
+        _isActive = true
+        resume()
+    }
+    
+    func pauseTimer() {
+        saveSeconds = seconds
+        meditationTimer?.invalidate()
+    }
+    
+    func resumeTimer() {
+        seconds = saveSeconds
         resume()
     }
     
@@ -64,6 +83,7 @@ class Meditation {
         meditationTimer?.invalidate()
         meditationTimer = nil
         _runs = false
+        _isActive = false
         seconds = 0
         saveSeconds = 0
         currentSessionNumber = 0
@@ -86,6 +106,7 @@ class Meditation {
     
     func cancel() {
         _runs = false
+        _isActive = false
         seconds = 0
         saveSeconds = 0
         currentSessionNumber = 0

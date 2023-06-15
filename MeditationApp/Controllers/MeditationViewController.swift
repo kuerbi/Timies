@@ -12,8 +12,8 @@ class MeditationViewController: UIViewController {
     @IBOutlet weak var timeLabel: UILabel!
     @IBOutlet weak var stateLabel: UILabel!
     @IBOutlet weak var durationLabel: UILabel!
-    @IBOutlet weak var primaryButton: CircularButton!
-    @IBOutlet weak var finishButton: CircularButton!
+    @IBOutlet weak var primaryButton: MyButton!
+    @IBOutlet weak var finishButton: MyButton!
     @IBOutlet weak var picker: UIPickerView!
     @IBOutlet weak var mainBarButton: UIBarButtonItem!
     
@@ -34,7 +34,7 @@ class MeditationViewController: UIViewController {
         
         // Setup the Meditation
         setupMeditation()
-
+        
         timeLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 70, weight: .thin)
         timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
         
@@ -59,13 +59,13 @@ class MeditationViewController: UIViewController {
     
     
     @IBAction func mainBarButtonPressed(_ sender: UIBarButtonItem) {
-        if meditation.runs {
+        if meditation.isActive {
             showCancelAlert()
         }
     }
     
     func showCancelAlert() {
-        meditation.pause()
+        meditation.pauseTimer()
 
         let alertController = UIAlertController(title: "Discard Session", message: "Do you want to cancel this timer?", preferredStyle: .alert)
         
@@ -76,7 +76,7 @@ class MeditationViewController: UIViewController {
         
         let actionNo = UIAlertAction(title: "No", style: .default) { action in
             print("NO")
-            self.meditation.resume()
+            self.meditation.resumeTimer()
         }
                 
         alertController.addAction(actionYes)
@@ -123,7 +123,7 @@ extension MeditationViewController: MeditationDelegate {
             durationLabel.isHidden = true
             finishButton.isHidden = false
             mainBarButton.image = UIImage(systemName: "xmark.circle.fill")
-        } else {
+        } else if changedState != .none {
             setButtonText("Resume", button: primaryButton)
         }
         

@@ -7,7 +7,7 @@
 
 import UIKit
 
-class CircularButton: UIButton {
+class MyButton: UIButton {
     override var isHighlighted: Bool {
         didSet {
             updateBorderColor()
