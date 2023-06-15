@@ -15,10 +15,11 @@ class MeditationViewController: UIViewController {
     @IBOutlet weak var primaryButton: MyButton!
     @IBOutlet weak var finishButton: MyButton!
     @IBOutlet weak var picker: UIPickerView!
-    @IBOutlet weak var mainBarButton: UIBarButtonItem!
+    @IBOutlet weak var mainBarButtonItem: UIBarButtonItem!
     
     // UIKit Elements
     var minuteLabel: UILabel = UILabel()
+    var mainBarButton: UIButton = UIButton()
     
     // Picker Data
     var pickerDataMinutes = [Int]()
@@ -34,6 +35,14 @@ class MeditationViewController: UIViewController {
         
         // Setup the Meditation
         setupMeditation()
+        
+        mainBarButton.setImage(UIImage(systemName: "line.3.horizontal"), for: .normal)
+        mainBarButton.tintColor = UIColor.white
+        
+        let tapBarButtonGesture = UITapGestureRecognizer(target: self, action: #selector(handleMainBarButtonTap(_:)))
+        mainBarButton.addGestureRecognizer(tapBarButtonGesture)
+        
+        mainBarButtonItem.customView = mainBarButton
         
         // Tap On Screen
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
@@ -63,7 +72,7 @@ class MeditationViewController: UIViewController {
           }
       }
     
-    @IBAction func mainBarButtonPressed(_ sender: UIBarButtonItem) {
+    @objc func handleMainBarButtonTap(_ gesture: UITapGestureRecognizer) {
         if meditation.isActive {
             showCancelAlert()
         }
@@ -117,11 +126,47 @@ extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, changedState: MeditationState) {
         if changedState == .runs {
             setButtonText("Pause", button: primaryButton)
+            
+            // Time Label
+            timeLabel.alpha = 0.0
             timeLabel.isHidden = false
-            picker.isHidden = true
-            durationLabel.isHidden = true
+            UIView.animate(withDuration: 0.5, animations: {
+                self.timeLabel.alpha = 1.0
+            })
+            
+            // Picker
+            UIView.animate(withDuration: 0.5, animations: {
+                self.picker.alpha = 0.0
+            }) { _ in
+                self.picker.isHidden = true
+            }
+            
+            // Duration Label
+            UIView.animate(withDuration: 0.5, animations: {
+                self.durationLabel.alpha = 0.0
+            }) { _ in
+                self.durationLabel.isHidden = true
+            }
+
+            // Finish Button
             finishButton.isHidden = false
-            mainBarButton.image = UIImage(systemName: "xmark.circle.fill")
+            finishButton.alpha = 0.0
+            UIView.animate(withDuration: 0.5, animations: {
+                self.finishButton.alpha = 1.0
+            })
+            
+            // Main Bar Button
+            UIView.animate(withDuration: 0.5, animations: {
+                self.mainBarButton.alpha = 0.0
+            }) { _ in
+                self.mainBarButton.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
+
+                UIView.animate(withDuration: 0.5, animations: {
+                    self.mainBarButton.alpha = 1.0
+                })
+            }
+            
+            
         } else if changedState != .none {
             setButtonText("Resume", button: primaryButton)
         }
@@ -129,11 +174,17 @@ extension MeditationViewController: MeditationDelegate {
         if changedState == .finished || changedState == .canceled {
             timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
 //            disablePauseButton()
+            
             timeLabel.isHidden = true
+            
             picker.isHidden = false
+            UIView.animate(withDuration: 0.5, animations: {
+                self.picker.alpha = 1.0
+            })
+            
             durationLabel.isHidden = false
             finishButton.isHidden = true
-            mainBarButton.image = UIImage(systemName: "line.3.horizontal")
+            mainBarButtonItem.image = UIImage(systemName: "line.3.horizontal")
             setButtonText("Start", button: primaryButton)
         }
         

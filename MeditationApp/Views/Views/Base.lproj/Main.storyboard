@@ -107,9 +107,6 @@
                     <navigationItem key="navigationItem" title="LightRose" largeTitleDisplayMode="always" id="1Of-Wc-fw8">
                         <barButtonItem key="leftBarButtonItem" image="line.3.horizontal" catalog="system" id="3lX-89-InQ">
                             <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                            <connections>
-                                <action selector="mainBarButtonPressed:" destination="BYZ-38-t0r" id="zVm-wS-0E6"/>
-                            </connections>
                         </barButtonItem>
                         <barButtonItem key="rightBarButtonItem" image="gearshape" catalog="system" id="jlo-hQ-0EV">
                             <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -118,7 +115,7 @@
                     <connections>
                         <outlet property="durationLabel" destination="kNy-Fy-Gcm" id="K9U-05-Edb"/>
                         <outlet property="finishButton" destination="wIa-xy-bnf" id="93c-ox-EPa"/>
-                        <outlet property="mainBarButton" destination="3lX-89-InQ" id="gRY-3W-qSa"/>
+                        <outlet property="mainBarButtonItem" destination="3lX-89-InQ" id="gRY-3W-qSa"/>
                         <outlet property="picker" destination="zck-uN-ORk" id="Pdu-gG-7ff"/>
                         <outlet property="primaryButton" destination="z6m-tQ-Qls" id="JLj-fh-ykk"/>
                         <outlet property="stateLabel" destination="Hnd-wN-jn7" id="rRN-g4-1ee"/>
