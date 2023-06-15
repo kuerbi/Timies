@@ -8,19 +8,35 @@
 import UIKit
 
 class CircularButton: UIButton {
+    override var isHighlighted: Bool {
+        didSet {
+            updateBorderColor()
+        }
+    }
+    
     override func layoutSubviews() {
         super.layoutSubviews()
-        
-        // Set the button's appearance
         setupAppearance()
     }
     
+    override func beginTracking(_ touch: UITouch, with event: UIEvent?) -> Bool {
+        let isTracking = super.beginTracking(touch, with: event)
+        updateBorderColor()
+        return isTracking
+    }
+    
+    override func endTracking(_ touch: UITouch?, with event: UIEvent?) {
+        super.endTracking(touch, with: event)
+        updateBorderColor()
+    }
+    
     private func setupAppearance() {
-        // Make the button circular
         layer.cornerRadius = bounds.height / 2
-        
-        // Add a border stroke
         layer.borderWidth = 2.0
-        layer.borderColor = tintColor.cgColor
+        updateBorderColor()
+    }
+    
+    private func updateBorderColor() {
+        layer.borderColor = (isHighlighted || isTracking) ? tintColor.withAlphaComponent(0.5).cgColor : tintColor.cgColor
     }
 }

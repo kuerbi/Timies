@@ -10,8 +10,8 @@ import UIKit
 class MeditationViewController: UIViewController {
     @IBOutlet weak var timeLabel: UILabel!
     @IBOutlet weak var stateLabel: UILabel!
-    @IBOutlet weak var startButton: UIButton!
-    @IBOutlet weak var pauseButton: UIButton!
+    @IBOutlet weak var startButton: CircularButton!
+//    @IBOutlet weak var pauseButton: UIButton!
     @IBOutlet weak var picker: UIPickerView!
     
     var minuteLabel: UILabel = UILabel()
@@ -23,16 +23,16 @@ class MeditationViewController: UIViewController {
     
     var meditation = Meditation()
     
-    func disablePauseButton() {
-        pauseButton.isEnabled = false
-        pauseButton.isHidden = true
-    }
+//    func disablePauseButton() {
+//        pauseButton.isEnabled = false
+//        pauseButton.isHidden = true
+//    }
     
-    func enablePauseButton() {
-        pauseButton.isEnabled = true
-        pauseButton.isHidden = false
-    }
-    
+//    func enablePauseButton() {
+//        pauseButton.isEnabled = true
+//        pauseButton.isHidden = false
+//    }
+//
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -50,7 +50,7 @@ class MeditationViewController: UIViewController {
 //        timeLabel.isHidden = false
 //        picker.isHidden = true
 
-        disablePauseButton()
+//        disablePauseButton()
         
         meditation.delegate = self
         
@@ -64,7 +64,15 @@ class MeditationViewController: UIViewController {
         let tapOnTimeLabel = UITapGestureRecognizer(target: self, action: #selector(MeditationViewController.timeLabelPressed))
         
         timeLabel.addGestureRecognizer(tapOnTimeLabel)
+        
+        
+        startButton.addTarget(self, action: #selector(buttonTapped), for: .touchUpInside)
     }
+    
+    @objc private func buttonTapped() {
+         // Handle button tap event
+         print("Circular button tapped!")
+     }
     
     
     @objc
@@ -76,26 +84,26 @@ class MeditationViewController: UIViewController {
     @IBAction func meditationButtonPressed(_ sender: UIButton) {
         print(#function)
         
-        if !meditation.runs {
-            print("Start meditationButtonPressed")
-            
-            timeLabel.isHidden = false
-            picker.isHidden = true
-            
-            startMeditation()
-            setButtonText("Fertig", button: sender)
-            enablePauseButton()
-            //UIScreen.main.wantsSoftwareDimming = true
-            //UIScreen.main.brightness = 0.0
-        } else {
-            print("FINISH")
-            meditation.finish()
-            disablePauseButton()
-            
-            timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
-            stateLabel.text = meditation.mainSession?.name
-            setButtonText("Start", button: sender)
-        }
+//        if !meditation.runs {
+//            print("Start meditationButtonPressed")
+//
+//            timeLabel.isHidden = false
+//            picker.isHidden = true
+//
+//            startMeditation()
+//            setButtonText("Fertig", button: sender)
+////            enablePauseButton()
+//            //UIScreen.main.wantsSoftwareDimming = true
+//            //UIScreen.main.brightness = 0.0
+//        } else {
+//            print("FINISH")
+//            meditation.finish()
+////            disablePauseButton()
+//
+//            timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
+//            stateLabel.text = meditation.mainSession?.name
+//            setButtonText("Start", button: sender)
+//        }
     }
     
     @IBAction func pauseButtonPressed(_ sender: UIButton) {
@@ -128,15 +136,15 @@ extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, changedState: MeditationState) {
         print("State: \(changedState)")
         
-        if changedState == .runs {
-            setButtonText("Pause", button: pauseButton)
-        } else {
-            setButtonText("Weiter", button: pauseButton)
-        }
+//        if changedState == .runs {
+//            setButtonText("Pause", button: pauseButton)
+//        } else {
+//            setButtonText("Weiter", button: pauseButton)
+//        }
         
         if changedState == .finished {
             timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
-            disablePauseButton()
+//            disablePauseButton()
             timeLabel.isHidden = true
             picker.isHidden = false
             setButtonText("Start", button: startButton)

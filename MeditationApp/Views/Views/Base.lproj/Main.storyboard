@@ -9,7 +9,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--LightRose-->
+        <!--Light Rose-->
         <scene sceneID="tne-QT-ifu">
             <objects>
                 <viewController id="BYZ-38-t0r" customClass="MeditationViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
@@ -17,8 +17,9 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <imageView opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="background.jpg" translatesAutoresizingMaskIntoConstraints="NO" id="5M9-Mv-0RX">
+                            <imageView opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="background.jpg" translatesAutoresizingMaskIntoConstraints="NO" id="5M9-Mv-0RX">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             </imageView>
                             <label hidden="YES" opaque="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="10:00" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1c1-Xp-lcm">
                                 <rect key="frame" x="91.333333333333329" y="386.33333333333331" width="210.33333333333337" height="79.333333333333314"/>
@@ -26,14 +27,15 @@
                                 <color key="textColor" systemColor="systemBackgroundColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Meditation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Hnd-wN-jn7">
+                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Meditation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Hnd-wN-jn7">
                                 <rect key="frame" x="141.33333333333334" y="341.33333333333331" width="110.33333333333334" height="29"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="24"/>
                                 <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0 min" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ryb-2E-k5c">
-                                <rect key="frame" x="167.66666666666666" y="111" width="58" height="28.666666666666657"/>
+                                <rect key="frame" x="167.66666666666666" y="103" width="58" height="28.666666666666657"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="24"/>
                                 <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
@@ -52,7 +54,7 @@
                                 <rect key="frame" x="36.666666666666657" y="318" width="320" height="216"/>
                             </pickerView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="primary" translatesAutoresizingMaskIntoConstraints="NO" id="z6m-tQ-Qls" customClass="CircularButton" customModule="MeditationApp">
-                                <rect key="frame" x="132.66666666666666" y="722" width="127.99999999999997" height="128"/>
+                                <rect key="frame" x="132.66666666666666" y="658" width="127.99999999999997" height="128"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="128" id="3ZH-sr-9vk"/>
                                     <constraint firstAttribute="height" constant="128" id="Qb1-81-OMA"/>
@@ -67,8 +69,8 @@
                                     <action selector="meditationButtonPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="j5v-Lu-lQM"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="primary" translatesAutoresizingMaskIntoConstraints="NO" id="wIa-xy-bnf" customClass="CircularButton" customModule="MeditationApp">
-                                <rect key="frame" x="132" y="542" width="127.99999999999997" height="128"/>
+                            <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="primary" translatesAutoresizingMaskIntoConstraints="NO" id="wIa-xy-bnf" customClass="CircularButton" customModule="MeditationApp">
+                                <rect key="frame" x="132.66666666666666" y="522" width="127.99999999999997" height="128"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="128" id="K7O-DY-1FR"/>
                                     <constraint firstAttribute="height" constant="128" id="gzI-8I-jI5"/>
@@ -87,28 +89,21 @@
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="1c1-Xp-lcm" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="0Ug-R2-Dhx"/>
-                            <constraint firstItem="wIa-xy-bnf" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="3oo-I6-f96"/>
-                            <constraint firstItem="z6m-tQ-Qls" firstAttribute="bottom" secondItem="6Tk-OE-BBY" secondAttribute="bottom" constant="32" id="8xz-Sv-X7d"/>
-                            <constraint firstItem="zck-uN-ORk" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="B9E-AV-sac"/>
-                            <constraint firstItem="Ryb-2E-k5c" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="8" id="EKb-jr-qz2"/>
-                            <constraint firstItem="Hnd-wN-jn7" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="Kdb-v5-Oma"/>
-                            <constraint firstItem="kNy-Fy-Gcm" firstAttribute="top" secondItem="wIa-xy-bnf" secondAttribute="bottom" constant="16" id="MKz-8y-92h"/>
-                            <constraint firstItem="z6m-tQ-Qls" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="NKY-6Z-cPl"/>
-                            <constraint firstAttribute="trailing" secondItem="5M9-Mv-0RX" secondAttribute="trailing" id="UX6-nv-VO7"/>
-                            <constraint firstItem="kNy-Fy-Gcm" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="YQA-Q4-Lcc"/>
-                            <constraint firstItem="1c1-Xp-lcm" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="Ywg-XF-8SE"/>
-                            <constraint firstItem="zck-uN-ORk" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="bl1-Ic-8My"/>
-                            <constraint firstItem="1c1-Xp-lcm" firstAttribute="top" secondItem="Hnd-wN-jn7" secondAttribute="bottom" constant="16" id="fbX-Uq-QCp"/>
-                            <constraint firstItem="5M9-Mv-0RX" firstAttribute="leading" secondItem="8bC-Xf-vdC" secondAttribute="leading" id="fxF-Vg-qVe"/>
-                            <constraint firstItem="zck-uN-ORk" firstAttribute="top" secondItem="kNy-Fy-Gcm" secondAttribute="bottom" constant="8" id="lDb-E2-sb8"/>
-                            <constraint firstItem="5M9-Mv-0RX" firstAttribute="top" secondItem="8bC-Xf-vdC" secondAttribute="top" id="mgc-8P-AVm"/>
-                            <constraint firstItem="Ryb-2E-k5c" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="neJ-J3-Lcc"/>
-                            <constraint firstItem="z6m-tQ-Qls" firstAttribute="top" secondItem="wIa-xy-bnf" secondAttribute="bottom" constant="16" id="q3Y-U1-4Km"/>
-                            <constraint firstAttribute="bottom" secondItem="5M9-Mv-0RX" secondAttribute="bottom" id="tTs-4T-Gwy"/>
+                            <constraint firstItem="Ryb-2E-k5c" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="1jC-5r-5Qm"/>
+                            <constraint firstItem="1c1-Xp-lcm" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="81j-Cq-TQz"/>
+                            <constraint firstItem="zck-uN-ORk" firstAttribute="top" secondItem="kNy-Fy-Gcm" secondAttribute="bottom" constant="8" id="9ew-Cw-mxY"/>
+                            <constraint firstItem="Ryb-2E-k5c" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="J31-YS-ors"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="z6m-tQ-Qls" secondAttribute="bottom" constant="32" id="T0m-3h-9Ph"/>
+                            <constraint firstItem="z6m-tQ-Qls" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="TSi-Kx-oth"/>
+                            <constraint firstItem="zck-uN-ORk" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="YEC-Ym-CE0"/>
+                            <constraint firstItem="1c1-Xp-lcm" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="Z4M-nu-v68"/>
+                            <constraint firstItem="wIa-xy-bnf" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="cks-FO-Apl"/>
+                            <constraint firstItem="zck-uN-ORk" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="hp3-w0-L3Y"/>
+                            <constraint firstItem="kNy-Fy-Gcm" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="jJn-pj-xEX"/>
+                            <constraint firstItem="z6m-tQ-Qls" firstAttribute="top" secondItem="wIa-xy-bnf" secondAttribute="bottom" constant="8" id="lEM-gO-nhq"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="LightRose" largeTitleDisplayMode="always" id="1Of-Wc-fw8">
+                    <navigationItem key="navigationItem" title="Light Rose" largeTitleDisplayMode="always" id="1Of-Wc-fw8">
                         <barButtonItem key="leftBarButtonItem" image="line.3.horizontal" catalog="system" id="3lX-89-InQ">
                             <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         </barButtonItem>
@@ -135,6 +130,10 @@
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="32d-da-PKG">
                         <rect key="frame" x="0.0" y="59" width="393" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
+                        <textAttributes key="titleTextAttributes">
+                            <fontDescription key="fontDescription" type="system" pointSize="24"/>
+                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </textAttributes>
                     </navigationBar>
                     <nil name="viewControllers"/>
                     <connections>
