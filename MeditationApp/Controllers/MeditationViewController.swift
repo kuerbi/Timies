@@ -163,19 +163,18 @@ extension MeditationViewController: MeditationDelegate {
                     self.mainBarButton.alpha = 1.0
                 })
             }
-            
-            
         }
         
         if newState == .runs {
             setButtonText("Pause", button: primaryButton)
-        } else if oldState != .none {
+        } else if newState == .pause {
+            print(oldState)
             setButtonText("Resume", button: primaryButton)
         }
         
         if newState == .finished || newState == .canceled {
             timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
-                        
+            
             timeLabel.isHidden = true
             
             // Duration Label
