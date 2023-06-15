@@ -14,8 +14,8 @@
             filePath = "MeditationApp/Controllers/MeditationViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "15"
-            endingLineNumber = "15"
+            startingLineNumber = "16"
+            endingLineNumber = "16"
             landmarkName = "MeditationViewController"
             landmarkType = "3">
             <Locations>
@@ -108,6 +108,96 @@
                   startingLineNumber = "15"
                   endingLineNumber = "15"
                   offsetFromSymbolStart = "248">
+               </Location>
+               <Location
+                  uuid = "487FF65A-769F-451A-A22D-00958BAABA15 - 8d57e006050aae6d"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "MeditationApp.MeditationViewController.finishButton.getter : Swift.Optional&lt;MeditationApp.CircularButton&gt;"
+                  moduleName = "MeditationApp"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/michael/Developer/MeditationApp/MeditationApp/Controllers/MeditationViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "16"
+                  endingLineNumber = "16"
+                  offsetFromSymbolStart = "88">
+               </Location>
+               <Location
+                  uuid = "487FF65A-769F-451A-A22D-00958BAABA15 - 766764e060651259"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "MeditationApp.MeditationViewController.finishButton.setter : Swift.Optional&lt;MeditationApp.CircularButton&gt;"
+                  moduleName = "MeditationApp"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/michael/Developer/MeditationApp/MeditationApp/Controllers/MeditationViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "16"
+                  endingLineNumber = "16"
+                  offsetFromSymbolStart = "108">
+               </Location>
+               <Location
+                  uuid = "487FF65A-769F-451A-A22D-00958BAABA15 - e1b5024845a4216e"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "MeditationApp.MeditationViewController.finishButton.modify : Swift.Optional&lt;MeditationApp.CircularButton&gt;"
+                  moduleName = "MeditationApp"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/michael/Developer/MeditationApp/MeditationApp/Controllers/MeditationViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "16"
+                  endingLineNumber = "16"
+                  offsetFromSymbolStart = "0">
+               </Location>
+               <Location
+                  uuid = "487FF65A-769F-451A-A22D-00958BAABA15 - d646b977ca7ea17"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "MeditationApp.MeditationViewController.finishButton.modify : Swift.Optional&lt;MeditationApp.CircularButton&gt; with unmangled suffix &quot;.resume.0&quot;"
+                  moduleName = "MeditationApp"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/michael/Developer/MeditationApp/MeditationApp/Controllers/MeditationViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "16"
+                  endingLineNumber = "16"
+                  offsetFromSymbolStart = "28">
+               </Location>
+               <Location
+                  uuid = "487FF65A-769F-451A-A22D-00958BAABA15 - f2611ee2940c3584"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "MeditationApp.MeditationViewController.init(nibName: Swift.Optional&lt;Swift.String&gt;, bundle: Swift.Optional&lt;__C.NSBundle&gt;) -&gt; MeditationApp.MeditationViewController"
+                  moduleName = "MeditationApp"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/michael/Developer/MeditationApp/MeditationApp/Controllers/MeditationViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "16"
+                  endingLineNumber = "16"
+                  offsetFromSymbolStart = "312">
+               </Location>
+               <Location
+                  uuid = "487FF65A-769F-451A-A22D-00958BAABA15 - c99db422fe8a8f63"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "MeditationApp.MeditationViewController.init(coder: __C.NSCoder) -&gt; Swift.Optional&lt;MeditationApp.MeditationViewController&gt;"
+                  moduleName = "MeditationApp"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/michael/Developer/MeditationApp/MeditationApp/Controllers/MeditationViewController.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "16"
+                  endingLineNumber = "16"
+                  offsetFromSymbolStart = "288">
                </Location>
             </Locations>
          </BreakpointContent>

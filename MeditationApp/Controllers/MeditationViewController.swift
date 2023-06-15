@@ -11,6 +11,7 @@ class MeditationViewController: UIViewController {
     // Outlets
     @IBOutlet weak var timeLabel: UILabel!
     @IBOutlet weak var stateLabel: UILabel!
+    @IBOutlet weak var durationLabel: UILabel!
     @IBOutlet weak var primaryButton: CircularButton!
     @IBOutlet weak var finishButton: CircularButton!
     @IBOutlet weak var picker: UIPickerView!
@@ -18,38 +19,20 @@ class MeditationViewController: UIViewController {
     // UIKit Elements
     var minuteLabel: UILabel = UILabel()
     
+    // Picker Data
     var pickerDataMinutes = [Int]()
 
     // Meditation Logic
     var meditation = Meditation()
-    
-//    func disablePauseButton() {
-//        pauseButton.isEnabled = false
-//        pauseButton.isHidden = true
-//    }
-    
-//    func enablePauseButton() {
-//        pauseButton.isEnabled = true
-//        pauseButton.isHidden = false
-//    }
-//
+        
     override func viewDidLoad() {
         super.viewDidLoad()
         
         // Setup The Picker
         setupPicker()
-  
         
-      
-        
-//        timeLabel.isHidden = false
-//        picker.isHidden = true
-
-//        disablePauseButton()
-        
-        meditation.delegate = self
-        
-        meditation.mainSession = MeditationSession(name: "Meditation", duration: 60 * 60 * 1 + 10, soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3"))
+        // Setup the Meditation
+        setupMeditation()
 
         timeLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 70, weight: .thin)
         timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
@@ -60,94 +43,74 @@ class MeditationViewController: UIViewController {
         
         timeLabel.addGestureRecognizer(tapOnTimeLabel)
         
+            }
+    
+    private func setupMeditation() {
+        meditation.delegate = self
         
-        primaryButton.addTarget(self, action: #selector(buttonTapped), for: .touchUpInside)
+        meditation.mainSession = MeditationSession(name: "Meditation", duration: 60, soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3"))
+        
+        meditation.setSessions([
+            MeditationSession(name: "Vorbereitung", duration: 5, soundUrl: Bundle.main.url(forResource: "prepare", withExtension: "mp3")),
+            meditation.mainSession!,
+        ])
     }
     
-    @objc private func buttonTapped() {
-         // Handle button tap event
-         print("Circular button tapped!")
-     }
-    
-    
-    @objc
-     func timeLabelPressed(sender:UITapGestureRecognizer) {
+    @objc func timeLabelPressed(sender:UITapGestureRecognizer) {
          print("tap working")
-     }
-    
-    
-    @IBAction func meditationButtonPressed(_ sender: UIButton) {
-        print(#function)
-        
-//        if !meditation.runs {
-//            print("Start meditationButtonPressed")
-//
-//            timeLabel.isHidden = false
-//            picker.isHidden = true
-//
-//            startMeditation()
-//            setButtonText("Fertig", button: sender)
-////            enablePauseButton()
-//            //UIScreen.main.wantsSoftwareDimming = true
-//            //UIScreen.main.brightness = 0.0
-//        } else {
-//            print("FINISH")
-//            meditation.finish()
-////            disablePauseButton()
-//
-//            timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
-//            stateLabel.text = meditation.mainSession?.name
-//            setButtonText("Start", button: sender)
-//        }
     }
     
-    @IBAction func pauseButtonPressed(_ sender: UIButton) {
-        if meditation.runs {
+    @IBAction func primaryButtonPressed(_ sender: UIButton) {
+        if meditation.state == .none {
+            meditation.start()
+        } else if meditation.state == .runs {
             meditation.pause()
-        } else {
-            startMeditation()
+        } else if meditation.state == .pause {
+            meditation.resume()
         }
+    }
+    
+    @IBAction func finishButtonPressed(_ sender: UIButton) {
+        print("Finish")
     }
     
     private func setButtonText(_ text: String, button: UIButton) {
         let attributes: [NSAttributedString.Key: Any] = [
-            .font: UIFont(name: "System", size: 30) ?? UIFont.systemFont(ofSize: 30)
+            .font: UIFont(name: "System", size: 24) ?? UIFont.systemFont(ofSize: 24)
         ]
         let attributedTitle = NSAttributedString(string: text, attributes: attributes)
         
         button.setAttributedTitle(attributedTitle, for: .normal)
-    }
-    
-    func startMeditation() {
-        meditation.start(withSessions: [
-            MeditationSession(name: "Vorbereitung", duration: 5, soundUrl: Bundle.main.url(forResource: "prepare", withExtension: "mp3")),
-            meditation.mainSession!,
-        ])
     }
 }
 
 //MARK: - Meditation Delegate
 extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, changedState: MeditationState) {
-        print("State: \(changedState)")
-        
-//        if changedState == .runs {
-//            setButtonText("Pause", button: pauseButton)
-//        } else {
-//            setButtonText("Weiter", button: pauseButton)
-//        }
+        if changedState == .runs {
+            setButtonText("Pause", button: primaryButton)
+            timeLabel.isHidden = false
+            picker.isHidden = true
+            durationLabel.isHidden = true
+            finishButton.isHidden = true
+        } else {
+            setButtonText("Resume", button: primaryButton)
+        }
         
         if changedState == .finished {
             timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
 //            disablePauseButton()
             timeLabel.isHidden = true
             picker.isHidden = false
+            durationLabel.isHidden = false
+            finishButton.isHidden = true
             setButtonText("Start", button: primaryButton)
         }
     }
     
     func meditation(_ meditation: Meditation, sessionChanged: MeditationSession) {
         self.stateLabel.text = sessionChanged.name
+        print("Session Changed \(sessionChanged)")
     }
     
     func meditation(_ meditation: Meditation, timeString: String) {
@@ -155,6 +118,8 @@ extension MeditationViewController: MeditationDelegate {
     }
 }
 
+
+//MARK: - Picker View Delegate
 extension MeditationViewController: UIPickerViewDelegate {
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
         return String(format: "%2d", pickerDataMinutes[row])
@@ -167,11 +132,9 @@ extension MeditationViewController: UIPickerViewDelegate {
         
         label.font = UIFont.monospacedDigitSystemFont(ofSize: 44, weight: .thin)
         label.textColor = UIColor.white
-        
-      
         label.text = String(format: "%2d", pickerDataMinutes[row])
-     
         label.textAlignment = .center
+        
         return label
     }
     
@@ -180,11 +143,14 @@ extension MeditationViewController: UIPickerViewDelegate {
     }
     
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
-        if pickerDataMinutes[row] == 1 {
-            self.minuteLabel.text = "Minute"
-        } else {
-            self.minuteLabel.text = "Minutes"
-        }
+        self.minuteLabel.text = pickerDataMinutes[row] == 1 ? "Minute" : "Minutes"
+        
+        meditation.mainSession = MeditationSession(name: "Meditation", duration: 60 * pickerDataMinutes[row], soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3"))
+        
+        meditation.setSessions([
+            MeditationSession(name: "Vorbereitung", duration: 5, soundUrl: Bundle.main.url(forResource: "prepare", withExtension: "mp3")),
+            meditation.mainSession!,
+        ])
     }
 }
 
@@ -211,3 +177,7 @@ extension MeditationViewController: UIPickerViewDataSource {
         pickerDataMinutes.count
     }
 }
+
+// Change Brightness of Screen
+// UIScreen.main.wantsSoftwareDimming = true
+// UIScreen.main.brightness = 0.0

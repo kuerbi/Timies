@@ -27,21 +27,20 @@
                                 <color key="textColor" systemColor="systemBackgroundColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Meditation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Hnd-wN-jn7">
+                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Meditation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Hnd-wN-jn7">
                                 <rect key="frame" x="141.33333333333334" y="341.33333333333331" width="110.33333333333334" height="29"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="24"/>
                                 <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0 min" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ryb-2E-k5c">
-                                <rect key="frame" x="167.66666666666666" y="103" width="58" height="28.666666666666657"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0 Minutes" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ryb-2E-k5c">
+                                <rect key="frame" x="145" y="103" width="103" height="28.666666666666657"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="24"/>
                                 <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Duration" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kNy-Fy-Gcm">
-                                <rect key="frame" x="152" y="281" width="89" height="29"/>
+                                <rect key="frame" x="152" y="289" width="89" height="29"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="24"/>
                                 <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <nil key="highlightedColor"/>
@@ -62,11 +61,11 @@
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Start">
-                                    <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
+                                    <fontDescription key="titleFontDescription" type="system" pointSize="24"/>
                                     <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </buttonConfiguration>
                                 <connections>
-                                    <action selector="meditationButtonPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="j5v-Lu-lQM"/>
+                                    <action selector="primaryButtonPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="j5v-Lu-lQM"/>
                                 </connections>
                             </button>
                             <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="primary" translatesAutoresizingMaskIntoConstraints="NO" id="wIa-xy-bnf" customClass="CircularButton" customModule="MeditationApp">
@@ -78,11 +77,11 @@
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Finish">
-                                    <fontDescription key="titleFontDescription" type="system" pointSize="30"/>
+                                    <fontDescription key="titleFontDescription" type="system" pointSize="24"/>
                                     <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </buttonConfiguration>
                                 <connections>
-                                    <action selector="meditationButtonPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="flt-RZ-neT"/>
+                                    <action selector="finishButtonPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="5Zc-AN-WRa"/>
                                 </connections>
                             </button>
                         </subviews>
@@ -91,16 +90,18 @@
                         <constraints>
                             <constraint firstItem="Ryb-2E-k5c" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="1jC-5r-5Qm"/>
                             <constraint firstItem="1c1-Xp-lcm" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="81j-Cq-TQz"/>
-                            <constraint firstItem="zck-uN-ORk" firstAttribute="top" secondItem="kNy-Fy-Gcm" secondAttribute="bottom" constant="8" id="9ew-Cw-mxY"/>
+                            <constraint firstItem="zck-uN-ORk" firstAttribute="top" secondItem="kNy-Fy-Gcm" secondAttribute="bottom" id="9ew-Cw-mxY"/>
+                            <constraint firstItem="1c1-Xp-lcm" firstAttribute="top" secondItem="Hnd-wN-jn7" secondAttribute="bottom" constant="16" id="Cey-xm-gEY"/>
                             <constraint firstItem="Ryb-2E-k5c" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="J31-YS-ors"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="z6m-tQ-Qls" secondAttribute="bottom" constant="32" id="T0m-3h-9Ph"/>
                             <constraint firstItem="z6m-tQ-Qls" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="TSi-Kx-oth"/>
                             <constraint firstItem="zck-uN-ORk" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="YEC-Ym-CE0"/>
                             <constraint firstItem="1c1-Xp-lcm" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="Z4M-nu-v68"/>
-                            <constraint firstItem="wIa-xy-bnf" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="cks-FO-Apl"/>
                             <constraint firstItem="zck-uN-ORk" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="hp3-w0-L3Y"/>
                             <constraint firstItem="kNy-Fy-Gcm" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="jJn-pj-xEX"/>
-                            <constraint firstItem="z6m-tQ-Qls" firstAttribute="top" secondItem="wIa-xy-bnf" secondAttribute="bottom" constant="8" id="lEM-gO-nhq"/>
+                            <constraint firstItem="Hnd-wN-jn7" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="suH-zm-tch"/>
+                            <constraint firstItem="wIa-xy-bnf" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="xw0-oB-kPc"/>
+                            <constraint firstItem="z6m-tQ-Qls" firstAttribute="top" secondItem="wIa-xy-bnf" secondAttribute="bottom" constant="8" id="yWr-Fr-0wb"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="LightRose" largeTitleDisplayMode="always" id="1Of-Wc-fw8">
@@ -112,6 +113,7 @@
                         </barButtonItem>
                     </navigationItem>
                     <connections>
+                        <outlet property="durationLabel" destination="kNy-Fy-Gcm" id="K9U-05-Edb"/>
                         <outlet property="finishButton" destination="wIa-xy-bnf" id="93c-ox-EPa"/>
                         <outlet property="picker" destination="zck-uN-ORk" id="Pdu-gG-7ff"/>
                         <outlet property="primaryButton" destination="z6m-tQ-Qls" id="JLj-fh-ykk"/>

@@ -31,7 +31,7 @@ class CircularButton: UIButton {
     }
     
     private func setupAppearance() {
-        layer.cornerRadius = bounds.height / 2
+        layer.cornerRadius = 16
         layer.borderWidth = 2.0
         updateBorderColor()
     }

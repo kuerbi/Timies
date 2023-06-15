@@ -16,6 +16,10 @@ class Meditation {
     private var _runs: Bool = false
     private var audioPlayer: AVAudioPlayer?
     
+    var currentSession: MeditationSession {
+        return meditationSessions[currentSessionNumber]
+    }
+    
     var runs: Bool {
         get {
             return _runs
@@ -40,8 +44,11 @@ class Meditation {
         delegate?.meditation(self, changedState: _state)
     }
     
-    func start(withSessions sessions: [MeditationSession]) {
+    func setSessions(_ sessions: [MeditationSession]) {
         meditationSessions = sessions
+    }
+    
+    func start() {
         resume()
     }
     
@@ -79,7 +86,8 @@ class Meditation {
     
     func resume() {
         if !_runs {
-            self.audioPlayer?.play()
+            print("Jooo Was geht")
+         
             self.seconds = saveSeconds
             _runs = true
             changeState(.runs)
