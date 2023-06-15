@@ -35,16 +35,16 @@ class MeditationViewController: UIViewController {
         // Setup the Meditation
         setupMeditation()
         
+        // Tap On Screen
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
+        tapGesture.numberOfTapsRequired = 2
+        view.addGestureRecognizer(tapGesture)
+        
         timeLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 70, weight: .thin)
         timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
         
         stateLabel.text = meditation.mainSession?.name
-        
-        let tapOnTimeLabel = UITapGestureRecognizer(target: self, action: #selector(MeditationViewController.timeLabelPressed))
-        
-        timeLabel.addGestureRecognizer(tapOnTimeLabel)
-        
-            }
+    }
     
     private func setupMeditation() {
         meditation.delegate = self
@@ -57,6 +57,12 @@ class MeditationViewController: UIViewController {
         ])
     }
     
+    @objc private func handleTap(_ gesture: UITapGestureRecognizer) {
+          if gesture.state == .ended {
+              meditation.start()
+          }
+        
+      }
     
     @IBAction func mainBarButtonPressed(_ sender: UIBarButtonItem) {
         if meditation.isActive {
@@ -81,10 +87,6 @@ class MeditationViewController: UIViewController {
         alertController.addAction(actionNo)
         
         present(alertController, animated: true)
-    }
-    
-    @objc func timeLabelPressed(sender:UITapGestureRecognizer) {
-         print("tap working")
     }
     
     @IBAction func primaryButtonPressed(_ sender: UIButton) {
