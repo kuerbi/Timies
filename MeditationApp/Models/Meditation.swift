@@ -51,7 +51,7 @@ class Meditation {
         let lastState = _state
         _state = meditationState
     
-        delegate?.meditation(self, lastState: lastState, newState: _state)
+        delegate?.meditation(self, oldState: lastState, newState: _state)
     }
     
     func setSessions(_ sessions: [MeditationSession]) {

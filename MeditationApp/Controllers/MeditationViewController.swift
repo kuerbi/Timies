@@ -123,7 +123,7 @@ class MeditationViewController: UIViewController {
 
 //MARK: - Meditation Delegate
 extension MeditationViewController: MeditationDelegate {
-    func meditation(_ meditation: Meditation, lastState: MeditationState, newState: MeditationState) {
+    func meditation(_ meditation: Meditation, oldState: MeditationState, newState: MeditationState) {
         if newState == .started {
             // Time Label
             timeLabel.alpha = 0.0
@@ -169,8 +169,7 @@ extension MeditationViewController: MeditationDelegate {
         
         if newState == .runs {
             setButtonText("Pause", button: primaryButton)
-        } else {
-            print(newState)
+        } else if oldState != .none {
             setButtonText("Resume", button: primaryButton)
         }
         
