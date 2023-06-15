@@ -123,8 +123,8 @@ class MeditationViewController: UIViewController {
 
 //MARK: - Meditation Delegate
 extension MeditationViewController: MeditationDelegate {
-    func meditation(_ meditation: Meditation, changedState: MeditationState) {
-        if changedState == .started {
+    func meditation(_ meditation: Meditation, lastState: MeditationState, newState: MeditationState) {
+        if newState == .started {
             // Time Label
             timeLabel.alpha = 0.0
             timeLabel.isHidden = false
@@ -167,14 +167,14 @@ extension MeditationViewController: MeditationDelegate {
             
         }
         
-        if changedState == .runs {
+        if newState == .runs {
             setButtonText("Pause", button: primaryButton)
         } else {
-            print(changedState)
+            print(newState)
             setButtonText("Resume", button: primaryButton)
         }
         
-        if changedState == .finished || changedState == .canceled {
+        if newState == .finished || newState == .canceled {
             timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
                         
             timeLabel.isHidden = true
@@ -208,7 +208,7 @@ extension MeditationViewController: MeditationDelegate {
             setButtonText("Start", button: primaryButton)
         }
         
-        if changedState == .canceled {
+        if newState == .canceled {
             print("What else should happen when canceled")
         }
     }

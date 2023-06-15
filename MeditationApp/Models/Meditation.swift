@@ -48,8 +48,10 @@ class Meditation {
     var mainSession: MeditationSession?
     
     private func changeState(_ meditationState: MeditationState) {
+        let lastState = _state
         _state = meditationState
-        delegate?.meditation(self, changedState: _state)
+    
+        delegate?.meditation(self, lastState: lastState, newState: _state)
     }
     
     func setSessions(_ sessions: [MeditationSession]) {
@@ -92,7 +94,7 @@ class Meditation {
         self.audioPlayer?.stop()
         self.audioPlayer = nil
         changeState(.finished)
-        // changeState(.none)
+        changeState(.none)
     }
     
     private func playSound() {
@@ -115,7 +117,7 @@ class Meditation {
         self.audioPlayer?.stop()
         self.audioPlayer = nil
         changeState(.canceled)
-       // changeState(.none)
+        changeState(.none)
     }
     
     func resume() {
