@@ -9,6 +9,7 @@ import Foundation
 
 enum MeditationState {
     case none
+    case started
     case runs
     case pause
     case resume

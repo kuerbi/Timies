@@ -57,6 +57,7 @@ class Meditation {
     }
     
     func start() {
+        changeState(.started)
         resume()
         _isActive = true
     }
@@ -91,7 +92,7 @@ class Meditation {
         self.audioPlayer?.stop()
         self.audioPlayer = nil
         changeState(.finished)
-        changeState(.none)
+        // changeState(.none)
     }
     
     private func playSound() {
@@ -114,7 +115,7 @@ class Meditation {
         self.audioPlayer?.stop()
         self.audioPlayer = nil
         changeState(.canceled)
-        changeState(.none)
+       // changeState(.none)
     }
     
     func resume() {
