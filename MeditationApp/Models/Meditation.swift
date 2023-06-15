@@ -57,8 +57,8 @@ class Meditation {
     }
     
     func start() {
-        _isActive = true
         resume()
+        _isActive = true
     }
     
     func pauseTimer() {
@@ -119,6 +119,7 @@ class Meditation {
     
     func resume() {
         if !_runs {
+            audioPlayer?.play()
             self.seconds = saveSeconds
             _runs = true
             changeState(.runs)

@@ -61,7 +61,6 @@ class MeditationViewController: UIViewController {
           if gesture.state == .ended {
               meditation.start()
           }
-        
       }
     
     @IBAction func mainBarButtonPressed(_ sender: UIBarButtonItem) {
@@ -73,7 +72,7 @@ class MeditationViewController: UIViewController {
     func showCancelAlert() {
         meditation.pauseTimer()
 
-        let alertController = UIAlertController(title: "Discard Session", message: "Do you want to cancel this timer?", preferredStyle: .alert)
+        let alertController = UIAlertController(title: "Discard Session?", message: "Do you want to cancel this Session? That means the session will not count.", preferredStyle: .alert)
         
         let actionYes = UIAlertAction(title: "Yes", style: .cancel) { action in
             self.meditation.cancel()
