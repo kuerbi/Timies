@@ -26,6 +26,8 @@
 		4CDFB5462A3B3004006BEDC2 /* MyButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDFB5452A3B3004006BEDC2 /* MyButton.swift */; };
 		4CDFB5482A3C60C1006BEDC2 /* MyAlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDFB5472A3C60C1006BEDC2 /* MyAlertController.swift */; };
 		4CDFB54B2A3C6300006BEDC2 /* SwiftAlertView in Frameworks */ = {isa = PBXBuildFile; productRef = 4CDFB54A2A3C6300006BEDC2 /* SwiftAlertView */; };
+		4CDFB54E2A3C7F88006BEDC2 /* MeditationReasonCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDFB54C2A3C7F88006BEDC2 /* MeditationReasonCell.swift */; };
+		4CDFB54F2A3C7F88006BEDC2 /* MeditationReasonCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CDFB54D2A3C7F88006BEDC2 /* MeditationReasonCell.xib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -49,6 +51,8 @@
 		4C991E7D2A37169300C0102A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		4CDFB5452A3B3004006BEDC2 /* MyButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyButton.swift; sourceTree = "<group>"; };
 		4CDFB5472A3C60C1006BEDC2 /* MyAlertController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyAlertController.swift; sourceTree = "<group>"; };
+		4CDFB54C2A3C7F88006BEDC2 /* MeditationReasonCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationReasonCell.swift; sourceTree = "<group>"; };
+		4CDFB54D2A3C7F88006BEDC2 /* MeditationReasonCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MeditationReasonCell.xib; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -77,6 +81,8 @@
 				4C6BC3422A39F145001F3E79 /* CircularPickerView.swift */,
 				4CDFB5452A3B3004006BEDC2 /* MyButton.swift */,
 				4CDFB5472A3C60C1006BEDC2 /* MyAlertController.swift */,
+				4CDFB54C2A3C7F88006BEDC2 /* MeditationReasonCell.swift */,
+				4CDFB54D2A3C7F88006BEDC2 /* MeditationReasonCell.xib */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -222,6 +228,7 @@
 				4C8FAE0C2A39C2C0000FBFE0 /* LaunchScreen.storyboard in Resources */,
 				4C6BC3472A3A2E95001F3E79 /* background.jpg in Resources */,
 				4C5747D02A373CE900D63C9C /* gong.mp3 in Resources */,
+				4CDFB54F2A3C7F88006BEDC2 /* MeditationReasonCell.xib in Resources */,
 				4C5747D22A37479C00D63C9C /* prepare.mp3 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -239,6 +246,7 @@
 				4C991E742A37169000C0102A /* MeditationViewController.swift in Sources */,
 				4CDFB5482A3C60C1006BEDC2 /* MyAlertController.swift in Sources */,
 				4C5747C92A37290000D63C9C /* Meditation.swift in Sources */,
+				4CDFB54E2A3C7F88006BEDC2 /* MeditationReasonCell.swift in Sources */,
 				4C6BC3452A39F985001F3E79 /* Extensions.swift in Sources */,
 				4C6BC3432A39F145001F3E79 /* CircularPickerView.swift in Sources */,
 				4C991E702A37169000C0102A /* AppDelegate.swift in Sources */,

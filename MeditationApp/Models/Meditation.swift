@@ -13,6 +13,8 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     
     var delegate: MeditationDelegate?
     
+    static var main = Meditation()
+    
     private var meditationTimer: Timer?
     private var currentSessionNumber: Int = 0
     private var _runs: Bool = false
@@ -59,6 +61,10 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     private var meditationSessions: [MeditationSection] = []
     
     var mainSession: MeditationSection?
+    
+    override private init() {
+        
+    }
     
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
         _finishedPlaying = true

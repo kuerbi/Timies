@@ -26,7 +26,7 @@ class MeditationViewController: UIViewController {
     var pickerDataMinutes = [Int]()
 
     // Meditation Logic
-    var meditation = Meditation()
+    var meditation = Meditation.main
         
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -283,7 +283,7 @@ extension MeditationViewController: UIPickerViewDataSource, UIPickerViewDelegate
     }
 
     func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
-        pickerDataMinutes.count
+        return pickerDataMinutes.count
     }
     
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
