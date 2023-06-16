@@ -136,8 +136,9 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         seconds = 0
         saveSeconds = 0
         currentSessionNumber = 0
-        self.audioPlayer?.stop()
-        self.audioPlayer = nil
+        audioPlayer?.stop()
+        meditationTimer?.invalidate()
+        audioPlayer = nil
         changeState(.canceled)
         changeState(.none)
     }
@@ -164,6 +165,8 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     }
     
     private func startTimer() {
+        print(#function)
+        
         meditationTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
             if self._isSuperPause { return }
             
