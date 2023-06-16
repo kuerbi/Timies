@@ -36,14 +36,24 @@ class MeditationViewController: UIViewController {
         // Setup the Meditation
         setupMeditation()
         
+        // MainBarButton
         mainBarButton.setImage(UIImage(systemName: "line.3.horizontal"), for: .normal)
         mainBarButton.tintColor = UIColor.white
         
+        
         let tapBarButtonGesture = UITapGestureRecognizer(target: self, action: #selector(handleMainBarButtonTap(_:)))
         mainBarButton.addGestureRecognizer(tapBarButtonGesture)
-        
         mainBarButtonItem.customView = mainBarButton
         
+        // Buttons
+        primaryButton.translatesAutoresizingMaskIntoConstraints = false
+        let pBminWidthConstraint = primaryButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 128)
+        pBminWidthConstraint.isActive = true
+        
+        finishButton.translatesAutoresizingMaskIntoConstraints = false
+        let fBminWidthConstraint = finishButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 128)
+        fBminWidthConstraint.isActive = true
+
         // Tap On Screen
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
         tapGesture.numberOfTapsRequired = 2
@@ -203,7 +213,7 @@ extension MeditationViewController: MeditationDelegate {
                 })
             }
             
-            setButtonText("Start", button: primaryButton)
+            setButtonText("Meditate", button: primaryButton)
         }
         
         if newState == .canceled {

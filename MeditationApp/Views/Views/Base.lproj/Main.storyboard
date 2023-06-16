@@ -53,14 +53,13 @@
                                 <rect key="frame" x="36.666666666666657" y="318" width="320" height="216"/>
                             </pickerView>
                             <button opaque="NO" contentMode="scaleToFill" showsMenuAsPrimaryAction="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="wordWrap" role="primary" translatesAutoresizingMaskIntoConstraints="NO" id="z6m-tQ-Qls" customClass="MyButton" customModule="MeditationApp">
-                                <rect key="frame" x="132.66666666666666" y="730" width="127.99999999999997" height="56"/>
+                                <rect key="frame" x="139" y="702" width="115.33333333333331" height="84"/>
                                 <constraints>
-                                    <constraint firstAttribute="width" constant="128" id="3ZH-sr-9vk"/>
-                                    <constraint firstAttribute="height" constant="56" id="O6t-FX-dCT"/>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="84" id="Yte-TE-PjS"/>
                                 </constraints>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Start" cornerStyle="fixed">
+                                <buttonConfiguration key="configuration" style="plain" title="Meditate" cornerStyle="fixed">
                                     <fontDescription key="titleFontDescription" type="system" pointSize="24"/>
                                     <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </buttonConfiguration>
@@ -69,9 +68,8 @@
                                 </connections>
                             </button>
                             <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wIa-xy-bnf" customClass="MyButton" customModule="MeditationApp">
-                                <rect key="frame" x="132.66666666666666" y="658" width="127.99999999999997" height="56"/>
+                                <rect key="frame" x="154" y="630" width="85" height="56"/>
                                 <constraints>
-                                    <constraint firstAttribute="width" constant="128" id="K7O-DY-1FR"/>
                                     <constraint firstAttribute="height" constant="56" id="gzI-8I-jI5"/>
                                 </constraints>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

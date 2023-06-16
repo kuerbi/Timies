@@ -9,6 +9,8 @@ import Foundation
 import AVFAudio
 
 class Meditation {
+    // TODO: Implement Super Pause if super pause is on it means the user sees the finish or the cancel dialog and the timer is not running 
+    
     var delegate: MeditationDelegate?
     
     private var meditationTimer: Timer?
