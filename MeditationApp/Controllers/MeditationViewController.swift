@@ -191,7 +191,7 @@ extension MeditationViewController: MeditationDelegate {
             UIView.animate(withDuration: 0.25, animations: {
                 self.mainBarButton.alpha = 0.0
             }) { _ in
-                self.mainBarButton.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
+                self.mainBarButton.setImage(UIImage(systemName: "xmark"), for: .normal)
 
                 UIView.animate(withDuration: 0.25, animations: {
                     self.mainBarButton.alpha = 1.0
