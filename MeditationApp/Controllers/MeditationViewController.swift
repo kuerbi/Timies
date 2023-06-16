@@ -104,7 +104,9 @@ class MeditationViewController: UIViewController {
         alertController.addAction(actionYes)
         alertController.addAction(actionNo)
         
-        present(alertController, animated: true)
+        present(alertController, animated: true) { 
+            print("foo")
+        }
     }
     
     @IBAction func primaryButtonPressed(_ sender: UIButton) {
