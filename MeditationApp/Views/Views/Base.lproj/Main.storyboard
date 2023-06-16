@@ -64,13 +64,13 @@
                                 </connections>
                             </button>
                             <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wIa-xy-bnf" customClass="MyButton" customModule="MeditationApp">
-                                <rect key="frame" x="154" y="630" width="85" height="56"/>
+                                <rect key="frame" x="144.33333333333334" y="630" width="104.66666666666666" height="56"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="56" id="gzI-8I-jI5"/>
                                 </constraints>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Finish">
+                                <buttonConfiguration key="configuration" style="plain" title="Finish 5">
                                     <fontDescription key="titleFontDescription" type="system" pointSize="24"/>
                                     <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </buttonConfiguration>

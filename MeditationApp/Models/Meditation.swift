@@ -75,6 +75,10 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         meditationSessions = sessions
     }
     
+    func skipSession() {
+        seconds = self.meditationSessions[self.currentSessionNumber].duration - 1
+    }
+    
     func start() {
         changeState(.started)
         resume()
@@ -165,8 +169,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     }
     
     private func startTimer() {
-        print(#function)
-        
         meditationTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
             if self._isSuperPause { return }
             

@@ -72,7 +72,7 @@ class MeditationViewController: UIViewController {
         meditation.mainSession = MeditationSection(name: "Meditation", duration: 60, soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3"))
         
         meditation.setSessions([
-            MeditationSection(name: "Vorbereitung", duration: 5, soundUrl: Bundle.main.url(forResource: "prepare", withExtension: "mp3")),
+            MeditationSection(name: "Vorbereitung", duration: 15, soundUrl: Bundle.main.url(forResource: "prepare", withExtension: "mp3"), type: .prepare),
             meditation.mainSession!,
         ])
     }
@@ -115,6 +115,12 @@ class MeditationViewController: UIViewController {
     }
     
     @IBAction func finishButtonPressed(_ sender: UIButton) {
+        if meditation.currentSession.type == .prepare {
+            meditation.skipSession()
+            
+            return
+        }
+        
         meditation.superPause()
         
         SwiftAlertView.show(title: "Finish Session",
@@ -168,6 +174,13 @@ extension MeditationViewController: MeditationDelegate {
             }
 
             // Finish Button
+            if meditation.currentSession.type == .prepare {
+                setButtonText("Skip", button: finishOrSkipButton)
+            } else {
+                setButtonText("Finish", button: finishOrSkipButton)
+
+            }
+            
             finishOrSkipButton.isHidden = false
             finishOrSkipButton.alpha = 0.0
             UIView.animate(withDuration: 0.5, animations: {
@@ -233,7 +246,14 @@ extension MeditationViewController: MeditationDelegate {
     
     func meditation(_ meditation: Meditation, sessionChanged: MeditationSection) {
         self.stateLabel.text = sessionChanged.name
-        print("Session Changed: \(sessionChanged)")
+        
+        print(meditation.currentSession.type)
+        
+        if meditation.currentSession.type == .normal {
+            setButtonText("Finish", button: finishOrSkipButton)
+        } else {
+            setButtonText("Skip", button: finishOrSkipButton)
+        }
     }
     
     func meditation(_ meditation: Meditation, timeString: String) {
@@ -293,7 +313,7 @@ extension MeditationViewController: UIPickerViewDataSource, UIPickerViewDelegate
         meditation.mainSession = MeditationSection(name: "Meditation", duration: 60 * pickerDataMinutes[row], soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3"))
         
         meditation.setSessions([
-            MeditationSection(name: "Vorbereitung", duration: 5, soundUrl: Bundle.main.url(forResource: "prepare", withExtension: "mp3")),
+            MeditationSection(name: "Vorbereitung", duration: 15, soundUrl: Bundle.main.url(forResource: "prepare", withExtension: "mp3"), type: .prepare),
             meditation.mainSession!,
         ])
     }
