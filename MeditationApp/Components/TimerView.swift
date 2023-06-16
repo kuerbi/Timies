@@ -15,6 +15,7 @@ class TimerView: UIView {
     
     var timeValue: Int = 0 {
         didSet {
+            print("Set tTime Value")
             label.text = Utils.secondsToClockFormat(timeValue)
         }
     }
@@ -26,7 +27,6 @@ class TimerView: UIView {
                 hasInitialized = true
             } else {
                 animateProgress()
-
             }
         }
     }
@@ -91,23 +91,25 @@ class TimerView: UIView {
     }
     
     private func animateProgress() {
-        let animation = CABasicAnimation(keyPath: "strokeEnd")
-
-        animation.fromValue = progressLayer.strokeEnd
-        animation.toValue = progress
-        animation.duration = 1
-        animation.fillMode = .forwards
-        animation.isRemovedOnCompletion = false
-        
-        progressLayer.add(animation, forKey: "progressAnimation")
-        
-        CATransaction.begin()
-        CATransaction.setDisableActions(true)
+//        let animation = CABasicAnimation(keyPath: "strokeEnd")
+//
+//        animation.fromValue = progressLayer.strokeEnd
+//        animation.toValue = progress
+//        animation.duration = 1
+//        animation.fillMode = .forwards
+//        animation.isRemovedOnCompletion = false
+//
+//        progressLayer.add(animation, forKey: "progressAnimation")
+//
+//        CATransaction.begin()
+//        CATransaction.setDisableActions(true)
         progressLayer.strokeEnd = progress
-        CATransaction.commit()
-        
-        if progress <= 0 {
-            hasInitialized = false
-        }
+//        CATransaction.commit()
+//
+//        if progress <= 0 {
+//            print("PB END")
+//            progressLayer.strokeEnd = 1.0
+//            hasInitialized = false
+//        }
     }
 }

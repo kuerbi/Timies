@@ -131,8 +131,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         seconds = 0
         saveSeconds = 0
         currentSessionNumber = 0
-        self.audioPlayer?.stop()
-        self.audioPlayer = nil
         changeState(.finished)
         changeState(.none)
     }

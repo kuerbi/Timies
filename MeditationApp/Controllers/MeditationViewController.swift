@@ -155,8 +155,8 @@ class MeditationViewController: UIViewController {
 
 //MARK: - Meditation Delegate
 extension MeditationViewController: MeditationDelegate {
+    // Meditation has paused
     func meditation(_ meditation: Meditation, timerPaused: Bool) {
-        print("Timer paused \(timerPaused)")
         if timerPaused {
             timerView.stopAnimation()
         } else {
@@ -165,6 +165,7 @@ extension MeditationViewController: MeditationDelegate {
         }
     }
     
+    // Meditation has changed it's state
     func meditation(_ meditation: Meditation, oldState: MeditationState, newState: MeditationState) {
         if newState == .started {
             // Time Label
@@ -276,12 +277,13 @@ extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, timeLeftInSeconds: Int) {
         self.timerView.timeValue = timeLeftInSeconds
         
-        self.timerView.progress = CGFloat(timeLeftInSeconds - 1) / CGFloat(meditation.currentSession.duration)
+        self.timerView.progress = CGFloat(timeLeftInSeconds) / CGFloat(meditation.currentSession.duration)
     }
     
     
 
 }
+
 
 
 //MARK: - PickerView
