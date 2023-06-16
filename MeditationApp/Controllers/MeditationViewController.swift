@@ -153,10 +153,21 @@ class MeditationViewController: UIViewController {
 
 //MARK: - Meditation Delegate
 extension MeditationViewController: MeditationDelegate {
+    func meditation(_ meditation: Meditation, timerPaused: Bool) {
+        print("Timer paused \(timerPaused)")
+        if timerPaused {
+           // timerView.stopAnimation()
+        } else {
+         //   timerView.timeLeft = Double(meditation.timeLeftInSeconds)
+        //    timerView.progress = 0.0
+        }
+    }
+    
     func meditation(_ meditation: Meditation, oldState: MeditationState, newState: MeditationState) {
         if newState == .started {
             // Time Label
             timerView.alpha = 0.0
+            timerView.progress = 0.0
             timerView.isHidden = false
             UIView.animate(withDuration: 0.5, animations: {
                 self.timerView.alpha = 1.0
@@ -249,6 +260,9 @@ extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, sessionChanged: MeditationSection) {
         self.stateLabel.text = sessionChanged.name
         
+       // self.timerView.timeLeft = Double(meditation.timeLeftInSeconds)
+       // self.timerView.progress = 1.0
+
         print(meditation.currentSession.type)
         
         if meditation.currentSession.type == .normal {
@@ -260,8 +274,12 @@ extension MeditationViewController: MeditationDelegate {
     
     func meditation(_ meditation: Meditation, timeLeftInSeconds: Int) {
         self.timerView.timeValue = timeLeftInSeconds
-        self.timerView.progress = CGFloat(timeLeftInSeconds) / CGFloat(meditation.currentSession.duration)
+        
+        self.timerView.progress = CGFloat(timeLeftInSeconds - 1) / CGFloat(meditation.currentSession.duration)
     }
+    
+    
+
 }
 
 
