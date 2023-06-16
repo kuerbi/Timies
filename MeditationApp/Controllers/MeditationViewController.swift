@@ -115,7 +115,21 @@ class MeditationViewController: UIViewController {
     }
     
     @IBAction func finishButtonPressed(_ sender: UIButton) {
-        print("Finish")
+        meditation.superPause()
+        
+        SwiftAlertView.show(title: "Finish Session",
+                            message: "Finish Session?",
+                            buttonTitles: "Yes", "No") { alert in
+            alert.backgroundColor = .white
+            alert.cancelButtonIndex = 1
+            alert.frame = CGRect(x: 0, y:0, width: 400, height: 400)
+        }.onButtonClicked { alertView, buttonIndex in
+            if buttonIndex == 0 {
+                self.meditation.finish()
+            } else {
+                self.meditation.superResume()
+            }
+        }
     }
     
     private func setButtonText(_ text: String, button: UIButton) {
@@ -131,8 +145,6 @@ class MeditationViewController: UIViewController {
 //MARK: - Meditation Delegate
 extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, oldState: MeditationState, newState: MeditationState) {
-        print("New State: \(newState)")
-
         if newState == .started {
             // Time Label
             timeLabel.alpha = 0.0
@@ -177,7 +189,6 @@ extension MeditationViewController: MeditationDelegate {
         if newState == .runs {
             setButtonText("Pause", button: primaryButton)
         } else if newState == .pause {
-            print(oldState)
             setButtonText("Resume", button: primaryButton)
         }
         
