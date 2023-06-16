@@ -8,7 +8,7 @@
 import Foundation
 import AVFAudio
 
-class Meditation {
+class Meditation: NSObject, AVAudioPlayerDelegate {
     // TODO: Implement Super Pause if super pause is on it means the user sees the finish or the cancel dialog and the timer is not running 
     
     var delegate: MeditationDelegate?
@@ -19,6 +19,8 @@ class Meditation {
     private var audioPlayer: AVAudioPlayer?
     
     private var _isActive: Bool = false
+    
+    private var _finishedPlaying: Bool = false
     
     var currentSession: MeditationSection {
         return meditationSessions[currentSessionNumber]
@@ -48,6 +50,10 @@ class Meditation {
     private var meditationSessions: [MeditationSection] = []
     
     var mainSession: MeditationSection?
+    
+    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        _finishedPlaying = true
+    }
     
     private func changeState(_ meditationState: MeditationState) {
         let lastState = _state
@@ -80,7 +86,7 @@ class Meditation {
     func pause() {
         saveSeconds = seconds
         meditationTimer?.invalidate()
-        self.audioPlayer?.pause()
+        self.audioPlayer?.setVolume(0.0, fadeDuration: 2)
         _runs = false
         changeState(.pause)
     }
@@ -99,11 +105,12 @@ class Meditation {
         changeState(.none)
     }
     
-    private func playSound() {
+    private func prepareSound() {
         do {
             if let soundUrl = meditationSessions[self.currentSessionNumber].soundUrl {
                 self.audioPlayer = try AVAudioPlayer(contentsOf: soundUrl)
-                self.audioPlayer?.play()
+                self.audioPlayer?.prepareToPlay()
+                self.audioPlayer?.delegate = self
             }
         } catch {
             
@@ -124,24 +131,36 @@ class Meditation {
     
     func resume() {
         if !_runs {
-            audioPlayer?.play()
-            self.seconds = saveSeconds
+            
+            if !_finishedPlaying {
+                self.audioPlayer?.volume = 1.0
+                self.audioPlayer?.play()
+            }
+      
+            seconds = saveSeconds
             _runs = true
             changeState(.runs)
             
             self.delegate?.meditation(self, timeString: Utils.secondsToClockFormat(meditationSessions[currentSessionNumber].duration - seconds))
-            self.delegate?.meditation(self, sessionChanged: meditationSessions[currentSessionNumber])
+            
+            if state == .started {
+                self.delegate?.meditation(self, sessionChanged: meditationSessions[currentSessionNumber])
+            }
             
             meditationTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
                 if self.seconds < self.meditationSessions[self.currentSessionNumber].duration {
                     self.seconds += 1
                     let timeLeftInSeconds = self.meditationSessions[self.currentSessionNumber].duration - self.seconds
+                    
                     self.delegate?
                         .meditation(self, timeString: Utils.secondsToClockFormat(timeLeftInSeconds))
                     
                     if timeLeftInSeconds <= 0 {
-                        self.playSound()
+                        self._finishedPlaying = false
+                        self.prepareSound()
+                        self.audioPlayer?.play()
                     }
+                    
                     } else {
                         if self.currentSessionNumber < self.meditationSessions.count - 1 {
                             self.seconds = 0
