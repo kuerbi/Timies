@@ -10,9 +10,8 @@ import UIKit
 class TimerView: UIView {
     private let progressLayer = CAShapeLayer()
     private let progressBgLayer = CAShapeLayer()
-
-    
-    private var label = UILabel()
+    private let label = UILabel()
+    private var hasInitialized = false
     
     var timeValue: Int = 0 {
         didSet {
@@ -20,9 +19,14 @@ class TimerView: UIView {
         }
     }
     
-    var progress: CGFloat = 0 {
+    var progress: CGFloat = 1.0 {
         didSet {
-            animateProgress()
+            if !hasInitialized {
+                progressLayer.strokeEnd = progress
+                hasInitialized = true
+            } else {
+                animateProgress()
+            }
         }
     }
     
@@ -67,7 +71,7 @@ class TimerView: UIView {
         progressBgLayer.fillColor = UIColor.clear.cgColor
         progressBgLayer.lineWidth = 8
         progressBgLayer.lineCap = .round
-        progressBgLayer.strokeEnd = 1.0
+        progressBgLayer.strokeEnd = 0.0
         
         layer.addSublayer(progressBgLayer)
         
@@ -76,13 +80,15 @@ class TimerView: UIView {
         progressLayer.fillColor = UIColor.clear.cgColor
         progressLayer.lineWidth = 8
         progressLayer.lineCap = .round
-        progressLayer.strokeEnd = 0
+        progressLayer.strokeEnd = 0.0
         
         layer.addSublayer(progressLayer)
     }
     
     private func animateProgress() {
         let animation = CABasicAnimation(keyPath: "strokeEnd")
+        
+        print(progressLayer.strokeEnd)
 
         animation.fromValue = progressLayer.strokeEnd
         animation.toValue = progress

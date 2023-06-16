@@ -233,7 +233,6 @@ extension MeditationViewController: MeditationDelegate {
                 self.mainBarButton.alpha = 0.0
             }) { _ in
                 self.mainBarButton.setImage(UIImage(systemName: "line.3.horizontal"), for: .normal)
-
                 UIView.animate(withDuration: 0.5, animations: {
                     self.mainBarButton.alpha = 1.0
                 })
