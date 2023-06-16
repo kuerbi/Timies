@@ -86,6 +86,10 @@ class TimerView: UIView {
         layer.addSublayer(progressLayer)
     }
     
+    func stopAnimation() {
+        progressLayer.removeAllAnimations()
+    }
+    
     private func animateProgress() {
         let animation = CABasicAnimation(keyPath: "strokeEnd")
 
@@ -102,8 +106,7 @@ class TimerView: UIView {
         progressLayer.strokeEnd = progress
         CATransaction.commit()
         
-        if progress == 0 {
-            progressLayer.strokeEnd = 1.0
+        if progress <= 0 {
             hasInitialized = false
         }
     }

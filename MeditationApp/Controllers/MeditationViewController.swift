@@ -156,7 +156,7 @@ extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, timerPaused: Bool) {
         print("Timer paused \(timerPaused)")
         if timerPaused {
-           // timerView.stopAnimation()
+            timerView.stopAnimation()
         } else {
          //   timerView.timeLeft = Double(meditation.timeLeftInSeconds)
         //    timerView.progress = 0.0
