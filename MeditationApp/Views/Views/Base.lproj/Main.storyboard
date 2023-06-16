@@ -112,7 +112,7 @@
                     </navigationItem>
                     <connections>
                         <outlet property="durationLabel" destination="kNy-Fy-Gcm" id="K9U-05-Edb"/>
-                        <outlet property="finishButton" destination="wIa-xy-bnf" id="93c-ox-EPa"/>
+                        <outlet property="finishOrSkipButton" destination="wIa-xy-bnf" id="93c-ox-EPa"/>
                         <outlet property="mainBarButtonItem" destination="3lX-89-InQ" id="gRY-3W-qSa"/>
                         <outlet property="picker" destination="zck-uN-ORk" id="Pdu-gG-7ff"/>
                         <outlet property="primaryButton" destination="z6m-tQ-Qls" id="JLj-fh-ykk"/>

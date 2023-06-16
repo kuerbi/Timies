@@ -12,7 +12,7 @@ enum MeditationType {
     case normal
 }
 
-struct MeditationSession {
+struct MeditationSection {
     typealias Seconds = Int
     
     let name: String

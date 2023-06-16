@@ -9,6 +9,6 @@ import Foundation
 
 protocol MeditationDelegate {
     func meditation(_ meditation: Meditation, timeString: String)
-    func meditation(_ meditation: Meditation, sessionChanged: MeditationSession)
+    func meditation(_ meditation: Meditation, sessionChanged: MeditationSection)
     func meditation(_ meditation: Meditation, oldState: MeditationState, newState: MeditationState)
 }

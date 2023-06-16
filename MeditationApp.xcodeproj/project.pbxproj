@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		4C5747C42A371D4D00D63C9C /* MeditationSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5747C32A371D4D00D63C9C /* MeditationSession.swift */; };
+		4C5747C42A371D4D00D63C9C /* MeditationSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5747C32A371D4D00D63C9C /* MeditationSection.swift */; };
 		4C5747C72A371E7700D63C9C /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5747C62A371E7700D63C9C /* Utils.swift */; };
 		4C5747C92A37290000D63C9C /* Meditation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5747C82A37290000D63C9C /* Meditation.swift */; };
 		4C5747CB2A372C8E00D63C9C /* MeditationDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5747CA2A372C8E00D63C9C /* MeditationDelegate.swift */; };
@@ -27,7 +27,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		4C5747C32A371D4D00D63C9C /* MeditationSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSession.swift; sourceTree = "<group>"; };
+		4C5747C32A371D4D00D63C9C /* MeditationSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSection.swift; sourceTree = "<group>"; };
 		4C5747C62A371E7700D63C9C /* Utils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utils.swift; sourceTree = "<group>"; };
 		4C5747C82A37290000D63C9C /* Meditation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Meditation.swift; sourceTree = "<group>"; };
 		4C5747CA2A372C8E00D63C9C /* MeditationDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationDelegate.swift; sourceTree = "<group>"; };
@@ -80,7 +80,7 @@
 			isa = PBXGroup;
 			children = (
 				4C5747C82A37290000D63C9C /* Meditation.swift */,
-				4C5747C32A371D4D00D63C9C /* MeditationSession.swift */,
+				4C5747C32A371D4D00D63C9C /* MeditationSection.swift */,
 				4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */,
 				4C5747CA2A372C8E00D63C9C /* MeditationDelegate.swift */,
 			);
@@ -224,7 +224,7 @@
 			files = (
 				4C5747CB2A372C8E00D63C9C /* MeditationDelegate.swift in Sources */,
 				4C5747C72A371E7700D63C9C /* Utils.swift in Sources */,
-				4C5747C42A371D4D00D63C9C /* MeditationSession.swift in Sources */,
+				4C5747C42A371D4D00D63C9C /* MeditationSection.swift in Sources */,
 				4C991E742A37169000C0102A /* MeditationViewController.swift in Sources */,
 				4C5747C92A37290000D63C9C /* Meditation.swift in Sources */,
 				4C6BC3452A39F985001F3E79 /* Extensions.swift in Sources */,

@@ -13,7 +13,7 @@ class MeditationViewController: UIViewController {
     @IBOutlet weak var stateLabel: UILabel!
     @IBOutlet weak var durationLabel: UILabel!
     @IBOutlet weak var primaryButton: MyButton!
-    @IBOutlet weak var finishButton: MyButton!
+    @IBOutlet weak var finishOrSkipButton: MyButton!
     @IBOutlet weak var picker: UIPickerView!
     @IBOutlet weak var mainBarButtonItem: UIBarButtonItem!
     
@@ -50,8 +50,8 @@ class MeditationViewController: UIViewController {
         let pBminWidthConstraint = primaryButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 128)
         pBminWidthConstraint.isActive = true
         
-        finishButton.translatesAutoresizingMaskIntoConstraints = false
-        let fBminWidthConstraint = finishButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 128)
+        finishOrSkipButton.translatesAutoresizingMaskIntoConstraints = false
+        let fBminWidthConstraint = finishOrSkipButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 128)
         fBminWidthConstraint.isActive = true
 
         // Tap On Screen
@@ -68,10 +68,10 @@ class MeditationViewController: UIViewController {
     private func setupMeditation() {
         meditation.delegate = self
         
-        meditation.mainSession = MeditationSession(name: "Meditation", duration: 60, soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3"))
+        meditation.mainSession = MeditationSection(name: "Meditation", duration: 60, soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3"))
         
         meditation.setSessions([
-            MeditationSession(name: "Vorbereitung", duration: 5, soundUrl: Bundle.main.url(forResource: "prepare", withExtension: "mp3")),
+            MeditationSection(name: "Vorbereitung", duration: 5, soundUrl: Bundle.main.url(forResource: "prepare", withExtension: "mp3")),
             meditation.mainSession!,
         ])
     }
@@ -134,6 +134,8 @@ class MeditationViewController: UIViewController {
 //MARK: - Meditation Delegate
 extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, oldState: MeditationState, newState: MeditationState) {
+        print("New State: \(newState)")
+
         if newState == .started {
             // Time Label
             timeLabel.alpha = 0.0
@@ -157,10 +159,10 @@ extension MeditationViewController: MeditationDelegate {
             }
 
             // Finish Button
-            finishButton.isHidden = false
-            finishButton.alpha = 0.0
+            finishOrSkipButton.isHidden = false
+            finishOrSkipButton.alpha = 0.0
             UIView.animate(withDuration: 0.5, animations: {
-                self.finishButton.alpha = 1.0
+                self.finishOrSkipButton.alpha = 1.0
             })
             
             // Main Bar Button
@@ -200,7 +202,7 @@ extension MeditationViewController: MeditationDelegate {
             })
             
             durationLabel.isHidden = false
-            finishButton.isHidden = true
+            finishOrSkipButton.isHidden = true
             
             // Main Bar Button
             UIView.animate(withDuration: 0.5, animations: {
@@ -221,8 +223,9 @@ extension MeditationViewController: MeditationDelegate {
         }
     }
     
-    func meditation(_ meditation: Meditation, sessionChanged: MeditationSession) {
+    func meditation(_ meditation: Meditation, sessionChanged: MeditationSection) {
         self.stateLabel.text = sessionChanged.name
+        print("Session Changed: \(sessionChanged)")
     }
     
     func meditation(_ meditation: Meditation, timeString: String) {
@@ -231,8 +234,30 @@ extension MeditationViewController: MeditationDelegate {
 }
 
 
-//MARK: - Picker View Delegate
-extension MeditationViewController: UIPickerViewDelegate {
+//MARK: - PickerView
+extension MeditationViewController: UIPickerViewDataSource, UIPickerViewDelegate {
+    func setupPicker() {
+        self.picker.delegate = self
+        self.picker.dataSource = self
+        
+        minuteLabel.text = "Minutes"
+        minuteLabel.textColor = UIColor.white
+  
+        picker.setPickerLabels(labels: [0: minuteLabel], containedView: picker)
+    
+        for n in 1...360 {
+            pickerDataMinutes.append(n)
+        }
+    }
+    
+    func numberOfComponents(in pickerView: UIPickerView) -> Int {
+        return 1
+    }
+
+    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
+        pickerDataMinutes.count
+    }
+    
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
         return String(format: "%2d", pickerDataMinutes[row])
     }
@@ -257,36 +282,12 @@ extension MeditationViewController: UIPickerViewDelegate {
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
         self.minuteLabel.text = pickerDataMinutes[row] == 1 ? "Minute" : "Minutes"
         
-        meditation.mainSession = MeditationSession(name: "Meditation", duration: 60 * pickerDataMinutes[row], soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3"))
+        meditation.mainSession = MeditationSection(name: "Meditation", duration: 60 * pickerDataMinutes[row], soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3"))
         
         meditation.setSessions([
-            MeditationSession(name: "Vorbereitung", duration: 5, soundUrl: Bundle.main.url(forResource: "prepare", withExtension: "mp3")),
+            MeditationSection(name: "Vorbereitung", duration: 5, soundUrl: Bundle.main.url(forResource: "prepare", withExtension: "mp3")),
             meditation.mainSession!,
         ])
-    }
-}
-
-extension MeditationViewController: UIPickerViewDataSource {
-    func setupPicker() {
-        self.picker.delegate = self
-        self.picker.dataSource = self
-        
-        minuteLabel.text = "Minutes"
-        minuteLabel.textColor = UIColor.white
-  
-        picker.setPickerLabels(labels: [0: minuteLabel], containedView: picker)
-    
-        for n in 1...360 {
-            pickerDataMinutes.append(n)
-        }
-    }
-    
-    func numberOfComponents(in pickerView: UIPickerView) -> Int {
-        return 1
-    }
-
-    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
-        pickerDataMinutes.count
     }
 }
 

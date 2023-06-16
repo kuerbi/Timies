@@ -20,7 +20,7 @@ class Meditation {
     
     private var _isActive: Bool = false
     
-    var currentSession: MeditationSession {
+    var currentSession: MeditationSection {
         return meditationSessions[currentSessionNumber]
     }
     
@@ -45,9 +45,9 @@ class Meditation {
     
     private var seconds: Int = 0
     private var saveSeconds: Int = 0
-    private var meditationSessions: [MeditationSession] = []
+    private var meditationSessions: [MeditationSection] = []
     
-    var mainSession: MeditationSession?
+    var mainSession: MeditationSection?
     
     private func changeState(_ meditationState: MeditationState) {
         let lastState = _state
@@ -56,7 +56,7 @@ class Meditation {
         delegate?.meditation(self, oldState: lastState, newState: _state)
     }
     
-    func setSessions(_ sessions: [MeditationSession]) {
+    func setSessions(_ sessions: [MeditationSection]) {
         meditationSessions = sessions
     }
     
