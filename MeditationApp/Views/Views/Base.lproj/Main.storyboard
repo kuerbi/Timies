@@ -105,9 +105,6 @@
                             <imageReference key="image" image="line.3.horizontal" catalog="system" symbolScale="large"/>
                             <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         </barButtonItem>
-                        <barButtonItem key="rightBarButtonItem" image="gearshape" catalog="system" id="jlo-hQ-0EV">
-                            <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                        </barButtonItem>
                     </navigationItem>
                     <connections>
                         <outlet property="durationLabel" destination="kNy-Fy-Gcm" id="K9U-05-Edb"/>
@@ -179,7 +176,6 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
         </scene>
     </scenes>
     <resources>
-        <image name="gearshape" catalog="system" width="128" height="123"/>
         <image name="line.3.horizontal" catalog="system" width="128" height="65"/>
         <namedColor name="MyBlue">
             <color red="0.0093863448130000002" green="0.31133216619999998" blue="0.54936075210000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
