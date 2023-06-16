@@ -20,6 +20,8 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     
     private var _isActive: Bool = false
     
+    private var _isSuperPause: Bool = false
+    
     private var _finishedPlaying: Bool = false
     
     var currentSession: MeditationSection {
@@ -31,6 +33,13 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
             return _runs
         }
     }
+    
+    var isSuperPause: Bool {
+        get {
+            return _isSuperPause
+        }
+    }
+    
     
     var isActive: Bool {
         get {
@@ -72,10 +81,13 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         _isActive = true
     }
     
-    func pauseTimer() {
+    func superPause() {
         saveSeconds = seconds
-        _runs = false
-        meditationTimer?.invalidate()
+        _isSuperPause = true
+    }
+    
+    func superResume() {
+        _isSuperPause = false
     }
     
     func resumeTimer() {
@@ -131,7 +143,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     
     func resume() {
         if !_runs {
-            
             if !_finishedPlaying {
                 self.audioPlayer?.volume = 1.0
                 self.audioPlayer?.play()
@@ -147,40 +158,46 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
                 self.delegate?.meditation(self, sessionChanged: meditationSessions[currentSessionNumber])
             }
             
-            meditationTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
-                if self.seconds < self.meditationSessions[self.currentSessionNumber].duration {
-                    self.seconds += 1
-                    let timeLeftInSeconds = self.meditationSessions[self.currentSessionNumber].duration - self.seconds
-                    
-                    self.delegate?
-                        .meditation(self, timeString: Utils.secondsToClockFormat(timeLeftInSeconds))
-                    
-                    if timeLeftInSeconds <= 0 {
-                        self._finishedPlaying = false
-                        self.prepareSound()
-                        self.audioPlayer?.play()
-                    }
-                    
-                    } else {
-                        if self.currentSessionNumber < self.meditationSessions.count - 1 {
-                            self.seconds = 0
-                            self.currentSessionNumber += 1
-                            
-                            self.delegate?.meditation(self, sessionChanged: self.meditationSessions[self.currentSessionNumber])
-                            
-                            self.delegate?.meditation(self, timeString: Utils.secondsToClockFormat(self.meditationSessions[self.currentSessionNumber].duration - self.seconds))
-                        } else {
-                            // We are at the end of all sessions
-                            self.changeState(.finished)
-                            
-                            timer.invalidate()
-                            
-                            self.currentSessionNumber = 0
-                            self.saveSeconds = 0
-                            self._runs = false
-                            self.meditationTimer = nil
-                        }
+            startTimer()
+        }
+    }
+    
+    private func startTimer() {        
+        meditationTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
+            if self._isSuperPause { return }
+            
+            if self.seconds < self.meditationSessions[self.currentSessionNumber].duration {
+                self.seconds += 1
+                let timeLeftInSeconds = self.meditationSessions[self.currentSessionNumber].duration - self.seconds
+                
+                self.delegate?
+                    .meditation(self, timeString: Utils.secondsToClockFormat(timeLeftInSeconds))
+                
+                if timeLeftInSeconds <= 0 {
+                    self._finishedPlaying = false
+                    self.prepareSound()
+                    self.audioPlayer?.play()
                 }
+                
+                } else {
+                    if self.currentSessionNumber < self.meditationSessions.count - 1 {
+                        self.seconds = 0
+                        self.currentSessionNumber += 1
+                        
+                        self.delegate?.meditation(self, sessionChanged: self.meditationSessions[self.currentSessionNumber])
+                        
+                        self.delegate?.meditation(self, timeString: Utils.secondsToClockFormat(self.meditationSessions[self.currentSessionNumber].duration - self.seconds))
+                    } else {
+                        // We are at the end of all sessions
+                        self.changeState(.finished)
+                        
+                        timer.invalidate()
+                        
+                        self.currentSessionNumber = 0
+                        self.saveSeconds = 0
+                        self._runs = false
+                        self.meditationTimer = nil
+                    }
             }
         }
     }

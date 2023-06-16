@@ -90,8 +90,8 @@ class MeditationViewController: UIViewController {
     }
     
     func showCancelAlert() {
-        meditation.pauseTimer()
-                
+        meditation.superPause()
+        
         SwiftAlertView.show(title: "Discard Session?",
                             message: "Do you really want to cancel this Session? That means the session will not count.",
                             buttonTitles: "Yes", "No") { alert in
@@ -99,7 +99,7 @@ class MeditationViewController: UIViewController {
             if buttonIndex == 0 {
                 self.meditation.cancel()
             } else {
-                self.meditation.resumeTimer()
+                self.meditation.superResume()
             }
         }
     }
