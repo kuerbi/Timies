@@ -5,6 +5,7 @@
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21678"/>
         <capability name="Image references" minToolsVersion="12.0"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -65,13 +66,13 @@
                                 </connections>
                             </button>
                             <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wIa-xy-bnf" customClass="MyButton" customModule="MeditationApp">
-                                <rect key="frame" x="144.33333333333334" y="630" width="104.66666666666666" height="56"/>
+                                <rect key="frame" x="154" y="630" width="85" height="56"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="56" id="gzI-8I-jI5"/>
                                 </constraints>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Finish 5">
+                                <buttonConfiguration key="configuration" style="plain" title="Finish">
                                     <fontDescription key="titleFontDescription" type="system" pointSize="24"/>
                                     <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 </buttonConfiguration>
@@ -122,10 +123,41 @@
             </objects>
             <point key="canvasLocation" x="973.28244274809151" y="-2.1126760563380285"/>
         </scene>
-        <!--Navigation Controller-->
+        <!--Setup View Controller-->
+        <scene sceneID="TOR-39-cgh">
+            <objects>
+                <viewController id="fsP-rs-SgG" customClass="SetupViewController" customModule="MeditationApp" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="1Ye-fl-dqP">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Y3y-2M-ieL">
+                                <rect key="frame" x="16" y="80" width="361" height="317"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <string key="text">Hallo,
+
+schön das du dich dazu entschieden hast mit Light Rose zu meditieren.
+
+Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
+</string>
+                                <fontDescription key="fontDescription" type="system" pointSize="24"/>
+                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="wO7-yU-gc7"/>
+                        <color key="backgroundColor" name="MyBlue"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="3ZV-bh-wQy"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="vjM-mw-YcJ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="46.564885496183201" y="698.59154929577471"/>
+        </scene>
+        <!--My Navigation Controller-->
         <scene sceneID="Kgq-yr-blU">
             <objects>
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="9I1-kP-Hyo" sceneMemberID="viewController">
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="9I1-kP-Hyo" customClass="MyNavigationController" customModule="MeditationApp" sceneMemberID="viewController">
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="32d-da-PKG">
                         <rect key="frame" x="0.0" y="59" width="393" height="44"/>
@@ -138,6 +170,7 @@
                     <nil name="viewControllers"/>
                     <connections>
                         <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="xa8-Tu-UpK"/>
+                        <segue destination="fsP-rs-SgG" kind="show" identifier="rootToSetup" animates="NO" id="0GY-KU-NlH"/>
                     </connections>
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Aad-Dq-5Pn" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -148,6 +181,9 @@
     <resources>
         <image name="gearshape" catalog="system" width="128" height="123"/>
         <image name="line.3.horizontal" catalog="system" width="128" height="65"/>
+        <namedColor name="MyBlue">
+            <color red="0.0093863448130000002" green="0.31133216619999998" blue="0.54936075210000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
