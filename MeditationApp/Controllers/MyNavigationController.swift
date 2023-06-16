@@ -10,6 +10,6 @@ import UIKit
 class MyNavigationController: UINavigationController {
     override func viewDidLoad() {
         super.viewDidLoad()
-        performSegue(withIdentifier: "rootToSetup", sender: self)
+       // performSegue(withIdentifier: "rootToSetup", sender: self)
     }
 }
