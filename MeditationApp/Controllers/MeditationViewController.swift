@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import SwiftAlertView
 
 class MeditationViewController: UIViewController {
     // Outlets
@@ -90,22 +91,16 @@ class MeditationViewController: UIViewController {
     
     func showCancelAlert() {
         meditation.pauseTimer()
-
-        let alertController = UIAlertController(title: "Discard Session?", message: "Do you want to cancel this Session? That means the session will not count.", preferredStyle: .alert)
-        
-        let actionYes = UIAlertAction(title: "Yes", style: .cancel) { action in
-            self.meditation.cancel()
-        }
-        
-        let actionNo = UIAlertAction(title: "No", style: .default) { action in
-            self.meditation.resumeTimer()
-        }
-        
-        alertController.addAction(actionYes)
-        alertController.addAction(actionNo)
-        
-        present(alertController, animated: true) { 
-            print("foo")
+                
+        SwiftAlertView.show(title: "Discard Session?",
+                            message: "Do you really want to cancel this Session? That means the session will not count.",
+                            buttonTitles: "Yes", "No") { alert in
+        }.onButtonClicked { alertView, buttonIndex in
+            if buttonIndex == 0 {
+                self.meditation.cancel()
+            } else {
+                self.meditation.resumeTimer()
+            }
         }
     }
     
