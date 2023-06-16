@@ -10,13 +10,14 @@ import SwiftAlertView
 
 class MeditationViewController: UIViewController {
     // Outlets
-    @IBOutlet weak var timeLabel: UILabel!
+//    @IBOutlet weak var timeLabel: UILabel!
     @IBOutlet weak var stateLabel: UILabel!
     @IBOutlet weak var durationLabel: UILabel!
     @IBOutlet weak var primaryButton: MyButton!
     @IBOutlet weak var finishOrSkipButton: MyButton!
     @IBOutlet weak var picker: UIPickerView!
     @IBOutlet weak var mainBarButtonItem: UIBarButtonItem!
+    @IBOutlet weak var timerView: TimerView!
     
     // UIKit Elements
     var minuteLabel: UILabel = UILabel()
@@ -60,8 +61,10 @@ class MeditationViewController: UIViewController {
         tapGesture.numberOfTapsRequired = 2
         view.addGestureRecognizer(tapGesture)
         
-        timeLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 70, weight: .thin)
-        timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
+        timerView.isHidden = true
+        
+//        timeLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 70, weight: .thin)
+//        timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
         
         stateLabel.text = meditation.mainSession?.name
     }
@@ -153,10 +156,10 @@ extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, oldState: MeditationState, newState: MeditationState) {
         if newState == .started {
             // Time Label
-            timeLabel.alpha = 0.0
-            timeLabel.isHidden = false
+            timerView.alpha = 0.0
+            timerView.isHidden = false
             UIView.animate(withDuration: 0.5, animations: {
-                self.timeLabel.alpha = 1.0
+                self.timerView.alpha = 1.0
             })
             
             // Picker
@@ -206,9 +209,9 @@ extension MeditationViewController: MeditationDelegate {
         }
         
         if newState == .finished || newState == .canceled {
-            timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
+            // timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
             
-            timeLabel.isHidden = true
+            timerView.isHidden = true
             
             // Duration Label
             self.durationLabel.alpha = 0.0
@@ -256,8 +259,9 @@ extension MeditationViewController: MeditationDelegate {
         }
     }
     
-    func meditation(_ meditation: Meditation, timeString: String) {
-        self.timeLabel.text = timeString
+    func meditation(_ meditation: Meditation, timeLeftInSeconds: Int) {
+        self.timerView.timeValue = timeLeftInSeconds
+        self.timerView.progress = CGFloat(timeLeftInSeconds) / CGFloat(meditation.currentSession.duration)
     }
 }
 
