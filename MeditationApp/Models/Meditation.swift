@@ -211,14 +211,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
                         self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
                     } else {
                         // We are at the end of all sessions
-                        self.changeState(.finished)
-                        
-                        timer.invalidate()
-                        
-                        self.currentSessionNumber = 0
-                        self.saveSeconds = 0
-                        self._runs = false
-                        self.meditationTimer = nil
+                        self.finish()
                     }
             }
         }

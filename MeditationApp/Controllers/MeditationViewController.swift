@@ -108,6 +108,8 @@ class MeditationViewController: UIViewController {
     }
     
     @IBAction func primaryButtonPressed(_ sender: UIButton) {
+        print(meditation.state)
+        
         if meditation.state == .none {
             meditation.start()
         } else if meditation.state == .runs {
@@ -220,8 +222,7 @@ extension MeditationViewController: MeditationDelegate {
         }
         
         if newState == .finished || newState == .canceled {
-            // timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
-            
+            print("ENDE")
             timerView.isHidden = true
             
             // Duration Label
