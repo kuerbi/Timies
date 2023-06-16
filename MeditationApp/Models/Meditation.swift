@@ -79,6 +79,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         changeState(.started)
         resume()
         _isActive = true
+        _isSuperPause = false
     }
     
     func superPause() {
@@ -162,7 +163,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         }
     }
     
-    private func startTimer() {        
+    private func startTimer() {
         meditationTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
             if self._isSuperPause { return }
             
