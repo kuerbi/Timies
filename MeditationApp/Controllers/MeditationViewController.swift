@@ -167,7 +167,6 @@ extension MeditationViewController: MeditationDelegate {
         if newState == .started {
             // Time Label
             timerView.alpha = 0.0
-            timerView.setProgress(0.0)
             timerView.isHidden = false
             UIView.animate(withDuration: 0.5, animations: {
                 self.timerView.alpha = 1.0
@@ -259,7 +258,6 @@ extension MeditationViewController: MeditationDelegate {
         self.stateLabel.text = sessionChanged.name
         
        // self.timerView.timeLeft = Double(meditation.timeLeftInSeconds)
-        self.timerView.setProgress(0.5)
 
         if meditation.currentSession.type == .normal {
             setButtonText("Finish", button: finishOrSkipButton)
