@@ -10,7 +10,6 @@ import SwiftAlertView
 
 class MeditationViewController: UIViewController {
     // Outlets
-//    @IBOutlet weak var timeLabel: UILabel!
     @IBOutlet weak var stateLabel: UILabel!
     @IBOutlet weak var durationLabel: UILabel!
     @IBOutlet weak var primaryButton: MyButton!
@@ -275,7 +274,7 @@ extension MeditationViewController: UIPickerViewDataSource, UIPickerViewDelegate
         self.picker.delegate = self
         self.picker.dataSource = self
         
-        minuteLabel.text = "Minutes"
+        minuteLabel.text = "Minute"
         minuteLabel.textColor = UIColor.white
   
         picker.setPickerLabels(labels: [0: minuteLabel], containedView: picker)
