@@ -42,7 +42,6 @@ class MeditationViewController: UIViewController {
         mainBarButton.setImage(UIImage(systemName: "line.3.horizontal"), for: .normal)
         mainBarButton.tintColor = UIColor.white
         
-        
         let tapBarButtonGesture = UITapGestureRecognizer(target: self, action: #selector(handleMainBarButtonTap(_:)))
         mainBarButton.addGestureRecognizer(tapBarButtonGesture)
         mainBarButtonItem.customView = mainBarButton
@@ -55,11 +54,6 @@ class MeditationViewController: UIViewController {
         finishOrSkipButton.translatesAutoresizingMaskIntoConstraints = false
         let fBminWidthConstraint = finishOrSkipButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 128)
         fBminWidthConstraint.isActive = true
-
-        // Tap On Screen
-        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
-        tapGesture.numberOfTapsRequired = 2
-        view.addGestureRecognizer(tapGesture)
         
         timerView.isHidden = true
         
@@ -76,12 +70,6 @@ class MeditationViewController: UIViewController {
             meditation.mainSession!,
         ])
     }
-    
-    @objc private func handleTap(_ gesture: UITapGestureRecognizer) {
-          if gesture.state == .ended {
-              meditation.start()
-          }
-      }
     
     @objc func handleMainBarButtonTap(_ gesture: UITapGestureRecognizer) {
         if meditation.isActive {
