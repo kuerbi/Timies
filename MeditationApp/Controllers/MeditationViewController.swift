@@ -69,10 +69,10 @@ class MeditationViewController: UIViewController {
     private func setupMeditation() {
         meditation.delegate = self
         
-        meditation.mainSession = MeditationSection(name: "Meditation", duration: 60, soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3"))
+        meditation.mainSession = MeditationSection(name: "Meditation", duration: 60, soundUrl: Bundle.main.url(forResource: "boen-900g", withExtension: "mp3"))
         
         meditation.setSessions([
-            MeditationSection(name: "Vorbereitung", duration: 15, soundUrl: Bundle.main.url(forResource: "prepare", withExtension: "mp3"), type: .prepare),
+            MeditationSection(name: "Vorbereitung", duration: 15, soundUrl: Bundle.main.url(forResource: "boen-300g", withExtension: "mp3"), type: .prepare),
             meditation.mainSession!,
         ])
     }
@@ -330,10 +330,10 @@ extension MeditationViewController: UIPickerViewDataSource, UIPickerViewDelegate
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
         self.minuteLabel.text = pickerDataMinutes[row] == 1 ? "Minute" : "Minutes"
         
-        meditation.mainSession = MeditationSection(name: "Meditation", duration: 60 * pickerDataMinutes[row], soundUrl: Bundle.main.url(forResource: "gong", withExtension: "mp3"))
+        meditation.mainSession = MeditationSection(name: "Meditation", duration: 60 * pickerDataMinutes[row], soundUrl: Bundle.main.url(forResource: "boen-900g", withExtension: "mp3"))
         
         meditation.setSessions([
-            MeditationSection(name: "Vorbereitung", duration: 15, soundUrl: Bundle.main.url(forResource: "prepare", withExtension: "mp3"), type: .prepare),
+            MeditationSection(name: "Vorbereitung", duration: 15, soundUrl: Bundle.main.url(forResource: "boen-300g", withExtension: "mp3"), type: .prepare),
             meditation.mainSession!,
         ])
     }
