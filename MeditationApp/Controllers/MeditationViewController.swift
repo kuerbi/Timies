@@ -93,6 +93,9 @@ class MeditationViewController: UIViewController {
     }
     
     @IBAction func primaryButtonPressed(_ sender: UIButton) {
+        print(#function)
+        print(meditation.state)
+        
         if meditation.state == .none {
             meditation.start()
         } else if meditation.state == .runs {
@@ -204,9 +207,9 @@ extension MeditationViewController: MeditationDelegate {
             timerView.pauseAnimation()
             
         } else if newState == .superResume {
-         
-            timerView.doAnimationProgress(duration: CGFloat(meditation.timeLeftInSeconds))
-            
+            if !meditation.paused {
+                timerView.doAnimationProgress(duration: CGFloat(meditation.timeLeftInSeconds))
+            }
         }
         
         if newState == .finished || newState == .canceled {

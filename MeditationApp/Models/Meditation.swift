@@ -132,7 +132,10 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     func superResume() {
         _isSuperPause = false
         changeState(.superResume)
-        changeState(.runs)
+        
+        if !paused {
+            changeState(.runs)
+        }
     }
     
     func resumeTimer() {
