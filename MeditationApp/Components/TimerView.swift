@@ -21,7 +21,7 @@ class TimerView: UIView {
     
     var progress: CGFloat = 1.0 {
         didSet {
-            animateProgress()
+            progressLayer.strokeEnd = progress
         }
     }
     
@@ -37,22 +37,10 @@ class TimerView: UIView {
          setupProgressLayer()
      }
     
-    func setProgress(_ progress: CGFloat, animated: Bool = false) {
-        print("setProgress: \(progress)")
-        self.progress = progress
-
-        if animated {
-            animateProgress()
-        } else {
-            progressLayer.strokeEnd = progress
-        }
-    }
-    
     func resetProgress() {
-        print(#function)
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        progressLayer.strokeEnd = 1.0
+        progress = 1.0
         CATransaction.commit()
     }
     
@@ -111,24 +99,7 @@ class TimerView: UIView {
         animation.toValue = 0.0
         animation.duration = duration
         animation.fillMode = .forwards
-
+        
         progressLayer.add(animation, forKey: "progressAnimation")
-    }
-    
-    private func animateProgress() {
-        let animation = CABasicAnimation(keyPath: "strokeEnd")
-
-        animation.fromValue = progressLayer.strokeEnd
-        animation.toValue = progress
-        animation.duration = 60
-        animation.fillMode = .forwards
-        animation.isRemovedOnCompletion = false
-
-        progressLayer.add(animation, forKey: "progressAnimation")
-
-//        CATransaction.begin()
-//        CATransaction.setDisableActions(true)
-//        progressLayer.strokeEnd = progress
-//        CATransaction.commit()
     }
 }

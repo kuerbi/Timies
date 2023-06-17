@@ -12,6 +12,8 @@ enum MeditationState {
     case started
     case runs
     case pause
+    case superPause
+    case superResume
     case resume
     case finished
     case canceled
