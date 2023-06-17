@@ -88,7 +88,6 @@ class TimerView: UIView {
     }
     
     func pauseAnimation() {
-        print(#function)
         progressLayer.removeAllAnimations()
     }
     

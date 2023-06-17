@@ -106,9 +106,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         seconds = self.meditationSessions[self.currentSessionNumber].duration - 1
     }
     
-    func start() {
-        print(#function)
-        
+    func start() {        
         // Reset
         self.audioPlayer?.stop()
         self.audioPlayer = nil
@@ -142,9 +140,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         resume()
     }
     
-    func pause() {
-        print(#function)
-        
+    func pause() {        
         saveSeconds = seconds
         meditationTimer?.invalidate()
         self.audioPlayer?.setVolume(0.0, fadeDuration: 2)
