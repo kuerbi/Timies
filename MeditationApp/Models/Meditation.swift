@@ -77,8 +77,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     }
     
     private func changeState(_ meditationState: MeditationState) {
-        print(#function)
-        print(meditationState)
         let lastState = _state
         _state = meditationState
     
@@ -101,6 +99,10 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         _isSuperPause = false
         
         changeState(.started)
+        
+        self.delegate?.meditation(self, timerPaused: false)
+        self.delegate?.meditation(self, timeLeftInSeconds: timeLeftInSeconds)
+        self.delegate?.meditation(self, sessionChanged: currentSession)
         
         resume()
     }
@@ -174,8 +176,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     
     func resume() {
         if !_runs {
-            self.delegate?.meditation(self, timerPaused: false)
-
             if !_finishedPlaying {
                 self.audioPlayer?.volume = 1.0
                 self.audioPlayer?.play()
@@ -183,13 +183,8 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
       
             seconds = saveSeconds
             _runs = true
+  
             changeState(.runs)
-            
-            self.delegate?.meditation(self, timeLeftInSeconds: meditationSessions[currentSessionNumber].duration - seconds)
-            
-            if state == .started {
-                self.delegate?.meditation(self, sessionChanged: meditationSessions[currentSessionNumber])
-            }
             
             startTimer()
         }

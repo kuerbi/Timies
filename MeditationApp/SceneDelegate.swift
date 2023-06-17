@@ -40,7 +40,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Called as the scene transitions from the background to the foreground.
         // Use this method to undo the changes made on entering the background.
 
-        print(#function)
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {
@@ -48,7 +47,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Use this method to save data, release shared resources, and store enough scene-specific state information
         // to restore the scene back to its current state.
         
-        print(Meditation.main.isActive)
+//        print(Meditation.main.isActive)
     }
 
 

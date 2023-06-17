@@ -105,8 +105,6 @@ class MeditationViewController: UIViewController {
     }
     
     @IBAction func primaryButtonPressed(_ sender: UIButton) {
-        print(meditation.state)
-        
         if meditation.state == .none {
             meditation.start()
         } else if meditation.state == .runs {
@@ -264,6 +262,9 @@ extension MeditationViewController: MeditationDelegate {
         } else {
             setButtonText("Skip", button: finishOrSkipButton)
         }
+        
+        // Handle Animation
+        print(sessionChanged.duration)
     }
     
     func meditation(_ meditation: Meditation, timeLeftInSeconds: Int) {
