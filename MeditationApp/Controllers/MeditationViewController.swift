@@ -163,7 +163,7 @@ extension MeditationViewController: MeditationDelegate {
     // Meditation has changed it's state
     func meditation(_ meditation: Meditation, oldState: MeditationState, newState: MeditationState) {
         if newState == .started {
-            // Time Label
+            // Timer View
             timerView.alpha = 0.0
             timerView.isHidden = false
             UIView.animate(withDuration: 0.5, animations: {
@@ -254,6 +254,8 @@ extension MeditationViewController: MeditationDelegate {
     
     func meditation(_ meditation: Meditation, sessionChanged: MeditationSection) {
         self.stateLabel.text = sessionChanged.name
+        
+        timerView.resetProgress()
         
        // self.timerView.timeLeft = Double(meditation.timeLeftInSeconds)
 

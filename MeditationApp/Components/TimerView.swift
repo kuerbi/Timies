@@ -38,6 +38,7 @@ class TimerView: UIView {
      }
     
     func setProgress(_ progress: CGFloat, animated: Bool = false) {
+        print("setProgress: \(progress)")
         self.progress = progress
 
         if animated {
@@ -45,6 +46,14 @@ class TimerView: UIView {
         } else {
             progressLayer.strokeEnd = progress
         }
+    }
+    
+    func resetProgress() {
+        print(#function)
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        progressLayer.strokeEnd = 1.0
+        CATransaction.commit()
     }
     
     private func setupLabel() {
