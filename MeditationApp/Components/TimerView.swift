@@ -15,19 +15,15 @@ class TimerView: UIView {
     
     var timeValue: Int = 0 {
         didSet {
-            print("Set tTime Value")
             label.text = Utils.secondsToClockFormat(timeValue)
         }
     }
     
-    var progress: CGFloat = 1.0 {
-        didSet {
-            if !hasInitialized {
-                progressLayer.strokeEnd = 1.0
-                hasInitialized = true
-            } else {
-                animateProgress()
-            }
+    private var _progress: CGFloat = 1.0
+    
+    var progress: CGFloat {
+        get {
+            _progress
         }
     }
     
@@ -42,6 +38,16 @@ class TimerView: UIView {
          setupLabel()
          setupProgressLayer()
      }
+    
+    func setProgress(_ progress: CGFloat, animated: Bool = false) {
+        self._progress = progress
+
+        if animated {
+            animateProgress()
+        } else {
+            progressLayer.strokeEnd = progress
+        }
+    }
     
     private func setupLabel() {
         label.text = "00:00"
@@ -68,21 +74,21 @@ class TimerView: UIView {
         let circularPath = UIBezierPath(arcCenter: center, radius: radius, startAngle: startAngle, endAngle: endAngle, clockwise: true)
         
         progressBgLayer.path = circularPath.cgPath
-        progressBgLayer.strokeColor = UIColor.gray.cgColor
+        progressBgLayer.strokeColor = UIColor(named: "MyBlue2")?.cgColor
         progressBgLayer.fillColor = UIColor.clear.cgColor
-        progressBgLayer.lineWidth = 8
+        progressBgLayer.lineWidth = 4
         progressBgLayer.lineCap = .round
-        progressBgLayer.strokeEnd = 0.0
+        progressBgLayer.strokeEnd = 1.0
         
         layer.addSublayer(progressBgLayer)
         
         progressLayer.path = circularPath.cgPath
         progressLayer.strokeColor = UIColor.white.cgColor
         progressLayer.fillColor = UIColor.clear.cgColor
-        progressLayer.lineWidth = 8
+        progressLayer.lineWidth = 4
         progressLayer.lineCap = .round
         progressLayer.strokeEnd = 0.0
-        
+
         layer.addSublayer(progressLayer)
     }
     
@@ -102,14 +108,9 @@ class TimerView: UIView {
 //        progressLayer.add(animation, forKey: "progressAnimation")
 //
 //        CATransaction.begin()
-//        CATransaction.setDisableActions(true)
-        progressLayer.strokeEnd = progress
+//      CATransaction.setDisableActions(true)
+        progressLayer.strokeEnd = _progress
 //        CATransaction.commit()
 //
-//        if progress <= 0 {
-//            print("PB END")
-//            progressLayer.strokeEnd = 1.0
-//            hasInitialized = false
-//        }
     }
 }

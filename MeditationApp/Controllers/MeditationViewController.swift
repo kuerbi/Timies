@@ -63,9 +63,6 @@ class MeditationViewController: UIViewController {
         
         timerView.isHidden = true
         
-//        timeLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 70, weight: .thin)
-//        timeLabel.text = Utils.secondsToClockFormat(meditation.mainSession?.duration ?? 0)
-        
         stateLabel.text = meditation.mainSession?.name
     }
     
@@ -170,7 +167,7 @@ extension MeditationViewController: MeditationDelegate {
         if newState == .started {
             // Time Label
             timerView.alpha = 0.0
-            timerView.progress = 0.0
+            timerView.setProgress(0.0)
             timerView.isHidden = false
             UIView.animate(withDuration: 0.5, animations: {
                 self.timerView.alpha = 1.0
@@ -223,7 +220,6 @@ extension MeditationViewController: MeditationDelegate {
         }
         
         if newState == .finished || newState == .canceled {
-            print("ENDE")
             timerView.isHidden = true
             
             // Duration Label
@@ -263,10 +259,8 @@ extension MeditationViewController: MeditationDelegate {
         self.stateLabel.text = sessionChanged.name
         
        // self.timerView.timeLeft = Double(meditation.timeLeftInSeconds)
-       // self.timerView.progress = 1.0
+        self.timerView.setProgress(0.5)
 
-        print(meditation.currentSession.type)
-        
         if meditation.currentSession.type == .normal {
             setButtonText("Finish", button: finishOrSkipButton)
         } else {
@@ -277,7 +271,9 @@ extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, timeLeftInSeconds: Int) {
         self.timerView.timeValue = timeLeftInSeconds
         
-        self.timerView.progress = CGFloat(timeLeftInSeconds) / CGFloat(meditation.currentSession.duration)
+        print("Progress: \(self.timerView.progress)")
+
+        self.timerView.setProgress(CGFloat(timeLeftInSeconds) / CGFloat(meditation.currentSession.duration))
     }
     
     

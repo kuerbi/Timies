@@ -19,10 +19,10 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2On-Ir-hc6" userLabel="Timer View" customClass="TimerView" customModule="MeditationApp" customModuleProvider="target">
-                                <rect key="frame" x="76.666666666666686" y="234" width="240" height="240"/>
+                                <rect key="frame" x="46.666666666666657" y="163.66666666666663" width="300" height="300"/>
                                 <constraints>
-                                    <constraint firstAttribute="width" constant="240" id="fAb-Mj-K33"/>
-                                    <constraint firstAttribute="height" constant="240" id="s2p-MP-0sC"/>
+                                    <constraint firstAttribute="width" constant="300" id="fAb-Mj-K33"/>
+                                    <constraint firstAttribute="height" constant="300" id="s2p-MP-0sC"/>
                                 </constraints>
                             </view>
                             <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Meditation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Hnd-wN-jn7">
@@ -87,7 +87,7 @@
                             <constraint firstItem="2On-Ir-hc6" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="0CO-Lx-NMr"/>
                             <constraint firstItem="Ryb-2E-k5c" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="1jC-5r-5Qm"/>
                             <constraint firstItem="zck-uN-ORk" firstAttribute="top" secondItem="kNy-Fy-Gcm" secondAttribute="bottom" id="9ew-Cw-mxY"/>
-                            <constraint firstItem="2On-Ir-hc6" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" constant="-72" id="Ixg-Uv-9aI"/>
+                            <constraint firstItem="2On-Ir-hc6" firstAttribute="top" secondItem="Ryb-2E-k5c" secondAttribute="bottom" constant="32" id="Ixg-Uv-9aI"/>
                             <constraint firstItem="Ryb-2E-k5c" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="J31-YS-ors"/>
                             <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="z6m-tQ-Qls" secondAttribute="bottom" constant="32" id="T0m-3h-9Ph"/>
                             <constraint firstItem="z6m-tQ-Qls" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="TSi-Kx-oth"/>
