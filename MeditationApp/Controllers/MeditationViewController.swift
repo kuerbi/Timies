@@ -93,8 +93,6 @@ class MeditationViewController: UIViewController {
     }
     
     @IBAction func primaryButtonPressed(_ sender: UIButton) {
-        print("State Button Pr: \(meditation.state)")
-        
         if meditation.state == .none {
             meditation.start()
         } else if meditation.state == .runs {
@@ -139,12 +137,7 @@ class MeditationViewController: UIViewController {
 }
 
 //MARK: - Meditation Delegate
-extension MeditationViewController: MeditationDelegate {
-    // Meditation has paused
-    func meditation(_ meditation: Meditation, timerPaused: Bool) {
-   
-    }
-    
+extension MeditationViewController: MeditationDelegate {    
     // Meditation has changed it's state
     func meditation(_ meditation: Meditation, oldState: MeditationState, newState: MeditationState) {
         
@@ -199,10 +192,7 @@ extension MeditationViewController: MeditationDelegate {
         if newState == .runs {
             setButtonText("Pause", button: primaryButton)
             
-            if !meditation.paused {
-                timerView.doAnimationProgress(duration: CGFloat(meditation.timeLeftInSeconds))
-            }
-            
+            timerView.doAnimationProgress(duration: CGFloat(meditation.timeLeftInSeconds))
         } else if newState == .pause {
             setButtonText("Resume", button: primaryButton)
             

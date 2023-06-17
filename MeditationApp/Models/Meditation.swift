@@ -151,7 +151,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         _runs = false
         _paused = true
         changeState(.pause)
-        self.delegate?.meditation(self, timerPaused: true)
     }
     
     private func endMeditation() {
@@ -205,8 +204,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
             seconds = saveSeconds
             _runs = true
             
-            self.delegate?.meditation(self, timerPaused: false)
-
             changeState(.runs)
             
             startTimer()
