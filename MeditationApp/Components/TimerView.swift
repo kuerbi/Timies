@@ -8,10 +8,10 @@
 import UIKit
 
 class TimerView: UIView {
+    private let lineWidth = 3.0
     private let progressLayer = CAShapeLayer()
     private let progressBgLayer = CAShapeLayer()
     private let label = UILabel()
-    private var hasInitialized = false
     
     var timeValue: Int = 0 {
         didSet {
@@ -74,7 +74,7 @@ class TimerView: UIView {
         progressBgLayer.path = circularPath.cgPath
         progressBgLayer.strokeColor = UIColor(named: "MyBlue2")?.cgColor
         progressBgLayer.fillColor = UIColor.clear.cgColor
-        progressBgLayer.lineWidth = 4
+        progressBgLayer.lineWidth = lineWidth
         progressBgLayer.lineCap = .round
         progressBgLayer.strokeEnd = 1.0
         
@@ -83,7 +83,7 @@ class TimerView: UIView {
         progressLayer.path = circularPath.cgPath
         progressLayer.strokeColor = UIColor.white.cgColor
         progressLayer.fillColor = UIColor.clear.cgColor
-        progressLayer.lineWidth = 4
+        progressLayer.lineWidth = lineWidth
         progressLayer.lineCap = .round
         progressLayer.strokeEnd = progress
 

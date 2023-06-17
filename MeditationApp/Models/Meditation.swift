@@ -142,12 +142,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         seconds = 0
         saveSeconds = 0
         currentSessionNumber = 0
-        
-        self.audioPlayer?.setVolume(0.0, fadeDuration: 2)
-        Timer.scheduledTimer(withTimeInterval: 2, repeats: false) { timer in
-            self.audioPlayer?.stop()
-            self.audioPlayer = nil
-        }
     }
     
     func finish() {
@@ -170,6 +164,13 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     
     func cancel() {
         endMeditation()
+        
+        self.audioPlayer?.setVolume(0.0, fadeDuration: 2)
+        Timer.scheduledTimer(withTimeInterval: 2, repeats: false) { timer in
+            self.audioPlayer?.stop()
+            self.audioPlayer = nil
+        }
+        
         changeState(.canceled)
         changeState(.none)
     }
@@ -194,7 +195,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         meditationTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
             if self._isSuperPause { return }
             
-            if self.seconds < self.meditationSessions[self.currentSessionNumber].duration {
+            if self.seconds < self.currentSession.duration {
                 self.seconds += 1
                 
                 self.delegate?
@@ -211,7 +212,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
                         self.seconds = 0
                         self.currentSessionNumber += 1
                         
-                        self.delegate?.meditation(self, sessionChanged: self.meditationSessions[self.currentSessionNumber])
+                        self.delegate?.meditation(self, sessionChanged: self.currentSession)
                         
                         self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
                     } else {
