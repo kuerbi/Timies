@@ -199,19 +199,24 @@ extension MeditationViewController: MeditationDelegate {
         if newState == .runs {
             setButtonText("Pause", button: primaryButton)
             
-            timerView.doAnimationProgress(duration: CGFloat(meditation.timeLeftInSeconds))
+            if !meditation.paused {
+                timerView.doAnimationProgress(duration: CGFloat(meditation.timeLeftInSeconds))
+            }
+            
         } else if newState == .pause {
             setButtonText("Resume", button: primaryButton)
             
             timerView.progress = 1.0 - meditation.progress
             timerView.pauseAnimation()
+            
         } else if newState == .superPause {
             timerView.progress = 1.0 - meditation.progress
             timerView.pauseAnimation()
+            
         } else if newState == .superResume {
-            if !meditation.paused {
-                timerView.doAnimationProgress(duration: CGFloat(meditation.timeLeftInSeconds))
-            }
+         
+            timerView.doAnimationProgress(duration: CGFloat(meditation.timeLeftInSeconds))
+            
         }
         
         if newState == .finished || newState == .canceled {
