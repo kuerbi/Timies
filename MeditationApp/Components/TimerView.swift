@@ -99,21 +99,33 @@ class TimerView: UIView {
         layer.addSublayer(progressLayer)
     }
     
-    func stopAnimation() {
+    func pauseAnimation() {
+        print(#function)
         progressLayer.removeAllAnimations()
     }
     
+    func doAnimationProgress(duration: CGFloat) {
+        let animation = CABasicAnimation(keyPath: "strokeEnd")
+
+        animation.fromValue = progressLayer.strokeEnd
+        animation.toValue = 0.0
+        animation.duration = duration
+        animation.fillMode = .forwards
+
+        progressLayer.add(animation, forKey: "progressAnimation")
+    }
+    
     private func animateProgress() {
-//        let animation = CABasicAnimation(keyPath: "strokeEnd")
-//
-//        animation.fromValue = progressLayer.strokeEnd
-//        animation.toValue = progress
-//        animation.duration = 1
-//        animation.fillMode = .forwards
-//        animation.isRemovedOnCompletion = false
-//
-//        progressLayer.add(animation, forKey: "progressAnimation")
-//
+        let animation = CABasicAnimation(keyPath: "strokeEnd")
+
+        animation.fromValue = progressLayer.strokeEnd
+        animation.toValue = progress
+        animation.duration = 60
+        animation.fillMode = .forwards
+        animation.isRemovedOnCompletion = false
+
+        progressLayer.add(animation, forKey: "progressAnimation")
+
 //        CATransaction.begin()
 //        CATransaction.setDisableActions(true)
 //        progressLayer.strokeEnd = progress

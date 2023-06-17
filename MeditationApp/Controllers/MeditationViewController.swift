@@ -153,15 +153,19 @@ extension MeditationViewController: MeditationDelegate {
     // Meditation has paused
     func meditation(_ meditation: Meditation, timerPaused: Bool) {
         if timerPaused {
-            timerView.stopAnimation()
+            // Pause
+            print("PROGRRR: \(meditation.progress)")
+
         } else {
-         //   timerView.timeLeft = Double(meditation.timeLeftInSeconds)
-        //    timerView.progress = 0.0
+            // Resume
+            print("RESUME")
+//            timerView.doAnimationProgress(duration: CGFloat(meditation.timeLeftInSeconds))
         }
     }
     
     // Meditation has changed it's state
     func meditation(_ meditation: Meditation, oldState: MeditationState, newState: MeditationState) {
+        
         if newState == .started {
             // Timer View
             timerView.alpha = 0.0
@@ -212,8 +216,13 @@ extension MeditationViewController: MeditationDelegate {
         
         if newState == .runs {
             setButtonText("Pause", button: primaryButton)
+            
+            timerView.doAnimationProgress(duration: CGFloat(meditation.timeLeftInSeconds))
         } else if newState == .pause {
             setButtonText("Resume", button: primaryButton)
+            
+            timerView.setProgress(1.0 - meditation.progress, animated: false)
+            timerView.pauseAnimation()
         }
         
         if newState == .finished || newState == .canceled {
@@ -252,27 +261,19 @@ extension MeditationViewController: MeditationDelegate {
         }
     }
     
+    // Meditation Session Changed
     func meditation(_ meditation: Meditation, sessionChanged: MeditationSection) {
         self.stateLabel.text = sessionChanged.name
         
         timerView.resetProgress()
         
-       // self.timerView.timeLeft = Double(meditation.timeLeftInSeconds)
-
-        if meditation.currentSession.type == .normal {
-            setButtonText("Finish", button: finishOrSkipButton)
-        } else {
-            setButtonText("Skip", button: finishOrSkipButton)
-        }
+        setButtonText(meditation.currentSession.type == .normal ? "Finish" : "Skip", button: finishOrSkipButton)
         
-        // Handle Animation
-        print(sessionChanged.duration)
+        timerView.doAnimationProgress(duration: CGFloat(meditation.timeLeftInSeconds))
     }
     
     func meditation(_ meditation: Meditation, timeLeftInSeconds: Int) {
         self.timerView.timeValue = timeLeftInSeconds
-        
-        self.timerView.setProgress(CGFloat(timeLeftInSeconds) / CGFloat(meditation.currentSession.duration))
     }
     
     

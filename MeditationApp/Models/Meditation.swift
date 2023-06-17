@@ -32,6 +32,13 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         return currentSession.duration - self.seconds
     }
     
+    /// Returns the progress of the meditation 0.5 means the meditation is 50% completed
+    var progress: CGFloat {
+        get {
+            CGFloat(self.seconds) / CGFloat(currentSession.duration)
+        }
+    }
+    
     var currentSession: MeditationSection {
         return meditationSessions[currentSessionNumber]
     }
@@ -100,7 +107,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         
         changeState(.started)
         
-        self.delegate?.meditation(self, timerPaused: false)
         self.delegate?.meditation(self, timeLeftInSeconds: timeLeftInSeconds)
         self.delegate?.meditation(self, sessionChanged: currentSession)
         
@@ -184,7 +190,9 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
       
             seconds = saveSeconds
             _runs = true
-  
+            
+            self.delegate?.meditation(self, timerPaused: false)
+
             changeState(.runs)
             
             startTimer()
