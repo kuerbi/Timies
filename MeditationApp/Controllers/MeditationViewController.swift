@@ -271,8 +271,6 @@ extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, timeLeftInSeconds: Int) {
         self.timerView.timeValue = timeLeftInSeconds
         
-        print("Progress: \(self.timerView.progress)")
-
         self.timerView.setProgress(CGFloat(timeLeftInSeconds) / CGFloat(meditation.currentSession.duration))
     }
     

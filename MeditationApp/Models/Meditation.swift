@@ -92,10 +92,16 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     }
     
     func start() {
-        changeState(.started)
+        print(#function)
+        self.audioPlayer?.stop()
+        self.audioPlayer = nil
+        
         resume()
+        
         _isActive = true
         _isSuperPause = false
+        
+        changeState(.started)
     }
     
     func superPause() {
@@ -123,7 +129,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         self.delegate?.meditation(self, timerPaused: true)
     }
     
-    func finish() {
+    private func endMeditation() {
         meditationTimer?.invalidate()
         meditationTimer = nil
         _runs = false
@@ -131,6 +137,16 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         seconds = 0
         saveSeconds = 0
         currentSessionNumber = 0
+        
+        self.audioPlayer?.setVolume(0.0, fadeDuration: 2)
+        Timer.scheduledTimer(withTimeInterval: 2, repeats: false) { timer in
+            self.audioPlayer?.stop()
+            self.audioPlayer = nil
+        }
+    }
+    
+    func finish() {
+        endMeditation()
         changeState(.finished)
         changeState(.none)
     }
@@ -148,14 +164,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     }
     
     func cancel() {
-        _runs = false
-        _isActive = false
-        seconds = 0
-        saveSeconds = 0
-        currentSessionNumber = 0
-        audioPlayer?.stop()
-        meditationTimer?.invalidate()
-        audioPlayer = nil
+        endMeditation()
         changeState(.canceled)
         changeState(.none)
     }
