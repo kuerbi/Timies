@@ -16,9 +16,10 @@ class MeditationOverviewViewController: UIViewController {
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(UINib(nibName: "MeditationCell", bundle: nil), forCellReuseIdentifier: "MeditationCell")
-
+        tableView.backgroundColor = UIColor.clear
+        
+        UITableViewCell.appearance().selectedBackgroundView = UIView()
     }
-    
 
     /*
     // MARK: - Navigation
@@ -33,23 +34,24 @@ class MeditationOverviewViewController: UIViewController {
 
 //MARK: - TableView
 extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDelegate {
-    
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-          return 5
+          return 20
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 64.0
+        return 85.0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "MeditationCell", for: indexPath) as! MeditationCell
-
+        
         return cell
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         // Handle cell selection
         print("Selected row: \(indexPath.row + 1)")
+        
+        tableView.deselectRow(at: indexPath, animated: false)
     }
 }
