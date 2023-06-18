@@ -188,11 +188,11 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" bounces="NO" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="4r8-Uq-ulh">
-                                <rect key="frame" x="16" y="103" width="361" height="634"/>
+                                <rect key="frame" x="16" y="103" width="361" height="618"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </tableView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qSL-jH-egp" customClass="GradientButton" customModule="MeditationApp" customModuleProvider="target">
-                                <rect key="frame" x="88.666666666666686" y="753" width="216" height="65"/>
+                                <rect key="frame" x="88.666666666666686" y="737" width="216" height="65"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="216" id="1YV-fC-tbU"/>
                                     <constraint firstAttribute="height" constant="65" id="T17-qQ-VrZ"/>
@@ -207,7 +207,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         <viewLayoutGuide key="safeArea" id="mxn-aK-PfM"/>
                         <color key="backgroundColor" name="Background"/>
                         <constraints>
-                            <constraint firstItem="mxn-aK-PfM" firstAttribute="bottom" secondItem="qSL-jH-egp" secondAttribute="bottom" id="DKa-f4-elI"/>
+                            <constraint firstItem="mxn-aK-PfM" firstAttribute="bottom" secondItem="qSL-jH-egp" secondAttribute="bottom" constant="16" id="DKa-f4-elI"/>
                             <constraint firstItem="4r8-Uq-ulh" firstAttribute="leading" secondItem="mxn-aK-PfM" secondAttribute="leading" constant="16" id="Pye-za-IU4"/>
                             <constraint firstItem="4r8-Uq-ulh" firstAttribute="top" secondItem="mxn-aK-PfM" secondAttribute="top" id="VOD-z8-g83"/>
                             <constraint firstItem="qSL-jH-egp" firstAttribute="centerX" secondItem="Dlz-Ot-n6D" secondAttribute="centerX" id="hO8-Mf-gG3"/>
