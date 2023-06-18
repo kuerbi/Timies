@@ -167,20 +167,36 @@
 		4C991E6E2A37169000C0102A /* MeditationApp */ = {
 			isa = PBXGroup;
 			children = (
-				4C991E6F2A37169000C0102A /* AppDelegate.swift */,
-				4C991E712A37169000C0102A /* SceneDelegate.swift */,
-				4C5747C62A371E7700D63C9C /* Utils.swift */,
-				4C6BC3442A39F985001F3E79 /* UIPickerView+Extension.swift */,
-				4C5747C52A371D5300D63C9C /* Models */,
-				4C5747C22A3718A500D63C9C /* Components */,
-				4C5747BF2A37180900D63C9C /* Controllers */,
-				4C8FAE0E2A39C2DE000FBFE0 /* Views */,
+				4CE9FC052A3F9020001775D5 /* Source */,
 				4C5747CE2A373CDA00D63C9C /* Sounds */,
 				4C6BC3482A3A2EA0001F3E79 /* Images */,
 				4C991E782A37169300C0102A /* Assets.xcassets */,
 				4C991E7D2A37169300C0102A /* Info.plist */,
 			);
 			path = MeditationApp;
+			sourceTree = "<group>";
+		};
+		4CE9FC042A3F8FF5001775D5 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				4C6BC3442A39F985001F3E79 /* UIPickerView+Extension.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		4CE9FC052A3F9020001775D5 /* Source */ = {
+			isa = PBXGroup;
+			children = (
+				4C991E6F2A37169000C0102A /* AppDelegate.swift */,
+				4C991E712A37169000C0102A /* SceneDelegate.swift */,
+				4C5747C62A371E7700D63C9C /* Utils.swift */,
+				4CE9FC042A3F8FF5001775D5 /* Extensions */,
+				4C5747C52A371D5300D63C9C /* Models */,
+				4C5747C22A3718A500D63C9C /* Components */,
+				4C5747BF2A37180900D63C9C /* Controllers */,
+				4C8FAE0E2A39C2DE000FBFE0 /* Views */,
+			);
+			path = Source;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */

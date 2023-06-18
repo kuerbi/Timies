@@ -14,7 +14,7 @@ class Utils {
         let hours = seconds / 3600
         let minutes = (seconds % 3600) / 60
         let remainingSeconds = (seconds % 3600) % 60
-                
+        
         if hours == 0 {
             return String(format: "%02d:%02d", minutes, remainingSeconds)
         } else {
