@@ -36,7 +36,7 @@ class MeditationOverviewViewController: UIViewController {
 //MARK: - TableView
 extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-          return 5
+          return 15
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {

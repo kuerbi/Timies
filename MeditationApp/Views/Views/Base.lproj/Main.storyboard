@@ -188,14 +188,16 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" bounces="NO" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="4r8-Uq-ulh">
-                                <rect key="frame" x="16" y="97" width="361" height="658"/>
+                                <rect key="frame" x="16" y="0.0" width="361" height="755"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </tableView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qSL-jH-egp" customClass="GradientButton" customModule="MeditationApp" customModuleProvider="target">
                                 <rect key="frame" x="88.666666666666686" y="771" width="216" height="65"/>
                                 <constraints>
                                     <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="216" id="1YV-fC-tbU"/>
+                                    <constraint firstAttribute="width" constant="216" id="Otz-8h-lDR"/>
                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="65" id="T17-qQ-VrZ"/>
+                                    <constraint firstAttribute="height" constant="65" id="Wke-r0-lQF"/>
                                 </constraints>
                                 <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <state key="normal" title="Button"/>
@@ -207,13 +209,13 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         <viewLayoutGuide key="safeArea" id="mxn-aK-PfM"/>
                         <color key="backgroundColor" name="Background"/>
                         <constraints>
-                            <constraint firstItem="qSL-jH-egp" firstAttribute="top" secondItem="4r8-Uq-ulh" secondAttribute="bottom" constant="16" id="CiY-i3-B59"/>
-                            <constraint firstItem="4r8-Uq-ulh" firstAttribute="leading" secondItem="mxn-aK-PfM" secondAttribute="leading" constant="16" id="EpB-C5-91J"/>
-                            <constraint firstItem="mxn-aK-PfM" firstAttribute="trailing" secondItem="4r8-Uq-ulh" secondAttribute="trailing" constant="16" id="QCB-Lk-jfg"/>
-                            <constraint firstAttribute="bottom" secondItem="qSL-jH-egp" secondAttribute="bottom" constant="16" id="awW-Gu-QPW"/>
-                            <constraint firstItem="4r8-Uq-ulh" firstAttribute="centerY" secondItem="Dlz-Ot-n6D" secondAttribute="centerY" id="bmz-HW-YUt"/>
-                            <constraint firstItem="qSL-jH-egp" firstAttribute="centerX" secondItem="Dlz-Ot-n6D" secondAttribute="centerX" id="lzg-Ht-85R"/>
-                            <constraint firstItem="4r8-Uq-ulh" firstAttribute="centerX" secondItem="Dlz-Ot-n6D" secondAttribute="centerX" id="qCR-Uj-26k"/>
+                            <constraint firstItem="qSL-jH-egp" firstAttribute="top" secondItem="4r8-Uq-ulh" secondAttribute="bottom" constant="16" id="8UD-Hg-SuB"/>
+                            <constraint firstAttribute="bottom" secondItem="qSL-jH-egp" secondAttribute="bottom" constant="16" id="9Id-ev-wCX"/>
+                            <constraint firstItem="qSL-jH-egp" firstAttribute="centerX" secondItem="Dlz-Ot-n6D" secondAttribute="centerX" id="FGn-6R-YiS"/>
+                            <constraint firstItem="4r8-Uq-ulh" firstAttribute="leading" secondItem="mxn-aK-PfM" secondAttribute="leading" constant="16" id="Ss1-WY-Zzz"/>
+                            <constraint firstItem="qSL-jH-egp" firstAttribute="top" secondItem="4r8-Uq-ulh" secondAttribute="bottom" constant="16" id="iUl-xb-1eK"/>
+                            <constraint firstItem="4r8-Uq-ulh" firstAttribute="top" secondItem="Dlz-Ot-n6D" secondAttribute="top" id="jFy-TW-WXI"/>
+                            <constraint firstItem="mxn-aK-PfM" firstAttribute="trailing" secondItem="4r8-Uq-ulh" secondAttribute="trailing" constant="16" id="kBR-eK-wYg"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Meditations" id="6RH-AK-xD8"/>
