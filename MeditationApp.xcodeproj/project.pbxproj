@@ -16,6 +16,9 @@
 		4C5BC16A2A3DF79C009DE7A6 /* boen-500g.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 4C5BC1662A3DF79C009DE7A6 /* boen-500g.mp3 */; };
 		4C5BC16B2A3DF79C009DE7A6 /* boen-900g.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 4C5BC1672A3DF79C009DE7A6 /* boen-900g.mp3 */; };
 		4C5BC16C2A3DF79C009DE7A6 /* boen-700g.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 4C5BC1682A3DF79C009DE7A6 /* boen-700g.mp3 */; };
+		4C5CEED82A3F41E300B8CD98 /* MeditationCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5CEED62A3F41E300B8CD98 /* MeditationCell.swift */; };
+		4C5CEED92A3F41E300B8CD98 /* MeditationCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C5CEED72A3F41E300B8CD98 /* MeditationCell.xib */; };
+		4C5CEEDB2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5CEEDA2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift */; };
 		4C6BC33F2A39C3F2001F3E79 /* MeditationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */; };
 		4C6BC3452A39F985001F3E79 /* UIPickerView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6BC3442A39F985001F3E79 /* UIPickerView+Extension.swift */; };
 		4C6BC3472A3A2E95001F3E79 /* background.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 4C6BC3462A3A2E95001F3E79 /* background.jpg */; };
@@ -44,6 +47,9 @@
 		4C5BC1662A3DF79C009DE7A6 /* boen-500g.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "boen-500g.mp3"; sourceTree = "<group>"; };
 		4C5BC1672A3DF79C009DE7A6 /* boen-900g.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "boen-900g.mp3"; sourceTree = "<group>"; };
 		4C5BC1682A3DF79C009DE7A6 /* boen-700g.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "boen-700g.mp3"; sourceTree = "<group>"; };
+		4C5CEED62A3F41E300B8CD98 /* MeditationCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationCell.swift; sourceTree = "<group>"; };
+		4C5CEED72A3F41E300B8CD98 /* MeditationCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MeditationCell.xib; sourceTree = "<group>"; };
+		4C5CEEDA2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationOverviewViewController.swift; sourceTree = "<group>"; };
 		4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MeditationState.swift; sourceTree = "<group>"; };
 		4C6BC3442A39F985001F3E79 /* UIPickerView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIPickerView+Extension.swift"; sourceTree = "<group>"; };
 		4C6BC3462A3A2E95001F3E79 /* background.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = background.jpg; sourceTree = "<group>"; };
@@ -81,6 +87,7 @@
 				4C991E732A37169000C0102A /* MeditationViewController.swift */,
 				4CA3E20F2A3C846D00BE9E2F /* MyNavigationController.swift */,
 				4CA3E2112A3C85F300BE9E2F /* SetupViewController.swift */,
+				4C5CEEDA2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -92,6 +99,8 @@
 				4CDFB54C2A3C7F88006BEDC2 /* MeditationReasonCell.swift */,
 				4CDFB54D2A3C7F88006BEDC2 /* MeditationReasonCell.xib */,
 				4CA3E21D2A3CBD8F00BE9E2F /* TimerView.swift */,
+				4C5CEED62A3F41E300B8CD98 /* MeditationCell.swift */,
+				4C5CEED72A3F41E300B8CD98 /* MeditationCell.xib */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -235,6 +244,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4C5CEED92A3F41E300B8CD98 /* MeditationCell.xib in Resources */,
 				4C5BC16A2A3DF79C009DE7A6 /* boen-500g.mp3 in Resources */,
 				4C991E792A37169300C0102A /* Assets.xcassets in Resources */,
 				4C8FAE0D2A39C2C0000FBFE0 /* Main.storyboard in Resources */,
@@ -260,10 +270,12 @@
 				4C5747C42A371D4D00D63C9C /* MeditationSection.swift in Sources */,
 				4C991E742A37169000C0102A /* MeditationViewController.swift in Sources */,
 				4CA3E2122A3C85F300BE9E2F /* SetupViewController.swift in Sources */,
+				4C5CEEDB2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift in Sources */,
 				4CA3E21E2A3CBD8F00BE9E2F /* TimerView.swift in Sources */,
 				4C5747C92A37290000D63C9C /* Meditation.swift in Sources */,
 				4CDFB54E2A3C7F88006BEDC2 /* MeditationReasonCell.swift in Sources */,
 				4C6BC3452A39F985001F3E79 /* UIPickerView+Extension.swift in Sources */,
+				4C5CEED82A3F41E300B8CD98 /* MeditationCell.swift in Sources */,
 				4C991E702A37169000C0102A /* AppDelegate.swift in Sources */,
 				4CDFB5462A3B3004006BEDC2 /* MyButton.swift in Sources */,
 				4CA3E2102A3C846D00BE9E2F /* MyNavigationController.swift in Sources */,
