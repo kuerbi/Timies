@@ -9,7 +9,8 @@ import UIKit
 
 class MeditationOverviewViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
-    var cleanView = UIView()
+    
+    var selectedRow: Int = -1
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -19,7 +20,7 @@ class MeditationOverviewViewController: UIViewController {
         tableView.register(UINib(nibName: "MeditationCell", bundle: nil), forCellReuseIdentifier: "MeditationCell")
         tableView.backgroundColor = UIColor.clear
         
-        UITableViewCell.appearance().selectedBackgroundView = cleanView
+        UITableViewCell.appearance().selectedBackgroundView = UIView()
     }
 
     /*
@@ -51,6 +52,13 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         // Handle cell selection
+        
+        if(selectedRow == indexPath.row) {
+            print("Open Meditation")
+        } else {
+            selectedRow = indexPath.row
+        }
+        
         print("Selected row: \(indexPath.row + 1)")
     }
 }
