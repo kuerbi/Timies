@@ -24,7 +24,6 @@ class MeditationCell: UITableViewCell {
         super.setSelected(selected, animated: animated)
 
         // Configure the view for the selected state
-        
         indicatorImage.alpha = selected ? 1.0 : 0.0
     }
     
@@ -39,7 +38,6 @@ class MeditationCell: UITableViewCell {
         contentView.layer.borderColor = isSelected ? UIColor(named: "Positive")?.cgColor : UIColor.clear.cgColor
         contentView.layer.masksToBounds = true
         contentView.layer.backgroundColor = UIColor.white.cgColor
-       // contentView.layer.bounds = contentView.frame.insetBy(dx: 0.0, dy: 0.0)
-        contentView.frame = contentView.frame.insetBy(dx: 0.0, dy: 6.0)
+        contentView.frame = contentView.frame.insetBy(dx: 0.0, dy: 3.0)
       }
 }
