@@ -77,6 +77,12 @@
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="durationLabel" destination="rYT-lT-ELA" id="Urv-VN-QF2"/>
+                <outlet property="indicatorImage" destination="5My-FC-Xt9" id="QIS-wI-VZY"/>
+                <outlet property="subtitleLabel" destination="AwE-95-pj7" id="VmP-sl-2mP"/>
+                <outlet property="titleLabel" destination="BXR-gO-SPt" id="zFr-rb-EhB"/>
+            </connections>
             <point key="canvasLocation" x="94.656488549618317" y="66.549295774647888"/>
         </tableViewCell>
     </objects>

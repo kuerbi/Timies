@@ -52,6 +52,5 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
         // Handle cell selection
         print("Selected row: \(indexPath.row + 1)")
         
-        tableView.deselectRow(at: indexPath, animated: false)
     }
 }
