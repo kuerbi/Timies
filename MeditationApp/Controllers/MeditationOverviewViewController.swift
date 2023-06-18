@@ -9,6 +9,7 @@ import UIKit
 
 class MeditationOverviewViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
+    var cleanView = UIView()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -18,7 +19,7 @@ class MeditationOverviewViewController: UIViewController {
         tableView.register(UINib(nibName: "MeditationCell", bundle: nil), forCellReuseIdentifier: "MeditationCell")
         tableView.backgroundColor = UIColor.clear
         
-        UITableViewCell.appearance().selectedBackgroundView = UIView()
+        UITableViewCell.appearance().selectedBackgroundView = cleanView
     }
 
     /*
@@ -39,7 +40,7 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 85.0
+        return 100.0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -51,6 +52,5 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         // Handle cell selection
         print("Selected row: \(indexPath.row + 1)")
-        
     }
 }
