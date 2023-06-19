@@ -43,7 +43,7 @@ class MeditationWarmupViewController: UIViewController {
 
 extension MeditationWarmupViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, timeLeftInSeconds: Int) {
-        print("Start")
+        timerView.text = "\(timeLeftInSeconds)"
     }
     
     func meditation(_ meditation: Meditation, sessionChanged: MeditationSection) {

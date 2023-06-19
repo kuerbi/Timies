@@ -259,11 +259,8 @@ extension MeditationViewController: MeditationDelegate {
     }
     
     func meditation(_ meditation: Meditation, timeLeftInSeconds: Int) {
-        self.timerView.timeValue = timeLeftInSeconds
+        self.timerView.text = Utils.secondsToClockFormat(timeLeftInSeconds)
     }
-    
-    
-
 }
 
 

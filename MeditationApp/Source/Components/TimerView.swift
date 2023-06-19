@@ -13,9 +13,9 @@ class TimerView: UIView {
     private let progressBgLayer = CAShapeLayer()
     private let titleLabel = UILabel()
     
-    var timeValue: Int = 0 {
+    var text: String = "0" {
         didSet {
-            titleLabel.text = Utils.secondsToClockFormat(timeValue)
+            titleLabel.text = text
         }
     }
     
