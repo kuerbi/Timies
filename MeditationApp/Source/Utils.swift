@@ -18,8 +18,7 @@ class Utils {
         if hours == 0 {
             return String(format: "%02d:%02d", minutes, remainingSeconds)
         } else {
-            return String(format: "%02d:%02d:%02d", hours, minutes, remainingSeconds)
-
+            return String(format: "%2d:%02d:%02d", hours, minutes, remainingSeconds)
         }
     }
 }
