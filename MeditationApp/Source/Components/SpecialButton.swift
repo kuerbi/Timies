@@ -8,6 +8,8 @@
 import UIKit
 
 class SpecialButton: UIButton {
+    var overlayLabel: UILabel = UILabel()
+    
     override var isHighlighted: Bool {
         didSet {
             updateBorderColor()
@@ -51,7 +53,7 @@ class SpecialButton: UIButton {
         layer.cornerRadius = cornerRadius
         layer.borderWidth = 2.0
         
-        addHalfFillBackground(firstColor: UIColor.red, secondColor: UIColor.yellow, startPoint: CGPoint(x: 0, y: 0.5), endPoint: CGPoint(x: 1, y: 0.5))
+        addHalfFillBackground(firstColor: UIColor(named: "Positive")!, secondColor: UIColor(named: "Positive")!, startPoint: CGPoint(x: 0, y: 0.5), endPoint: CGPoint(x: 1, y: 0.5))
         
         updateBorderColor()
     }
@@ -61,16 +63,41 @@ class SpecialButton: UIButton {
     }
     
     func addHalfFillBackground(firstColor: UIColor, secondColor: UIColor, startPoint: CGPoint, endPoint: CGPoint) {
-            let gradientLayer = CAGradientLayer()
-            gradientLayer.frame = bounds
-            gradientLayer.colors = [firstColor.cgColor, secondColor.cgColor]
-            gradientLayer.locations = [0.0, 0.5] // Adjust the locations as needed
-            gradientLayer.cornerRadius = cornerRadius
-            
-            let maskLayer = CAShapeLayer()
-        maskLayer.path = UIBezierPath(rect: CGRect(x: bounds.minX, y: bounds.minY, width: bounds.width * 0.50, height: bounds.height)).cgPath
-            gradientLayer.mask = maskLayer
-            
-            layer.insertSublayer(gradientLayer, at: 0)
-        }
+        let gradientLayer = CAGradientLayer()
+        gradientLayer.frame = bounds
+        gradientLayer.colors = [firstColor.cgColor, secondColor.cgColor]
+        gradientLayer.locations = [0.0, 0.5] // Adjust the locations as needed
+        gradientLayer.cornerRadius = cornerRadius
+    
+        let maskLayer = CAShapeLayer()
+        maskLayer.path = UIBezierPath(rect: CGRect(x: bounds.minX, y: bounds.minY, width: bounds.width * 0.5, height: bounds.height)).cgPath
+        gradientLayer.mask = maskLayer
+        
+        
+    
+        layer.insertSublayer(gradientLayer, at: 0)
+    
+        setupLabel()
+    }
+    
+    private func setupLabel() {
+        overlayLabel.text = titleLabel?.text
+        overlayLabel.textAlignment = .center
+        overlayLabel.textColor = .white
+        overlayLabel.translatesAutoresizingMaskIntoConstraints = false
+        overlayLabel.font = titleLabel?.font
+        
+        let maskLayer = CAShapeLayer()
+        maskLayer.path = UIBezierPath(rect: CGRect(x: overlayLabel.bounds.minX, y: overlayLabel.bounds.minY, width: overlayLabel.bounds.width * 0.5, height: overlayLabel.bounds.height)).cgPath
+        
+        overlayLabel.layer.mask = maskLayer
+        
+        addSubview(overlayLabel)
+        
+        // Set up Auto Layout constraints to center the label
+        NSLayoutConstraint.activate([
+            overlayLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
+            overlayLabel.centerYAnchor.constraint(equalTo: centerYAnchor)
+        ])
+    }
 }
