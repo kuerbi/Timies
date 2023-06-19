@@ -35,7 +35,6 @@ class MeditationViewController: UIViewController {
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
         if meditation.currentSectionNumber == 0 && meditation.currentSection.type == .prepare {
             meditation.cancel()
-            performSegue(withIdentifier: "CancelMeditation", sender: self)
         } else {
             disruptMeditationAlert.show()
             disruptMeditationAlert.isFinishMeditation = false
@@ -64,6 +63,8 @@ extension MeditationViewController: MeditationDelegate {
     
     func meditation(_ meditation: Meditation, oldState: MeditationState, newState: MeditationState) {
         if newState == .finished {
+            performSegue(withIdentifier: "CancelMeditation", sender: self)
+        } else if newState == .canceled {
             performSegue(withIdentifier: "CancelMeditation", sender: self)
         }
     }
