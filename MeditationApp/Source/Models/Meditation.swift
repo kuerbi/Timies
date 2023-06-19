@@ -19,10 +19,11 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     private var _isActive: Bool = false
     private var _finishedPlaying: Bool = false
     private var _timeLeftInSeconds: Int = 0
-    
     private var _paused: Bool = false
-    
     private var _currentSectionNumber: Int = 0
+    private var seconds: Int = 0
+    private var saveSeconds: Int = 0
+    private var meditationSections: [MeditationSection] = []
     
     var currentSectionNumber: Int {
         get {
@@ -69,11 +70,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
             return _state
         }
     }
-    
-    private var seconds: Int = 0
-    private var saveSeconds: Int = 0
-    private var meditationSections: [MeditationSection] = []
-    
+        
     var mainSession: MeditationSection?
     
     override private init() {
