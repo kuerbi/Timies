@@ -9,8 +9,6 @@ import Foundation
 import AVFAudio
 
 class Meditation: NSObject, AVAudioPlayerDelegate {
-    // TODO: Implement Super Pause if super pause is on it means the user sees the finish or the cancel dialog and the timer is not running 
-    
     var delegate: MeditationDelegate?
     
     static var main = Meditation()
@@ -19,7 +17,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     private var _runs: Bool = false
     private var audioPlayer: AVAudioPlayer?
     private var _isActive: Bool = false
-    private var _isSuperPause: Bool = false
     private var _finishedPlaying: Bool = false
     private var _timeLeftInSeconds: Int = 0
     
@@ -57,12 +54,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     var runs: Bool {
         get {
             return _runs
-        }
-    }
-    
-    var isSuperPause: Bool {
-        get {
-            return _isSuperPause
         }
     }
     
@@ -119,7 +110,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         
         _paused = false
         _isActive = true
-        _isSuperPause = false
         _currentSectionNumber = 0
         
         changeState(.started)
@@ -129,22 +119,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         
         resume()
     }
-    
-    func superPause() {
-        saveSeconds = seconds
-        _isSuperPause = true
-        changeState(.superPause)
-    }
-    
-    func superResume() {
-        _isSuperPause = false
-        changeState(.superResume)
         
-        if !paused {
-            changeState(.runs)
-        }
-    }
-    
     func resumeTimer() {
         seconds = saveSeconds
         resume()
@@ -242,8 +217,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
             .meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
         
         meditationTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
-            if self._isSuperPause { return }
-            
             if self.seconds < self.currentSection.duration {
                 self.seconds += 1
                 
