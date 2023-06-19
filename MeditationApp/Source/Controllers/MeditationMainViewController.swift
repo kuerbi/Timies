@@ -14,6 +14,8 @@ class MeditationMainViewController: UIViewController {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        timerView.backgroundColor = UIColor.clear
+        timerView.color = UIColor(named: "MyBlack")!
     }
     
 
