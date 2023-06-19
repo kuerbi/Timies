@@ -18,6 +18,14 @@ class MeditationViewController: UIViewController {
     // Meditation
     var meditation = Meditation.main
     
+    // Brightness
+    let currentBrightness = UIScreen.main.brightness
+    var lightOn: Bool = false {
+        didSet {
+            UIScreen.main.brightness = lightOn ? currentBrightness : 0.0
+        }
+    }
+    
     // Alert
     let disruptMeditationAlert = DisruptMeditationAlertViewController()
     
@@ -30,6 +38,8 @@ class MeditationViewController: UIViewController {
         
         meditation.delegate = self
         meditation.start()
+        
+        UIScreen.main.wantsSoftwareDimming = true
     }
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
@@ -49,6 +59,12 @@ class MeditationViewController: UIViewController {
     @IBAction func finishButtonPressed(_ sender: MyButton) {
         disruptMeditationAlert.show()
         disruptMeditationAlert.isFinishMeditation = true
+    }
+    
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        super.touchesBegan(touches, with: event)
+        
+        lightOn = !lightOn
     }
     
 }
