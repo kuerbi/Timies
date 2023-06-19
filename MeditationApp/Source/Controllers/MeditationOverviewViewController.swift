@@ -29,6 +29,7 @@ class MeditationOverviewViewController: UIViewController {
         tableView.selectRow(at: indexPath, animated: false, scrollPosition: .bottom)
         
         navigationController?.navigationBar.isHidden = false
+        navigationItem.hidesBackButton = true
         
         UITableViewCell.appearance().selectedBackgroundView = UIView()
     }
