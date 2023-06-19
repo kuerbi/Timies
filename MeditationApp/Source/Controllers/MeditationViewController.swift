@@ -40,6 +40,40 @@ class MeditationViewController: UIViewController {
         meditation.start()
         
         UIScreen.main.wantsSoftwareDimming = true
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(appDidEnterBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(appWillResignActive), name: UIApplication.willResignActiveNotification, object: nil)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(appDidBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
+    }
+    
+    @objc func appDidBecomeActive() {
+        if meditation.isActive {
+            meditation.resume()
+        }
+    }
+    
+    @objc func appDidEnterBackground() {
+        // App entered the background, indicating that it may have been closed
+        print("App entered background")
+    }
+    
+    @objc func appWillResignActive() {
+        // App will become inactive, indicating that it may have been closed
+        print("App will become inactive")
+        
+        if meditation.isActive {
+            meditation.pause(forceStop: true)
+        }
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        
+        NotificationCenter.default.removeObserver(self, name: UIApplication.didEnterBackgroundNotification, object: nil)
+        NotificationCenter.default.removeObserver(self, name: UIApplication.willResignActiveNotification, object: nil)
+        NotificationCenter.default.removeObserver(self, name: UIApplication.didBecomeActiveNotification, object: nil)
     }
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
