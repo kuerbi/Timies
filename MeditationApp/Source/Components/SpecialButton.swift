@@ -11,7 +11,7 @@ class SpecialButton: UIButton {
     private var overlayLabel: UILabel = UILabel()
     
     // The number of seconds it will take to fill the button
-    var fillSeconds: TimeInterval = 0.5
+    var fillSeconds: TimeInterval = 1
     
     private var gradientLayer: CAGradientLayer = CAGradientLayer()
     
@@ -35,6 +35,20 @@ class SpecialButton: UIButton {
         }
     }
     
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        
+        fillLevel = 0.0
+        setupAppearance()
+    }
+    
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+        
+        fillLevel = 0.0
+        setupAppearance()
+    }
+    
     override func layoutSubviews() {
         super.layoutSubviews()
         setupAppearance()
@@ -49,17 +63,16 @@ class SpecialButton: UIButton {
         let isTracking = super.beginTracking(touch, with: event)
         
         fillLevel = 0.0
-                
-        if timer == nil || ((timer?.isValid) != nil) {
-            timer = Timer.scheduledTimer(withTimeInterval: 0.01, repeats: true, block: { timer in
-                self.fillLevel += (self.bounds.width / self.fillSeconds) * 0.01
-                            
-                if self.fillLevel >= self.bounds.width {
-                    timer.invalidate()
-                }
-            })
-        }
-
+        
+        timer?.invalidate()
+        timer = Timer.scheduledTimer(withTimeInterval: 0.01, repeats: true, block: { timer in
+            self.fillLevel += (self.bounds.width / self.fillSeconds) * 0.01
+   
+            if self.fillLevel >= self.bounds.width {
+                timer.invalidate()
+            }
+        })
+        
         updateBorderColor()
         
         return isTracking
@@ -68,14 +81,14 @@ class SpecialButton: UIButton {
     override func endTracking(_ touch: UITouch?, with event: UIEvent?) {
         super.endTracking(touch, with: event)
         
+        timer?.invalidate()
+
         if let touchLocation = touch?.location(in: superview) {
             if !frame.contains(touchLocation) {
-                print("DO NOTHING")
+                fillLevel = 0.0
             } else {
-               fillLevel = 0.0
-                if let timer = timer {
-                    timer.invalidate()
-                    print("FOOO")
+                if fillLevel < bounds.width {
+                    fillLevel = 0.0
                 }
             }
         }
@@ -103,9 +116,7 @@ class SpecialButton: UIButton {
         layer.cornerRadius = cornerRadius
         layer.borderWidth = 2.0
         
-        addHalfFillBackground(firstColor: UIColor(named: "Positive")!, secondColor: UIColor(named: "Positive")!, startPoint: CGPoint(x: 0, y: 0.5), endPoint: CGPoint(x: 1, y: 0.5))
-        
-        fillWidth(width: 0.0)
+        addGradientLayer(firstColor: UIColor(named: "Positive")!, secondColor: UIColor(named: "Positive")!, startPoint: CGPoint(x: 0, y: 0.5), endPoint: CGPoint(x: 1, y: 0.5))
         
         updateBorderColor()
     }
@@ -130,10 +141,10 @@ class SpecialButton: UIButton {
         overlayLabel.layer.mask = maskForLabelLayer
     }
     
-    func addHalfFillBackground(firstColor: UIColor, secondColor: UIColor, startPoint: CGPoint, endPoint: CGPoint) {
+    func addGradientLayer(firstColor: UIColor, secondColor: UIColor, startPoint: CGPoint, endPoint: CGPoint) {
         gradientLayer.frame = bounds
         gradientLayer.colors = [firstColor.cgColor, secondColor.cgColor]
-        gradientLayer.locations = [0.0, 0.5] // Adjust the locations as needed
+        gradientLayer.locations = [0.0, 0.5]
         gradientLayer.cornerRadius = cornerRadius
     
         layer.insertSublayer(gradientLayer, at: 0)
