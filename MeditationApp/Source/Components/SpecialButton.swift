@@ -17,6 +17,8 @@ class SpecialButton: UIButton {
     
     private var timer: Timer?
     
+    var touchesEndedFinished: () -> Void = {}
+    
     private var fillLevel: CGFloat = 0.0 {
         didSet {
             fillWidth(width: fillLevel)
@@ -90,13 +92,15 @@ class SpecialButton: UIButton {
             } else {
                 if fillLevel < bounds.width {
                     fillLevel = 0.0
+                } else {
+                    touchesEndedFinished()
                 }
             }
         }
                 
         updateBorderColor()
     }
-    
+        
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesMoved(touches, with: event)
         

@@ -14,6 +14,8 @@ class DisruptMeditationAlertViewController: UIViewController {
     @IBOutlet weak var updateHistorySwitch: UISwitch!
     @IBOutlet weak var yesButton: SpecialButton!
     
+    var meditation = Meditation.main
+    
     var isFinishMeditation: Bool = true {
         didSet {
             updateHistorySwitch.isOn = isFinishMeditation
@@ -55,8 +57,19 @@ class DisruptMeditationAlertViewController: UIViewController {
         
         // Reset the fill width from yes button
         yesButton.fillWidth(width: 0.0)
+        yesButton.touchesEndedFinished = yesTouchesEnds
         
         setTexts(finish: isFinishMeditation)
+    }
+    
+    func yesTouchesEnds() {
+        if isFinishMeditation {
+            meditation.finish()
+        } else {
+            meditation.cancel()
+        }
+      
+        self.dismiss(animated: true, completion: nil)
     }
     
     func show() {
