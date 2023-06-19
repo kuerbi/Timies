@@ -317,7 +317,7 @@ comfortable position</string>
         <!--Prepare Meditation-->
         <scene sceneID="K88-jI-ltp">
             <objects>
-                <viewController id="WrV-UH-cm1" customClass="MeditationWarmupViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="WrV-UH-cm1" customClass="MeditationMainViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="3Zz-HQ-8w0">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -385,7 +385,7 @@ comfortable position</string>
                     </view>
                     <navigationItem key="navigationItem" title="Prepare Meditation" id="cYR-Uk-89x"/>
                     <connections>
-                        <outlet property="timerView" destination="rQV-jk-5b7" id="sAx-dv-rew"/>
+                        <outlet property="timerView" destination="rQV-jk-5b7" id="uD7-Gz-6ev"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="6yw-5s-Egs" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -394,7 +394,6 @@ comfortable position</string>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="8Wh-Ls-egq"/>
         <segue reference="WyX-ff-d4B"/>
     </inferredMetricsTieBreakers>
     <resources>

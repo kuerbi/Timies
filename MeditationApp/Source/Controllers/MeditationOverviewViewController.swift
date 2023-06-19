@@ -33,8 +33,6 @@ class MeditationOverviewViewController: UIViewController {
     
     
     @IBAction func meditateButtonPressed(_ sender: GradientButton) {
-        print("JOOO MEDITATE")
-        
         meditation.mainSession = MeditationSection(name: "Meditation", duration: 60, soundUrl: Bundle.main.url(forResource: "boen-900g", withExtension: "mp3", subdirectory: "Assets/Sounds"))
         
         meditation.setSessions([
@@ -42,16 +40,6 @@ class MeditationOverviewViewController: UIViewController {
             meditation.mainSession!,
         ])
     }
-    
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
-    }
-    */
 }
 
 //MARK: - TableView
