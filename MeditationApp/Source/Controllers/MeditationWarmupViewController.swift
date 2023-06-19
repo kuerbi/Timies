@@ -31,12 +31,14 @@ class MeditationWarmupViewController: UIViewController {
     
     // MARK: - Navigation
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        if segue.identifier == "GoToMainMeditation" {
+        if segue.identifier == "SkipSession" {
             meditation.skipSession()
+        } else if segue.identifier == "CancelMeditation" {
+            meditation.cancel()
         }
+        
+        print(segue.identifier)
     }
-    
-
 }
 
 extension MeditationWarmupViewController: MeditationDelegate {

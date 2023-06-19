@@ -8,7 +8,7 @@
 import UIKit
 import SwiftAlertView
 
-class MeditationViewController: UIViewController {
+class MeditationDepViewController: UIViewController {
     // Outlets
     @IBOutlet weak var stateLabel: UILabel!
     @IBOutlet weak var durationLabel: UILabel!
@@ -139,7 +139,7 @@ class MeditationViewController: UIViewController {
 }
 
 //MARK: - Meditation Delegate
-extension MeditationViewController: MeditationDelegate {    
+extension MeditationDepViewController: MeditationDelegate {    
     // Meditation has changed it's state
     func meditation(_ meditation: Meditation, oldState: MeditationState, newState: MeditationState) {
         
@@ -266,7 +266,7 @@ extension MeditationViewController: MeditationDelegate {
 
 
 //MARK: - PickerView
-extension MeditationViewController: UIPickerViewDataSource, UIPickerViewDelegate {
+extension MeditationDepViewController: UIPickerViewDataSource, UIPickerViewDelegate {
     func setupPicker() {
         self.picker.delegate = self
         self.picker.dataSource = self

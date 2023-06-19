@@ -14,7 +14,7 @@
         <!--LightRose-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="MeditationViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="BYZ-38-t0r" customClass="MeditationDepViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -264,7 +264,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                     <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
                                 </buttonConfiguration>
                                 <connections>
-                                    <segue destination="WrV-UH-cm1" kind="show" identifier="GoToMainMeditation" animates="NO" id="eGz-iA-Sbj"/>
+                                    <segue destination="WrV-UH-cm1" kind="show" identifier="SkipSession" animates="NO" id="eGz-iA-Sbj"/>
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5mB-uO-8dI">
@@ -280,7 +280,7 @@ comfortable position</string>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" image="xmark" catalog="system"/>
                                 <connections>
-                                    <segue destination="87p-vR-WoU" kind="show" animates="NO" id="WyX-ff-d4B"/>
+                                    <segue destination="87p-vR-WoU" kind="show" identifier="CancelMeditation" animates="NO" id="WyX-ff-d4B"/>
                                 </connections>
                             </button>
                         </subviews>
