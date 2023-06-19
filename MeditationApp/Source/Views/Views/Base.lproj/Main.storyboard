@@ -352,6 +352,9 @@ comfortable position</string>
                                 <buttonConfiguration key="configuration" style="plain" title="Finish">
                                     <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
                                 </buttonConfiguration>
+                                <connections>
+                                    <action selector="finishButtonPressed:" destination="WrV-UH-cm1" eventType="touchUpInside" id="JxE-Ak-HBM"/>
+                                </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Breathe In" textAlignment="center" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3Vq-n8-kCA">
                                 <rect key="frame" x="32" y="531" width="329" height="31.333333333333371"/>
@@ -363,6 +366,9 @@ comfortable position</string>
                                 <rect key="frame" x="0.0" y="0.0" width="46.333333333333336" height="35"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" image="xmark" catalog="system"/>
+                                <connections>
+                                    <action selector="cancelButtonPressed:" destination="WrV-UH-cm1" eventType="touchUpInside" id="7wv-vl-FRb"/>
+                                </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="evn-MC-lbm"/>

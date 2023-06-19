@@ -18,7 +18,17 @@ class MeditationMainViewController: UIViewController {
         timerView.color = UIColor(named: "MyBlack")!
     }
     
-
+    
+    @IBAction func cancelButtonPressed(_ sender: UIButton) {
+        let disruptMeditationAlert = DisruptMeditationAlertViewController()
+        disruptMeditationAlert.show()
+    }
+    
+    
+    @IBAction func finishButtonPressed(_ sender: MyButton) {
+        print("Pressed")
+    }
+        
     /*
     // MARK: - Navigation
 

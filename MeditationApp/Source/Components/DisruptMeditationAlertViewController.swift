@@ -1,0 +1,58 @@
+//
+//  DisruptMeditationAlertViewController.swift
+//  MeditationApp
+//
+//  Created by Michael Golenia on 19.06.23.
+//
+
+import UIKit
+
+class DisruptMeditationAlertViewController: UIViewController {
+    init() {
+        super.init(nibName: "DisruptMeditationAlertViewController", bundle: Bundle(for: DisruptMeditationAlertViewController.self))
+       
+        self.modalPresentationStyle = .overCurrentContext
+        self.modalTransitionStyle = .crossDissolve
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        // Do any additional setup after loading the view.
+    }
+    
+    func show() {
+        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+           let window = windowScene.windows.first,
+           let rootViewController = window.rootViewController {
+           rootViewController.present(self, animated: true, completion: nil)
+        }
+    }
+    
+    
+    @IBAction func yesButtonPressed(_ sender: UIButton) {
+        self.dismiss(animated: true, completion: nil)
+    }
+    
+    
+    @IBAction func noButtonPressed(_ sender: UIButton) {
+        self.dismiss(animated: true, completion: nil)
+    }
+    
+
+    /*
+    // MARK: - Navigation
+
+    // In a storyboard-based application, you will often want to do a little preparation before navigation
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        // Get the new view controller using segue.destination.
+        // Pass the selected object to the new view controller.
+    }
+    */
+
+}
