@@ -9,6 +9,21 @@ import UIKit
 
 class DisruptMeditationAlertViewController: UIViewController {
     @IBOutlet weak var bodyView: UIView!
+    @IBOutlet weak var titleLabel: UILabel!
+    @IBOutlet weak var bodyLabel: UILabel!
+    
+    var titleText: String = "" {
+        didSet {
+            titleLabel.text = titleText
+        }
+    }
+    
+    var bodyText: String = "" {
+        didSet {
+            bodyLabel.text = bodyText
+        }
+    }
+    
     
     init() {
         super.init(nibName: "DisruptMeditationAlertViewController", bundle: Bundle(for: DisruptMeditationAlertViewController.self))

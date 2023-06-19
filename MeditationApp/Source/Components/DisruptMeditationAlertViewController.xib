@@ -11,7 +11,9 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="DisruptMeditationAlertViewController" customModule="MeditationApp" customModuleProvider="target">
             <connections>
+                <outlet property="bodyLabel" destination="nkh-vy-9to" id="F1p-6I-HFx"/>
                 <outlet property="bodyView" destination="fcN-lV-i5H" id="iP5-7V-al4"/>
+                <outlet property="titleLabel" destination="bYW-J2-7Rq" id="Vq3-Dd-5oO"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -32,7 +34,7 @@
                                     <nil key="textColor"/>
                                     <nil key="highlightedColor"/>
                                 </label>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your mediation was paused. You meditated for 15 minutes. Do you want to finish the meditation now?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nkh-vy-9to">
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your mediation was paused. You meditated for 15 minutes. Do you want to finish the meditation now?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nkh-vy-9to" userLabel="body">
                                     <rect key="frame" x="4" y="44.333333333333314" width="258" height="57.333333333333343"/>
                                     <constraints>
                                         <constraint firstAttribute="width" constant="258" id="Ypq-I8-K5A"/>

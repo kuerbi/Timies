@@ -36,8 +36,6 @@ class MeditationWarmupViewController: UIViewController {
         } else if segue.identifier == "CancelMeditation" {
             meditation.cancel()
         }
-        
-        print(segue.identifier)
     }
 }
 
