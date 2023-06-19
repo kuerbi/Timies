@@ -121,10 +121,16 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         resume()
     }
     
-    func pause() {        
+    func pause(forceStop: Bool = false) {
         saveSeconds = seconds
         meditationTimer?.invalidate()
-        self.audioPlayer?.setVolume(0.0, fadeDuration: 2)
+        
+        if forceStop {
+            self.audioPlayer?.stop()
+        } else {
+            self.audioPlayer?.setVolume(0.0, fadeDuration: 2)
+        }
+        
         _runs = false
         _paused = true
         changeState(.pause)

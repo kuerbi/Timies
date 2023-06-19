@@ -55,7 +55,6 @@ class MeditationViewController: UIViewController {
         _ = meditation.nextSection(playSound: true)
     }
     
-    
     @IBAction func finishButtonPressed(_ sender: MyButton) {
         disruptMeditationAlert.show()
         disruptMeditationAlert.isFinishMeditation = true
@@ -66,7 +65,6 @@ class MeditationViewController: UIViewController {
         
         lightOn = !lightOn
     }
-    
 }
 
 extension MeditationViewController: MeditationDelegate {
