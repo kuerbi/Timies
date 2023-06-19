@@ -4,6 +4,7 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21678"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -23,19 +24,19 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fcN-lV-i5H">
-                    <rect key="frame" x="47.666666666666657" y="315.66666666666669" width="298" height="221.00000000000006"/>
+                    <rect key="frame" x="51.666666666666657" y="315.66666666666669" width="290" height="221.00000000000006"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="9WR-A6-nr9">
-                            <rect key="frame" x="16" y="16" width="266" height="189"/>
+                            <rect key="frame" x="16" y="16" width="258" height="189"/>
                             <subviews>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Finish Session" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bYW-J2-7Rq" userLabel="title">
-                                    <rect key="frame" x="49.666666666666671" y="0.0" width="166.33333333333331" height="32.333333333333336"/>
+                                    <rect key="frame" x="45.666666666666643" y="0.0" width="166.33333333333337" height="32.333333333333336"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="27"/>
                                     <nil key="textColor"/>
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your mediation was paused. You meditated for 15 minutes. Do you want to finish the meditation now?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nkh-vy-9to" userLabel="body">
-                                    <rect key="frame" x="4" y="44.333333333333314" width="258" height="57.333333333333343"/>
+                                    <rect key="frame" x="0.0" y="44.333333333333314" width="258" height="57.333333333333343"/>
                                     <constraints>
                                         <constraint firstAttribute="width" constant="258" id="Ypq-I8-K5A"/>
                                     </constraints>
@@ -44,7 +45,7 @@
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5aA-IU-FSe">
-                                    <rect key="frame" x="22.333333333333343" y="113.66666666666663" width="221" height="20.333333333333343"/>
+                                    <rect key="frame" x="18.333333333333314" y="113.66666666666663" width="221" height="20.333333333333343"/>
                                     <subviews>
                                         <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="cube.box" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="g2w-cq-M8e">
                                             <rect key="frame" x="0.0" y="0.33333333333333393" width="21" height="20.333333333333329"/>
@@ -57,19 +58,24 @@
                                         </label>
                                     </subviews>
                                 </stackView>
-                                <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8CM-k7-CkZ">
-                                    <rect key="frame" x="81.666666666666686" y="146" width="102.66666666666669" height="43"/>
+                                <stackView opaque="NO" contentMode="scaleToFill" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="8CM-k7-CkZ">
+                                    <rect key="frame" x="16" y="146" width="226" height="43"/>
                                     <subviews>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nY0-9G-iyi">
-                                            <rect key="frame" x="0.0" y="0.0" width="51.333333333333336" height="43"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="105" height="43"/>
+                                            <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                             <state key="normal" title="Button"/>
-                                            <buttonConfiguration key="configuration" style="plain" title="No"/>
+                                            <buttonConfiguration key="configuration" style="plain" title="No" cornerStyle="fixed">
+                                                <backgroundConfiguration key="background" cornerRadius="16">
+                                                    <color key="backgroundColor" name="Destructive"/>
+                                                </backgroundConfiguration>
+                                            </buttonConfiguration>
                                             <connections>
                                                 <action selector="noButtonPressed:" destination="-1" eventType="touchUpInside" id="99q-Io-CuQ"/>
                                             </connections>
                                         </button>
-                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CBR-dh-qob">
-                                            <rect key="frame" x="51.333333333333314" y="0.0" width="51.333333333333343" height="43"/>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CBR-dh-qob" customClass="MyButton" customModule="MeditationApp" customModuleProvider="target">
+                                            <rect key="frame" x="121" y="0.0" width="105" height="43"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="Yes"/>
                                             <connections>
@@ -80,6 +86,10 @@
                                 </stackView>
                             </subviews>
                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            <constraints>
+                                <constraint firstItem="8CM-k7-CkZ" firstAttribute="leading" secondItem="9WR-A6-nr9" secondAttribute="leading" constant="16" id="47K-JU-HQG"/>
+                                <constraint firstAttribute="trailing" secondItem="8CM-k7-CkZ" secondAttribute="trailing" constant="16" id="krc-yt-Tda"/>
+                            </constraints>
                         </stackView>
                     </subviews>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -87,7 +97,6 @@
                         <constraint firstAttribute="height" constant="221" id="1iG-tc-8dv"/>
                         <constraint firstAttribute="trailing" secondItem="9WR-A6-nr9" secondAttribute="trailing" constant="16" id="4Cy-h8-0PU"/>
                         <constraint firstItem="9WR-A6-nr9" firstAttribute="top" secondItem="fcN-lV-i5H" secondAttribute="top" constant="16" id="CGh-Jc-1ha"/>
-                        <constraint firstAttribute="width" constant="298" id="OaL-Hr-miC"/>
                         <constraint firstAttribute="bottom" secondItem="9WR-A6-nr9" secondAttribute="bottom" constant="16" id="S3D-RH-ETw"/>
                         <constraint firstItem="9WR-A6-nr9" firstAttribute="leading" secondItem="fcN-lV-i5H" secondAttribute="leading" constant="16" id="hB3-tl-VvG"/>
                     </constraints>
@@ -104,6 +113,9 @@
     </objects>
     <resources>
         <image name="cube.box" catalog="system" width="128" height="123"/>
+        <namedColor name="Destructive">
+            <color red="1" green="0.0" blue="0.53725490196078429" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
