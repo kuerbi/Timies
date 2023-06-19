@@ -203,7 +203,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                     <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
                                 </buttonConfiguration>
                                 <connections>
-                                    <segue destination="Nvx-3O-cOz" kind="show" id="8Wh-Ls-egq"/>
+                                    <segue destination="Nvx-3O-cOz" kind="show" animates="NO" id="8Wh-Ls-egq"/>
                                 </connections>
                             </button>
                         </subviews>
@@ -247,7 +247,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 <color key="textColor" name="MyBlack"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lzd-lh-jyc">
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lzd-lh-jyc" customClass="TimerView" customModule="MeditationApp" customModuleProvider="target">
                                 <rect key="frame" x="96.666666666666686" y="299" width="200" height="200"/>
                                 <color key="backgroundColor" systemColor="systemBlueColor"/>
                                 <constraints>
@@ -261,6 +261,9 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 <buttonConfiguration key="configuration" style="plain" title="Skip">
                                     <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
                                 </buttonConfiguration>
+                                <connections>
+                                    <segue destination="WrV-UH-cm1" kind="show" identifier="GoToMainMeditation" animates="NO" id="eGz-iA-Sbj"/>
+                                </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5mB-uO-8dI">
                                 <rect key="frame" x="32" y="531" width="329" height="62.333333333333371"/>
@@ -298,13 +301,95 @@ comfortable position</string>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Prepare Meditation" id="mKb-MY-pwt"/>
+                    <connections>
+                        <outlet property="timerView" destination="lzd-lh-jyc" id="ErH-xb-Qcu"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="vk5-5R-HKB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2021" y="-2"/>
+            <point key="canvasLocation" x="2743" y="-21"/>
+        </scene>
+        <!--Prepare Meditation-->
+        <scene sceneID="K88-jI-ltp">
+            <objects>
+                <viewController id="WrV-UH-cm1" customClass="MeditationWarmupViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="3Zz-HQ-8w0">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Relaxation" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="98K-7E-l9u">
+                                <rect key="frame" x="124.66666666666669" y="0.0" width="144" height="39"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="32"/>
+                                <color key="textColor" name="MyBlack"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ocean Sound" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hfQ-bP-rOv">
+                                <rect key="frame" x="126" y="39" width="141" height="29"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="24"/>
+                                <color key="textColor" name="MyBlack"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rQV-jk-5b7" customClass="TimerView" customModule="MeditationApp" customModuleProvider="target">
+                                <rect key="frame" x="96.666666666666686" y="299" width="200" height="200"/>
+                                <color key="backgroundColor" systemColor="systemBlueColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="200" id="RaO-zn-rjb"/>
+                                    <constraint firstAttribute="height" constant="200" id="T58-qg-ZJA"/>
+                                </constraints>
+                            </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5zc-aO-iBO" customClass="MyButton" customModule="MeditationApp" customModuleProvider="target">
+                                <rect key="frame" x="89" y="766" width="215" height="60"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="215" id="aUO-m6-0eF"/>
+                                    <constraint firstAttribute="height" constant="60" id="y30-e5-jVJ"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Finish">
+                                    <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
+                                </buttonConfiguration>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Breathe In" textAlignment="center" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3Vq-n8-kCA">
+                                <rect key="frame" x="32" y="531" width="329" height="31.333333333333371"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="26"/>
+                                <color key="textColor" name="MyBlack"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7KU-vz-UdW">
+                                <rect key="frame" x="0.0" y="0.0" width="46.333333333333336" height="35"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" image="xmark" catalog="system"/>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="evn-MC-lbm"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="hfQ-bP-rOv" firstAttribute="centerX" secondItem="3Zz-HQ-8w0" secondAttribute="centerX" id="6ge-Y7-LZV"/>
+                            <constraint firstItem="evn-MC-lbm" firstAttribute="trailing" secondItem="3Vq-n8-kCA" secondAttribute="trailing" constant="32" id="7H9-IK-twb"/>
+                            <constraint firstItem="7KU-vz-UdW" firstAttribute="leading" secondItem="evn-MC-lbm" secondAttribute="leading" id="DJz-rc-2Rl"/>
+                            <constraint firstItem="hfQ-bP-rOv" firstAttribute="top" secondItem="98K-7E-l9u" secondAttribute="bottom" id="Ne5-Rq-dZf"/>
+                            <constraint firstItem="rQV-jk-5b7" firstAttribute="centerX" secondItem="3Zz-HQ-8w0" secondAttribute="centerX" id="S5f-zb-nbw"/>
+                            <constraint firstItem="3Vq-n8-kCA" firstAttribute="leading" secondItem="evn-MC-lbm" secondAttribute="leading" constant="32" id="Tce-3y-5lF"/>
+                            <constraint firstItem="5zc-aO-iBO" firstAttribute="centerX" secondItem="3Zz-HQ-8w0" secondAttribute="centerX" id="U7s-mK-RgM"/>
+                            <constraint firstItem="98K-7E-l9u" firstAttribute="top" secondItem="evn-MC-lbm" secondAttribute="top" id="csK-ub-BXj"/>
+                            <constraint firstItem="7KU-vz-UdW" firstAttribute="top" secondItem="evn-MC-lbm" secondAttribute="top" id="fU7-Ts-sRT"/>
+                            <constraint firstItem="98K-7E-l9u" firstAttribute="centerX" secondItem="3Zz-HQ-8w0" secondAttribute="centerX" id="flP-GT-KmW"/>
+                            <constraint firstItem="3Vq-n8-kCA" firstAttribute="top" secondItem="rQV-jk-5b7" secondAttribute="bottom" constant="32" id="lSU-Me-n3c"/>
+                            <constraint firstItem="rQV-jk-5b7" firstAttribute="centerY" secondItem="3Zz-HQ-8w0" secondAttribute="centerY" constant="-22" id="oRU-GS-ETG"/>
+                            <constraint firstItem="evn-MC-lbm" firstAttribute="bottom" secondItem="5zc-aO-iBO" secondAttribute="bottom" constant="16" id="zgf-Ht-Cb6"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Prepare Meditation" id="cYR-Uk-89x"/>
+                    <connections>
+                        <outlet property="timerView" destination="rQV-jk-5b7" id="sAx-dv-rew"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="6yw-5s-Egs" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3685" y="-21"/>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
+        <segue reference="8Wh-Ls-egq"/>
         <segue reference="WyX-ff-d4B"/>
     </inferredMetricsTieBreakers>
     <resources>

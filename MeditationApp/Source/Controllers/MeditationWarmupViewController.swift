@@ -8,12 +8,17 @@
 import UIKit
 
 class MeditationWarmupViewController: UIViewController {
-
+    
+    @IBOutlet weak var timerView: TimerView!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
         navigationController?.navigationBar.isHidden = true
+        
+        timerView.backgroundColor = UIColor.clear
+        timerView.color = UIColor(named: "MyBlack")!
     }
     
 

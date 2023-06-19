@@ -20,6 +20,10 @@ class MeditationOverviewViewController: UIViewController {
         tableView.register(UINib(nibName: "MeditationCell", bundle: nil), forCellReuseIdentifier: "MeditationCell")
         tableView.backgroundColor = UIColor.clear
         
+        let indexPath = IndexPath(row: 2, section: 0)
+        
+        tableView.selectRow(at: indexPath, animated: false, scrollPosition: .bottom)
+        
         UITableViewCell.appearance().selectedBackgroundView = UIView()
     }
 

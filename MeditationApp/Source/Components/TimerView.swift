@@ -11,17 +11,24 @@ class TimerView: UIView {
     private let lineWidth = 3.0
     private let progressLayer = CAShapeLayer()
     private let progressBgLayer = CAShapeLayer()
-    private let label = UILabel()
+    private let titleLabel = UILabel()
     
     var timeValue: Int = 0 {
         didSet {
-            label.text = Utils.secondsToClockFormat(timeValue)
+            titleLabel.text = Utils.secondsToClockFormat(timeValue)
         }
     }
     
     var progress: CGFloat = 1.0 {
         didSet {
             progressLayer.strokeEnd = progress
+        }
+    }
+    
+    var color: UIColor = UIColor.white {
+        didSet {
+            titleLabel.textColor = color
+            progressLayer.strokeColor = color.cgColor
         }
     }
     
@@ -45,18 +52,18 @@ class TimerView: UIView {
     }
     
     private func setupLabel() {
-        label.text = "00:00"
-        label.textAlignment = .center
-        label.textColor = .white
-        label.translatesAutoresizingMaskIntoConstraints = false
-        label.font = UIFont.monospacedDigitSystemFont(ofSize: 70, weight: .thin)
+        titleLabel.text = "15"
+        titleLabel.textAlignment = .center
+        titleLabel.textColor = .white
+        titleLabel.translatesAutoresizingMaskIntoConstraints = false
+        titleLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 42, weight: .regular)
         
-        addSubview(label)
+        addSubview(titleLabel)
 
         // Set up Auto Layout constraints to center the label
         NSLayoutConstraint.activate([
-            label.centerXAnchor.constraint(equalTo: centerXAnchor),
-            label.centerYAnchor.constraint(equalTo: centerYAnchor)
+            titleLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
+            titleLabel.centerYAnchor.constraint(equalTo: centerYAnchor)
         ])
     }
     
