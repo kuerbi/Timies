@@ -11,6 +11,7 @@ class DisruptMeditationAlertViewController: UIViewController {
     @IBOutlet weak var bodyView: UIView!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var bodyLabel: UILabel!
+    @IBOutlet weak var updateHistorySwitch: UISwitch!
     
     var titleText: String = "" {
         didSet {
@@ -62,6 +63,11 @@ class DisruptMeditationAlertViewController: UIViewController {
     
     @IBAction func noButtonPressed(_ sender: UIButton) {
         self.dismiss(animated: true, completion: nil)
+    }
+    
+    
+    @IBAction func switchHistoryValueChanged(_ sender: UISwitch) {
+        print(sender.isOn)
     }
     
 

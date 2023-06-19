@@ -15,6 +15,7 @@
                 <outlet property="bodyLabel" destination="nkh-vy-9to" id="F1p-6I-HFx"/>
                 <outlet property="bodyView" destination="fcN-lV-i5H" id="iP5-7V-al4"/>
                 <outlet property="titleLabel" destination="bYW-J2-7Rq" id="Vq3-Dd-5oO"/>
+                <outlet property="updateHistorySwitch" destination="mJd-RM-08h" id="Th8-bY-k7g"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -24,45 +25,48 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fcN-lV-i5H">
-                    <rect key="frame" x="51.666666666666657" y="276" width="290" height="300"/>
+                    <rect key="frame" x="16" y="276" width="361" height="300"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillProportionally" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="9WR-A6-nr9">
-                            <rect key="frame" x="16" y="16" width="258" height="268"/>
+                            <rect key="frame" x="16" y="16" width="329" height="268"/>
                             <subviews>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Finish Session" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bYW-J2-7Rq" userLabel="title">
-                                    <rect key="frame" x="45.666666666666643" y="0.0" width="166.33333333333337" height="40.666666666666664"/>
+                                    <rect key="frame" x="81.333333333333329" y="0.0" width="166.33333333333337" height="43.333333333333336"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="27"/>
                                     <nil key="textColor"/>
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your mediation was paused. You meditated for 15 minutes. Do you want to finish the meditation now?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nkh-vy-9to" userLabel="body">
-                                    <rect key="frame" x="0.0" y="52.666666666666679" width="258" height="72.333333333333314"/>
-                                    <constraints>
-                                        <constraint firstAttribute="width" constant="258" id="Ypq-I8-K5A"/>
-                                    </constraints>
+                                    <rect key="frame" x="6.6666666666666572" y="55.333333333333321" width="316" height="76.666666666666686"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                     <nil key="textColor"/>
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="5aA-IU-FSe">
-                                    <rect key="frame" x="0.33333333333331439" y="137" width="257" height="63"/>
+                                    <rect key="frame" x="0.0" y="144" width="329" height="56"/>
                                     <subviews>
                                         <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="mJd-RM-08h">
-                                            <rect key="frame" x="0.0" y="16" width="51" height="31"/>
+                                            <rect key="frame" x="0.0" y="12.666666666666686" width="51" height="31"/>
+                                            <connections>
+                                                <action selector="switchHistoryValueChanged:" destination="-1" eventType="valueChanged" id="HKf-oD-xOM"/>
+                                            </connections>
                                         </switch>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Update Meditation History" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0vN-SC-Zrs">
-                                            <rect key="frame" x="57" y="21.333333333333314" width="200" height="20.333333333333329"/>
+                                            <rect key="frame" x="57" y="18" width="272" height="20.333333333333329"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                     </subviews>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="56" id="64z-aK-nKg"/>
+                                    </constraints>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="8CM-k7-CkZ">
-                                    <rect key="frame" x="0.0" y="212" width="258" height="56"/>
+                                    <rect key="frame" x="0.0" y="212" width="329" height="56"/>
                                     <subviews>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nY0-9G-iyi">
-                                            <rect key="frame" x="0.0" y="0.0" width="121" height="56"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="156.66666666666666" height="56"/>
                                             <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="No" cornerStyle="fixed">
@@ -75,7 +79,7 @@
                                             </connections>
                                         </button>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CBR-dh-qob" customClass="MyButton" customModule="MeditationApp" customModuleProvider="target">
-                                            <rect key="frame" x="137" y="0.0" width="121" height="56"/>
+                                            <rect key="frame" x="172.66666666666663" y="0.0" width="156.33333333333337" height="56"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="Yes"/>
                                             <connections>
@@ -93,8 +97,10 @@
                             <constraints>
                                 <constraint firstItem="bYW-J2-7Rq" firstAttribute="top" secondItem="9WR-A6-nr9" secondAttribute="top" id="2mc-EB-8Bc"/>
                                 <constraint firstItem="8CM-k7-CkZ" firstAttribute="leading" secondItem="9WR-A6-nr9" secondAttribute="leading" id="47K-JU-HQG"/>
+                                <constraint firstAttribute="trailing" secondItem="5aA-IU-FSe" secondAttribute="trailing" id="59t-JT-08i"/>
                                 <constraint firstItem="nkh-vy-9to" firstAttribute="top" secondItem="bYW-J2-7Rq" secondAttribute="bottom" constant="12" id="M5U-q4-GhN"/>
                                 <constraint firstAttribute="trailing" secondItem="8CM-k7-CkZ" secondAttribute="trailing" id="krc-yt-Tda"/>
+                                <constraint firstItem="5aA-IU-FSe" firstAttribute="leading" secondItem="9WR-A6-nr9" secondAttribute="leading" id="rVl-Ti-C0j"/>
                             </constraints>
                         </stackView>
                     </subviews>
@@ -111,7 +117,9 @@
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" red="0.66666666666666663" green="0.66666666666666663" blue="0.66666666666666663" alpha="0.5" colorSpace="custom" customColorSpace="sRGB"/>
             <constraints>
+                <constraint firstItem="fcN-lV-i5H" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="16" id="D8G-sr-DOw"/>
                 <constraint firstItem="fcN-lV-i5H" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" id="Gnt-4n-3p9"/>
+                <constraint firstAttribute="trailing" secondItem="fcN-lV-i5H" secondAttribute="trailing" constant="16" id="jt3-zq-mbz"/>
                 <constraint firstItem="fcN-lV-i5H" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="tnl-VO-boA"/>
             </constraints>
             <point key="canvasLocation" x="12.977099236641221" y="20.422535211267608"/>
