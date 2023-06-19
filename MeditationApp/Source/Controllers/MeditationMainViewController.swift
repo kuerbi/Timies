@@ -22,13 +22,17 @@ class MeditationMainViewController: UIViewController {
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
         let disruptMeditationAlert = DisruptMeditationAlertViewController()
         disruptMeditationAlert.show()
-        disruptMeditationAlert.titleText = "Cancel Session"
-        disruptMeditationAlert.bodyText = "Your mediation was paused. You meditated for 15 minutes. Do you want to cancel the meditation now?"
+        disruptMeditationAlert.isFinishMeditation = false
+        
+//        disruptMeditationAlert.titleText = "Cancel Session"
+//        disruptMeditationAlert.bodyText = "Your mediation was paused. You meditated for 15 minutes. Do you want to cancel the meditation now?"
     }
     
     
     @IBAction func finishButtonPressed(_ sender: MyButton) {
-        print("Pressed")
+        let disruptMeditationAlert = DisruptMeditationAlertViewController()
+        disruptMeditationAlert.show()
+        disruptMeditationAlert.isFinishMeditation = true
     }
         
     /*

@@ -13,6 +13,12 @@ class DisruptMeditationAlertViewController: UIViewController {
     @IBOutlet weak var bodyLabel: UILabel!
     @IBOutlet weak var updateHistorySwitch: UISwitch!
     
+    var isFinishMeditation: Bool = true {
+        didSet {
+            updateHistorySwitch.isOn = isFinishMeditation
+            setTexts(finish: isFinishMeditation)
+        }
+    }
     
     var titleText: String = "" {
         didSet {
@@ -44,7 +50,9 @@ class DisruptMeditationAlertViewController: UIViewController {
 
         // Do any additional setup after loading the view.
         bodyView.layer.cornerRadius = 16.0
+        updateHistorySwitch.isOn = isFinishMeditation
         
+        setTexts(finish: isFinishMeditation)
     }
     
     func show() {
@@ -66,9 +74,19 @@ class DisruptMeditationAlertViewController: UIViewController {
         self.dismiss(animated: true, completion: nil)
     }
     
+    private func setTexts(finish: Bool) {
+        print(#function)
+        if finish {
+            titleText = "Finish Meditation"
+            bodyText = "Your mediation was paused. You meditated for 15 minutes. Do you really want to finish the meditation now?"
+        } else {
+            titleText = "Cancel Meditation"
+            bodyText = "Your mediation was paused. You meditated for 15 minutes. Do you really want to cancel the meditation now?"
+        }
+    }
     
     @IBAction func switchHistoryValueChanged(_ sender: UISwitch) {
-        print(sender.isOn)
+        isFinishMeditation = sender.isOn
     }
     
     
