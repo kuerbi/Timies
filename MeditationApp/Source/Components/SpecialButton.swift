@@ -83,6 +83,22 @@ class SpecialButton: UIButton {
         updateBorderColor()
     }
     
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+        super.touchesMoved(touches, with: event)
+        
+        if let touch = touches.first {
+             let touchLocation = touch.location(in: superview)
+                if !frame.contains(touchLocation) {
+                    if timer!.isValid {
+                         fillLevel = 0.0
+                         timer?.invalidate()
+                         print("FOOO")
+                     }
+                }
+            
+        }
+    }
+    
     private func setupAppearance() {
         layer.cornerRadius = cornerRadius
         layer.borderWidth = 2.0
