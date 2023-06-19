@@ -105,8 +105,8 @@ class MeditationDepViewController: UIViewController {
     }
     
     @IBAction func finishButtonPressed(_ sender: UIButton) {
-        if meditation.currentSession.type == .prepare {
-            meditation.skipSession()
+        if meditation.currentSection.type == .prepare {
+            meditation.nextSection()
             
             return
         }
@@ -166,7 +166,7 @@ extension MeditationDepViewController: MeditationDelegate {
             }
 
             // Finish Button
-            if meditation.currentSession.type == .prepare {
+            if meditation.currentSection.type == .prepare {
                 setButtonText("Skip", button: finishOrSkipButton)
             } else {
                 setButtonText("Finish", button: finishOrSkipButton)
@@ -253,7 +253,7 @@ extension MeditationDepViewController: MeditationDelegate {
         
         timerView.resetProgress()
         
-        setButtonText(meditation.currentSession.type == .normal ? "Finish" : "Skip", button: finishOrSkipButton)
+        setButtonText(meditation.currentSection.type == .normal ? "Finish" : "Skip", button: finishOrSkipButton)
         
         timerView.doAnimationProgress(duration: CGFloat(meditation.timeLeftInSeconds))
     }

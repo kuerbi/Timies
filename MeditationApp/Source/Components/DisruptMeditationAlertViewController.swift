@@ -68,7 +68,7 @@ class DisruptMeditationAlertViewController: UIViewController {
         } else {
             meditation.cancel()
         }
-      
+    
         self.dismiss(animated: true, completion: nil)
     }
     

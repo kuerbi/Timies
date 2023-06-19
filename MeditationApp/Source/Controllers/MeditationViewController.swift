@@ -7,20 +7,23 @@
 
 import UIKit
 
-class MeditationWarmupViewController: UIViewController {
+class MeditationViewController: UIViewController {
     // Outlets
     @IBOutlet weak var timerView: TimerView!
     @IBOutlet weak var cancelButton: UIButton!
     @IBOutlet weak var instructionLabel: UILabel!
     @IBOutlet weak var SkipButton: UIButton!
+    @IBOutlet weak var finishButton: MyButton!
     
     // Meditation
     var meditation = Meditation.main
     
+    // Alert
+    let disruptMeditationAlert = DisruptMeditationAlertViewController()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // Do any additional setup after loading the view.
         navigationController?.navigationBar.isHidden = true
         timerView.backgroundColor = UIColor.clear
         timerView.color = UIColor(named: "MyBlack")!
@@ -29,26 +32,39 @@ class MeditationWarmupViewController: UIViewController {
         meditation.start()
     }
     
-    // MARK: - Navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        if segue.identifier == "SkipSession" {
-            meditation.skipSession()
-        } else if segue.identifier == "CancelMeditation" {
+    @IBAction func cancelButtonPressed(_ sender: UIButton) {
+        if meditation.currentSectionNumber == 0 && meditation.currentSection.type == .prepare {
             meditation.cancel()
+            performSegue(withIdentifier: "CancelMeditation", sender: self)
+        } else {
+            disruptMeditationAlert.show()
+            disruptMeditationAlert.isFinishMeditation = false
         }
+    }
+    
+    @IBAction func skipButtonPressed(_ sender: UIButton) {
+        _ = meditation.nextSection(playSound: true)
     }
 }
 
-extension MeditationWarmupViewController: MeditationDelegate {
+extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, timeLeftInSeconds: Int) {
         timerView.text = "\(timeLeftInSeconds)"
     }
     
     func meditation(_ meditation: Meditation, sessionChanged: MeditationSection) {
         
+        if sessionChanged.type == .prepare {
+            finishButton.isHidden = true
+        } else {
+            SkipButton.isHidden = true
+            finishButton.isHidden = false
+        }
     }
     
     func meditation(_ meditation: Meditation, oldState: MeditationState, newState: MeditationState) {
-        
+        if newState == .finished {
+            performSegue(withIdentifier: "CancelMeditation", sender: self)
+        }
     }
 }
