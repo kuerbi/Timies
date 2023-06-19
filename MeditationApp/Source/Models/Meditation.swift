@@ -195,17 +195,17 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     
     func nextSection(playSound: Bool = false) -> Bool {
         if self.currentSectionNumber < self.meditationSections.count - 1 {
-            self.seconds = 0
-            self._currentSectionNumber += 1
-            self.delegate?.meditation(self, sessionChanged: self.currentSection)
-            self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
-                        
             if playSound {
                 self._finishedPlaying = false
                 self.prepareSound()
                 self.audioPlayer?.play()
             }
             
+            self.seconds = 0
+            self._currentSectionNumber += 1
+            self.delegate?.meditation(self, sessionChanged: self.currentSection)
+            self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
+                    
             return true
         }
         
