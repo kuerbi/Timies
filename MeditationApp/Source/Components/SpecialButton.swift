@@ -61,12 +61,13 @@ class SpecialButton: UIButton {
     
     override func beginTracking(_ touch: UITouch, with event: UIEvent?) -> Bool {
         let isTracking = super.beginTracking(touch, with: event)
+        let timeInterval = 0.01
         
         fillLevel = 0.0
         
         timer?.invalidate()
-        timer = Timer.scheduledTimer(withTimeInterval: 0.01, repeats: true, block: { timer in
-            self.fillLevel += (self.bounds.width / self.fillSeconds) * 0.01
+        timer = Timer.scheduledTimer(withTimeInterval: timeInterval, repeats: true, block: { timer in
+            self.fillLevel += (self.bounds.width / self.fillSeconds) * timeInterval
    
             if self.fillLevel >= self.bounds.width {
                 timer.invalidate()
