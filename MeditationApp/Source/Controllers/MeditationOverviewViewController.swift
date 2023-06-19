@@ -24,7 +24,7 @@ class MeditationOverviewViewController: UIViewController {
         tableView.register(UINib(nibName: "MeditationCell", bundle: nil), forCellReuseIdentifier: "MeditationCell")
         tableView.backgroundColor = UIColor.clear
         
-        let indexPath = IndexPath(row: 2, section: 0)
+        let indexPath = IndexPath(row: 0, section: 0)
         
         tableView.selectRow(at: indexPath, animated: false, scrollPosition: .bottom)
         
@@ -36,7 +36,7 @@ class MeditationOverviewViewController: UIViewController {
     
     
     @IBAction func meditateButtonPressed(_ sender: GradientButton) {
-        meditation.mainSession = MeditationSection(name: "Meditation", duration: 60 * 60 * 2, soundUrl: Bundle.main.url(forResource: "boen-900g", withExtension: "mp3", subdirectory: "Assets/Sounds"))
+        meditation.mainSession = MeditationSection(name: "Meditation", duration: 15, soundUrl: Bundle.main.url(forResource: "boen-900g", withExtension: "mp3", subdirectory: "Assets/Sounds"))
         
         meditation.setSessions([
             MeditationSection(name: "Vorbereitung", duration: 15, soundUrl: Bundle.main.url(forResource: "boen-300g", withExtension: "mp3", subdirectory: "Assets/Sounds"), type: .prepare),
