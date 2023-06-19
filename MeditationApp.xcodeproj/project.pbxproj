@@ -25,6 +25,7 @@
 		4C6BC3472A3A2E95001F3E79 /* background.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 4C6BC3462A3A2E95001F3E79 /* background.jpg */; };
 		4C8FAE0C2A39C2C0000FBFE0 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4C8FAE082A39C2BF000FBFE0 /* LaunchScreen.storyboard */; };
 		4C8FAE0D2A39C2C0000FBFE0 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4C8FAE0A2A39C2C0000FBFE0 /* Main.storyboard */; };
+		4C9104EB2A3F94AE00C9DB46 /* MeditationData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C9104EA2A3F94AE00C9DB46 /* MeditationData.swift */; };
 		4C991E702A37169000C0102A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C991E6F2A37169000C0102A /* AppDelegate.swift */; };
 		4C991E722A37169000C0102A /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C991E712A37169000C0102A /* SceneDelegate.swift */; };
 		4C991E742A37169000C0102A /* MeditationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C991E732A37169000C0102A /* MeditationViewController.swift */; };
@@ -57,6 +58,7 @@
 		4C6BC3462A3A2E95001F3E79 /* background.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = background.jpg; sourceTree = "<group>"; };
 		4C8FAE092A39C2BF000FBFE0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Views/Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		4C8FAE0B2A39C2C0000FBFE0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Views/Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		4C9104EA2A3F94AE00C9DB46 /* MeditationData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationData.swift; sourceTree = "<group>"; };
 		4C991E6C2A37169000C0102A /* MeditationApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeditationApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C991E6F2A37169000C0102A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		4C991E712A37169000C0102A /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -115,6 +117,7 @@
 				4C5747C32A371D4D00D63C9C /* MeditationSection.swift */,
 				4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */,
 				4C5747CA2A372C8E00D63C9C /* MeditationDelegate.swift */,
+				4C9104EA2A3F94AE00C9DB46 /* MeditationData.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -291,6 +294,7 @@
 				4CA3E2122A3C85F300BE9E2F /* SetupViewController.swift in Sources */,
 				4C5CEEDB2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift in Sources */,
 				4CA3E21E2A3CBD8F00BE9E2F /* TimerView.swift in Sources */,
+				4C9104EB2A3F94AE00C9DB46 /* MeditationData.swift in Sources */,
 				4C5747C92A37290000D63C9C /* Meditation.swift in Sources */,
 				4CDFB54E2A3C7F88006BEDC2 /* MeditationReasonCell.swift in Sources */,
 				4C6BC3452A39F985001F3E79 /* UIPickerView+Extension.swift in Sources */,
