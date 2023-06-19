@@ -8,6 +8,8 @@
 import UIKit
 
 class DisruptMeditationAlertViewController: UIViewController {
+    @IBOutlet weak var bodyView: UIView!
+    
     init() {
         super.init(nibName: "DisruptMeditationAlertViewController", bundle: Bundle(for: DisruptMeditationAlertViewController.self))
        
@@ -24,6 +26,8 @@ class DisruptMeditationAlertViewController: UIViewController {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        bodyView.layer.cornerRadius = 16.0
+        
     }
     
     func show() {
@@ -31,6 +35,7 @@ class DisruptMeditationAlertViewController: UIViewController {
            let window = windowScene.windows.first,
            let rootViewController = window.rootViewController {
            rootViewController.present(self, animated: true, completion: nil)
+            view.alpha = 0.5
         }
     }
     
