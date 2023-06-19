@@ -114,7 +114,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         
         changeState(.started)
         
-        self.delegate?.meditation(self, timeLeftInSeconds: timeLeftInSeconds)
         self.delegate?.meditation(self, sessionChanged: currentSection)
         
         resume()

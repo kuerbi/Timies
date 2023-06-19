@@ -55,7 +55,12 @@ class MeditationViewController: UIViewController {
 
 extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: Meditation, timeLeftInSeconds: Int) {
-        timerView.text = "\(timeLeftInSeconds)"
+        if meditation.currentSection.type == .prepare {
+            timerView.text = "\(timeLeftInSeconds)"
+        } else {
+            timerView.text = Utils.secondsToClockFormat(timeLeftInSeconds)
+        }
+       
     }
     
     func meditation(_ meditation: Meditation, sessionChanged: MeditationSection) {
