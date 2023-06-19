@@ -44,6 +44,13 @@ class MeditationViewController: UIViewController {
     @IBAction func skipButtonPressed(_ sender: UIButton) {
         _ = meditation.nextSection(playSound: true)
     }
+    
+    
+    @IBAction func finishButtonPressed(_ sender: MyButton) {
+        disruptMeditationAlert.show()
+        disruptMeditationAlert.isFinishMeditation = true
+    }
+    
 }
 
 extension MeditationViewController: MeditationDelegate {
@@ -62,7 +69,7 @@ extension MeditationViewController: MeditationDelegate {
     
     func meditation(_ meditation: Meditation, oldState: MeditationState, newState: MeditationState) {
         if newState == .finished {
-            performSegue(withIdentifier: "CancelMeditation", sender: self)
+            performSegue(withIdentifier: "GoToFinishMeditation", sender: self)
         } else if newState == .canceled {
             performSegue(withIdentifier: "CancelMeditation", sender: self)
         }

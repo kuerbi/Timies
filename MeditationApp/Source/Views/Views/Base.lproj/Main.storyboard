@@ -293,6 +293,9 @@ comfortable position</string>
                                 <buttonConfiguration key="configuration" style="plain" title="Finish">
                                     <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
                                 </buttonConfiguration>
+                                <connections>
+                                    <action selector="finishButtonPressed:" destination="Nvx-3O-cOz" eventType="touchUpInside" id="ax1-hU-TQV"/>
+                                </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="BNs-Ex-mmE"/>
@@ -323,15 +326,58 @@ comfortable position</string>
                         <outlet property="instructionLabel" destination="5mB-uO-8dI" id="q86-rt-XSh"/>
                         <outlet property="timerView" destination="lzd-lh-jyc" id="ErH-xb-Qcu"/>
                         <segue destination="87p-vR-WoU" kind="show" identifier="CancelMeditation" animates="NO" id="btH-NJ-kTQ"/>
+                        <segue destination="vVO-As-tjC" kind="show" identifier="GoToFinishMeditation" animates="NO" id="QZ3-zZ-cyT"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="vk5-5R-HKB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="2743" y="-21"/>
         </scene>
+        <!--Finish Meditation View Controller-->
+        <scene sceneID="hI5-zc-xer">
+            <objects>
+                <viewController id="vVO-As-tjC" customClass="FinishMeditationViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="kp6-mm-TaV">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="uYd-LB-FeD">
+                                <rect key="frame" x="34.333333333333343" y="372" width="324.66666666666663" height="98"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Thank You" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zcq-0y-q27">
+                                        <rect key="frame" x="47.333333333333343" y="0.0" width="230.00000000000003" height="55"/>
+                                        <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="46"/>
+                                        <color key="textColor" name="MyBlack"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Have a wonderful day" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ObE-Rh-JFR">
+                                        <rect key="frame" x="0.0" y="55" width="324.66666666666669" height="43"/>
+                                        <fontDescription key="fontDescription" type="system" weight="light" pointSize="36"/>
+                                        <color key="textColor" name="MyBlack"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="B9f-Al-wMv"/>
+                        <color key="backgroundColor" name="Background"/>
+                        <constraints>
+                            <constraint firstItem="uYd-LB-FeD" firstAttribute="centerY" secondItem="kp6-mm-TaV" secondAttribute="centerY" id="6yc-7k-dgt"/>
+                            <constraint firstItem="uYd-LB-FeD" firstAttribute="centerX" secondItem="kp6-mm-TaV" secondAttribute="centerX" id="e75-yC-4yT"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="2O8-xP-cbW"/>
+                    <connections>
+                        <segue destination="87p-vR-WoU" kind="show" identifier="GoToMeditationOverview" animates="NO" id="LI7-LZ-7PA"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="6WU-es-Z6c" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3756" y="-21"/>
+        </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="btH-NJ-kTQ"/>
+        <segue reference="LI7-LZ-7PA"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="line.3.horizontal" catalog="system" width="128" height="65"/>
