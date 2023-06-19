@@ -79,15 +79,17 @@ class DisruptMeditationAlertViewController: UIViewController {
            rootViewController.present(self, animated: true, completion: nil)
             view.alpha = 0.5
         }
+        
+        meditation.pause()
     }
     
-    
+        
     @IBAction func yesButtonPressed(_ sender: UIButton) {
        // self.dismiss(animated: true, completion: nil)
     }
     
-    
     @IBAction func noButtonPressed(_ sender: UIButton) {
+        meditation.resume()
         self.dismiss(animated: true, completion: nil)
     }
     

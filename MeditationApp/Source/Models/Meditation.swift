@@ -120,6 +120,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         _paused = false
         _isActive = true
         _isSuperPause = false
+        _currentSectionNumber = 0
         
         changeState(.started)
         

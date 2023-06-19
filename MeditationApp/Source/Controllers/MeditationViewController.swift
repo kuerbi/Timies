@@ -52,7 +52,6 @@ extension MeditationViewController: MeditationDelegate {
     }
     
     func meditation(_ meditation: Meditation, sessionChanged: MeditationSection) {
-        
         if sessionChanged.type == .prepare {
             finishButton.isHidden = true
         } else {
