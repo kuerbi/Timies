@@ -12,6 +12,7 @@ class DisruptMeditationAlertViewController: UIViewController {
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var bodyLabel: UILabel!
     @IBOutlet weak var updateHistorySwitch: UISwitch!
+    @IBOutlet weak var yesButton: SpecialButton!
     
     var isFinishMeditation: Bool = true {
         didSet {
@@ -51,6 +52,9 @@ class DisruptMeditationAlertViewController: UIViewController {
         // Do any additional setup after loading the view.
         bodyView.layer.cornerRadius = 16.0
         updateHistorySwitch.isOn = isFinishMeditation
+        
+        // Reset the fill width from yes button
+        yesButton.fillWidth(width: 0.0)
         
         setTexts(finish: isFinishMeditation)
     }

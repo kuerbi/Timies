@@ -11,7 +11,7 @@ class SpecialButton: UIButton {
     private var overlayLabel: UILabel = UILabel()
     
     // The number of seconds it will take to fill the button
-    var fillSeconds: TimeInterval = 1
+    var fillSeconds: TimeInterval = 0.5
     
     private var gradientLayer: CAGradientLayer = CAGradientLayer()
     
