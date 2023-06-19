@@ -174,6 +174,8 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
                 self.audioPlayer = try AVAudioPlayer(contentsOf: soundUrl)
                 self.audioPlayer?.prepareToPlay()
                 self.audioPlayer?.delegate = self
+            } else {
+                print("Soundfile not found")
             }
         } catch {
             

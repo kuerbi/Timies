@@ -11,21 +11,16 @@
 		4C5747C72A371E7700D63C9C /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5747C62A371E7700D63C9C /* Utils.swift */; };
 		4C5747C92A37290000D63C9C /* Meditation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5747C82A37290000D63C9C /* Meditation.swift */; };
 		4C5747CB2A372C8E00D63C9C /* MeditationDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5747CA2A372C8E00D63C9C /* MeditationDelegate.swift */; };
-		4C5747D22A37479C00D63C9C /* prepare.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 4C5747D12A37479C00D63C9C /* prepare.mp3 */; };
-		4C5BC1692A3DF79C009DE7A6 /* boen-300g.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 4C5BC1652A3DF79C009DE7A6 /* boen-300g.mp3 */; };
-		4C5BC16A2A3DF79C009DE7A6 /* boen-500g.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 4C5BC1662A3DF79C009DE7A6 /* boen-500g.mp3 */; };
-		4C5BC16B2A3DF79C009DE7A6 /* boen-900g.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 4C5BC1672A3DF79C009DE7A6 /* boen-900g.mp3 */; };
-		4C5BC16C2A3DF79C009DE7A6 /* boen-700g.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 4C5BC1682A3DF79C009DE7A6 /* boen-700g.mp3 */; };
 		4C5CEED82A3F41E300B8CD98 /* MeditationCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5CEED62A3F41E300B8CD98 /* MeditationCell.swift */; };
 		4C5CEED92A3F41E300B8CD98 /* MeditationCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C5CEED72A3F41E300B8CD98 /* MeditationCell.xib */; };
 		4C5CEEDB2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5CEEDA2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift */; };
 		4C5CEEDD2A3F5FAA00B8CD98 /* GradientButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5CEEDC2A3F5FA900B8CD98 /* GradientButton.swift */; };
 		4C6BC33F2A39C3F2001F3E79 /* MeditationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */; };
 		4C6BC3452A39F985001F3E79 /* UIPickerView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6BC3442A39F985001F3E79 /* UIPickerView+Extension.swift */; };
-		4C6BC3472A3A2E95001F3E79 /* background.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 4C6BC3462A3A2E95001F3E79 /* background.jpg */; };
 		4C8FAE0C2A39C2C0000FBFE0 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4C8FAE082A39C2BF000FBFE0 /* LaunchScreen.storyboard */; };
 		4C8FAE0D2A39C2C0000FBFE0 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4C8FAE0A2A39C2C0000FBFE0 /* Main.storyboard */; };
 		4C9104EB2A3F94AE00C9DB46 /* MeditationData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C9104EA2A3F94AE00C9DB46 /* MeditationData.swift */; };
+		4C9104F12A40459700C9DB46 /* Assets in Resources */ = {isa = PBXBuildFile; fileRef = 4C9104F02A40459700C9DB46 /* Assets */; };
 		4C991E702A37169000C0102A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C991E6F2A37169000C0102A /* AppDelegate.swift */; };
 		4C991E722A37169000C0102A /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C991E712A37169000C0102A /* SceneDelegate.swift */; };
 		4C991E742A37169000C0102A /* MeditationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C991E732A37169000C0102A /* MeditationViewController.swift */; };
@@ -44,21 +39,16 @@
 		4C5747C62A371E7700D63C9C /* Utils.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utils.swift; sourceTree = "<group>"; };
 		4C5747C82A37290000D63C9C /* Meditation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Meditation.swift; sourceTree = "<group>"; };
 		4C5747CA2A372C8E00D63C9C /* MeditationDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationDelegate.swift; sourceTree = "<group>"; };
-		4C5747D12A37479C00D63C9C /* prepare.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = prepare.mp3; sourceTree = "<group>"; };
-		4C5BC1652A3DF79C009DE7A6 /* boen-300g.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "boen-300g.mp3"; sourceTree = "<group>"; };
-		4C5BC1662A3DF79C009DE7A6 /* boen-500g.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "boen-500g.mp3"; sourceTree = "<group>"; };
-		4C5BC1672A3DF79C009DE7A6 /* boen-900g.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "boen-900g.mp3"; sourceTree = "<group>"; };
-		4C5BC1682A3DF79C009DE7A6 /* boen-700g.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "boen-700g.mp3"; sourceTree = "<group>"; };
 		4C5CEED62A3F41E300B8CD98 /* MeditationCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationCell.swift; sourceTree = "<group>"; };
 		4C5CEED72A3F41E300B8CD98 /* MeditationCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MeditationCell.xib; sourceTree = "<group>"; };
 		4C5CEEDA2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationOverviewViewController.swift; sourceTree = "<group>"; };
 		4C5CEEDC2A3F5FA900B8CD98 /* GradientButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GradientButton.swift; sourceTree = "<group>"; };
 		4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MeditationState.swift; sourceTree = "<group>"; };
 		4C6BC3442A39F985001F3E79 /* UIPickerView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIPickerView+Extension.swift"; sourceTree = "<group>"; };
-		4C6BC3462A3A2E95001F3E79 /* background.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = background.jpg; sourceTree = "<group>"; };
 		4C8FAE092A39C2BF000FBFE0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Views/Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		4C8FAE0B2A39C2C0000FBFE0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Views/Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		4C9104EA2A3F94AE00C9DB46 /* MeditationData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationData.swift; sourceTree = "<group>"; };
+		4C9104F02A40459700C9DB46 /* Assets */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Assets; sourceTree = "<group>"; };
 		4C991E6C2A37169000C0102A /* MeditationApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeditationApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C991E6F2A37169000C0102A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		4C991E712A37169000C0102A /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -122,26 +112,6 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
-		4C5747CE2A373CDA00D63C9C /* Sounds */ = {
-			isa = PBXGroup;
-			children = (
-				4C5BC1652A3DF79C009DE7A6 /* boen-300g.mp3 */,
-				4C5BC1662A3DF79C009DE7A6 /* boen-500g.mp3 */,
-				4C5BC1682A3DF79C009DE7A6 /* boen-700g.mp3 */,
-				4C5BC1672A3DF79C009DE7A6 /* boen-900g.mp3 */,
-				4C5747D12A37479C00D63C9C /* prepare.mp3 */,
-			);
-			path = Sounds;
-			sourceTree = "<group>";
-		};
-		4C6BC3482A3A2EA0001F3E79 /* Images */ = {
-			isa = PBXGroup;
-			children = (
-				4C6BC3462A3A2E95001F3E79 /* background.jpg */,
-			);
-			path = Images;
-			sourceTree = "<group>";
-		};
 		4C8FAE0E2A39C2DE000FBFE0 /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -171,8 +141,7 @@
 			isa = PBXGroup;
 			children = (
 				4CE9FC052A3F9020001775D5 /* Source */,
-				4C5747CE2A373CDA00D63C9C /* Sounds */,
-				4C6BC3482A3A2EA0001F3E79 /* Images */,
+				4C9104F02A40459700C9DB46 /* Assets */,
 				4C991E782A37169300C0102A /* Assets.xcassets */,
 				4C991E7D2A37169300C0102A /* Info.plist */,
 			);
@@ -267,16 +236,11 @@
 			buildActionMask = 2147483647;
 			files = (
 				4C5CEED92A3F41E300B8CD98 /* MeditationCell.xib in Resources */,
-				4C5BC16A2A3DF79C009DE7A6 /* boen-500g.mp3 in Resources */,
+				4C9104F12A40459700C9DB46 /* Assets in Resources */,
 				4C991E792A37169300C0102A /* Assets.xcassets in Resources */,
 				4C8FAE0D2A39C2C0000FBFE0 /* Main.storyboard in Resources */,
-				4C5BC16C2A3DF79C009DE7A6 /* boen-700g.mp3 in Resources */,
 				4C8FAE0C2A39C2C0000FBFE0 /* LaunchScreen.storyboard in Resources */,
-				4C5BC16B2A3DF79C009DE7A6 /* boen-900g.mp3 in Resources */,
-				4C6BC3472A3A2E95001F3E79 /* background.jpg in Resources */,
 				4CDFB54F2A3C7F88006BEDC2 /* MeditationReasonCell.xib in Resources */,
-				4C5BC1692A3DF79C009DE7A6 /* boen-300g.mp3 in Resources */,
-				4C5747D22A37479C00D63C9C /* prepare.mp3 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
