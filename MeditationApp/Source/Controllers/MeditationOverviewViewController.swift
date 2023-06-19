@@ -7,10 +7,14 @@
 
 import UIKit
 
+
+
 class MeditationOverviewViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
+    @IBOutlet weak var meditateButton: GradientButton!
     
     var selectedRow: Int = -1
+    var meditation = Meditation.main
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -26,7 +30,19 @@ class MeditationOverviewViewController: UIViewController {
         
         UITableViewCell.appearance().selectedBackgroundView = UIView()
     }
-
+    
+    
+    @IBAction func meditateButtonPressed(_ sender: GradientButton) {
+        print("JOOO MEDITATE")
+        
+        meditation.mainSession = MeditationSection(name: "Meditation", duration: 60, soundUrl: Bundle.main.url(forResource: "boen-900g", withExtension: "mp3", subdirectory: "Assets/Sounds"))
+        
+        meditation.setSessions([
+            MeditationSection(name: "Vorbereitung", duration: 15, soundUrl: Bundle.main.url(forResource: "boen-300g", withExtension: "mp3", subdirectory: "Assets/Sounds"), type: .prepare),
+            meditation.mainSession!,
+        ])
+    }
+    
     /*
     // MARK: - Navigation
 

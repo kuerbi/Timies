@@ -203,6 +203,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                     <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
                                 </buttonConfiguration>
                                 <connections>
+                                    <action selector="meditateButtonPressed:" destination="87p-vR-WoU" eventType="touchUpInside" id="2Vg-n5-Zzf"/>
                                     <segue destination="Nvx-3O-cOz" kind="show" animates="NO" id="8Wh-Ls-egq"/>
                                 </connections>
                             </button>
@@ -220,6 +221,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                     </view>
                     <navigationItem key="navigationItem" title="Meditations" id="6RH-AK-xD8"/>
                     <connections>
+                        <outlet property="meditateButton" destination="qSL-jH-egp" id="Hwp-fN-XSU"/>
                         <outlet property="tableView" destination="4r8-Uq-ulh" id="0MW-bf-Q3j"/>
                     </connections>
                 </viewController>
@@ -302,6 +304,9 @@ comfortable position</string>
                     </view>
                     <navigationItem key="navigationItem" title="Prepare Meditation" id="mKb-MY-pwt"/>
                     <connections>
+                        <outlet property="SkipButton" destination="SR4-LK-8FB" id="n1I-Oc-npa"/>
+                        <outlet property="cancelButton" destination="YXU-Kt-WyE" id="OAT-ks-SGV"/>
+                        <outlet property="instructionLabel" destination="5mB-uO-8dI" id="q86-rt-XSh"/>
                         <outlet property="timerView" destination="lzd-lh-jyc" id="ErH-xb-Qcu"/>
                     </connections>
                 </viewController>
