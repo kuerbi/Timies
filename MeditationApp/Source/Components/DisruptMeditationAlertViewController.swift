@@ -66,7 +66,7 @@ class DisruptMeditationAlertViewController: UIViewController {
     
     
     @IBAction func yesButtonPressed(_ sender: UIButton) {
-        self.dismiss(animated: true, completion: nil)
+       // self.dismiss(animated: true, completion: nil)
     }
     
     
@@ -75,7 +75,6 @@ class DisruptMeditationAlertViewController: UIViewController {
     }
     
     private func setTexts(finish: Bool) {
-        print(#function)
         if finish {
             titleText = "Finish Meditation"
             bodyText = "Your mediation was paused. You meditated for 15 minutes. Do you really want to finish the meditation now?"

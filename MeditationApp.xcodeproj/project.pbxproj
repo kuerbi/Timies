@@ -36,6 +36,7 @@
 		4CEFD0BA2A405A5500A02FB2 /* MeditationMainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0B92A405A5500A02FB2 /* MeditationMainViewController.swift */; };
 		4CEFD0BF2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */; };
 		4CEFD0C02A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CEFD0BE2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib */; };
+		4CEFD0C22A40748D00A02FB2 /* SpecialButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0C12A40748D00A02FB2 /* SpecialButton.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -69,6 +70,7 @@
 		4CEFD0B92A405A5500A02FB2 /* MeditationMainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationMainViewController.swift; sourceTree = "<group>"; };
 		4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisruptMeditationAlertViewController.swift; sourceTree = "<group>"; };
 		4CEFD0BE2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DisruptMeditationAlertViewController.xib; sourceTree = "<group>"; };
+		4CEFD0C12A40748D00A02FB2 /* SpecialButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpecialButton.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -108,6 +110,7 @@
 				4C5CEEDC2A3F5FA900B8CD98 /* GradientButton.swift */,
 				4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */,
 				4CEFD0BE2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib */,
+				4CEFD0C12A40748D00A02FB2 /* SpecialButton.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -271,6 +274,7 @@
 				4CA3E2122A3C85F300BE9E2F /* SetupViewController.swift in Sources */,
 				4C5CEEDB2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift in Sources */,
 				4CA3E21E2A3CBD8F00BE9E2F /* TimerView.swift in Sources */,
+				4CEFD0C22A40748D00A02FB2 /* SpecialButton.swift in Sources */,
 				4C9104F32A404C8000C9DB46 /* MeditationWarmupViewController.swift in Sources */,
 				4C9104EB2A3F94AE00C9DB46 /* MeditationData.swift in Sources */,
 				4C5747C92A37290000D63C9C /* Meditation.swift in Sources */,
