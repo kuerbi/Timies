@@ -13,6 +13,7 @@ class DisruptMeditationAlertViewController: UIViewController {
     @IBOutlet weak var bodyLabel: UILabel!
     @IBOutlet weak var updateHistorySwitch: UISwitch!
     
+    
     var titleText: String = "" {
         didSet {
             titleLabel.text = titleText
@@ -69,6 +70,8 @@ class DisruptMeditationAlertViewController: UIViewController {
     @IBAction func switchHistoryValueChanged(_ sender: UISwitch) {
         print(sender.isOn)
     }
+    
+    
     
 
     /*
