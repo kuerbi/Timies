@@ -15,7 +15,7 @@ class MeditationOverviewViewController: UIViewController {
     var selectedRow: Int = 0
     var meditation = MeditationService.main
     
-    var meditations: Results<MeditationDTO>?
+    var meditations: Results<MeditationObject>?
     
     let realm = try! Realm()
     
@@ -55,7 +55,7 @@ class MeditationOverviewViewController: UIViewController {
     }
     
     func loadMeditations() {
-        meditations = realm.objects(MeditationDTO.self)
+        meditations = realm.objects(MeditationObject.self)
     }
 }
 

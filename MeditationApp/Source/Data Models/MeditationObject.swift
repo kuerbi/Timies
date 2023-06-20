@@ -8,7 +8,7 @@
 import RealmSwift
 import Foundation
 
-final class MeditationDTO: Object {
+final class MeditationObject: Object {
     @objc dynamic var title = ""
     @objc dynamic var subtitle = ""
     
@@ -22,5 +22,5 @@ final class MeditationDTO: Object {
         return duration
     }
     
-    let meditationSectionsDTO = List<MeditationSectionDTO>()
+    let meditationSectionsDTO = List<MeditationSectionObject>()
 }

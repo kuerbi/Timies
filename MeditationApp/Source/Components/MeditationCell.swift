@@ -40,7 +40,7 @@ class MeditationCell: UITableViewCell {
         contentView.frame = contentView.frame.insetBy(dx: 0.0, dy: 3.0)
     }
     
-    func setData(_ data: MeditationDTO) {
+    func setData(_ data: MeditationObject) {
         titleLabel.text = data.title
         subtitleLabel.text = data.subtitle
         durationLabel.text = Utils.toMinuteString(data.duration())

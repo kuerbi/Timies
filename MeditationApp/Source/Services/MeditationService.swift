@@ -92,7 +92,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         delegate?.meditation(self, oldState: lastState, newState: _state)
     }
     
-    func initWithMeditationDTO(_ dto: MeditationDTO) {
+    func initWithMeditationDTO(_ dto: MeditationObject) {
         title = dto.title
         subtitle = dto.subtitle
         

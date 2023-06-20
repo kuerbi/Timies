@@ -46,19 +46,19 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             print("Error saving category \(error)")
         }
         
-        let meditationA = MeditationDTO()
+        let meditationA = MeditationObject()
         meditationA.title = "Achtsamkeit"
         meditationA.subtitle = "Silent"
         
-        let meditationB = MeditationDTO()
+        let meditationB = MeditationObject()
         meditationB.title = "Angstlösen"
         meditationB.subtitle = "Nature"
         
-        let sectionA = MeditationSectionDTO()
+        let sectionA = MeditationSectionObject()
         sectionA.type = K.SectionTypes.prepare
         sectionA.duration = 60
         
-        let sectionB = MeditationSectionDTO()
+        let sectionB = MeditationSectionObject()
         sectionB.type = K.SectionTypes.duration
         sectionB.duration = 60.0 * 12
 
