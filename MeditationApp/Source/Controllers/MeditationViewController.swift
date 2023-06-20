@@ -116,8 +116,11 @@ class MeditationViewController: UIViewController {
         print(#function)
         
         print(UIScreen.main.brightness)
+                
         
-        if (UIScreen.main.brightness >= 0.0) {
+        let homePressed = UIScreen.main.brightness > 0.0
+        
+        if homePressed {
             print("HOME PRESSED")
             
             notificationManager.showPauseNotification()
