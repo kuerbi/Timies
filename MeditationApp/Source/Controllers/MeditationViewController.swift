@@ -26,9 +26,7 @@ class MeditationViewController: UIViewController {
     
     // Brightness
     var lastBrightness = UIScreen.main.brightness
-    
-    var flag = false
-        
+            
     var lightOn: Bool = true {
         didSet {
             UIScreen.main.wantsSoftwareDimming = true
@@ -134,9 +132,7 @@ class MeditationViewController: UIViewController {
             UIScreen.main.wantsSoftwareDimming = true
             UIScreen.main.brightness = 0.0
         }
-        
-        flag = true
-        
+                
         notificationManager.removePauseNotification()
     }
         
