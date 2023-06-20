@@ -86,7 +86,9 @@ class MeditationViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(appWillEnterForeground), name: UIApplication.willEnterForegroundNotification, object: nil)
         
         NotificationCenter.default.addObserver(self, selector: #selector(screenBrightnessDidChange(_:)), name: UIScreen.brightnessDidChangeNotification, object: nil)
+    
     }
+    
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -111,20 +113,7 @@ class MeditationViewController: UIViewController {
     }
     
     @objc func appDidEnterBackground() {
-        print(#function)
-        
-        print(UIScreen.main.brightness)
-        
-        print("HAHA OK \(UIApplication.shared.isProtectedDataAvailable)")
-                        
-        let lockPressed = UIScreen.main.brightness == 0.0 && UIApplication.shared.isProtectedDataAvailable
-        
-        if lockPressed {
-            print("LOCK PRESSED")
-
-        } else {
-            
-            print("HOME PRESSED")
+        if meditation.isActive && meditation.paused && !meditation.isInterrupted {
             notificationManager.showPauseNotification()
         }
     }

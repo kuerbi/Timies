@@ -41,7 +41,7 @@ class NotificationManager {
     }
     
     func showPauseNotification() {
-        scheduleNotification(timeInterval: 1, title: K.appName, body: "Your meditation was paused.", identifier: pauseIdentifier)
+        scheduleNotification(timeInterval: 1, title: "Meditation Paused", body: "Tap here to continue your meditation.", identifier: pauseIdentifier)
     }
     
     func removePauseNotification() {

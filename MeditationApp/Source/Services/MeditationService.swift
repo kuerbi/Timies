@@ -154,7 +154,9 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         resume()
     }
     
-    func pause(forceStop: Bool = false) {        
+    func pause(forceStop: Bool = false) {
+        print("Pause: \(forceStop)")
+        
         saveSeconds = seconds
         meditationTimer?.invalidate()
         
