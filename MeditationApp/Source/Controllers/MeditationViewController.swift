@@ -135,7 +135,7 @@ extension MeditationViewController: MeditationDelegate {
         if meditation.currentSection.type == .prepare {
             timerView.text = "\(timeLeftInSeconds)"
         } else {
-            timerView.text = Utils.secondsToClockFormat(timeLeftInSeconds)
+            timerView.text = timeLeftInSeconds.asClockString()
         }
        
     }
