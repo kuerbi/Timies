@@ -11,7 +11,6 @@ class GradientButton: UIButton {
     let cornerRadius = 16.0
     
     override func draw(_ rect: CGRect) {
-        print(#function)
         let gradientLayer = CAGradientLayer()
         gradientLayer.frame = bounds
         gradientLayer.colors = [UIColor(named: "Positive")!.cgColor, UIColor(named: "PositiveGradient")!.cgColor]

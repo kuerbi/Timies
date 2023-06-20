@@ -92,6 +92,17 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     
         delegate?.meditation(self, oldState: lastState, newState: _state)
     }
+    
+    func initWithMeditationDTO(_ dto: MeditationDTO) {
+        print(dto.title)
+        print(dto.subtitle)
+        
+        dto.meditationSectionsDTO.forEach { section in
+            print(section.type)
+            print(section.duration)
+            print(section.data)
+        }
+    }
         
     func setSections(_ sections: [MeditationSection]) {
         meditationSections = sections

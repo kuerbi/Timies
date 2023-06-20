@@ -18,6 +18,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         NotificationManager().requestAuthorization()
         
         do {
+            #if DEBUG
+            let defaultPath = Realm.Configuration.defaultConfiguration.fileURL?.path
+            try! FileManager.default.removeItem(atPath: defaultPath!)
+            #endif
+            
             _ = try Realm()
             fillTestData()
         } catch {
@@ -29,7 +34,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     func fillTestData() {
         let realm = try! Realm()
-        let meditations = realm.objects(MeditationDTO.self)
+                
+        do {
+            try realm.write {
+                realm.deleteAll()
+                print("DELETE ALL")
+            }
+        } catch {
+            print("Error saving category \(error)")
+        }
         
         let meditationA = MeditationDTO()
         meditationA.title = "Achtsamkeit"
@@ -40,22 +53,21 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         meditationB.subtitle = "Nature"
         
         let sectionA = MeditationSectionDTO()
-        sectionA.duration = 60.0 * 5
+        sectionA.type = .prepare
+        sectionA.duration = 60
         
         let sectionB = MeditationSectionDTO()
-        sectionB.duration = 60.0 * 10
-        
+        sectionB.type = .duration
+        sectionB.duration = 60.0 * 12
+
         meditationA.meditationSectionsDTO.append(sectionA)
-        meditationB.meditationSectionsDTO.append(sectionB)
+        meditationA.meditationSectionsDTO.append(sectionB)
 
 
         do {
             try realm.write {
-                realm.deleteAll()
-                
                 realm.add(meditationA)
                 realm.add(meditationB)
-
             }
         } catch {
             print("Error saving category \(error)")

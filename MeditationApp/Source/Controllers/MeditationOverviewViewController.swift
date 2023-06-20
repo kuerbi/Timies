@@ -12,7 +12,7 @@ class MeditationOverviewViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var meditateButton: GradientButton!
     
-    var selectedRow: Int = -1
+    var selectedRow: Int = 0
     var meditation = Meditation.main
     
     var meditations: Results<MeditationDTO>?
@@ -41,6 +41,11 @@ class MeditationOverviewViewController: UIViewController {
     
     
     @IBAction func meditateButtonPressed(_ sender: GradientButton) {
+        
+        if let m = meditations?[selectedRow] {
+            meditation.initWithMeditationDTO(m)
+        }
+        
         meditation.mainSession = MeditationSection(name: "Meditation", duration: 15 * 60, soundUrl: Bundle.main.url(forResource: "boen-900g", withExtension: "mp3", subdirectory: "Assets/Sounds"))
         
         meditation.setSections([
