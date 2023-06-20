@@ -65,7 +65,9 @@ class MeditationViewController: UIViewController {
     @objc func appWillEnterForeground() {
         print(#function)
         
-        callStack.append(.appWillEnterForeground)
+        callStack = []
+        
+        notificationManager.removePauseNotification()
     }
     
     @objc func appDidBecomeActive() {
