@@ -8,10 +8,10 @@
 import Foundation
 import AVFAudio
 
-class Meditation: NSObject, AVAudioPlayerDelegate {
+class MeditationService: NSObject, AVAudioPlayerDelegate {
     var delegate: MeditationDelegate?
     
-    static var main = Meditation()
+    static var main = MeditationService()
     
     private var meditationTimer: Timer?
     private var audioPlayer: AVAudioPlayer?
@@ -101,9 +101,9 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         subtitle = dto.subtitle
         
         dto.meditationSectionsDTO.forEach { section in
-            print("Type: \(section.type)")
-            print(section.duration)
-            print(section.data)
+//            print("Type: \(section.type)")
+//            print(section.duration)
+//            print(section.data)
         }
     }
         
@@ -154,7 +154,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         resume()
     }
     
-    func pause(forceStop: Bool = false) {
+    func pause(forceStop: Bool = false) {        
         saveSeconds = seconds
         meditationTimer?.invalidate()
         

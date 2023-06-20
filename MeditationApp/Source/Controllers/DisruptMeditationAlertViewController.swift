@@ -14,7 +14,7 @@ class DisruptMeditationAlertViewController: UIViewController {
     @IBOutlet weak var updateHistorySwitch: UISwitch!
     @IBOutlet weak var yesButton: SpecialButton!
     
-    var meditation = Meditation.main
+    var meditation = MeditationService.main
     
     var isFinishMeditation: Bool = true {
         didSet {

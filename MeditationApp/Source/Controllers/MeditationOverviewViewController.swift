@@ -13,7 +13,7 @@ class MeditationOverviewViewController: UIViewController {
     @IBOutlet weak var meditateButton: GradientButton!
     
     var selectedRow: Int = 0
-    var meditation = Meditation.main
+    var meditation = MeditationService.main
     
     var meditations: Results<MeditationDTO>?
     
@@ -83,11 +83,9 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
         // Handle cell selection
         
         if(selectedRow == indexPath.row) {
-            print("Open Meditation")
+            // TODO: Open the meditation
         } else {
             selectedRow = indexPath.row
         }
-        
-        print("Selected row: \(indexPath.row + 1)")
     }
 }

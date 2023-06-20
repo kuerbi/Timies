@@ -14,4 +14,10 @@ struct K {
         static let sound = "sound"
         static let music = "music"
     }
+    
+    struct UserDefaults {
+        static let displayStatus = "isDisplayStatusLocked"
+    }
+    
+    static let lockcompletePackage = "com.apple.springboard.lockcomplete"
 }

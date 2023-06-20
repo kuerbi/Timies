@@ -14,16 +14,14 @@ class NotificationManager {
     func requestAuthorization() {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { (granted, error) in
               if granted {
-                  print("Notification authorization granted")
+                 // print("Notification authorization granted")
               } else {
-                  print("Notification authorization denied")
+                //  print("Notification authorization denied")
               }
         }
     }
     
-    func scheduleNotification(timeInterval: TimeInterval?, title: String, body: String, identifier: String) {
-        print(#function)
-        
+    func scheduleNotification(timeInterval: TimeInterval?, title: String, body: String, identifier: String) {        
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body
@@ -37,7 +35,7 @@ class NotificationManager {
             if let error = error {
                 print("Error scheduling notification: \(error.localizedDescription)")
             } else {
-                print("Notification scheduled")
+              //  print("Notification scheduled")
             }
         }
     }

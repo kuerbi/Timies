@@ -13,20 +13,23 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
-        
+        //MARK: - Authorization
         NotificationManager().requestAuthorization()
         
         do {
             #if DEBUG
             let defaultPath = Realm.Configuration.defaultConfiguration.fileURL?.path
-            try! FileManager.default.removeItem(atPath: defaultPath!)
+            do {
+                try FileManager.default.removeItem(atPath: defaultPath!)
+            } catch {
+                
+            }
             #endif
             
             _ = try Realm()
             fillTestData()
         } catch {
-            print("Error initialiing new realm, \(error)")
+            print("Error initializing new realm, \(error)")
         }
         
         return true
@@ -38,7 +41,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         do {
             try realm.write {
                 realm.deleteAll()
-                print("DELETE ALL")
             }
         } catch {
             print("Error saving category \(error)")
@@ -70,7 +72,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 realm.add(meditationB)
             }
         } catch {
-            print("Error saving category \(error)")
+            print("Error saving \(error)")
         }
     }
 
@@ -86,6 +88,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Called when the user discards a scene session.
         // If any sessions were discarded while the application was not running, this will be called shortly after application:didFinishLaunchingWithOptions.
         // Use this method to release any resources that were specific to the discarded scenes, as they will not return.
+       
     }
+    
+
 }
 

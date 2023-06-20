@@ -7,12 +7,6 @@
 
 import UIKit
 
-enum AppStates {
-    case appWillEnterForeground
-    case appDidBecomeActive
-    case appDidEnterBackground
-    case appWillResignActive
-}
 
 class MeditationViewController: UIViewController {
     // Outlets
@@ -25,7 +19,7 @@ class MeditationViewController: UIViewController {
     @IBOutlet weak var subtitleLabel: UILabel!
     
     // Meditation
-    var meditation = Meditation.main
+    var meditation = MeditationService.main
     
     // Notification Manager
     var notificationManager = NotificationManager()
@@ -33,23 +27,19 @@ class MeditationViewController: UIViewController {
     // Brightness
     var lastBrightness = UIScreen.main.brightness
     
-    // App States
-    private var didBecomeActive = false
-    private var maybeSideButtonPressed = false
-    private var willResignActive = false
-    private var lastAppState: AppStates = .appWillEnterForeground
-    
+    var flag = false
+        
     var lightOn: Bool = true {
         didSet {
             UIScreen.main.wantsSoftwareDimming = true
-            UIScreen.main.brightness = lightOn ? lastBrightness : 0.0
+            UIScreen.main.brightness = lightOn ? lastBrightness : 0.1
             
             let animationDuration = 0.25
 
             if !lightOn {
                 overlayView.backgroundColor = UIColor.black
                 overlayView.alpha = 0.0
-                UIScreen.main.brightness = 0.0
+                UIScreen.main.brightness = 0.1
                 view.addSubview(overlayView)
 
                 UIView.animate(withDuration: animationDuration, animations: {
@@ -67,14 +57,10 @@ class MeditationViewController: UIViewController {
         }
     }
         
-
-    
     // Alert
     let disruptMeditationAlert = DisruptMeditationAlertViewController()
-    
     let overlayView = UIView(frame: UIScreen.main.bounds)
 
-    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -91,7 +77,7 @@ class MeditationViewController: UIViewController {
         
         meditation.delegate = self
         meditation.start()
-                
+                        
         NotificationCenter.default.addObserver(self, selector: #selector(appDidEnterBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
         
         NotificationCenter.default.addObserver(self, selector: #selector(appWillResignActive), name: UIApplication.willResignActiveNotification, object: nil)
@@ -101,7 +87,8 @@ class MeditationViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(appWillEnterForeground), name: UIApplication.willEnterForegroundNotification, object: nil)
         
         NotificationCenter.default.addObserver(self, selector: #selector(screenBrightnessDidChange(_:)), name: UIScreen.brightnessDidChangeNotification, object: nil)
-
+        
+        
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -113,14 +100,6 @@ class MeditationViewController: UIViewController {
     //MARK: - App States
     @objc func appWillResignActive() {
         print(#function)
-        
-        lastAppState = .appWillResignActive
-
-        willResignActive = true
-        maybeSideButtonPressed = didBecomeActive
-      
-        didBecomeActive = false
-        
         UIScreen.main.wantsSoftwareDimming = true
         UIScreen.main.brightness = lastBrightness
         
@@ -130,12 +109,6 @@ class MeditationViewController: UIViewController {
     }
     
     @objc func appDidBecomeActive() {
-        print(#function)
-        
-        lastAppState = .appDidBecomeActive
-
-        didBecomeActive = true
-        
         if meditation.isActive && !meditation.isInterrupted {
             meditation.resume()
         }
@@ -144,34 +117,31 @@ class MeditationViewController: UIViewController {
     @objc func appDidEnterBackground() {
         print(#function)
         
-        notificationManager.showPauseNotification()
+        print(UIScreen.main.brightness)
         
-        lastAppState = .appDidEnterBackground
+        if (UIScreen.main.brightness >= 0.0) {
+            print("HOME PRESSED")
+            
+            notificationManager.showPauseNotification()
+        } else {
+            print("LOCK PRESSED")
+        }
+
     }
     
     @objc func appWillEnterForeground() {
-        print(#function)
-        
-        lastAppState = .appWillEnterForeground
-        
-        didBecomeActive = false
-        maybeSideButtonPressed = false
-        willResignActive = false
-        
         if !lightOn {
             UIScreen.main.wantsSoftwareDimming = true
             UIScreen.main.brightness = 0.0
         }
-
+        
+        flag = true
         
         notificationManager.removePauseNotification()
     }
         
     @objc func screenBrightnessDidChange(_ notification: Notification) {
         if let screen = notification.object as? UIScreen {
-            
-            print("Change brightness?: \(lightOn)")
-            
             if lightOn {
                 lastBrightness = screen.brightness
             }
@@ -212,13 +182,11 @@ class MeditationViewController: UIViewController {
         super.touchesBegan(touches, with: event)
         
         lightOn = !lightOn
- 
-        print("light: \(lightOn)")
     }
 }
 
 extension MeditationViewController: MeditationDelegate {
-    func meditation(_ meditation: Meditation, timeLeftInSeconds: Int) {
+    func meditation(_ meditation: MeditationService, timeLeftInSeconds: Int) {
         if meditation.currentSection.type == .prepare {
             timerView.text = "\(timeLeftInSeconds)"
         } else {
@@ -227,7 +195,7 @@ extension MeditationViewController: MeditationDelegate {
        
     }
     
-    func meditation(_ meditation: Meditation, sessionChanged: MeditationSection) {
+    func meditation(_ meditation: MeditationService, sessionChanged: MeditationSection) {
         if sessionChanged.type == .prepare {
             finishButton.isHidden = true
         } else {
@@ -236,7 +204,7 @@ extension MeditationViewController: MeditationDelegate {
         }
     }
     
-    func meditation(_ meditation: Meditation, oldState: MeditationState, newState: MeditationState) {
+    func meditation(_ meditation: MeditationService, oldState: MeditationState, newState: MeditationState) {
         if newState == .finished {
             UIScreen.main.brightness = lastBrightness
             performSegue(withIdentifier: "GoToFinishMeditation", sender: self)
