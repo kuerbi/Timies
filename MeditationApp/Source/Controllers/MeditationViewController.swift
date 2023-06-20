@@ -61,6 +61,7 @@ class MeditationViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        
 
         // Setup NavigationBar
         navigationController?.navigationBar.isHidden = true
@@ -85,15 +86,12 @@ class MeditationViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(appWillEnterForeground), name: UIApplication.willEnterForegroundNotification, object: nil)
         
         NotificationCenter.default.addObserver(self, selector: #selector(screenBrightnessDidChange(_:)), name: UIScreen.brightnessDidChangeNotification, object: nil)
-        
-        
     }
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         UIApplication.shared.isIdleTimerDisabled = true
     }
-    
     
     //MARK: - App States
     @objc func appWillResignActive() {
@@ -116,26 +114,27 @@ class MeditationViewController: UIViewController {
         print(#function)
         
         print(UIScreen.main.brightness)
-                
         
-        let homePressed = UIScreen.main.brightness > 0.0
+        print("HAHA OK \(UIApplication.shared.isProtectedDataAvailable)")
+                        
+        let lockPressed = UIScreen.main.brightness == 0.0 && UIApplication.shared.isProtectedDataAvailable
         
-        if homePressed {
-            print("HOME PRESSED")
-            
-            notificationManager.showPauseNotification()
-        } else {
+        if lockPressed {
             print("LOCK PRESSED")
-        }
 
+        } else {
+            
+            print("HOME PRESSED")
+            notificationManager.showPauseNotification()
+        }
     }
     
     @objc func appWillEnterForeground() {
         if !lightOn {
             UIScreen.main.wantsSoftwareDimming = true
-            UIScreen.main.brightness = 0.0
+            UIScreen.main.brightness = 0.1
         }
-                
+        
         notificationManager.removePauseNotification()
     }
         
