@@ -30,7 +30,34 @@ class MeditationViewController: UIViewController {
     
     // Brightness
     var lastBrightness = UIScreen.main.brightness
-    var lightOn: Bool = false
+    
+    var lightOn: Bool = true {
+        didSet {
+            UIScreen.main.wantsSoftwareDimming = true
+            UIScreen.main.brightness = lightOn ? lastBrightness : 0.0
+            
+            let animationDuration = 0.25
+
+            if !lightOn {
+                overlayView.backgroundColor = UIColor.black
+                overlayView.alpha = 0.0
+                UIScreen.main.brightness = 0.0
+                view.addSubview(overlayView)
+
+                UIView.animate(withDuration: animationDuration, animations: {
+                    self.overlayView.alpha = 1.0
+                })
+            } else {
+                UIScreen.main.brightness = lastBrightness
+                UIView.animate(withDuration: animationDuration, animations: {
+                    self.overlayView.alpha = 0.0
+                }) { _ in
+                    self.overlayView.removeFromSuperview()
+                }
+
+            }
+        }
+    }
         
     private var didBecomeActive = false
     private var maybeSideButtonPressed = false
@@ -76,6 +103,9 @@ class MeditationViewController: UIViewController {
       
         didBecomeActive = false
         
+        UIScreen.main.wantsSoftwareDimming = true
+        UIScreen.main.brightness = lastBrightness
+        
         if meditation.isActive && !meditation.isInterrupted {
             meditation.pause(forceStop: true)
         }
@@ -97,7 +127,7 @@ class MeditationViewController: UIViewController {
         print(#function)
         
         notificationManager.showPauseNotification()
-
+        
         lastAppState = .appDidEnterBackground
     }
     
@@ -110,42 +140,21 @@ class MeditationViewController: UIViewController {
         maybeSideButtonPressed = false
         willResignActive = false
         
+        if !lightOn {
+            UIScreen.main.wantsSoftwareDimming = true
+            UIScreen.main.brightness = 0.0
+        }
+
+        
         notificationManager.removePauseNotification()
     }
-    
-    //MARK: - Brightness
-    func setLight(on light: Bool) {
-        UIScreen.main.wantsSoftwareDimming = true
-        UIScreen.main.brightness = light ? lastBrightness : 0.0
         
-        let animationDuration = 0.25
-
-        if !light {
-            overlayView.backgroundColor = UIColor.black
-            overlayView.alpha = 0.0
-            UIScreen.main.brightness = 0.0
-            view.addSubview(overlayView)
-
-            UIView.animate(withDuration: animationDuration, animations: {
-                self.overlayView.alpha = 1.0
-            })
-        } else {
-            UIScreen.main.brightness = lastBrightness
-            UIView.animate(withDuration: animationDuration, animations: {
-                self.overlayView.alpha = 0.0
-            }) { _ in
-                self.overlayView.removeFromSuperview()
-            }
-
-        }
-        
-        lightOn = light
-    }
-    
     @objc func screenBrightnessDidChange(_ notification: Notification) {
         if let screen = notification.object as? UIScreen {
             
-            if !lightOn {
+            print("Change brightness?: \(lightOn)")
+            
+            if lightOn {
                 lastBrightness = screen.brightness
             }
         }
@@ -181,8 +190,6 @@ class MeditationViewController: UIViewController {
     
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesBegan(touches, with: event)
-        
-        setLight(on: lightOn)
         
         lightOn = !lightOn
  
