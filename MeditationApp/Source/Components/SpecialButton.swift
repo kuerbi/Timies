@@ -8,20 +8,18 @@
 import UIKit
 
 class SpecialButton: UIButton {
-    private var overlayLabel: UILabel = UILabel()
     
     // The number of seconds it will take to fill the button
     var fillSeconds: TimeInterval = 0.5
-    
-    private var gradientLayer: CAGradientLayer = CAGradientLayer()
-    
-    private var timer: Timer?
-    
     var touchesEndedFinished: () -> Void = {}
+    
+    private var overlayLayer: CALayer = CALayer()
+    private var overlayLabel: UILabel = UILabel()
+    private var timer: Timer?
     
     private var fillLevel: CGFloat = 0.0 {
         didSet {
-            fillWidth(width: fillLevel)
+            fill(level: fillLevel)
         }
     }
     
@@ -39,26 +37,32 @@ class SpecialButton: UIButton {
     
     override init(frame: CGRect) {
         super.init(frame: frame)
-        
-        fillLevel = 0.0
-        setupAppearance()
+        initButton()
     }
     
     required init?(coder: NSCoder) {
         super.init(coder: coder)
-        
-        fillLevel = 0.0
-        setupAppearance()
+        initButton()
     }
     
     override func layoutSubviews() {
         super.layoutSubviews()
-        setupAppearance()
+        updateBorderColor()
+        setupLabel()
     }
     
     deinit {
         timer?.invalidate()
         timer = nil
+    }
+    
+    private func initButton() {
+        layer.cornerRadius = cornerRadius
+        layer.borderWidth = 2.0
+        fillLevel = 0.0
+        
+        addOverlayLayer(color: tintColor)
+        setupLabel()
     }
     
     override func beginTracking(_ touch: UITouch, with event: UIEvent?) -> Bool {
@@ -110,51 +114,35 @@ class SpecialButton: UIButton {
                     if timer!.isValid {
                          fillLevel = 0.0
                          timer?.invalidate()
-                         print("FOOO")
-                     }
+                    }
                 }
-            
         }
-    }
-    
-    private func setupAppearance() {
-        layer.cornerRadius = cornerRadius
-        layer.borderWidth = 2.0
-        
-        addGradientLayer(firstColor: UIColor(named: "Positive")!, secondColor: UIColor(named: "Positive")!, startPoint: CGPoint(x: 0, y: 0.5), endPoint: CGPoint(x: 1, y: 0.5))
-        
-        updateBorderColor()
     }
     
     private func updateBorderColor() {
         layer.borderColor = (isHighlighted || isTracking) ? tintColor.withAlphaComponent(0.5).cgColor : tintColor.cgColor
     }
     
-    func fillWidth(width: CGFloat) {
-        let maskForGradientLayer = CAShapeLayer()
-        
+    func fill(level: CGFloat) {
         let leftPosition = overlayLabel.layer.position.x - overlayLabel.layer.frame.width / 2
         
-        let widthForLayer = width
-        maskForGradientLayer.path = UIBezierPath(rect: CGRect(x: bounds.minX, y: bounds.minY, width: widthForLayer, height: bounds.height)).cgPath
-        gradientLayer.mask = maskForGradientLayer
+        let maskForGradientLayer = CAShapeLayer()
+        maskForGradientLayer.path = UIBezierPath(rect: CGRect(x: bounds.minX, y: bounds.minY, width: level, height: bounds.height)).cgPath
+        overlayLayer.mask = maskForGradientLayer
         
-        let widthForLabel = widthForLayer - leftPosition
-        
+        let widthForLabel = level - leftPosition
+
         let maskForLabelLayer = CAShapeLayer()
         maskForLabelLayer.path = UIBezierPath(rect: CGRect(x: overlayLabel.bounds.minX, y: overlayLabel.bounds.minY, width: widthForLabel, height: overlayLabel.bounds.height)).cgPath
         overlayLabel.layer.mask = maskForLabelLayer
     }
     
-    func addGradientLayer(firstColor: UIColor, secondColor: UIColor, startPoint: CGPoint, endPoint: CGPoint) {
-        gradientLayer.frame = bounds
-        gradientLayer.colors = [firstColor.cgColor, secondColor.cgColor]
-        gradientLayer.locations = [0.0, 0.5]
-        gradientLayer.cornerRadius = cornerRadius
+    func addOverlayLayer(color: UIColor) {
+        overlayLayer.frame = bounds
+        overlayLayer.backgroundColor = color.cgColor
+        overlayLayer.cornerRadius = cornerRadius
     
-        layer.insertSublayer(gradientLayer, at: 0)
-    
-        setupLabel()
+        layer.insertSublayer(overlayLayer, at: 0)
     }
     
     private func setupLabel() {
@@ -171,6 +159,5 @@ class SpecialButton: UIButton {
             overlayLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
             overlayLabel.centerYAnchor.constraint(equalTo: centerYAnchor)
         ])
-        
     }
 }

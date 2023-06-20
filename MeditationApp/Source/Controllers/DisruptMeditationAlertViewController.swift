@@ -56,7 +56,6 @@ class DisruptMeditationAlertViewController: UIViewController {
         updateHistorySwitch.isOn = isFinishMeditation
         
         // Reset the fill width from yes button
-        yesButton.fillWidth(width: 0.0)
         yesButton.touchesEndedFinished = yesTouchesEnds
         
         setTexts(finish: isFinishMeditation)
