@@ -210,7 +210,7 @@ extension MeditationViewController: MeditationDelegate {
         if meditation.currentSection.type == .prepare {
             timerView.text = "\(timeLeftInSeconds)"
         } else {
-            timerView.text = timeLeftInSeconds.asClockString()
+            timerView.text = Utils.secondsToClockFormat(timeLeftInSeconds)
         }
        
     }

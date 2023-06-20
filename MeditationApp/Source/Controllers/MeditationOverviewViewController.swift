@@ -6,8 +6,7 @@
 //
 
 import UIKit
-
-
+import RealmSwift
 
 class MeditationOverviewViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
@@ -16,8 +15,14 @@ class MeditationOverviewViewController: UIViewController {
     var selectedRow: Int = -1
     var meditation = Meditation.main
     
+    var meditations: Results<MeditationDTO>?
+    
+    let realm = try! Realm()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        loadMeditations()
 
         tableView.delegate = self
         tableView.dataSource = self
@@ -43,12 +48,16 @@ class MeditationOverviewViewController: UIViewController {
             meditation.mainSession!,
         ])
     }
+    
+    func loadMeditations() {
+        meditations = realm.objects(MeditationDTO.self)
+    }
 }
 
 //MARK: - TableView
 extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-          return 15
+        return meditations?.count ?? 0
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
@@ -57,6 +66,10 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "MeditationCell", for: indexPath) as! MeditationCell
+        
+        if let m = meditations?[indexPath.row] {
+            cell.setData(m)
+        }
         
         return cell
     }

@@ -21,4 +21,8 @@ class Utils {
             return String(format: "%2d:%02d:%02d", hours, minutes, remainingSeconds)
         }
     }
+    
+    static func toMinuteString(_ minutes: Double) -> String {
+        return String(format: "%2d Minutes", minutes)
+    }
 }

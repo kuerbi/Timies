@@ -6,10 +6,10 @@
 //
 
 import UIKit
+import RealmSwift
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
-
 
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
@@ -17,7 +17,32 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         NotificationManager().requestAuthorization()
         
+        do {
+            _ = try Realm()
+            fillTestData()
+        } catch {
+            print("Error initialiing new realm, \(error)")
+        }
+        
         return true
+    }
+    
+    func fillTestData() {
+        let realm = try! Realm()
+        let meditations = realm.objects(MeditationDTO.self)
+        
+        let newMeditation = MeditationDTO()
+        newMeditation.title = "Achtsamkeit"
+        newMeditation.subtitle = "Foo"
+        
+        do {
+            try realm.write {
+                realm.deleteAll()
+                realm.add(newMeditation)
+            }
+        } catch {
+            print("Error saving category \(error)")
+        }
     }
 
     // MARK: UISceneSession Lifecycle

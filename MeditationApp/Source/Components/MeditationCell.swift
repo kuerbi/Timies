@@ -38,5 +38,11 @@ class MeditationCell: UITableViewCell {
         contentView.layer.borderColor = isSelected ? UIColor(named: "Positive")?.cgColor : UIColor.clear.cgColor
         contentView.layer.masksToBounds = true
         contentView.frame = contentView.frame.insetBy(dx: 0.0, dy: 3.0)
-      }
+    }
+    
+    func setData(_ data: MeditationDTO) {
+        titleLabel.text = data.title
+        subtitleLabel.text = data.subtitle
+        durationLabel.text = Utils.toMinuteString(data.duration())
+    }
 }
