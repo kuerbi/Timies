@@ -14,7 +14,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     static var main = Meditation()
     
     private var meditationTimer: Timer?
-    private var _runs: Bool = false
     private var audioPlayer: AVAudioPlayer?
     private var _isActive: Bool = false
     private var _finishedPlaying: Bool = false
@@ -57,12 +56,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     
     var currentSection: MeditationSection {
         return meditationSections[currentSectionNumber]
-    }
-    
-    var runs: Bool {
-        get {
-            return _runs
-        }
     }
     
     var isActive: Bool {
@@ -127,14 +120,13 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     }
     
     func resume() {
-        if !_runs {
+        if state != .runs {
             if !_finishedPlaying {
                 self.audioPlayer?.volume = 1.0
                 self.audioPlayer?.play()
             }
       
             seconds = saveSeconds
-            _runs = true
             _paused = false
             
             changeState(.runs)
@@ -158,7 +150,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
             self.audioPlayer?.setVolume(0.0, fadeDuration: 2)
         }
         
-        _runs = false
         _paused = true
         changeState(.pause)
     }
@@ -166,7 +157,6 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     private func endMeditation() {
         meditationTimer?.invalidate()
         meditationTimer = nil
-        _runs = false
         _isActive = false
         seconds = 0
         saveSeconds = 0
