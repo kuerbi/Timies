@@ -48,6 +48,7 @@ class SpecialButton: UIButton {
     override func layoutSubviews() {
         super.layoutSubviews()
         updateBorderColor()
+        addOverlayLayer()
         setupLabel()
     }
         
@@ -56,7 +57,7 @@ class SpecialButton: UIButton {
         layer.borderWidth = 2.0
         fillLevel = 0.0
         
-        addOverlayLayer(color: tintColor)
+        addOverlayLayer()
         setupLabel()
     }
     
@@ -132,10 +133,11 @@ class SpecialButton: UIButton {
         overlayLabel.layer.mask = maskForLabelLayer
     }
     
-    func addOverlayLayer(color: UIColor) {
+    func addOverlayLayer() {
         overlayLayer.frame = bounds
-        overlayLayer.backgroundColor = color.cgColor
+        overlayLayer.backgroundColor = tintColor.cgColor
         overlayLayer.cornerRadius = cornerRadius
+        overlayLabel.removeFromSuperview()
     
         layer.insertSublayer(overlayLayer, at: 0)
     }
