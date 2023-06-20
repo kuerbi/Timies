@@ -53,11 +53,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         meditationB.subtitle = "Nature"
         
         let sectionA = MeditationSectionDTO()
-        sectionA.type = .prepare
+        sectionA.type = K.SectionTypes.prepare
         sectionA.duration = 60
         
         let sectionB = MeditationSectionDTO()
-        sectionB.type = .duration
+        sectionB.type = K.SectionTypes.duration
         sectionB.duration = 60.0 * 12
 
         meditationA.meditationSectionsDTO.append(sectionA)

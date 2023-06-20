@@ -17,7 +17,7 @@ enum SectionType: String {
 
 class MeditationSectionDTO : Object {
     @objc dynamic var duration = 0.0
-    var type = SectionType.duration
+    @objc dynamic var type = K.SectionTypes.duration
     
     // if type is sound. the data is the path to the sound if type is duration then data is an empty string
     @objc dynamic var data = ""

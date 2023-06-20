@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum MeditationType {
+enum MeditationSectionType {
     case prepare
     case normal
 }
@@ -18,9 +18,9 @@ struct MeditationSection {
     let name: String
     let duration: Seconds
     let soundUrl: URL?
-    let type: MeditationType
+    let type: MeditationSectionType
     
-    init(name: String, duration: Seconds, soundUrl: URL? = nil, type: MeditationType = .normal) {
+    init(name: String, duration: Seconds, soundUrl: URL? = nil, type: MeditationSectionType = .normal) {
         self.name = name
         self.duration = duration
         self.soundUrl = soundUrl

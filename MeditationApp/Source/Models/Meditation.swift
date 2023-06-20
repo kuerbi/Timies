@@ -101,7 +101,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         subtitle = dto.subtitle
         
         dto.meditationSectionsDTO.forEach { section in
-            print(section.type)
+            print("Type: \(section.type)")
             print(section.duration)
             print(section.data)
         }
@@ -222,7 +222,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
             self._currentSectionNumber += 1
             self.delegate?.meditation(self, sessionChanged: self.currentSection)
             self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
-                    
+            
             return true
         }
         
