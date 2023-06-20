@@ -33,6 +33,25 @@ class MeditationViewController: UIViewController {
     var lightOn: Bool = false {
         didSet {
             UIScreen.main.brightness = lightOn ? currentBrightness : 0.0
+            
+            let animationDuration = 0.25
+            
+            if lightOn {
+                overlayView.backgroundColor = UIColor.black
+                overlayView.alpha = 0.0
+                view.addSubview(overlayView)
+                
+                UIView.animate(withDuration: animationDuration, animations: {
+                    self.overlayView.alpha = 1.0
+                })
+            } else {
+                UIView.animate(withDuration: animationDuration, animations: {
+                    self.overlayView.alpha = 0.0
+                }) { _ in
+                    self.overlayView.removeFromSuperview()
+                }
+                
+            }
         }
     }
         
@@ -43,6 +62,9 @@ class MeditationViewController: UIViewController {
     
     // Alert
     let disruptMeditationAlert = DisruptMeditationAlertViewController()
+    
+    let overlayView = UIView(frame: UIScreen.main.bounds)
+
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -86,7 +108,6 @@ class MeditationViewController: UIViewController {
         
         lastAppState = .appDidBecomeActive
 
-        
         didBecomeActive = true
         
         if meditation.isActive && !meditation.isInterrupted {
@@ -145,6 +166,11 @@ class MeditationViewController: UIViewController {
         super.touchesBegan(touches, with: event)
         
         lightOn = !lightOn
+        
+        print("light: \(lightOn)")
+        
+
+    
     }
 }
 
