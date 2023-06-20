@@ -94,6 +94,8 @@
 				4C5CEEDA2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift */,
 				4C9104F22A404C8000C9DB46 /* MeditationViewController.swift */,
 				4CEFD0C32A40BC1000A02FB2 /* FinishMeditationViewController.swift */,
+				4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */,
+				4CEFD0BE2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -108,8 +110,6 @@
 				4C5CEED62A3F41E300B8CD98 /* MeditationCell.swift */,
 				4C5CEED72A3F41E300B8CD98 /* MeditationCell.xib */,
 				4C5CEEDC2A3F5FA900B8CD98 /* GradientButton.swift */,
-				4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */,
-				4CEFD0BE2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib */,
 				4CEFD0C12A40748D00A02FB2 /* SpecialButton.swift */,
 			);
 			path = Components;
