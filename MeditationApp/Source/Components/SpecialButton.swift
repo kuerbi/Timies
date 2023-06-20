@@ -50,12 +50,7 @@ class SpecialButton: UIButton {
         updateBorderColor()
         setupLabel()
     }
-    
-    deinit {
-        timer?.invalidate()
-        timer = nil
-    }
-    
+        
     private func initButton() {
         layer.cornerRadius = cornerRadius
         layer.borderWidth = 2.0
@@ -159,5 +154,10 @@ class SpecialButton: UIButton {
             overlayLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
             overlayLabel.centerYAnchor.constraint(equalTo: centerYAnchor)
         ])
+    }
+    
+    deinit {
+        timer?.invalidate()
+        timer = nil
     }
 }
