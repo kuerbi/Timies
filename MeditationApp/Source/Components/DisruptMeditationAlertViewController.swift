@@ -80,7 +80,7 @@ class DisruptMeditationAlertViewController: UIViewController {
             view.alpha = 0.5
         }
         
-        meditation.pause()
+        meditation.interrupted()
     }
     
         

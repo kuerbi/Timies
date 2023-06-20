@@ -24,6 +24,13 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     private var seconds: Int = 0
     private var saveSeconds: Int = 0
     private var meditationSections: [MeditationSection] = []
+    private var _isInterrupted: Bool = false
+    
+    var isInterrupted: Bool {
+        get {
+            _isInterrupted
+        }
+    }
     
     var currentSectionNumber: Int {
         get {
@@ -94,12 +101,16 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     
         delegate?.meditation(self, oldState: lastState, newState: _state)
     }
-    
+        
     func setSessions(_ sessions: [MeditationSection]) {
         meditationSections = sessions
     }
     
-  
+    func interrupted() {
+        pause()
+        _isInterrupted = true
+    }
+    
     func start() {        
         // Reset
         self.audioPlayer?.stop()
@@ -107,6 +118,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         
         _paused = false
         _isActive = true
+        _isInterrupted = false
         _currentSectionNumber = 0
         
         changeState(.started)

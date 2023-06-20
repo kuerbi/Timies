@@ -70,7 +70,7 @@ class MeditationViewController: UIViewController {
         
         callStack.append(.appDidBecomeActive)
         
-        if meditation.isActive {
+        if meditation.isActive && !meditation.isInterrupted {
             meditation.resume()
         }
     }
@@ -91,7 +91,7 @@ class MeditationViewController: UIViewController {
         // App will become inactive, indicating that it may have been closed
         callStack.append(.appWillResignActive)
         
-        if meditation.isActive {
+        if meditation.isActive && !meditation.isInterrupted {
             meditation.pause(forceStop: true)
         }
     }
