@@ -29,18 +29,19 @@ class MeditationViewController: UIViewController {
     var notificationManager = NotificationManager()
     
     // Brightness
-    let currentBrightness = UIScreen.main.brightness
+    var currentBrightness = UIScreen.main.brightness
     var lightOn: Bool = false {
         didSet {
-            UIScreen.main.brightness = lightOn ? currentBrightness : 0.0
+            UIScreen.main.wantsSoftwareDimming = true
+            UIScreen.main.brightness = !lightOn ? currentBrightness : 0.0
             
             let animationDuration = 0.25
-            
+
             if lightOn {
                 overlayView.backgroundColor = UIColor.black
                 overlayView.alpha = 0.0
                 view.addSubview(overlayView)
-                
+
                 UIView.animate(withDuration: animationDuration, animations: {
                     self.overlayView.alpha = 1.0
                 })
@@ -50,7 +51,7 @@ class MeditationViewController: UIViewController {
                 }) { _ in
                     self.overlayView.removeFromSuperview()
                 }
-                
+
             }
         }
     }
@@ -75,9 +76,7 @@ class MeditationViewController: UIViewController {
         
         meditation.delegate = self
         meditation.start()
-        
-        UIScreen.main.wantsSoftwareDimming = true
-        
+                
         NotificationCenter.default.addObserver(self, selector: #selector(appDidEnterBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
         
         NotificationCenter.default.addObserver(self, selector: #selector(appWillResignActive), name: UIApplication.willResignActiveNotification, object: nil)
@@ -85,6 +84,9 @@ class MeditationViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(appDidBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
         
         NotificationCenter.default.addObserver(self, selector: #selector(appWillEnterForeground), name: UIApplication.willEnterForegroundNotification, object: nil)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(screenBrightnessDidChange(_:)), name: UIScreen.brightnessDidChangeNotification, object: nil)
+
     }
     
     //MARK: - App States
@@ -134,6 +136,13 @@ class MeditationViewController: UIViewController {
         
         notificationManager.removePauseNotification()
     }
+    
+    @objc func screenBrightnessDidChange(_ notification: Notification) {
+        if let screen = notification.object as? UIScreen {
+            currentBrightness = screen.brightness
+            print("Screen brightness changed: \(currentBrightness)")
+        }
+    }
  
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
@@ -142,6 +151,7 @@ class MeditationViewController: UIViewController {
         NotificationCenter.default.removeObserver(self, name: UIApplication.willResignActiveNotification, object: nil)
         NotificationCenter.default.removeObserver(self, name: UIApplication.didBecomeActiveNotification, object: nil)
         NotificationCenter.default.removeObserver(self, name: UIApplication.willEnterForegroundNotification, object: nil)
+        NotificationCenter.default.removeObserver(self, name: UIScreen.brightnessDidChangeNotification, object: nil)
     }
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
@@ -168,9 +178,6 @@ class MeditationViewController: UIViewController {
         lightOn = !lightOn
         
         print("light: \(lightOn)")
-        
-
-    
     }
 }
 
