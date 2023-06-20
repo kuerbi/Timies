@@ -92,6 +92,12 @@ class MeditationViewController: UIViewController {
 
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        UIApplication.shared.isIdleTimerDisabled = true
+    }
+    
+    
     //MARK: - App States
     @objc func appWillResignActive() {
         print(#function)
@@ -162,7 +168,9 @@ class MeditationViewController: UIViewController {
  
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-                
+        
+        UIApplication.shared.isIdleTimerDisabled = false
+        
         NotificationCenter.default.removeObserver(self, name: UIApplication.didEnterBackgroundNotification, object: nil)
         NotificationCenter.default.removeObserver(self, name: UIApplication.willResignActiveNotification, object: nil)
         NotificationCenter.default.removeObserver(self, name: UIApplication.didBecomeActiveNotification, object: nil)
