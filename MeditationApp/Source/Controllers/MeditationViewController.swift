@@ -25,6 +25,9 @@ class MeditationViewController: UIViewController {
     // Meditation
     var meditation = Meditation.main
     
+    // Notification Manager
+    var notificationManager = NotificationManager()
+    
     // Brightness
     let currentBrightness = UIScreen.main.brightness
     var lightOn: Bool = false {
@@ -77,11 +80,11 @@ class MeditationViewController: UIViewController {
     
     @objc func appDidEnterBackground() {
         // App entered the background, indicating that it may have been closed
-        print(#function)
         callStack.append(.appDidEnterBackground)
 
-        print(callStack)
-        print("LENGTH: \(callStack.count)")
+        if callStack.count != 4 {
+            appClosed()
+        }
         
         callStack = []
     }
@@ -94,6 +97,10 @@ class MeditationViewController: UIViewController {
         if meditation.isActive && !meditation.isInterrupted {
             meditation.pause(forceStop: true)
         }
+    }
+    
+    func appClosed() {
+        notificationManager.showPauseNotification()
     }
     
     override func viewWillDisappear(_ animated: Bool) {

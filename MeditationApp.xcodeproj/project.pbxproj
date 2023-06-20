@@ -37,6 +37,8 @@
 		4CEFD0C22A40748D00A02FB2 /* SpecialButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0C12A40748D00A02FB2 /* SpecialButton.swift */; };
 		4CEFD0C42A40BC1000A02FB2 /* FinishMeditationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0C32A40BC1000A02FB2 /* FinishMeditationViewController.swift */; };
 		4CEFD0C72A41888B00A02FB2 /* Int+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0C62A41888B00A02FB2 /* Int+Extension.swift */; };
+		4CEFD0C92A41951900A02FB2 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0C82A41951800A02FB2 /* NotificationManager.swift */; };
+		4CEFD0CB2A4198FE00A02FB2 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0CA2A4198FE00A02FB2 /* Constants.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -71,6 +73,8 @@
 		4CEFD0C12A40748D00A02FB2 /* SpecialButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpecialButton.swift; sourceTree = "<group>"; };
 		4CEFD0C32A40BC1000A02FB2 /* FinishMeditationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinishMeditationViewController.swift; sourceTree = "<group>"; };
 		4CEFD0C62A41888B00A02FB2 /* Int+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Int+Extension.swift"; sourceTree = "<group>"; };
+		4CEFD0C82A41951800A02FB2 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		4CEFD0CA2A4198FE00A02FB2 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -177,6 +181,8 @@
 			children = (
 				4C991E6F2A37169000C0102A /* AppDelegate.swift */,
 				4C991E712A37169000C0102A /* SceneDelegate.swift */,
+				4CEFD0C82A41951800A02FB2 /* NotificationManager.swift */,
+				4CEFD0CA2A4198FE00A02FB2 /* Constants.swift */,
 				4CEFD0C52A40C01800A02FB2 /* Data Models */,
 				4CE9FC042A3F8FF5001775D5 /* Extensions */,
 				4C5747C52A371D5300D63C9C /* Models */,
@@ -297,6 +303,8 @@
 				4CEFD0C42A40BC1000A02FB2 /* FinishMeditationViewController.swift in Sources */,
 				4C5CEEDD2A3F5FAA00B8CD98 /* GradientButton.swift in Sources */,
 				4C6BC33F2A39C3F2001F3E79 /* MeditationState.swift in Sources */,
+				4CEFD0C92A41951900A02FB2 /* NotificationManager.swift in Sources */,
+				4CEFD0CB2A4198FE00A02FB2 /* Constants.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
