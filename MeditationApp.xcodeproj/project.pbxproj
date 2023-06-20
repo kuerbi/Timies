@@ -182,9 +182,9 @@
 			children = (
 				4C991E6F2A37169000C0102A /* AppDelegate.swift */,
 				4C991E712A37169000C0102A /* SceneDelegate.swift */,
-				4CEFD0C82A41951800A02FB2 /* NotificationManager.swift */,
 				4CEFD0CA2A4198FE00A02FB2 /* Constants.swift */,
 				4CEFD0D52A41CCDF00A02FB2 /* Utils.swift */,
+				4CEFD0DA2A4229F500A02FB2 /* Manager */,
 				4CEFD0C52A40C01800A02FB2 /* Data Models */,
 				4CE9FC042A3F8FF5001775D5 /* Extensions */,
 				4CEFD0D72A41D94200A02FB2 /* Services */,
@@ -211,6 +211,14 @@
 				4C5747C82A37290000D63C9C /* MeditationService.swift */,
 			);
 			path = Services;
+			sourceTree = "<group>";
+		};
+		4CEFD0DA2A4229F500A02FB2 /* Manager */ = {
+			isa = PBXGroup;
+			children = (
+				4CEFD0C82A41951800A02FB2 /* NotificationManager.swift */,
+			);
+			path = Manager;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */

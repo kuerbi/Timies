@@ -69,6 +69,7 @@ class DisruptMeditationAlertViewController: UIViewController {
         }
     
         self.dismiss(animated: true, completion: nil)
+        meditation.isInterrupted = false
     }
     
     func show() {
@@ -90,6 +91,7 @@ class DisruptMeditationAlertViewController: UIViewController {
     @IBAction func noButtonPressed(_ sender: UIButton) {
         meditation.resume()
         self.dismiss(animated: true, completion: nil)
+        meditation.isInterrupted = false
     }
     
     private func setTexts(finish: Bool) {
