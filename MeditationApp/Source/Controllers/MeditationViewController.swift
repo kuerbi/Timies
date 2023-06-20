@@ -29,7 +29,7 @@ class MeditationViewController: UIViewController {
     var notificationManager = NotificationManager()
     
     // Brightness
-    var currentBrightness = UIScreen.main.brightness
+    var lastBrightness = UIScreen.main.brightness
     var lightOn: Bool = false
         
     private var didBecomeActive = false
@@ -116,19 +116,21 @@ class MeditationViewController: UIViewController {
     //MARK: - Brightness
     func setLight(on light: Bool) {
         UIScreen.main.wantsSoftwareDimming = true
-        UIScreen.main.brightness = light ? currentBrightness : 0.0
+        UIScreen.main.brightness = light ? lastBrightness : 0.0
         
         let animationDuration = 0.25
 
         if !light {
             overlayView.backgroundColor = UIColor.black
             overlayView.alpha = 0.0
+            UIScreen.main.brightness = 0.0
             view.addSubview(overlayView)
 
             UIView.animate(withDuration: animationDuration, animations: {
                 self.overlayView.alpha = 1.0
             })
         } else {
+            UIScreen.main.brightness = lastBrightness
             UIView.animate(withDuration: animationDuration, animations: {
                 self.overlayView.alpha = 0.0
             }) { _ in
@@ -142,8 +144,10 @@ class MeditationViewController: UIViewController {
     
     @objc func screenBrightnessDidChange(_ notification: Notification) {
         if let screen = notification.object as? UIScreen {
-            currentBrightness = screen.brightness
-            print("Screen brightness changed: \(currentBrightness)")
+            
+            if !lightOn {
+                lastBrightness = screen.brightness
+            }
         }
     }
  
