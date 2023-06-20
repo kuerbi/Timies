@@ -31,14 +31,31 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let realm = try! Realm()
         let meditations = realm.objects(MeditationDTO.self)
         
-        let newMeditation = MeditationDTO()
-        newMeditation.title = "Achtsamkeit"
-        newMeditation.subtitle = "Foo"
+        let meditationA = MeditationDTO()
+        meditationA.title = "Achtsamkeit"
+        meditationA.subtitle = "Silent"
         
+        let meditationB = MeditationDTO()
+        meditationB.title = "Angstlösen"
+        meditationB.subtitle = "Nature"
+        
+        let sectionA = MeditationSectionDTO()
+        sectionA.duration = 60.0 * 5
+        
+        let sectionB = MeditationSectionDTO()
+        sectionB.duration = 60.0 * 10
+        
+        meditationA.meditationSectionsDTO.append(sectionA)
+        meditationB.meditationSectionsDTO.append(sectionB)
+
+
         do {
             try realm.write {
                 realm.deleteAll()
-                realm.add(newMeditation)
+                
+                realm.add(meditationA)
+                realm.add(meditationB)
+
             }
         } catch {
             print("Error saving category \(error)")

@@ -18,7 +18,7 @@ final class MeditationDTO: Object {
         meditationSectionsDTO.forEach { section in
             duration += section.duration
         }
-        
+                
         return duration
     }
     
