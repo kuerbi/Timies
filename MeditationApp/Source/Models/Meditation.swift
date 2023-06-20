@@ -188,6 +188,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
       
             seconds = saveSeconds
             _runs = true
+            _paused = false
             
             changeState(.runs)
             

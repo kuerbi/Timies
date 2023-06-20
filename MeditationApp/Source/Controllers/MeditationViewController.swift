@@ -7,6 +7,13 @@
 
 import UIKit
 
+enum CallStackCase {
+    case appWillEnterForeground
+    case appDidBecomeActive
+    case appDidEnterBackground
+    case appWillResignActive
+}
+
 class MeditationViewController: UIViewController {
     // Outlets
     @IBOutlet weak var timerView: TimerView!
@@ -25,6 +32,8 @@ class MeditationViewController: UIViewController {
             UIScreen.main.brightness = lightOn ? currentBrightness : 0.0
         }
     }
+        
+    var callStack: [CallStackCase] = []
     
     // Alert
     let disruptMeditationAlert = DisruptMeditationAlertViewController()
@@ -44,11 +53,23 @@ class MeditationViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(appDidEnterBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
         
         NotificationCenter.default.addObserver(self, selector: #selector(appWillResignActive), name: UIApplication.willResignActiveNotification, object: nil)
-        
+                
         NotificationCenter.default.addObserver(self, selector: #selector(appDidBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(appWillEnterForeground), name: UIApplication.willEnterForegroundNotification, object: nil)
+    }
+    
+    @objc func appWillEnterForeground() {
+        print(#function)
+        
+        callStack.append(.appWillEnterForeground)
     }
     
     @objc func appDidBecomeActive() {
+        print(#function)
+        
+        callStack.append(.appDidBecomeActive)
+        
         if meditation.isActive {
             meditation.resume()
         }
@@ -56,12 +77,19 @@ class MeditationViewController: UIViewController {
     
     @objc func appDidEnterBackground() {
         // App entered the background, indicating that it may have been closed
-        print("App entered background")
+        print(#function)
+        callStack.append(.appDidEnterBackground)
+
+        print(callStack)
+        print("LENGTH: \(callStack.count)")
+        
+        callStack = []
     }
     
     @objc func appWillResignActive() {
+        print(#function)
         // App will become inactive, indicating that it may have been closed
-        print("App will become inactive")
+        callStack.append(.appWillResignActive)
         
         if meditation.isActive {
             meditation.pause(forceStop: true)
@@ -70,10 +98,11 @@ class MeditationViewController: UIViewController {
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        
+                
         NotificationCenter.default.removeObserver(self, name: UIApplication.didEnterBackgroundNotification, object: nil)
         NotificationCenter.default.removeObserver(self, name: UIApplication.willResignActiveNotification, object: nil)
         NotificationCenter.default.removeObserver(self, name: UIApplication.didBecomeActiveNotification, object: nil)
+        NotificationCenter.default.removeObserver(self, name: UIApplication.willEnterForegroundNotification, object: nil)
     }
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
