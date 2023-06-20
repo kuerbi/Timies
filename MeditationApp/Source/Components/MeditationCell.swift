@@ -37,7 +37,6 @@ class MeditationCell: UITableViewCell {
         contentView.layer.borderWidth = 2.0
         contentView.layer.borderColor = isSelected ? UIColor(named: "Positive")?.cgColor : UIColor.clear.cgColor
         contentView.layer.masksToBounds = true
-        contentView.layer.backgroundColor = UIColor.white.cgColor
         contentView.frame = contentView.frame.insetBy(dx: 0.0, dy: 3.0)
       }
 }

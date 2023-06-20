@@ -226,6 +226,7 @@ extension MeditationViewController: MeditationDelegate {
     
     func meditation(_ meditation: Meditation, oldState: MeditationState, newState: MeditationState) {
         if newState == .finished {
+            UIScreen.main.brightness = lastBrightness
             performSegue(withIdentifier: "GoToFinishMeditation", sender: self)
         } else if newState == .canceled {
             performSegue(withIdentifier: "CancelMeditation", sender: self)
