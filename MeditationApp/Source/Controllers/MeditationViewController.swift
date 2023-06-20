@@ -95,18 +95,10 @@ class MeditationViewController: UIViewController {
     }
     
     @objc func appDidEnterBackground() {
-        // App entered the background, indicating that it may have been closed
-
         print(#function)
         
-        if maybeSideButtonPressed && lastAppState == .appWillResignActive {
-            print("Side button pressed")
-            maybeSideButtonPressed = false
-        } else {
-            print("app closed")
-            appClosed()
-        }
-        
+        notificationManager.showPauseNotification()
+
         lastAppState = .appDidEnterBackground
     }
     
@@ -121,15 +113,9 @@ class MeditationViewController: UIViewController {
         
         notificationManager.removePauseNotification()
     }
-    
-    func appClosed() {
-        notificationManager.showPauseNotification()
-    }
-    
+ 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        
-        print(#function)
                 
         NotificationCenter.default.removeObserver(self, name: UIApplication.didEnterBackgroundNotification, object: nil)
         NotificationCenter.default.removeObserver(self, name: UIApplication.willResignActiveNotification, object: nil)
