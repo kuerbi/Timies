@@ -21,6 +21,8 @@ class MeditationViewController: UIViewController {
     @IBOutlet weak var instructionLabel: UILabel!
     @IBOutlet weak var SkipButton: UIButton!
     @IBOutlet weak var finishButton: BorderedButton!
+    @IBOutlet weak var titleLabel: UILabel!
+    @IBOutlet weak var subtitleLabel: UILabel!
     
     // Meditation
     var meditation = Meditation.main
@@ -30,6 +32,12 @@ class MeditationViewController: UIViewController {
     
     // Brightness
     var lastBrightness = UIScreen.main.brightness
+    
+    // App States
+    private var didBecomeActive = false
+    private var maybeSideButtonPressed = false
+    private var willResignActive = false
+    private var lastAppState: AppStates = .appWillEnterForeground
     
     var lightOn: Bool = true {
         didSet {
@@ -59,10 +67,7 @@ class MeditationViewController: UIViewController {
         }
     }
         
-    private var didBecomeActive = false
-    private var maybeSideButtonPressed = false
-    private var willResignActive = false
-    private var lastAppState: AppStates = .appWillEnterForeground
+
     
     // Alert
     let disruptMeditationAlert = DisruptMeditationAlertViewController()
@@ -73,9 +78,16 @@ class MeditationViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        // Setup NavigationBar
         navigationController?.navigationBar.isHidden = true
+        
+        // Setup TimerView
         timerView.backgroundColor = UIColor.clear
         timerView.color = UIColor(named: "MyBlack")!
+        
+        // Set Labels
+        titleLabel.text = meditation.title
+        subtitleLabel.text = meditation.subtitle
         
         meditation.delegate = self
         meditation.start()

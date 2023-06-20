@@ -25,6 +25,9 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     private var meditationSections: [MeditationSection] = []
     private var _isInterrupted: Bool = false
     
+    var title: String = "Mindfullness"
+    var subtitle: String = "Silent"
+    
     var isInterrupted: Bool {
         get {
             _isInterrupted
@@ -94,8 +97,8 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
     }
     
     func initWithMeditationDTO(_ dto: MeditationDTO) {
-        print(dto.title)
-        print(dto.subtitle)
+        title = dto.title
+        subtitle = dto.subtitle
         
         dto.meditationSectionsDTO.forEach { section in
             print(section.type)
