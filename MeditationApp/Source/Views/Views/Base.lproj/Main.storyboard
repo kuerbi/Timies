@@ -51,7 +51,7 @@
                                     <constraint firstAttribute="height" constant="216" id="iLJ-EB-GUS"/>
                                 </constraints>
                             </pickerView>
-                            <button opaque="NO" contentMode="scaleToFill" showsMenuAsPrimaryAction="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="wordWrap" role="primary" translatesAutoresizingMaskIntoConstraints="NO" id="z6m-tQ-Qls" customClass="MyButton" customModule="MeditationApp">
+                            <button opaque="NO" contentMode="scaleToFill" showsMenuAsPrimaryAction="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="wordWrap" role="primary" translatesAutoresizingMaskIntoConstraints="NO" id="z6m-tQ-Qls" customClass="BorderedButton" customModule="MeditationApp">
                                 <rect key="frame" x="139" y="702" width="115.33333333333331" height="84"/>
                                 <constraints>
                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="84" id="Yte-TE-PjS"/>
@@ -66,7 +66,7 @@
                                     <action selector="primaryButtonPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="j5v-Lu-lQM"/>
                                 </connections>
                             </button>
-                            <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wIa-xy-bnf" customClass="MyButton" customModule="MeditationApp">
+                            <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wIa-xy-bnf" customClass="BorderedButton" customModule="MeditationApp">
                                 <rect key="frame" x="154" y="630" width="85" height="56"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="56" id="gzI-8I-jI5"/>
@@ -283,7 +283,7 @@ comfortable position</string>
                                     <action selector="cancelButtonPressed:" destination="Nvx-3O-cOz" eventType="touchUpInside" id="HIJ-yj-oju"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tjZ-cO-acy" customClass="MyButton" customModule="MeditationApp" customModuleProvider="target">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tjZ-cO-acy" customClass="BorderedButton" customModule="MeditationApp" customModuleProvider="target">
                                 <rect key="frame" x="89" y="742" width="215" height="60"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="215" id="jLQ-CT-9qk"/>

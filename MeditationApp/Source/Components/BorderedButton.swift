@@ -7,7 +7,7 @@
 
 import UIKit
 
-class MyButton: UIButton {
+class BorderedButton: UIButton {
     override var isHighlighted: Bool {
         didSet {
             updateBorderColor()

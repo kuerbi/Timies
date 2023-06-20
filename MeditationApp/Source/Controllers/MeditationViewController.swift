@@ -20,7 +20,7 @@ class MeditationViewController: UIViewController {
     @IBOutlet weak var cancelButton: UIButton!
     @IBOutlet weak var instructionLabel: UILabel!
     @IBOutlet weak var SkipButton: UIButton!
-    @IBOutlet weak var finishButton: MyButton!
+    @IBOutlet weak var finishButton: BorderedButton!
     
     // Meditation
     var meditation = Meditation.main
@@ -118,7 +118,7 @@ class MeditationViewController: UIViewController {
         _ = meditation.nextSection(playSound: true)
     }
     
-    @IBAction func finishButtonPressed(_ sender: MyButton) {
+    @IBAction func finishButtonPressed(_ sender: BorderedButton) {
         disruptMeditationAlert.show()
         disruptMeditationAlert.isFinishMeditation = true
     }
