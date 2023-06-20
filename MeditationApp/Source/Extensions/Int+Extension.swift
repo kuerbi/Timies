@@ -8,6 +8,7 @@
 import Foundation
 
 extension Int {
+    
     func asClockString() -> String {
         let hours = self / 3600
         let minutes = (self % 3600) / 60
@@ -19,4 +20,5 @@ extension Int {
             return String(format: "%2d:%02d:%02d", hours, minutes, remainingSeconds)
         }
     }
+    
 }

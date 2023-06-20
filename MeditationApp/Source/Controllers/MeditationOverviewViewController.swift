@@ -38,7 +38,7 @@ class MeditationOverviewViewController: UIViewController {
     @IBAction func meditateButtonPressed(_ sender: GradientButton) {
         meditation.mainSession = MeditationSection(name: "Meditation", duration: 15 * 60, soundUrl: Bundle.main.url(forResource: "boen-900g", withExtension: "mp3", subdirectory: "Assets/Sounds"))
         
-        meditation.setSessions([
+        meditation.setSections([
             MeditationSection(name: "Vorbereitung", duration: 15, soundUrl: Bundle.main.url(forResource: "boen-300g", withExtension: "mp3", subdirectory: "Assets/Sounds"), type: .prepare),
             meditation.mainSession!,
         ])

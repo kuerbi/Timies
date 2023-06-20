@@ -11,7 +11,6 @@ import UIKit
 extension UIPickerView {
    
     func setPickerLabels(labels: [Int:UILabel], containedView: UIView) { // [component number:label]
-        
         let fontSize:CGFloat = 20
         let labelWidth:CGFloat = containedView.bounds.width / CGFloat(self.numberOfComponents)
         let x:CGFloat = self.frame.origin.x
@@ -34,4 +33,5 @@ extension UIPickerView {
             }
         }
     }
+
 }

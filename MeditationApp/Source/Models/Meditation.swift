@@ -80,9 +80,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         
     var mainSession: MeditationSection?
     
-    override private init() {
-        
-    }
+    override private init() {}
     
     deinit {
         meditationTimer?.invalidate()
@@ -102,8 +100,8 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         delegate?.meditation(self, oldState: lastState, newState: _state)
     }
         
-    func setSessions(_ sessions: [MeditationSection]) {
-        meditationSections = sessions
+    func setSections(_ sections: [MeditationSection]) {
+        meditationSections = sections
     }
     
     func interrupted() {
@@ -111,7 +109,7 @@ class Meditation: NSObject, AVAudioPlayerDelegate {
         _isInterrupted = true
     }
     
-    func start() {        
+    func start() {
         // Reset
         self.audioPlayer?.stop()
         self.audioPlayer = nil
