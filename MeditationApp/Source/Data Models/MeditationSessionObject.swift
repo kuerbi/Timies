@@ -8,8 +8,8 @@
 import Foundation
 import RealmSwift
 
-final class MeditationHistoryObject: Object {
-    @objc dynamic var meditation: MeditationObject = MeditationObject()
+final class MeditationSessionObject: Object {
+    @objc dynamic var meditation: MeditationObject?
     @objc dynamic var mood: Int = 0
     @objc dynamic var totalDuration: Int = 0
     @objc dynamic var startDate: Date = Date()
