@@ -56,11 +56,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         let sectionA = MeditationSectionObject()
         sectionA.type = K.SectionTypes.prepare
-        sectionA.duration = 60
+        sectionA.duration = 5
         
         let sectionB = MeditationSectionObject()
         sectionB.type = K.SectionTypes.duration
-        sectionB.duration = 60.0 * 12
+        sectionB.duration = 15
 
         meditationA.meditationSectionsDTO.append(sectionA)
         meditationA.meditationSectionsDTO.append(sectionB)

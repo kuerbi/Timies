@@ -193,6 +193,8 @@ extension MeditationViewController: MeditationDelegate {
     
     func meditation(_ meditation: MeditationService, oldState: MeditationState, newState: MeditationState) {
         if newState == .finished {
+            print("Duration: \(meditation.totalDuration)")
+            
             UIScreen.main.brightness = lastBrightness
             performSegue(withIdentifier: "GoToFinishMeditation", sender: self)
         } else if newState == .canceled {

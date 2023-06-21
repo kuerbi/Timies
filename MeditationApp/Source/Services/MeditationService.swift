@@ -21,6 +21,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     private var _paused: Bool = false
     private var _currentSectionNumber: Int = 0
     private var seconds: Int = 0
+    private var _totalDuration: Int = 0
     private var saveSeconds: Int = 0
     private var meditationSections: [MeditationSection] = []
     
@@ -29,6 +30,11 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     var title: String = "Mindfullness"
     var subtitle: String = "Silent"
     
+    var totalDuration: Int {
+        get {
+            _totalDuration
+        }
+    }
     
     var currentSectionNumber: Int {
         get {
@@ -121,6 +127,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         _isActive = true
         isInterrupted = false
         _currentSectionNumber = 0
+        _totalDuration = 0
         
         changeState(.started)
         
@@ -234,6 +241,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         meditationTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
             if self.seconds < self.currentSection.duration {
                 self.seconds += 1
+                self._totalDuration += 1
                 
                 self.delegate?
                     .meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
@@ -243,11 +251,11 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                     self.prepareSound()
                     self.audioPlayer?.play()
                 }
-                
-                } else {
-                    if !self.nextSection() {
-                        self.finish()
-                    }
+
+            } else {
+                if !self.nextSection() {
+                    self.finish()
+                }
             }
         }
     }
