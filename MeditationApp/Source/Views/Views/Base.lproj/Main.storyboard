@@ -11,120 +11,6 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--LightRose-->
-        <scene sceneID="tne-QT-ifu">
-            <objects>
-                <viewController id="BYZ-38-t0r" customClass="MeditationDepViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="2On-Ir-hc6" userLabel="Timer View" customClass="TimerView" customModule="MeditationApp" customModuleProvider="target">
-                                <rect key="frame" x="46.666666666666657" y="119.66666666666669" width="300" height="300"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="300" id="fAb-Mj-K33"/>
-                                    <constraint firstAttribute="height" constant="300" id="s2p-MP-0sC"/>
-                                </constraints>
-                            </view>
-                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Meditation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Hnd-wN-jn7">
-                                <rect key="frame" x="141.33333333333334" y="341.33333333333331" width="110.33333333333334" height="29"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="24"/>
-                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0 Minutes" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ryb-2E-k5c">
-                                <rect key="frame" x="145" y="58.999999999999993" width="103" height="28.666666666666664"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="24"/>
-                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Duration" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kNy-Fy-Gcm">
-                                <rect key="frame" x="152" y="289" width="89" height="29"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="24"/>
-                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <pickerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zck-uN-ORk">
-                                <rect key="frame" x="36.666666666666657" y="318" width="320" height="216"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="320" id="Na5-PG-PDx"/>
-                                    <constraint firstAttribute="height" constant="216" id="iLJ-EB-GUS"/>
-                                </constraints>
-                            </pickerView>
-                            <button opaque="NO" contentMode="scaleToFill" showsMenuAsPrimaryAction="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="wordWrap" role="primary" translatesAutoresizingMaskIntoConstraints="NO" id="z6m-tQ-Qls" customClass="BorderedButton" customModule="MeditationApp">
-                                <rect key="frame" x="139" y="702" width="115.33333333333331" height="84"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="84" id="Yte-TE-PjS"/>
-                                </constraints>
-                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Meditate" cornerStyle="fixed">
-                                    <fontDescription key="titleFontDescription" type="system" pointSize="24"/>
-                                    <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                </buttonConfiguration>
-                                <connections>
-                                    <action selector="primaryButtonPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="j5v-Lu-lQM"/>
-                                </connections>
-                            </button>
-                            <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wIa-xy-bnf" customClass="BorderedButton" customModule="MeditationApp">
-                                <rect key="frame" x="154" y="630" width="85" height="56"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="56" id="gzI-8I-jI5"/>
-                                </constraints>
-                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Finish">
-                                    <fontDescription key="titleFontDescription" type="system" pointSize="24"/>
-                                    <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                </buttonConfiguration>
-                                <connections>
-                                    <action selector="finishButtonPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="5Zc-AN-WRa"/>
-                                </connections>
-                            </button>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
-                        <color key="backgroundColor" red="0.0" green="0.23529411764705882" blue="0.47450980392156861" alpha="1" colorSpace="calibratedRGB"/>
-                        <constraints>
-                            <constraint firstItem="2On-Ir-hc6" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="0CO-Lx-NMr"/>
-                            <constraint firstItem="Ryb-2E-k5c" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="1jC-5r-5Qm"/>
-                            <constraint firstItem="zck-uN-ORk" firstAttribute="top" secondItem="kNy-Fy-Gcm" secondAttribute="bottom" id="9ew-Cw-mxY"/>
-                            <constraint firstItem="2On-Ir-hc6" firstAttribute="top" secondItem="Ryb-2E-k5c" secondAttribute="bottom" constant="32" id="Ixg-Uv-9aI"/>
-                            <constraint firstItem="Ryb-2E-k5c" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="J31-YS-ors"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="z6m-tQ-Qls" secondAttribute="bottom" constant="32" id="T0m-3h-9Ph"/>
-                            <constraint firstItem="z6m-tQ-Qls" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="TSi-Kx-oth"/>
-                            <constraint firstItem="zck-uN-ORk" firstAttribute="centerY" secondItem="8bC-Xf-vdC" secondAttribute="centerY" id="YEC-Ym-CE0"/>
-                            <constraint firstItem="zck-uN-ORk" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="hp3-w0-L3Y"/>
-                            <constraint firstItem="kNy-Fy-Gcm" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="jJn-pj-xEX"/>
-                            <constraint firstItem="Hnd-wN-jn7" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="suH-zm-tch"/>
-                            <constraint firstItem="wIa-xy-bnf" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="xw0-oB-kPc"/>
-                            <constraint firstItem="z6m-tQ-Qls" firstAttribute="top" secondItem="wIa-xy-bnf" secondAttribute="bottom" constant="16" id="yWr-Fr-0wb"/>
-                        </constraints>
-                        <variation key="default">
-                            <mask key="subviews">
-                                <exclude reference="Hnd-wN-jn7"/>
-                            </mask>
-                        </variation>
-                    </view>
-                    <navigationItem key="navigationItem" title="LightRose" largeTitleDisplayMode="always" id="1Of-Wc-fw8">
-                        <barButtonItem key="leftBarButtonItem" title="Item" style="plain" id="3lX-89-InQ">
-                            <imageReference key="image" image="line.3.horizontal" catalog="system" symbolScale="large"/>
-                            <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                        </barButtonItem>
-                    </navigationItem>
-                    <connections>
-                        <outlet property="durationLabel" destination="kNy-Fy-Gcm" id="K9U-05-Edb"/>
-                        <outlet property="finishOrSkipButton" destination="wIa-xy-bnf" id="93c-ox-EPa"/>
-                        <outlet property="mainBarButtonItem" destination="3lX-89-InQ" id="gRY-3W-qSa"/>
-                        <outlet property="picker" destination="zck-uN-ORk" id="Pdu-gG-7ff"/>
-                        <outlet property="primaryButton" destination="z6m-tQ-Qls" id="JLj-fh-ykk"/>
-                        <outlet property="stateLabel" destination="Hnd-wN-jn7" id="rRN-g4-1ee"/>
-                        <outlet property="timerView" destination="2On-Ir-hc6" id="BmS-db-hYJ"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="3138" y="1204"/>
-        </scene>
         <!--Setup View Controller-->
         <scene sceneID="TOR-39-cgh">
             <objects>
@@ -143,18 +29,18 @@ schön das du dich dazu entschieden hast mit Light Rose zu meditieren.
 Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
 </string>
                                 <fontDescription key="fontDescription" type="system" pointSize="24"/>
-                                <color key="textColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                <color key="textColor" name="MyBlack"/>
                                 <nil key="highlightedColor"/>
                             </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="wO7-yU-gc7"/>
-                        <color key="backgroundColor" name="MyBlue"/>
+                        <color key="backgroundColor" name="Background"/>
                     </view>
                     <navigationItem key="navigationItem" id="3ZV-bh-wQy"/>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="vjM-mw-YcJ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-3176" y="2095"/>
+            <point key="canvasLocation" x="-2871" y="2005"/>
         </scene>
         <!--Tab Bar Controller-->
         <scene sceneID="P0p-Ng-czV">
@@ -471,7 +357,6 @@ comfortable position</string>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="graduationcap" catalog="system" width="128" height="107"/>
-        <image name="line.3.horizontal" catalog="system" width="128" height="65"/>
         <image name="photo" catalog="system" width="128" height="93"/>
         <image name="umbrella" catalog="system" width="124" height="128"/>
         <image name="xmark" catalog="system" width="128" height="113"/>
@@ -480,9 +365,6 @@ comfortable position</string>
         </namedColor>
         <namedColor name="MyBlack">
             <color red="0.4392156862745098" green="0.4392156862745098" blue="0.4392156862745098" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
-        </namedColor>
-        <namedColor name="MyBlue">
-            <color red="0.008999999612569809" green="0.31099998950958252" blue="0.54900002479553223" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
