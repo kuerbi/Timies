@@ -157,8 +157,6 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     func pause(forceStop: Bool = false) {
-        print("Pause: \(forceStop)")
-        
         saveSeconds = seconds
         
         if forceStop {
@@ -168,6 +166,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         }
         
         _paused = true
+        timer?.invalidate()
         changeState(.pause)
     }
     
@@ -204,6 +203,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         endMeditation()
         
         self.audioPlayer?.setVolume(0.0, fadeDuration: 2)
+        
         Timer.scheduledTimer(withTimeInterval: 2, repeats: false) { timer in
             self.audioPlayer?.stop()
             self.audioPlayer = nil
@@ -230,79 +230,49 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         }
     }
     
+    func skipSection() {
+        nextSection()
+    }
+    
     private func executeSection() {
-        if currentSection.hasNotExecuted() {
+        if hasNextSection() {
             if currentSection.type == .sound {
                 self.prepareSound()
                 self.audioPlayer?.play()
                 
-                if hasNextSection() {
+                nextSection()
+                executeSection()
+            } else if currentSection.type == .duration {
+                if currentSection.duration == 0 {
                     nextSection()
                     executeSection()
                 } else {
-                    finish()
-                }
-            } else if currentSection.type == .duration {
-                if currentSection.duration == 0 {
-                    if hasNextSection() {
-                        nextSection()
-                        executeSection()
-                    } else {
-                        finish()
-                    }
-                } else {
-                    if self.currentSection.type == .duration {
-                        self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
-                    }
-                    
+                    self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
+                 
                     timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
                         if !self._paused {
                             if self.seconds < self.currentSection.duration {
                                 self.seconds += 1
                                 self._totalDuration += 1
-
-                                if self.currentSection.type == .duration {
-                                    self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
-                                }
+                            
+                                self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
                             } else {
-                                if self.hasNextSection() {
-                                    timer.invalidate()
-                                    self.nextSection()
-                                    self.executeSection()
-                                } else {
-                                    self.finish()
-                                }
+                                timer.invalidate()
+                                self.nextSection()
+                                self.executeSection()
                             }
                         }
                     }
                 }
             }
-            
-            currentSection.executeOnce()
+        } else {
+            finish()
         }
+
+
     }
     
     private func startSections() {
-        print("Start Sections")
         executeSection()
     }
-    
-//    private func startTimer() {
-//        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
-//            if self.seconds < self.currentSection.duration {
-//                self.seconds += 1
-//                self._totalDuration += 1
-//
-//                if self.currentSection.type == .duration {
-//                    self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
-//                }
-//            } else {
-//                if let _ = self.nextSection() {
-//                   // self.executeSection()
-//                } else {
-//                    self.finish()
-//                }
-//            }
-//        }
-//    }
 }

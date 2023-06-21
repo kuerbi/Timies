@@ -157,7 +157,7 @@ class MeditationViewController: UIViewController {
     }
     
     @IBAction func skipButtonPressed(_ sender: UIButton) {
-        _ = meditation.nextSection()
+        meditation.skipSection()
     }
     
     @IBAction func finishButtonPressed(_ sender: BorderedButton) {
