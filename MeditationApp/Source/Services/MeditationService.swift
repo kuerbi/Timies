@@ -220,7 +220,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
             self._currentSectionNumber += 1
             
             self.delegate?.meditation(self, sectionChanged: self.currentSection)
-                        
+            
             if timeLeftInSeconds != 0 {
                 self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
             }

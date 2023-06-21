@@ -59,8 +59,32 @@ class MeditationOverviewViewController: UIViewController {
                 duration: 5,
                 type: .duration),
             MeditationSection(
-                name: "0",
+                name: "Duration 0",
                 duration: 0,
+                type: .duration),
+            MeditationSection(
+                name: "Duration 0",
+                duration: 0,
+                type: .duration),
+            MeditationSection(
+                name: "Duration 0",
+                duration: 0,
+                type: .duration),
+            MeditationSection(
+                name: "Duration 0",
+                duration: 0,
+                type: .duration),
+            MeditationSection(
+                name: "Duration 0",
+                duration: 0,
+                type: .duration),
+            MeditationSection(
+                name: "Duration 3",
+                duration: 3,
+                type: .duration),
+            MeditationSection(
+                name: "Duration 4",
+                duration: 4,
                 type: .duration),
             MeditationSection(
                 name: "Gong 2",

@@ -183,7 +183,7 @@ extension MeditationViewController: MeditationDelegate {
     }
     
     func meditation(_ meditation: MeditationService, sectionChanged: MeditationSection) {
-        print("Section Meditation: \(sectionChanged.name)")
+        print("\(sectionChanged.name)")
         
         if meditation.currentSectionNumber == 0 {
             finishButton.isHidden = true
