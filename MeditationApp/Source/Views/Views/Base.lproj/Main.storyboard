@@ -433,7 +433,7 @@ comfortable position</string>
             </objects>
             <point key="canvasLocation" x="-176" y="1995"/>
         </scene>
-        <!--View Controller-->
+        <!--Garden-->
         <scene sceneID="rjY-hK-oY5">
             <objects>
                 <viewController id="YcC-Y1-Ilv" sceneMemberID="viewController">
@@ -443,13 +443,13 @@ comfortable position</string>
                         <viewLayoutGuide key="safeArea" id="vO7-us-LQN"/>
                         <color key="backgroundColor" name="Background"/>
                     </view>
-                    <navigationItem key="navigationItem" id="xHy-NR-GgC"/>
+                    <navigationItem key="navigationItem" title="Garden" id="xHy-NR-GgC"/>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="9gg-Qt-95U" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-453" y="3075"/>
         </scene>
-        <!--View Controller-->
+        <!--History-->
         <scene sceneID="gES-M8-8WU">
             <objects>
                 <viewController id="Vfe-zv-ayt" sceneMemberID="viewController">
@@ -459,7 +459,7 @@ comfortable position</string>
                         <viewLayoutGuide key="safeArea" id="cwN-S6-Xo9"/>
                         <color key="backgroundColor" name="Background"/>
                     </view>
-                    <navigationItem key="navigationItem" id="lv5-To-mUv"/>
+                    <navigationItem key="navigationItem" title="History" id="lv5-To-mUv"/>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="19G-YM-YE6" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
