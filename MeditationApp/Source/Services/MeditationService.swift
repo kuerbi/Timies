@@ -240,6 +240,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         if hasNextSection() && !hasSkipppedNextSection {
             nextSection()
             hasSkipppedNextSection = true
+            timer?.fire()
         }
     }
     
@@ -272,7 +273,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                         executeSections()
                     }
                     
-                    timer = Timer.scheduledTimer(withTimeInterval: 5.0, repeats: true) { timer in
+                    timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
                         self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
 
                         if self.hasSkipppedNextSection {
@@ -284,9 +285,6 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                         if !self._paused {
                             if self.seconds < self.currentSection.duration + 1 {
                                 self.seconds += 1
-                                
-                                print("TL: \(self.timeLeftInSeconds)")
-                                
                                 self._totalDuration += 1
     
                             } else {
