@@ -236,7 +236,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     private var hasSkipppedNextSection = false
     
     func skipSection() {
-        if hasNextSection() {
+        // Only when we have a next section and the skip process is done we can skip the section
+        if hasNextSection() && !hasSkipppedNextSection {
             nextSection()
             hasSkipppedNextSection = true
         }
@@ -255,7 +256,6 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                 
                 nextSection()
                 executeSections()
-                
             } else if currentSection.type == .duration {
                 if currentSection.duration == 0 {
                     
@@ -271,8 +271,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                         self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
 
                         if self.hasSkipppedNextSection {
-                            timer.invalidate()
                             self.hasSkipppedNextSection = false
+                            timer.invalidate()
                             self.executeSections()
                         }
                         
