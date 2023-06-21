@@ -22,7 +22,7 @@ struct MeditationPrepareSection: MeditationSection2 {
     }
 }
 
-struct MeditationSection {
+class MeditationSection {
     typealias Seconds = Int
     
     let name: String
@@ -30,10 +30,19 @@ struct MeditationSection {
     let soundUrl: URL?
     let type: MeditationSectionType
     
+    private var hasExecuted = false
+    
     init(name: String, duration: Seconds, soundUrl: URL? = nil, type: MeditationSectionType = .normal) {
         self.name = name
         self.duration = duration
         self.soundUrl = soundUrl
         self.type = type
+    }
+    
+    func executeOnce() {
+        if !hasExecuted {
+            print("Execute section \(name)")
+            hasExecuted = true
+        }
     }
 }
