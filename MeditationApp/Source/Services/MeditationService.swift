@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import AVFAudio
+import AVFoundation
 
 class MeditationService: NSObject, AVAudioPlayerDelegate {
     var delegate: MeditationDelegate?
@@ -79,7 +79,9 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         
     var mainSection: MeditationSection?
     
-    override private init() {}
+    override private init() {
+     
+    }
     
     deinit {
         timer?.invalidate()
@@ -192,7 +194,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     private func prepareSound() {
         do {
             if let soundUrl = sections[self.currentSectionNumber].soundUrl {
-                self.audioPlayer = try AVAudioPlayer(contentsOf: soundUrl)
+                // TODO: Play sound
+                // self.audioPlayer = try AVAudioPlayer(contentsOf: soundUrl)
                 self.audioPlayer?.prepareToPlay()
                 self.audioPlayer?.delegate = self
             } else {
@@ -216,7 +219,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         changeState(.none)
     }
         
-    func nextSection(playSound: Bool = false) -> Bool {        
+    func nextSection(playSound: Bool = false) -> Bool {
         if self.currentSectionNumber < self.sections.count - 1 {
             if playSound {
                 self._finishedPlaying = false

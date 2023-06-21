@@ -81,11 +81,6 @@
                                             <color key="tintColor" name="Positive"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="Yes"/>
-                                            <userDefinedRuntimeAttributes>
-                                                <userDefinedRuntimeAttribute type="number" keyPath="fillTime">
-                                                    <integer key="value" value="2"/>
-                                                </userDefinedRuntimeAttribute>
-                                            </userDefinedRuntimeAttributes>
                                             <connections>
                                                 <action selector="yesButtonPressed:" destination="-1" eventType="touchUpInside" id="RTb-QH-hYx"/>
                                             </connections>

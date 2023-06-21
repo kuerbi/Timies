@@ -41,6 +41,7 @@
 		4CEFD0D02A41C54C00A02FB2 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 4CEFD0CF2A41C54C00A02FB2 /* RealmSwift */; };
 		4CEFD0D22A41C70B00A02FB2 /* MeditationSectionObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0D12A41C70B00A02FB2 /* MeditationSectionObject.swift */; };
 		4CEFD0D62A41CCDF00A02FB2 /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0D52A41CCDF00A02FB2 /* Utils.swift */; };
+		4CEFD0DF2A42ED5D00A02FB2 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4CEFD0DE2A42ED5D00A02FB2 /* AVFoundation.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -78,6 +79,7 @@
 		4CEFD0CA2A4198FE00A02FB2 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		4CEFD0D12A41C70B00A02FB2 /* MeditationSectionObject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionObject.swift; sourceTree = "<group>"; };
 		4CEFD0D52A41CCDF00A02FB2 /* Utils.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Utils.swift; sourceTree = "<group>"; };
+		4CEFD0DE2A42ED5D00A02FB2 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -85,6 +87,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4CEFD0DF2A42ED5D00A02FB2 /* AVFoundation.framework in Frameworks */,
 				4CEFD0D02A41C54C00A02FB2 /* RealmSwift in Frameworks */,
 				4CEFD0CE2A41C54C00A02FB2 /* Realm in Frameworks */,
 			);
@@ -147,6 +150,7 @@
 			children = (
 				4C991E6E2A37169000C0102A /* MeditationApp */,
 				4C991E6D2A37169000C0102A /* Products */,
+				4CEFD0DD2A42ED5C00A02FB2 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -219,6 +223,14 @@
 				4CEFD0C82A41951800A02FB2 /* NotificationManager.swift */,
 			);
 			path = Manager;
+			sourceTree = "<group>";
+		};
+		4CEFD0DD2A42ED5C00A02FB2 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				4CEFD0DE2A42ED5D00A02FB2 /* AVFoundation.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
