@@ -25,6 +25,10 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     private var saveSeconds: Int = 0
     private var sections: [MeditationSection] = []
     
+    var numberOfSections: Int {
+        return sections.count
+    }
+    
     var isInterrupted: Bool = false
     
     var title: String = "Mindfullness"
@@ -229,27 +233,53 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         }
     }
     
+    private var hasSkipppedNextSection = false
     
     func skipSection() {
-        nextSection()
+        if hasNextSection() {
+            nextSection()
+            hasSkipppedNextSection = true
+        }
     }
     
-    private func executeSection() {
+    private func executeSections() {
+        print("Section: \(currentSection.name) \(currentSection.type)")
+        
         if hasNextSection() {
             if currentSection.type == .sound {
                 self.prepareSound()
                 self.audioPlayer?.play()
                 
+                if self.hasSkipppedNextSection {
+                    self.hasSkipppedNextSection = false
+                    executeSections()
+                }
+                
                 nextSection()
-                executeSection()
+                executeSections()
+                
             } else if currentSection.type == .duration {
                 if currentSection.duration == 0 {
+                    
+                    if self.hasSkipppedNextSection {
+                        self.hasSkipppedNextSection = false
+                        executeSections()
+                    }
+                    
                     nextSection()
-                    executeSection()
+                    executeSections()
                 } else {
                     self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
-                 
+                   
                     timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
+                        if self.hasSkipppedNextSection {
+                            self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
+
+                            timer.invalidate()
+                            self.hasSkipppedNextSection = false
+                            self.executeSections()
+                        }
+                        
                         if !self._paused {
                             if self.seconds < self.currentSection.duration {
                                 self.seconds += 1
@@ -260,7 +290,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                                 timer.invalidate()
                                 
                                 self.nextSection()
-                                self.executeSection()
+                                self.executeSections()
                             }
                         }
                     }
@@ -272,6 +302,6 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     private func startSections() {
-        executeSection()
+        executeSections()
     }
 }

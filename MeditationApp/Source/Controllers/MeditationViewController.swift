@@ -182,10 +182,8 @@ extension MeditationViewController: MeditationDelegate {
        
     }
     
-    func meditation(_ meditation: MeditationService, sectionChanged: MeditationSection) {
-        print("\(sectionChanged.name)")
-        
-        if meditation.currentSectionNumber == 0 {
+    func meditation(_ meditation: MeditationService, sectionChanged: MeditationSection) {        
+        if meditation.currentSectionNumber < meditation.numberOfSections - 2 {
             finishButton.isHidden = true
         } else {
             SkipButton.isHidden = true

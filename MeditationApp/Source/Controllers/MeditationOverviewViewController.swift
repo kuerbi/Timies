@@ -48,7 +48,7 @@ class MeditationOverviewViewController: UIViewController {
         meditation.setSections([
             MeditationSection(
                 name: "3 Sek Vorbereitung",
-                duration: 3,
+                duration: 5,
                 type: .duration),
             MeditationSection(
                 name: "Gong",
@@ -56,7 +56,7 @@ class MeditationOverviewViewController: UIViewController {
                 type: .sound),
             MeditationSection(
                 name: "Meditation B",
-                duration: 5,
+                duration: 20,
                 type: .duration),
             MeditationSection(
                 name: "Gong 3",
@@ -64,11 +64,8 @@ class MeditationOverviewViewController: UIViewController {
                 type: .sound),
             MeditationSection(
                 name: "Meditation B",
-                duration: 5,
+                duration: 3,
                 type: .duration),
-//            MeditationSection(
-//                name: "Ende",
-//                type: .duration),
         ])
     }
     
