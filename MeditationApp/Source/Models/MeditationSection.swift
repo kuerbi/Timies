@@ -31,7 +31,6 @@ class MeditationSection {
     
     func executeOnce() {
         if !hasExecuted {
-            print("Execute section \(name)")
             hasExecuted = true
         }
     }

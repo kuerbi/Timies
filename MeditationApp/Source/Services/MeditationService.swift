@@ -49,7 +49,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     var timeLeftInSeconds: Int {
-        return currentSection.duration - self.seconds
+        return self.currentSection.duration - self.seconds
     }
     
     /// Returns the progress of the meditation 0.5 means the meditation is 50% completed
@@ -220,7 +220,10 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
             self._currentSectionNumber += 1
             
             self.delegate?.meditation(self, sectionChanged: self.currentSection)
-            self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
+                        
+            if timeLeftInSeconds != 0 {
+                self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
+            }
     
             return currentSection
         }
@@ -228,12 +231,14 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         return nil
     }
     
-    private func executeSection() {
+    private func executeSection() {        
         if currentSection.hasNotExecuted() {
             // Play Sound if section is a sound section
             if currentSection.type == .sound {
                 self.prepareSound()
                 self.audioPlayer?.play()
+            } else if currentSection.type == .duration {
+               
             }
             
             currentSection.executeOnce()
@@ -241,7 +246,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     private func startSections() {
-        if currentSection.type == .duration {
+        if self.currentSection.type == .duration {
             self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
         }
         
@@ -252,10 +257,12 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
             if self.seconds < self.currentSection.duration {
                 self.seconds += 1
                 self._totalDuration += 1
-        
-                self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
+                
+                if self.currentSection.type == .duration {
+                    self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
+                }
             } else {
-                if let section = self.nextSection() {
+                if let _ = self.nextSection() {
                     self.executeSection()
                 } else {
                     self.finish()
