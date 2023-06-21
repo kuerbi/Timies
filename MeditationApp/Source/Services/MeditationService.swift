@@ -13,7 +13,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     
     static var main = MeditationService()
     
-    private var meditationTimer: Timer?
+    private var timer: Timer?
     private var audioPlayer: AVAudioPlayer?
     private var _isActive: Bool = false
     private var _finishedPlaying: Bool = false
@@ -23,7 +23,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     private var seconds: Int = 0
     private var _totalDuration: Int = 0
     private var saveSeconds: Int = 0
-    private var meditationSections: [MeditationSection] = []
+    private var sections: [MeditationSection] = []
     
     var isInterrupted: Bool = false
     
@@ -60,7 +60,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     var currentSection: MeditationSection {
-        return meditationSections[currentSectionNumber]
+        return sections[currentSectionNumber]
     }
     
     var isActive: Bool {
@@ -70,6 +70,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     private var _state: MeditationState = .none
+    
     var state: MeditationState {
         get {
             return _state
@@ -81,8 +82,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     override private init() {}
     
     deinit {
-        meditationTimer?.invalidate()
-        meditationTimer = nil
+        timer?.invalidate()
+        timer = nil
         audioPlayer?.stop()
         audioPlayer = nil
     }
@@ -110,7 +111,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
         
     func setSections(_ sections: [MeditationSection]) {
-        meditationSections = sections
+        self.sections = sections
     }
     
     func interrupted() {
@@ -161,7 +162,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         print("Pause: \(forceStop)")
         
         saveSeconds = seconds
-        meditationTimer?.invalidate()
+        timer?.invalidate()
         
         if forceStop {
             self.audioPlayer?.stop()
@@ -174,12 +175,13 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     private func endMeditation() {
-        meditationTimer?.invalidate()
-        meditationTimer = nil
+        timer?.invalidate()
+        timer = nil
         _isActive = false
         seconds = 0
         saveSeconds = 0
         _currentSectionNumber = 0
+        _totalDuration = 0
     }
     
     func finish() {
@@ -190,7 +192,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     
     private func prepareSound() {
         do {
-            if let soundUrl = meditationSections[self.currentSectionNumber].soundUrl {
+            if let soundUrl = sections[self.currentSectionNumber].soundUrl {
                 self.audioPlayer = try AVAudioPlayer(contentsOf: soundUrl)
                 self.audioPlayer?.prepareToPlay()
                 self.audioPlayer?.delegate = self
@@ -216,7 +218,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
         
     func nextSection(playSound: Bool = false) -> Bool {
-        if self.currentSectionNumber < self.meditationSections.count - 1 {
+        if self.currentSectionNumber < self.sections.count - 1 {
             if playSound {
                 self._finishedPlaying = false
                 self.prepareSound()
@@ -238,7 +240,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         self.delegate?
             .meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
         
-        meditationTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
+        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
             if self.seconds < self.currentSection.duration {
                 self.seconds += 1
                 self._totalDuration += 1
