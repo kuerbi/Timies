@@ -218,14 +218,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         changeState(.none)
     }
         
-    func nextSection(playSound: Bool = false) -> MeditationSection? {
+    func nextSection() -> MeditationSection? {
         if self.currentSectionNumber < self.sections.count - 1 {
-            if playSound {
-                self._finishedPlaying = false
-                self.prepareSound()
-                self.audioPlayer?.play()
-            }
-            
             self.seconds = 0
             self._currentSectionNumber += 1
             
@@ -248,14 +242,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
             if self.seconds < self.currentSection.duration {
                 self.seconds += 1
                 self._totalDuration += 1
-                
+        
                 self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
-                
-                if self.timeLeftInSeconds <= 0 {
-                    self._finishedPlaying = false
-                    self.prepareSound()
-                    self.audioPlayer?.play()
-                }
             } else {
                 if let section = self.nextSection() {
                     section.executeOnce()
