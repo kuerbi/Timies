@@ -76,7 +76,10 @@ class MeditationViewController: UIViewController {
         
         meditation.delegate = self
         meditation.start()
-                        
+        
+        // Hide Tab Bar
+        tabBarController?.tabBar.isHidden = true
+        
         NotificationCenter.default.addObserver(self, selector: #selector(appDidEnterBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
         
         NotificationCenter.default.addObserver(self, selector: #selector(appWillResignActive), name: UIApplication.willResignActiveNotification, object: nil)

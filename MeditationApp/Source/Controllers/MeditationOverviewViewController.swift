@@ -34,6 +34,8 @@ class MeditationOverviewViewController: UIViewController {
 
         navigationController?.navigationBar.isHidden = false
         navigationItem.hidesBackButton = true
+        
+        tabBarController?.tabBar.isHidden = false
 
         UITableViewCell.appearance().selectedBackgroundView = UIView()
     }

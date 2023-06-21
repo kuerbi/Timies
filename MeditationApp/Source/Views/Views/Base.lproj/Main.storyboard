@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="9I1-kP-Hyo">
-    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="iKH-dy-yWY">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21678"/>
@@ -123,7 +123,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1673" y="663"/>
+            <point key="canvasLocation" x="3138" y="1204"/>
         </scene>
         <!--Setup View Controller-->
         <scene sceneID="TOR-39-cgh">
@@ -154,12 +154,34 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="vjM-mw-YcJ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="46.564885496183201" y="698.59154929577471"/>
+            <point key="canvasLocation" x="-3176" y="2095"/>
         </scene>
-        <!--My Navigation Controller-->
+        <!--Tab Bar Controller-->
+        <scene sceneID="P0p-Ng-czV">
+            <objects>
+                <tabBarController id="iKH-dy-yWY" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="OyZ-6d-HCy">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="49"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="9I1-kP-Hyo" kind="relationship" relationship="viewControllers" id="yMk-vE-IBt"/>
+                        <segue destination="0xN-kc-tXE" kind="relationship" relationship="viewControllers" id="9Oj-HX-fgi"/>
+                        <segue destination="I4T-yj-5dC" kind="relationship" relationship="viewControllers" id="dwh-50-0wb"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="gBT-M7-9TJ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-944" y="1161"/>
+        </scene>
+        <!--Meditations-->
         <scene sceneID="Kgq-yr-blU">
             <objects>
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="9I1-kP-Hyo" customClass="MyNavigationController" customModule="MeditationApp" sceneMemberID="viewController">
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="9I1-kP-Hyo" customClass="MeditationNavigationController" customModule="MeditationApp" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Meditations" id="HSD-6J-X7o">
+                        <imageReference key="image" image="graduationcap" catalog="system" symbolScale="large"/>
+                    </tabBarItem>
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="32d-da-PKG">
                         <rect key="frame" x="0.0" y="59" width="393" height="96"/>
@@ -172,27 +194,27 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                     <nil name="viewControllers"/>
                     <connections>
                         <segue destination="fsP-rs-SgG" kind="show" identifier="rootToSetup" animates="NO" id="0GY-KU-NlH"/>
-                        <segue destination="87p-vR-WoU" kind="relationship" relationship="rootViewController" id="Hxf-Wq-89m"/>
+                        <segue destination="87p-vR-WoU" kind="relationship" relationship="rootViewController" id="YVJ-QC-yiw"/>
                     </connections>
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Aad-Dq-5Pn" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="46.564885496183201" y="-2.1126760563380285"/>
+            <point key="canvasLocation" x="-1839" y="2005"/>
         </scene>
         <!--Meditations-->
         <scene sceneID="p37-7Z-59y">
             <objects>
                 <viewController storyboardIdentifier="MeditationOverview" useStoryboardIdentifierAsRestorationIdentifier="YES" id="87p-vR-WoU" customClass="MeditationOverviewViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Dlz-Ot-n6D">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="4r8-Uq-ulh">
-                                <rect key="frame" x="16" y="0.0" width="361" height="721"/>
+                                <rect key="frame" x="16" y="0.0" width="361" height="745"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </tableView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qSL-jH-egp" customClass="GradientButton" customModule="MeditationApp" customModuleProvider="target">
-                                <rect key="frame" x="88.666666666666686" y="737" width="216" height="65"/>
+                                <rect key="frame" x="88.666666666666686" y="761" width="216" height="65"/>
                                 <constraints>
                                     <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="216" id="1YV-fC-tbU"/>
                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="65" id="T17-qQ-VrZ"/>
@@ -227,30 +249,30 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="1GK-aS-nAE" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="903" y="-2"/>
+            <point key="canvasLocation" x="-3392" y="3075"/>
         </scene>
         <!--Prepare Meditation-->
         <scene sceneID="hZG-10-7aA">
             <objects>
                 <viewController id="Nvx-3O-cOz" customClass="MeditationViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="cVz-Kg-ruK">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Relaxation" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MYe-EF-TCY" userLabel="Title">
-                                <rect key="frame" x="124.66666666666669" y="155" width="144" height="39"/>
+                                <rect key="frame" x="124.66666666666669" y="0.0" width="144" height="39"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="32"/>
                                 <color key="textColor" name="MyBlack"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ocean Sound" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fUT-P1-X72" userLabel="Subtitle">
-                                <rect key="frame" x="126" y="194" width="141" height="29"/>
+                                <rect key="frame" x="126" y="39" width="141" height="29"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="24"/>
                                 <color key="textColor" name="MyBlack"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lzd-lh-jyc" customClass="TimerView" customModule="MeditationApp" customModuleProvider="target">
-                                <rect key="frame" x="96.666666666666686" y="304" width="200" height="200"/>
+                                <rect key="frame" x="96.666666666666686" y="299" width="200" height="200"/>
                                 <color key="backgroundColor" systemColor="systemBlueColor"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="200" id="9sC-Ne-VPp"/>
@@ -258,7 +280,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 </constraints>
                             </view>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SR4-LK-8FB">
-                                <rect key="frame" x="159" y="755.66666666666663" width="75" height="46.333333333333371"/>
+                                <rect key="frame" x="159" y="779.66666666666663" width="75" height="46.333333333333371"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Skip">
                                     <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
@@ -268,7 +290,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5mB-uO-8dI" userLabel="Instruction">
-                                <rect key="frame" x="32" y="536" width="329" height="62.333333333333371"/>
+                                <rect key="frame" x="32" y="531" width="329" height="62.333333333333371"/>
                                 <string key="text">Take a 
 comfortable position</string>
                                 <fontDescription key="fontDescription" type="system" pointSize="26"/>
@@ -276,7 +298,7 @@ comfortable position</string>
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="YXU-Kt-WyE">
-                                <rect key="frame" x="0.0" y="155" width="46.333333333333336" height="35"/>
+                                <rect key="frame" x="0.0" y="0.0" width="46.333333333333336" height="35"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" image="xmark" catalog="system"/>
                                 <connections>
@@ -284,7 +306,7 @@ comfortable position</string>
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tjZ-cO-acy" customClass="BorderedButton" customModule="MeditationApp" customModuleProvider="target">
-                                <rect key="frame" x="89" y="742" width="215" height="60"/>
+                                <rect key="frame" x="89" y="766" width="215" height="60"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="215" id="jLQ-CT-9qk"/>
                                     <constraint firstAttribute="height" constant="60" id="qcC-si-yLq"/>
@@ -333,18 +355,18 @@ comfortable position</string>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="vk5-5R-HKB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2743" y="-21"/>
+            <point key="canvasLocation" x="-4138" y="3982"/>
         </scene>
         <!--Finish Meditation View Controller-->
         <scene sceneID="hI5-zc-xer">
             <objects>
                 <viewController id="vVO-As-tjC" customClass="FinishMeditationViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="kp6-mm-TaV">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="uYd-LB-FeD">
-                                <rect key="frame" x="34.333333333333343" y="377" width="324.66666666666663" height="98"/>
+                                <rect key="frame" x="34.333333333333343" y="372" width="324.66666666666663" height="98"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Thank You" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zcq-0y-q27">
                                         <rect key="frame" x="47.333333333333343" y="0.0" width="230.00000000000003" height="55"/>
@@ -375,14 +397,83 @@ comfortable position</string>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="6WU-es-Z6c" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="3756" y="-21"/>
+            <point key="canvasLocation" x="-2914" y="3982"/>
+        </scene>
+        <!--Garden-->
+        <scene sceneID="osO-Bk-Afi">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="0xN-kc-tXE" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Garden" image="photo" catalog="system" id="vhK-0R-fnf"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="Him-tq-07a">
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="YcC-Y1-Ilv" kind="relationship" relationship="rootViewController" id="ZZR-Ez-VId"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fCE-26-Sr4" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-944" y="2005"/>
+        </scene>
+        <!--History-->
+        <scene sceneID="9g4-hW-1Ze">
+            <objects>
+                <navigationController id="I4T-yj-5dC" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="History" image="umbrella" catalog="system" id="r5M-yZ-qLL"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="9iT-4L-IOZ">
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="Vfe-zv-ayt" kind="relationship" relationship="rootViewController" id="pyG-Zh-tTg"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="HBE-Gb-RAn" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-176" y="1995"/>
+        </scene>
+        <!--View Controller-->
+        <scene sceneID="rjY-hK-oY5">
+            <objects>
+                <viewController id="YcC-Y1-Ilv" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="bAN-Ow-kTN">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="vO7-us-LQN"/>
+                        <color key="backgroundColor" name="Background"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="xHy-NR-GgC"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="9gg-Qt-95U" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-453" y="3075"/>
+        </scene>
+        <!--View Controller-->
+        <scene sceneID="gES-M8-8WU">
+            <objects>
+                <viewController id="Vfe-zv-ayt" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="krd-hD-reL">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="cwN-S6-Xo9"/>
+                        <color key="backgroundColor" name="Background"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="lv5-To-mUv"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="19G-YM-YE6" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="508" y="3075"/>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="Hxf-Wq-89m"/>
+        <segue reference="LI7-LZ-7PA"/>
     </inferredMetricsTieBreakers>
     <resources>
+        <image name="graduationcap" catalog="system" width="128" height="107"/>
         <image name="line.3.horizontal" catalog="system" width="128" height="65"/>
+        <image name="photo" catalog="system" width="128" height="93"/>
+        <image name="umbrella" catalog="system" width="124" height="128"/>
         <image name="xmark" catalog="system" width="128" height="113"/>
         <namedColor name="Background">
             <color red="0.94901960784313721" green="0.94509803921568625" blue="0.97254901960784312" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>

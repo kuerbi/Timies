@@ -7,7 +7,7 @@
 
 import UIKit
 
-class MyNavigationController: UINavigationController {
+class MeditationNavigationController: UINavigationController {
     override func viewDidLoad() {
         super.viewDidLoad()
        // performSegue(withIdentifier: "rootToSetup", sender: self)
