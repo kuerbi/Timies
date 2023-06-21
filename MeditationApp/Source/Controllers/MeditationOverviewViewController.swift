@@ -55,10 +55,6 @@ class MeditationOverviewViewController: UIViewController {
                 soundUrl: Bundle.main.url(forResource: "boen-900g", withExtension: "mp3", subdirectory: "Assets/Sounds"),
                 type: .sound),
             MeditationSection(
-                name: "Gong 2",
-                soundUrl: Bundle.main.url(forResource: "boen-300g", withExtension: "mp3", subdirectory: "Assets/Sounds"),
-                type: .sound),
-            MeditationSection(
                 name: "Meditation B",
                 duration: 5,
                 type: .duration),
@@ -67,8 +63,12 @@ class MeditationOverviewViewController: UIViewController {
                 soundUrl: Bundle.main.url(forResource: "boen-500g", withExtension: "mp3", subdirectory: "Assets/Sounds"),
                 type: .sound),
             MeditationSection(
-                name: "Ende",
+                name: "Meditation B",
+                duration: 5,
                 type: .duration),
+//            MeditationSection(
+//                name: "Ende",
+//                type: .duration),
         ])
     }
     

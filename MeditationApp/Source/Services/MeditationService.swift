@@ -110,6 +110,9 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         
     func setSections(_ sections: [MeditationSection]) {
         self.sections = sections
+        
+        // we need to add a last section so that the previous section gets executed
+        self.sections.append(MeditationSection(name: "finish", type: .duration))
     }
     
     func interrupted() {
@@ -226,15 +229,14 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         }
     }
     
+    
     func skipSection() {
         nextSection()
     }
     
     private func executeSection() {
         if hasNextSection() {
-            print("CurrentSection?: \(currentSection.name)")
             if currentSection.type == .sound {
-                print("PLAY SOUND?")
                 self.prepareSound()
                 self.audioPlayer?.play()
                 
