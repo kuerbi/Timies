@@ -148,7 +148,7 @@ class MeditationViewController: UIViewController {
     }
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
-        if meditation.currentSectionNumber == 0 && meditation.currentSection.type == .prepare {
+        if meditation.currentSectionNumber == 0 {
             meditation.cancel()
         } else {
             disruptMeditationAlert.show()
@@ -174,7 +174,7 @@ class MeditationViewController: UIViewController {
 
 extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: MeditationService, timeLeftInSeconds: Int) {
-        if meditation.currentSection.type == .prepare {
+        if meditation.currentSectionNumber == 0 {
             timerView.text = "\(timeLeftInSeconds)"
         } else {
             timerView.text = Utils.secondsToClockFormat(timeLeftInSeconds)
@@ -185,7 +185,7 @@ extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: MeditationService, sectionChanged: MeditationSection) {
         print("Section Changed: \(meditation.currentSectionNumber)")
         
-        if sectionChanged.type == .prepare {
+        if meditation.currentSectionNumber == 0 {
             finishButton.isHidden = true
         } else {
             SkipButton.isHidden = true

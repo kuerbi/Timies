@@ -46,8 +46,26 @@ class MeditationOverviewViewController: UIViewController {
         }
                 
         meditation.setSections([
-            MeditationSection(name: "Vorbereitung", duration: 5, type: .prepare),
-            MeditationSection(name: "Meditation", duration: 10),
+            MeditationSection(
+                name: "Vorbereitung",
+                duration: 5,
+                type: .duration),
+            MeditationSection(
+                name: "Gong",
+                soundUrl: Bundle.main.url(forResource: "boen-900g", withExtension: "mp3", subdirectory: "Assets/Sounds"),
+                type: .sound),
+            MeditationSection(
+                name: "Meditation A",
+                duration: 5,
+                type: .duration),
+            MeditationSection(
+                name: "Gong 2",
+                soundUrl: Bundle.main.url(forResource: "boen-300g", withExtension: "mp3", subdirectory: "Assets/Sounds"),
+                type: .sound),
+            MeditationSection(
+                name: "Meditation B",
+                duration: 10,
+                type: .duration),
         ])
     }
     

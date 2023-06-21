@@ -8,8 +8,8 @@
 import Foundation
 
 enum MeditationSectionType {
-    case prepare
-    case normal
+    case duration
+    case sound
 }
 
 class MeditationSection {
@@ -22,7 +22,7 @@ class MeditationSection {
     
     private var hasExecuted = false
     
-    init(name: String, duration: Seconds, soundUrl: URL? = nil, type: MeditationSectionType = .normal) {
+    init(name: String, duration: Seconds = 0, soundUrl: URL? = nil, type: MeditationSectionType) {
         self.name = name
         self.duration = duration
         self.soundUrl = soundUrl
@@ -34,5 +34,9 @@ class MeditationSection {
             print("Execute section \(name)")
             hasExecuted = true
         }
+    }
+    
+    func hasNotExecuted() -> Bool {
+        return !hasExecuted
     }
 }
