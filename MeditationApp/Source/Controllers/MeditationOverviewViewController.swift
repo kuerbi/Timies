@@ -41,16 +41,13 @@ class MeditationOverviewViewController: UIViewController {
     
     
     @IBAction func meditateButtonPressed(_ sender: GradientButton) {
-        
         if let m = meditations?[selectedRow] {
             meditation.initWithMeditationDTO(m)
         }
-        
-        meditation.mainSection = MeditationSection(name: "Meditation", duration: 10)
-        
+                
         meditation.setSections([
             MeditationSection(name: "Vorbereitung", duration: 5, type: .prepare),
-            meditation.mainSection!,
+            MeditationSection(name: "Meditation", duration: 10),
         ])
     }
     

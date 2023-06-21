@@ -12,16 +12,6 @@ enum MeditationSectionType {
     case normal
 }
 
-protocol MeditationSection2 {
-    func execute()
-}
-
-struct MeditationPrepareSection: MeditationSection2 {
-    func execute() {
-        print("Execute Prepare")
-    }
-}
-
 class MeditationSection {
     typealias Seconds = Int
     

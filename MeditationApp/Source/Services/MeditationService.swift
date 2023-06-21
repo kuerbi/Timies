@@ -76,8 +76,6 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
             return _state
         }
     }
-        
-    var mainSection: MeditationSection?
     
     override private init() {
      
