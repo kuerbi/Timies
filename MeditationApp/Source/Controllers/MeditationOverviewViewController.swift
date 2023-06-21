@@ -55,37 +55,9 @@ class MeditationOverviewViewController: UIViewController {
                 soundUrl: Bundle.main.url(forResource: "boen-900g", withExtension: "mp3", subdirectory: "Assets/Sounds"),
                 type: .sound),
             MeditationSection(
-                name: "Duration 0",
-                duration: 0,
-                type: .duration),
-            MeditationSection(
-                name: "Duration 0",
-                duration: 0,
-                type: .duration),
-            MeditationSection(
-                name: "Duration 0",
-                duration: 0,
-                type: .duration),
-            MeditationSection(
-                name: "Duration 0",
-                duration: 0,
-                type: .duration),
-            MeditationSection(
-                name: "Duration 0",
-                duration: 0,
-                type: .duration),
-            MeditationSection(
-                name: "Duration 3",
-                duration: 0,
-                type: .duration),
-            MeditationSection(
-                name: "Duration 4",
-                duration: 0,
-                type: .duration),
-//            MeditationSection(
-//                name: "Gong 2",
-//                soundUrl: Bundle.main.url(forResource: "boen-300g", withExtension: "mp3", subdirectory: "Assets/Sounds"),
-//                type: .sound),
+                name: "Gong 2",
+                soundUrl: Bundle.main.url(forResource: "boen-300g", withExtension: "mp3", subdirectory: "Assets/Sounds"),
+                type: .sound),
             MeditationSection(
                 name: "Meditation B",
                 duration: 5,
@@ -94,6 +66,9 @@ class MeditationOverviewViewController: UIViewController {
                 name: "Gong 3",
                 soundUrl: Bundle.main.url(forResource: "boen-500g", withExtension: "mp3", subdirectory: "Assets/Sounds"),
                 type: .sound),
+            MeditationSection(
+                name: "Ende",
+                type: .duration),
         ])
     }
     
