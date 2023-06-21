@@ -55,6 +55,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         <segue destination="9I1-kP-Hyo" kind="relationship" relationship="viewControllers" id="yMk-vE-IBt"/>
                         <segue destination="0xN-kc-tXE" kind="relationship" relationship="viewControllers" id="9Oj-HX-fgi"/>
                         <segue destination="I4T-yj-5dC" kind="relationship" relationship="viewControllers" id="dwh-50-0wb"/>
+                        <segue destination="qhU-MM-kXG" kind="relationship" relationship="viewControllers" id="ACY-3l-u03"/>
                     </connections>
                 </tabBarController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="gBT-M7-9TJ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -317,7 +318,7 @@ comfortable position</string>
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="HBE-Gb-RAn" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-176" y="1995"/>
+            <point key="canvasLocation" x="-114" y="2005"/>
         </scene>
         <!--Garden-->
         <scene sceneID="rjY-hK-oY5">
@@ -333,7 +334,7 @@ comfortable position</string>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="9gg-Qt-95U" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-453" y="3075"/>
+            <point key="canvasLocation" x="-944" y="3051"/>
         </scene>
         <!--History-->
         <scene sceneID="gES-M8-8WU">
@@ -349,13 +350,47 @@ comfortable position</string>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="19G-YM-YE6" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="508" y="3075"/>
+            <point key="canvasLocation" x="106" y="2923"/>
+        </scene>
+        <!--Settings-->
+        <scene sceneID="NrX-UY-lfS">
+            <objects>
+                <viewController id="rgZ-kr-jlZ" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="7z2-KE-pcH">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="ZOV-pI-2TQ"/>
+                        <color key="backgroundColor" name="Background"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Settings" largeTitleDisplayMode="never" id="mtY-Zf-Yi6"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="5ec-7v-4qm" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1274" y="2870"/>
+        </scene>
+        <!--Settings-->
+        <scene sceneID="AFe-wd-rOl">
+            <objects>
+                <navigationController id="qhU-MM-kXG" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Settings" image="gearshape" catalog="system" id="a6f-17-Y0R"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="Wuu-XS-xl3">
+                        <rect key="frame" x="0.0" y="59" width="393" height="96"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="rgZ-kr-jlZ" kind="relationship" relationship="rootViewController" id="N5e-DZ-ePu"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="z9M-Xv-OiO" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="657" y="2005"/>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
         <segue reference="LI7-LZ-7PA"/>
     </inferredMetricsTieBreakers>
     <resources>
+        <image name="gearshape" catalog="system" width="128" height="123"/>
         <image name="graduationcap" catalog="system" width="128" height="107"/>
         <image name="photo" catalog="system" width="128" height="93"/>
         <image name="umbrella" catalog="system" width="124" height="128"/>

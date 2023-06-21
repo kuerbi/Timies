@@ -15,12 +15,12 @@ final class MeditationObject: Object {
     func duration() -> Double {
         var duration = 0.0
         
-        meditationSectionsDTO.forEach { section in
+        meditationObjects.forEach { section in
             duration += section.duration
         }
-                
+        
         return duration
     }
     
-    let meditationSectionsDTO = List<MeditationSectionObject>()
+    let meditationObjects = List<MeditationSectionObject>()
 }

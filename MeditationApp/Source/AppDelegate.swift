@@ -62,8 +62,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         sectionB.type = K.SectionTypes.duration
         sectionB.duration = 15
 
-        meditationA.meditationSectionsDTO.append(sectionA)
-        meditationA.meditationSectionsDTO.append(sectionB)
+        meditationA.meditationObjects.append(sectionA)
+        meditationA.meditationObjects.append(sectionB)
 
 
         do {

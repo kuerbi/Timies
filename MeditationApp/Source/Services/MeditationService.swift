@@ -105,7 +105,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         title = dto.title
         subtitle = dto.subtitle
         
-        dto.meditationSectionsDTO.forEach { section in
+        dto.meditationObjects.forEach { section in
 //            print("Type: \(section.type)")
 //            print(section.duration)
 //            print(section.data)
