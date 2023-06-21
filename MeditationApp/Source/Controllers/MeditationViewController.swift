@@ -182,8 +182,10 @@ extension MeditationViewController: MeditationDelegate {
        
     }
     
-    func meditation(_ meditation: MeditationService, sessionChanged: MeditationSection) {
-        if sessionChanged.type == .prepare {
+    func meditation(_ meditation: MeditationService, sectionChanged: MeditationSection) {
+        print("Section Changed: \(sectionChanged)")
+        
+        if sectionChanged.type == .prepare {
             finishButton.isHidden = true
         } else {
             SkipButton.isHidden = true

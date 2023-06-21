@@ -77,7 +77,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         }
     }
         
-    var mainSession: MeditationSection?
+    var mainSection: MeditationSection?
     
     override private init() {}
     
@@ -132,7 +132,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         
         changeState(.started)
         
-        self.delegate?.meditation(self, sessionChanged: currentSection)
+        self.delegate?.meditation(self, sectionChanged: currentSection)
         
         resume()
     }
@@ -149,7 +149,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
             
             changeState(.runs)
             
-            startTimer()
+            startSections()
         }
     }
         
@@ -181,7 +181,6 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         seconds = 0
         saveSeconds = 0
         _currentSectionNumber = 0
-        _totalDuration = 0
     }
     
     func finish() {
@@ -218,6 +217,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
         
     func nextSection(playSound: Bool = false) -> Bool {
+        print("NextSection: \(currentSectionNumber)")
+        
         if self.currentSectionNumber < self.sections.count - 1 {
             if playSound {
                 self._finishedPlaying = false
@@ -227,18 +228,18 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
             
             self.seconds = 0
             self._currentSectionNumber += 1
-            self.delegate?.meditation(self, sessionChanged: self.currentSection)
-            self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
             
+            self.delegate?.meditation(self, sectionChanged: self.currentSection)
+            self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
+    
             return true
         }
         
         return false
     }
     
-    private func startTimer() {
-        self.delegate?
-            .meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
+    private func startSections() {
+        self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
         
         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
             if self.seconds < self.currentSection.duration {

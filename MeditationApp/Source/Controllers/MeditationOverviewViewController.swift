@@ -46,11 +46,11 @@ class MeditationOverviewViewController: UIViewController {
             meditation.initWithMeditationDTO(m)
         }
         
-        meditation.mainSession = MeditationSection(name: "Meditation", duration: 10, soundUrl: Bundle.main.url(forResource: "boen-900g", withExtension: "mp3", subdirectory: "Assets/Sounds"))
+        meditation.mainSection = MeditationSection(name: "Meditation", duration: 10, soundUrl: Bundle.main.url(forResource: "boen-900g", withExtension: "mp3", subdirectory: "Assets/Sounds"))
         
         meditation.setSections([
             MeditationSection(name: "Vorbereitung", duration: 5, soundUrl: Bundle.main.url(forResource: "boen-300g", withExtension: "mp3", subdirectory: "Assets/Sounds"), type: .prepare),
-            meditation.mainSession!,
+            meditation.mainSection!,
         ])
     }
     
