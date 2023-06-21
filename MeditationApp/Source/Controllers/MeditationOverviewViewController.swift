@@ -12,7 +12,7 @@ class MeditationOverviewViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var meditateButton: GradientButton!
     
-    var selectedRow: Int = 0
+    var selectedRow: Int = 1
     var meditation = MeditationService.main
     
     var meditations: Results<MeditationObject>?
@@ -23,19 +23,18 @@ class MeditationOverviewViewController: UIViewController {
         super.viewDidLoad()
         
         loadMeditations()
-
+        
+        let indexPath = IndexPath(row: selectedRow, section: 0)
+                
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(UINib(nibName: "MeditationCell", bundle: nil), forCellReuseIdentifier: "MeditationCell")
         tableView.backgroundColor = UIColor.clear
-        
-        let indexPath = IndexPath(row: 0, section: 0)
-        
         tableView.selectRow(at: indexPath, animated: false, scrollPosition: .bottom)
-        
+
         navigationController?.navigationBar.isHidden = false
         navigationItem.hidesBackButton = true
-        
+
         UITableViewCell.appearance().selectedBackgroundView = UIView()
     }
     

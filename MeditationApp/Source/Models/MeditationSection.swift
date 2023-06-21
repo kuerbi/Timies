@@ -19,23 +19,11 @@ class MeditationSection {
     let duration: Seconds
     let soundUrl: URL?
     let type: MeditationSectionType
-    
-    private var hasExecuted = false
-    
+        
     init(name: String, duration: Seconds = 0, soundUrl: URL? = nil, type: MeditationSectionType) {
         self.name = name
         self.duration = duration
         self.soundUrl = soundUrl
         self.type = type
-    }
-    
-    func executeOnce() {
-        if !hasExecuted {
-            hasExecuted = true
-        }
-    }
-    
-    func hasNotExecuted() -> Bool {
-        return !hasExecuted
     }
 }
