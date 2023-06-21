@@ -216,9 +216,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         changeState(.none)
     }
         
-    func nextSection(playSound: Bool = false) -> Bool {
-        print("NextSection: \(currentSectionNumber)")
-        
+    func nextSection(playSound: Bool = false) -> Bool {        
         if self.currentSectionNumber < self.sections.count - 1 {
             if playSound {
                 self._finishedPlaying = false

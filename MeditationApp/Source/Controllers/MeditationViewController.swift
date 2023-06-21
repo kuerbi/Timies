@@ -183,7 +183,7 @@ extension MeditationViewController: MeditationDelegate {
     }
     
     func meditation(_ meditation: MeditationService, sectionChanged: MeditationSection) {
-        print("Section Changed: \(sectionChanged)")
+        print("Section Changed: \(meditation.currentSectionNumber)")
         
         if sectionChanged.type == .prepare {
             finishButton.isHidden = true
@@ -195,8 +195,6 @@ extension MeditationViewController: MeditationDelegate {
     
     func meditation(_ meditation: MeditationService, oldState: MeditationState, newState: MeditationState) {
         if newState == .finished {
-            print("Duration: \(meditation.totalDuration)")
-            
             UIScreen.main.brightness = lastBrightness
             performSegue(withIdentifier: "GoToFinishMeditation", sender: self)
         } else if newState == .canceled {
