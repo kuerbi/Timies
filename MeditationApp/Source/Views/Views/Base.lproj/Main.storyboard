@@ -255,7 +255,7 @@ comfortable position</string>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="-5" translatesAutoresizingMaskIntoConstraints="NO" id="uYd-LB-FeD">
                                 <rect key="frame" x="79.000000000000014" y="16" width="235.33333333333337" height="81.333333333333329"/>
                                 <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Marvelous" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zcq-0y-q27">
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Marvelous" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zcq-0y-q27" userLabel="Title">
                                         <rect key="frame" x="0.0" y="0.0" width="235.33333333333334" height="55"/>
                                         <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="46"/>
                                         <color key="textColor" name="MyBlack"/>
@@ -385,6 +385,8 @@ comfortable position</string>
                         <outlet property="goodMoodButton" destination="vqM-IN-7Rk" id="TKC-QI-afM"/>
                         <outlet property="happyMoodButton" destination="6yh-mP-EoP" id="2Kn-XF-B1O"/>
                         <outlet property="okayMoodButton" destination="BF7-Qy-vpU" id="byO-ut-ayd"/>
+                        <outlet property="pointsLabel" destination="ObE-Rh-JFR" id="MC2-e4-LuX"/>
+                        <outlet property="titleLabel" destination="Zcq-0y-q27" id="0p5-5m-WEl"/>
                         <outlet property="veryHappyMoodButton" destination="Xyj-7s-pMM" id="JGL-R0-Wrf"/>
                         <segue destination="87p-vR-WoU" kind="show" identifier="GoToMeditationOverview" animates="NO" id="LI7-LZ-7PA"/>
                     </connections>

@@ -17,8 +17,28 @@ class FinishMeditationViewController: UIViewController {
     @IBOutlet weak var happyMoodButton: UIButton!
     @IBOutlet weak var veryHappyMoodButton: UIButton!
     @IBOutlet weak var feelLabel: UILabel!
+    @IBOutlet weak var titleLabel: UILabel!
+    @IBOutlet weak var pointsLabel: UILabel!
     
     var mood: Moods = .unknown
+    
+    let titleWords = ["Wonderful",
+                      "Marvelous",
+                      "Fantastic",
+                      "Excellent",
+                      "Delightful",
+                      "Splendid",
+                      "Nice",
+                      "Beautiful"]
+    
+    func setPointsLabelFrom(points: Int) {
+        if points == 1 {
+            pointsLabel.text = String(format: "You got 1 light point", points)
+        } else {
+            pointsLabel.text = String(format: "You got %2d light points", points)
+        }
+        
+    }
         
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -28,6 +48,13 @@ class FinishMeditationViewController: UIViewController {
         goodMoodButton.isSelected = false
         happyMoodButton.isSelected = false
         veryHappyMoodButton.isSelected = false
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        titleLabel.text = titleWords.randomElement()
+        setPointsLabelFrom(points: 1)
     }
     
     
