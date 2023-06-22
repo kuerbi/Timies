@@ -8,10 +8,17 @@
 import Foundation
 import RealmSwift
 
+@objc enum Moods: Int, RealmEnum {
+  case okay
+  case good
+  case happy
+  case veryhappy
+}
+
 final class MeditationSessionObject: Object {
     @objc dynamic var meditation: MeditationObject?
-    @objc dynamic var mood: Int = 0
-    @objc dynamic var totalDuration: Int = 0
+    @objc dynamic var mood: Moods = .okay
+    @objc dynamic var totalDuration: Seconds = 0
     @objc dynamic var startDate: Date = Date()
     @objc dynamic var endDate: Date = Date()
 }

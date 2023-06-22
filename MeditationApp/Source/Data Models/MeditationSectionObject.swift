@@ -35,7 +35,7 @@ class MeditationSectionObject : Object {
     // The source of of the soundPath
     @objc dynamic var source = Source.local
     
-    var parentMeditation = LinkingObjects(fromType: MeditationObject.self, property: "meditationObjects")
+    var parentMeditation = LinkingObjects(fromType: MeditationObject.self, property: "sectionObjects")
     
     static func fromMeditationSection(_ meditationSection: MeditationSection) -> MeditationSectionObject {
         let meditationSectionObject = MeditationSectionObject()

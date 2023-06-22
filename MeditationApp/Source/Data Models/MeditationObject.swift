@@ -12,15 +12,15 @@ final class MeditationObject: Object {
     @objc dynamic var title = ""
     @objc dynamic var subtitle = ""
     
-    func duration() -> Double {
-        var duration = 0.0
+    func duration() -> Int {
+        var duration = 0
         
-        meditationObjects.forEach { section in
+        sectionObjects.forEach { section in
             duration += section.duration
         }
         
         return duration
     }
     
-    let meditationObjects = List<MeditationSectionObject>()
+    let sectionObjects = List<MeditationSectionObject>()
 }

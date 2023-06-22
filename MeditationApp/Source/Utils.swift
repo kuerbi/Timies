@@ -22,7 +22,7 @@ class Utils {
         }
     }
     
-    static func toMinuteString(_ seconds: Double) -> String {
+    static func toMinuteString(_ seconds: Int) -> String {
         let minutes = Int(seconds / 60)
     
         return minutes <= 1 ? "1 Minute" : String(format: "%2d Minutes", minutes)

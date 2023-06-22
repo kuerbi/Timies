@@ -43,14 +43,8 @@ class MeditationOverviewViewController: UIViewController {
     
     @IBAction func meditateButtonPressed(_ sender: GradientButton) {
         if let m = meditations?[selectedRow] {
-            meditation.initWithMeditationDTO(m)
+            meditation.initWithDataFromRealm(m)
         }
-                
-        meditation.setSections([
-            MeditationSection.prepare(5),
-            MeditationSection.sound("boen-500g"),
-            MeditationSection.duration(10)
-        ])
     }
     
     func loadMeditations() {

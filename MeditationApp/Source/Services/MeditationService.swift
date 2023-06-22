@@ -101,15 +101,22 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         delegate?.meditation(self, oldState: lastState, newState: _state)
     }
     
-    func initWithMeditationDTO(_ dto: MeditationObject) {
-        title = dto.title
-        subtitle = dto.subtitle
+    func initWithDataFromRealm(_ meditationObject: MeditationObject) {
+        // Set title and subtitle
+        title = meditationObject.title
+        subtitle = meditationObject.subtitle
         
-        dto.meditationObjects.forEach { section in
-//            print("Type: \(section.type)")
-//            print(section.duration)
-//            print(section.data)
+        // Empty all sections
+        self.sections = []
+        
+        // Add all sections
+        meditationObject.sectionObjects.forEach { sectionObject in
+            let section = sectionObject.toMeditationSection()
+            self.sections.append(section)
         }
+        
+        // Add final section
+        self.sections.append(MeditationSection.final())
     }
         
     func setSections(_ sections: [MeditationSection]) {
