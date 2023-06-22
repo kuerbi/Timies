@@ -7,6 +7,7 @@
 
 import Foundation
 import AVFoundation
+import RealmSwift
 
 class MeditationService: NSObject, AVAudioPlayerDelegate {
     var delegate: MeditationDelegate?
@@ -24,6 +25,11 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     private var _totalDuration: Int = 0
     private var saveSeconds: Int = 0
     private var sections: [MeditationSection] = []
+    private var meditationObject: MeditationObject?
+    private var startDate: Date?
+    private var endDate: Date?
+    
+    let realm = try! Realm()
     
     var numberOfSections: Int {
         return sections.count
@@ -102,6 +108,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     func initWithDataFromRealm(_ meditationObject: MeditationObject) {
+        self.meditationObject = meditationObject
+        
         // Set title and subtitle
         title = meditationObject.title
         subtitle = meditationObject.subtitle
@@ -141,6 +149,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         isInterrupted = false
         _currentSectionNumber = 0
         _totalDuration = 0
+        
+        startDate = Date()
         
         changeState(.started)
         
@@ -193,7 +203,21 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         _currentSectionNumber = 0
     }
     
+    
+    
     func finish() {
+        // Save Session
+        let meditationSessionObject = MeditationSessionObject()
+        
+        meditationSessionObject.meditation = meditationObject
+        meditationSessionObject.startDate = startDate!
+        meditationSessionObject.totalDuration = totalDuration
+        meditationSessionObject.endDate = Date()
+        
+        try! realm.write {
+            realm.add(meditationSessionObject)
+        }
+        
         endMeditation()
         changeState(.finished)
         changeState(.none)
@@ -291,8 +315,10 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                                     self.seconds += 1
                                 }
                                
-                                self._totalDuration += 1
-    
+                                // Don't count the prepare time as meditation duration
+                                if self.currentSectionNumber != 0 {
+                                    self._totalDuration += 1
+                                }
                             } else {
                                 timer.invalidate()
                                 

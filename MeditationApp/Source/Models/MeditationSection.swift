@@ -1,5 +1,5 @@
 //
-//  MeditationSession.swift
+//  MeditationSection.swift
 //  MeditationApp
 //
 //  Created by Michael Golenia on 12.06.23.
