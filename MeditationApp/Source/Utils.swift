@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UIKit
 
 class Utils {
     /// Expects an Integer in seconds and returns "00:00"
@@ -34,7 +35,7 @@ class Utils {
         }
     }
     
-    static func soundNameToURL(_ name: String, withExtension: String = "mp3") -> URL? {
-        return Bundle.main.url(forResource: name, withExtension: withExtension, subdirectory: "Assets/Sounds")
+    static func soundNameToAudioData(_ name: String) -> Data? {
+        return NSDataAsset(name: name)?.data
     }
 }

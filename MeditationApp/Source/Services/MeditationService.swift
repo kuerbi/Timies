@@ -261,8 +261,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         guard let soundName = sections[self.currentSectionNumber].soundName else { return }
         
         do {
-            if let soundUrl = Utils.soundNameToURL(soundName) {
-                self.audioPlayer = try AVAudioPlayer(contentsOf: soundUrl)
+            if let audioData = Utils.soundNameToAudioData(soundName) {
+                self.audioPlayer = try AVAudioPlayer(data: audioData)
                 self.audioPlayer?.prepareToPlay()
                 self.audioPlayer?.delegate = self
             } else {
