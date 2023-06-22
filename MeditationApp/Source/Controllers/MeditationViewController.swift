@@ -27,6 +27,8 @@ class MeditationViewController: UIViewController {
     // Brightness
     var lastBrightness = UIScreen.main.brightness
     let lowestBrightness = 0.0
+    
+    var hasFinishTouchesEndedFinished = false
             
     var lightOn: Bool = true {
         didSet {
@@ -77,6 +79,8 @@ class MeditationViewController: UIViewController {
         meditation.delegate = self
         meditation.start()
         
+        finishButton.touchesEndedFinished = finishTouchesEndedFinished
+        
         // Hide Tab Bar
         tabBarController?.tabBar.isHidden = true
         
@@ -90,11 +94,12 @@ class MeditationViewController: UIViewController {
         
         NotificationCenter.default.addObserver(self, selector: #selector(screenBrightnessDidChange(_:)), name: UIScreen.brightnessDidChangeNotification, object: nil)
     }
-    
-    
+        
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         UIApplication.shared.isIdleTimerDisabled = true
+        
+        hasFinishTouchesEndedFinished = false
     }
     
     //MARK: - App States
@@ -163,8 +168,15 @@ class MeditationViewController: UIViewController {
     }
     
     @IBAction func finishButtonPressed(_ sender: BorderedButton) {
-        disruptMeditationAlert.show()
-        disruptMeditationAlert.isFinishMeditation = true
+        if !hasFinishTouchesEndedFinished {
+            disruptMeditationAlert.show()
+            disruptMeditationAlert.isFinishMeditation = true
+        }
+    }
+    
+    func finishTouchesEndedFinished() {
+        hasFinishTouchesEndedFinished = true
+        meditation.prefinish()
     }
     
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
