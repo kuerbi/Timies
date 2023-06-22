@@ -26,18 +26,19 @@ class MeditationViewController: UIViewController {
     
     // Brightness
     var lastBrightness = UIScreen.main.brightness
+    let lowestBrightness = 0.0
             
     var lightOn: Bool = true {
         didSet {
             UIScreen.main.wantsSoftwareDimming = true
-            UIScreen.main.brightness = lightOn ? lastBrightness : 0.1
+            UIScreen.main.brightness = lightOn ? lastBrightness : lowestBrightness
             
             let animationDuration = 0.25
 
             if !lightOn {
                 overlayView.backgroundColor = UIColor.black
                 overlayView.alpha = 0.0
-                UIScreen.main.brightness = 0.1
+                UIScreen.main.brightness = lowestBrightness
                 view.addSubview(overlayView)
 
                 UIView.animate(withDuration: animationDuration, animations: {
@@ -124,7 +125,7 @@ class MeditationViewController: UIViewController {
     @objc func appWillEnterForeground() {
         if !lightOn {
             UIScreen.main.wantsSoftwareDimming = true
-            UIScreen.main.brightness = 0.1
+            UIScreen.main.brightness = lowestBrightness
         }
         
         notificationManager.removePauseNotification()
