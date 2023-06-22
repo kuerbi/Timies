@@ -54,7 +54,7 @@ class FinishMeditationViewController: UIViewController {
         super.viewWillAppear(animated)
         
         titleLabel.text = titleWords.randomElement()
-        setPointsLabelFrom(points: 1)
+        setPointsLabelFrom(points: meditation.totalDuration)
     }
     
     
