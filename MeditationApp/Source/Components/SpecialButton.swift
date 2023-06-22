@@ -7,7 +7,7 @@
 
 import UIKit
 
-class SpecialButton: UIButton {
+class SpecialButton: BorderedButton {
     
     // The number of seconds it will take to fill the button
     var fillSeconds: TimeInterval = 0.5
@@ -22,19 +22,7 @@ class SpecialButton: UIButton {
             fill(level: fillLevel)
         }
     }
-    
-    override var isHighlighted: Bool {
-        didSet {
-            updateBorderColor()
-        }
-    }
-    
-    var cornerRadius: CGFloat = 16.0 {
-        didSet {
-            layer.cornerRadius = cornerRadius
-        }
-    }
-    
+        
     override init(frame: CGRect) {
         super.init(frame: frame)
         initButton()
@@ -47,7 +35,7 @@ class SpecialButton: UIButton {
     
     override func layoutSubviews() {
         super.layoutSubviews()
-        updateBorderColor()
+        
         addOverlayLayer()
         setupLabel()
     }
@@ -64,26 +52,24 @@ class SpecialButton: UIButton {
     override func beginTracking(_ touch: UITouch, with event: UIEvent?) -> Bool {
         let isTracking = super.beginTracking(touch, with: event)
         let timeInterval = 0.01
-        
+
         fillLevel = 0.0
-        
+
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: timeInterval, repeats: true, block: { timer in
             self.fillLevel += (self.bounds.width / self.fillSeconds) * timeInterval
-   
+
             if self.fillLevel >= self.bounds.width {
                 timer.invalidate()
             }
         })
-        
-        updateBorderColor()
-        
+
         return isTracking
     }
 
     override func endTracking(_ touch: UITouch?, with event: UIEvent?) {
         super.endTracking(touch, with: event)
-        
+
         timer?.invalidate()
 
         if let touchLocation = touch?.location(in: superview) {
@@ -97,13 +83,11 @@ class SpecialButton: UIButton {
                 }
             }
         }
-                
-        updateBorderColor()
     }
         
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesMoved(touches, with: event)
-        
+
         if let touch = touches.first {
              let touchLocation = touch.location(in: superview)
                 if !frame.contains(touchLocation) {
@@ -113,10 +97,6 @@ class SpecialButton: UIButton {
                     }
                 }
         }
-    }
-    
-    private func updateBorderColor() {
-        layer.borderColor = (isHighlighted || isTracking) ? tintColor.withAlphaComponent(0.5).cgColor : tintColor.cgColor
     }
     
     func fill(level: CGFloat) {
@@ -137,8 +117,13 @@ class SpecialButton: UIButton {
         overlayLayer.frame = bounds
         overlayLayer.backgroundColor = tintColor.cgColor
         overlayLayer.cornerRadius = cornerRadius
-        overlayLabel.removeFromSuperview()
-    
+        
+        if let superviewLayer = overlayLayer.superlayer {
+            if overlayLayer.superlayer === superviewLayer {
+               // overlayLabel.removeFromSuperview()
+            }
+        }
+            
         layer.insertSublayer(overlayLayer, at: 0)
     }
     

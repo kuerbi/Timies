@@ -192,7 +192,7 @@ comfortable position</string>
                                     <action selector="skipButtonPressed:" destination="Nvx-3O-cOz" eventType="touchUpInside" id="zAF-2m-2ke"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tjZ-cO-acy" customClass="BorderedButton" customModule="MeditationApp" customModuleProvider="target">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tjZ-cO-acy" customClass="SpecialButton" customModule="MeditationApp" customModuleProvider="target">
                                 <rect key="frame" x="89" y="766" width="215" height="60"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="215" id="jLQ-CT-9qk"/>

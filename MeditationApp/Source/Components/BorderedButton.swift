@@ -20,6 +20,12 @@ class BorderedButton: UIButton {
         }
     }
     
+    var cornerRadius: CGFloat = 16.0 {
+        didSet {
+            layer.cornerRadius = cornerRadius
+        }
+    }
+    
     override func layoutSubviews() {
         super.layoutSubviews()
         setupAppearance()

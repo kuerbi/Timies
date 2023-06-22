@@ -14,7 +14,7 @@ class MeditationViewController: UIViewController {
     @IBOutlet weak var cancelButton: UIButton!
     @IBOutlet weak var instructionLabel: UILabel!
     @IBOutlet weak var skipButton: UIButton!
-    @IBOutlet weak var finishButton: BorderedButton!
+    @IBOutlet weak var finishButton: SpecialButton!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
     
@@ -63,7 +63,6 @@ class MeditationViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-
         // Setup NavigationBar
         navigationController?.navigationBar.isHidden = true
         
@@ -90,7 +89,6 @@ class MeditationViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(appWillEnterForeground), name: UIApplication.willEnterForegroundNotification, object: nil)
         
         NotificationCenter.default.addObserver(self, selector: #selector(screenBrightnessDidChange(_:)), name: UIScreen.brightnessDidChangeNotification, object: nil)
-    
     }
     
     
