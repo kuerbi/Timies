@@ -61,11 +61,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         sectionC.type = .sound
         sectionC.soundPath = "boen-300g"
         sectionC.source = .local
+        sectionC.duration = 10
         
         let sectionD = MeditationSectionObject()
         sectionD.type = .sound
         sectionD.soundPath = "boen-500g"
-        sectionD.source = .server
+        sectionD.source = .local
+        sectionD.duration = 15
         
         let sectionB = MeditationSectionObject()
         sectionB.duration = 10

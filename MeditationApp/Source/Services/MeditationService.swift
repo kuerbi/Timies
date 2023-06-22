@@ -312,8 +312,6 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     private func executeSections() {
-        print("executeSections")
-        
         if hasNextSection() {
             if currentSection.type == .sound {
                 self.prepareSound()
@@ -344,6 +342,14 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                     // only create a timer if we have none
                     if timer == nil {
                         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
+                            if self.hasSkipppedNextSection {
+                                self.hasSkipppedNextSection = false
+                                self.seconds = 0
+                                self.timer?.invalidate()
+                                self.timer = nil
+                                self.executeSections()
+                            }
+                            
                             self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
 
                             if !self._paused {
@@ -365,13 +371,6 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                                     self.nextSection()
                                     self.executeSections()
                                 }
-                            }
-                            
-                            if self.hasSkipppedNextSection {
-                                self.hasSkipppedNextSection = false
-                                self.timer?.invalidate()
-                                self.timer = nil
-                                self.executeSections()
                             }
                         }
                         
