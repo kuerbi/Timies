@@ -77,7 +77,7 @@ class FinishMeditationViewController: UIViewController {
         
         if sender.isSelected {
             select = false
-            bigMood.image = UIImage(systemName: "circle")
+            bigMood.image = nil
             feelLabel.text = "None"
             mood = .unknown
         } else {

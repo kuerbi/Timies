@@ -347,7 +347,9 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                                
                                 // Don't count the prepare time as meditation duration
                                 if self.currentSectionNumber != 0 {
-                                    self._totalDuration += 1
+                                    if !self.hasSkipppedNextSection {
+                                        self._totalDuration += 1
+                                    }
                                 }
                             } else {
                                 timer.invalidate()
