@@ -34,8 +34,7 @@ class DisruptMeditationAlertViewController: UIViewController {
             bodyLabel.text = bodyText
         }
     }
-    
-    
+        
     init() {
         super.init(nibName: "DisruptMeditationAlertViewController", bundle: Bundle(for: DisruptMeditationAlertViewController.self))
        
@@ -59,6 +58,15 @@ class DisruptMeditationAlertViewController: UIViewController {
         yesButton.touchesEndedFinished = yesTouchesEnds
         
         setTexts(finish: isFinishMeditation)
+    }
+    
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        super.touchesEnded(touches, with: event)
+        
+        updateHistorySwitch.isOn = !updateHistorySwitch.isOn
+        isFinishMeditation = updateHistorySwitch.isOn
+        
+        print("TOUCH END")
     }
     
     func yesTouchesEnds() {
@@ -108,9 +116,6 @@ class DisruptMeditationAlertViewController: UIViewController {
         isFinishMeditation = sender.isOn
     }
     
-    
-    
-
     /*
     // MARK: - Navigation
 

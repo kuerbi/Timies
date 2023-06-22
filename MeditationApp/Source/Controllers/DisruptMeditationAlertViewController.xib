@@ -26,42 +26,36 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fcN-lV-i5H">
-                    <rect key="frame" x="16" y="301" width="361" height="250"/>
+                    <rect key="frame" x="16" y="319.33333333333331" width="361" height="213.33333333333331"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalCentering" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="9WR-A6-nr9">
-                            <rect key="frame" x="16" y="16" width="329" height="218"/>
+                            <rect key="frame" x="16" y="16" width="329" height="181.33333333333334"/>
                             <subviews>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Finish Session" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bYW-J2-7Rq" userLabel="title">
-                                    <rect key="frame" x="81.333333333333329" y="0.0" width="166.33333333333337" height="32.333333333333336"/>
-                                    <fontDescription key="fontDescription" type="system" pointSize="27"/>
-                                    <nil key="textColor"/>
-                                    <nil key="highlightedColor"/>
-                                </label>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your mediation was paused. You meditated for 15 minutes. Do you want to finish the meditation now?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nkh-vy-9to" userLabel="body">
-                                    <rect key="frame" x="0.0" y="44.333333333333314" width="329" height="57.333333333333343"/>
-                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                    <nil key="textColor"/>
-                                    <nil key="highlightedColor"/>
-                                </label>
-                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="5aA-IU-FSe">
-                                    <rect key="frame" x="0.0" y="114.33333333333331" width="329" height="31"/>
+                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="9kA-pE-rzr">
+                                    <rect key="frame" x="51.000000000000014" y="0.0" width="227.33333333333337" height="32.333333333333336"/>
                                     <subviews>
                                         <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="mJd-RM-08h">
-                                            <rect key="frame" x="0.0" y="0.0" width="51" height="31"/>
+                                            <rect key="frame" x="0.0" y="0.66666666666668561" width="51" height="31"/>
                                             <connections>
                                                 <action selector="switchHistoryValueChanged:" destination="-1" eventType="valueChanged" id="HKf-oD-xOM"/>
                                             </connections>
                                         </switch>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Update Meditation History" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0vN-SC-Zrs">
-                                            <rect key="frame" x="57" y="5.3333333333333712" width="272" height="20.333333333333332"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Finish Session" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bYW-J2-7Rq" userLabel="title">
+                                            <rect key="frame" x="61.000000000000014" y="0.0" width="166.33333333333337" height="32.333333333333336"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="27"/>
                                             <nil key="textColor"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                     </subviews>
                                 </stackView>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your mediation was paused. You meditated for 15 minutes. Do you want to finish the meditation now?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nkh-vy-9to" userLabel="body">
+                                    <rect key="frame" x="0.0" y="56" width="329" height="57.333333333333343"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
                                 <stackView opaque="NO" contentMode="scaleToFill" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="8CM-k7-CkZ">
-                                    <rect key="frame" x="0.0" y="162" width="329" height="56"/>
+                                    <rect key="frame" x="0.0" y="125.33333333333337" width="329" height="56"/>
                                     <subviews>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nY0-9G-iyi">
                                             <rect key="frame" x="0.0" y="0.0" width="156.66666666666666" height="56"/>
@@ -94,18 +88,16 @@
                             </subviews>
                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             <constraints>
-                                <constraint firstItem="bYW-J2-7Rq" firstAttribute="top" secondItem="9WR-A6-nr9" secondAttribute="top" id="2mc-EB-8Bc"/>
+                                <constraint firstAttribute="trailing" secondItem="9kA-pE-rzr" secondAttribute="trailing" id="6ub-NT-3Z1"/>
                                 <constraint firstAttribute="trailing" secondItem="nkh-vy-9to" secondAttribute="trailing" id="Hdt-aO-z76"/>
-                                <constraint firstItem="nkh-vy-9to" firstAttribute="top" secondItem="bYW-J2-7Rq" secondAttribute="bottom" constant="12" id="M5U-q4-GhN"/>
+                                <constraint firstItem="9kA-pE-rzr" firstAttribute="leading" secondItem="9WR-A6-nr9" secondAttribute="leading" id="I99-zi-NoS"/>
                                 <constraint firstItem="nkh-vy-9to" firstAttribute="leading" secondItem="9WR-A6-nr9" secondAttribute="leading" id="VA0-eH-Zuw"/>
                                 <constraint firstAttribute="trailing" secondItem="8CM-k7-CkZ" secondAttribute="trailing" id="krc-yt-Tda"/>
-                                <constraint firstItem="5aA-IU-FSe" firstAttribute="leading" secondItem="9WR-A6-nr9" secondAttribute="leading" id="rVl-Ti-C0j"/>
                             </constraints>
                         </stackView>
                     </subviews>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
-                        <constraint firstAttribute="height" constant="250" id="1iG-tc-8dv"/>
                         <constraint firstAttribute="trailing" secondItem="9WR-A6-nr9" secondAttribute="trailing" constant="16" id="4Cy-h8-0PU"/>
                         <constraint firstItem="9WR-A6-nr9" firstAttribute="top" secondItem="fcN-lV-i5H" secondAttribute="top" constant="16" id="CGh-Jc-1ha"/>
                         <constraint firstAttribute="bottom" secondItem="9WR-A6-nr9" secondAttribute="bottom" constant="16" id="S3D-RH-ETw"/>
@@ -126,7 +118,7 @@
     </objects>
     <resources>
         <namedColor name="Destructive">
-            <color red="1" green="0.0" blue="0.53725490196078429" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="1" green="0.0" blue="0.53700000047683716" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="Positive">
             <color red="0.45899999141693115" green="0.98400002717971802" blue="0.58399999141693115" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
