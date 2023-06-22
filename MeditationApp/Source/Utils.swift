@@ -30,7 +30,7 @@ class Utils {
         } else if minutes == 1 {
             return "1 Minute"
         } else {
-            return String(format: "%2d Minutes", minutes)
+            return String(format: "%1d Minutes", minutes)
         }
     }
     
