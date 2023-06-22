@@ -252,39 +252,128 @@ comfortable position</string>
                         <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="uYd-LB-FeD">
-                                <rect key="frame" x="34.333333333333343" y="372" width="324.66666666666663" height="98"/>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="uYd-LB-FeD">
+                                <rect key="frame" x="79.000000000000014" y="16" width="235.33333333333337" height="86.333333333333329"/>
                                 <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Thank You" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zcq-0y-q27">
-                                        <rect key="frame" x="47.333333333333343" y="0.0" width="230.00000000000003" height="55"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Marvelous" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zcq-0y-q27">
+                                        <rect key="frame" x="0.0" y="0.0" width="235.33333333333334" height="55"/>
                                         <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="46"/>
                                         <color key="textColor" name="MyBlack"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Have a wonderful day" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ObE-Rh-JFR">
-                                        <rect key="frame" x="0.0" y="55" width="324.66666666666669" height="43"/>
-                                        <fontDescription key="fontDescription" type="system" weight="light" pointSize="36"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You got 5 light points" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ObE-Rh-JFR">
+                                        <rect key="frame" x="0.0" y="55.000000000000007" width="235.33333333333334" height="31.333333333333336"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="26"/>
                                         <color key="textColor" name="MyBlack"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                 </subviews>
                             </stackView>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="Q41-IK-LUP" userLabel="Mood Container">
+                                <rect key="frame" x="32" y="300" width="329" height="242"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="mood-okay" translatesAutoresizingMaskIntoConstraints="NO" id="XZj-s2-SI4">
+                                        <rect key="frame" x="84.666666666666686" y="0.0" width="160" height="160"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="160" id="9PZ-fH-f4v"/>
+                                            <constraint firstAttribute="height" constant="160" id="D2N-Xt-xwa"/>
+                                        </constraints>
+                                    </imageView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="ATt-xx-c59">
+                                        <rect key="frame" x="0.0" y="180" width="329" height="62"/>
+                                        <subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BF7-Qy-vpU" userLabel="ButtonOkay">
+                                                <rect key="frame" x="0.0" y="0.0" width="76.333333333333329" height="62"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" image="mood-okay" imagePadding="0.0"/>
+                                                <connections>
+                                                    <action selector="moodButtonPressed:" destination="vVO-As-tjC" eventType="touchUpInside" id="H2L-xP-FaS"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vqM-IN-7Rk" userLabel="ButtonGood">
+                                                <rect key="frame" x="84.333333333333343" y="0.0" width="76.333333333333343" height="62"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" image="mood-good" imagePadding="0.0"/>
+                                                <connections>
+                                                    <action selector="moodButtonPressed:" destination="vVO-As-tjC" eventType="touchUpInside" id="cBv-4G-FIa"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6yh-mP-EoP" userLabel="ButtonHappy">
+                                                <rect key="frame" x="168.66666666666666" y="0.0" width="76" height="62"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" image="mood-happy" imagePadding="0.0"/>
+                                                <connections>
+                                                    <action selector="moodButtonPressed:" destination="vVO-As-tjC" eventType="touchUpInside" id="X4X-pQ-Jgi"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Xyj-7s-pMM" userLabel="ButtonVeryHappy">
+                                                <rect key="frame" x="252.66666666666671" y="0.0" width="76.333333333333343" height="62"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" image="mood-very_happy" imagePadding="0.0"/>
+                                                <connections>
+                                                    <action selector="moodButtonPressed:" destination="vVO-As-tjC" eventType="touchUpInside" id="iKc-1o-zyC"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="ATt-xx-c59" firstAttribute="leading" secondItem="Q41-IK-LUP" secondAttribute="leading" id="xon-lC-NKb"/>
+                                    <constraint firstAttribute="trailing" secondItem="ATt-xx-c59" secondAttribute="trailing" id="zxI-sr-cOc"/>
+                                </constraints>
+                            </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="K6w-2r-scy">
+                                <rect key="frame" x="118.66666666666669" y="770" width="156" height="56"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="56" id="Gaq-QF-Lkv"/>
+                                    <constraint firstAttribute="width" constant="156" id="lYv-BD-cte"/>
+                                </constraints>
+                                <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Done" cornerStyle="fixed">
+                                    <backgroundConfiguration key="background" cornerRadius="16">
+                                        <color key="backgroundColor" name="AccentColor"/>
+                                    </backgroundConfiguration>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="doneButtonPressed:" destination="vVO-As-tjC" eventType="touchUpInside" id="p0W-ce-aBW"/>
+                                </connections>
+                            </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="I am very happy" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lY1-IZ-PfL">
+                                <rect key="frame" x="109.00000000000001" y="252.66666666666666" width="175.33333333333337" height="31.333333333333343"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="26"/>
+                                <color key="textColor" name="MyBlack"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="B9f-Al-wMv"/>
                         <color key="backgroundColor" name="Background"/>
                         <constraints>
-                            <constraint firstItem="uYd-LB-FeD" firstAttribute="centerY" secondItem="kp6-mm-TaV" secondAttribute="centerY" id="6yc-7k-dgt"/>
+                            <constraint firstItem="B9f-Al-wMv" firstAttribute="trailing" secondItem="Q41-IK-LUP" secondAttribute="trailing" constant="32" id="1u9-Hc-M4m"/>
+                            <constraint firstItem="lY1-IZ-PfL" firstAttribute="centerX" secondItem="kp6-mm-TaV" secondAttribute="centerX" id="60W-kV-m7G"/>
+                            <constraint firstItem="Q41-IK-LUP" firstAttribute="leading" secondItem="B9f-Al-wMv" secondAttribute="leading" constant="32" id="A1X-vc-tN0"/>
+                            <constraint firstItem="K6w-2r-scy" firstAttribute="centerX" secondItem="kp6-mm-TaV" secondAttribute="centerX" id="IHt-Rh-w7c"/>
+                            <constraint firstItem="Q41-IK-LUP" firstAttribute="centerX" secondItem="kp6-mm-TaV" secondAttribute="centerX" id="a8w-7k-kig"/>
+                            <constraint firstItem="Q41-IK-LUP" firstAttribute="centerY" secondItem="kp6-mm-TaV" secondAttribute="centerY" id="dFk-ru-yLV"/>
                             <constraint firstItem="uYd-LB-FeD" firstAttribute="centerX" secondItem="kp6-mm-TaV" secondAttribute="centerX" id="e75-yC-4yT"/>
+                            <constraint firstItem="Q41-IK-LUP" firstAttribute="top" secondItem="lY1-IZ-PfL" secondAttribute="bottom" constant="16" id="fHp-E9-I5u"/>
+                            <constraint firstItem="uYd-LB-FeD" firstAttribute="top" secondItem="B9f-Al-wMv" secondAttribute="top" constant="16" id="or7-NW-zoE"/>
+                            <constraint firstItem="B9f-Al-wMv" firstAttribute="bottom" secondItem="K6w-2r-scy" secondAttribute="bottom" constant="16" id="pRE-Ha-0z8"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="2O8-xP-cbW"/>
                     <connections>
+                        <outlet property="bigMood" destination="XZj-s2-SI4" id="tWB-Ph-dPl"/>
+                        <outlet property="goodMoodButton" destination="vqM-IN-7Rk" id="TKC-QI-afM"/>
+                        <outlet property="happyMoodButton" destination="6yh-mP-EoP" id="2Kn-XF-B1O"/>
+                        <outlet property="okayMoodButton" destination="BF7-Qy-vpU" id="byO-ut-ayd"/>
+                        <outlet property="veryHappyMoodButton" destination="Xyj-7s-pMM" id="JGL-R0-Wrf"/>
                         <segue destination="87p-vR-WoU" kind="show" identifier="GoToMeditationOverview" animates="NO" id="LI7-LZ-7PA"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="6WU-es-Z6c" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-2914" y="3982"/>
+            <point key="canvasLocation" x="-2915.2671755725191" y="3981.6901408450708"/>
         </scene>
         <!--Garden-->
         <scene sceneID="osO-Bk-Afi">
@@ -387,14 +476,21 @@ comfortable position</string>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="btH-NJ-kTQ"/>
+        <segue reference="LI7-LZ-7PA"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="gearshape" catalog="system" width="128" height="123"/>
         <image name="graduationcap" catalog="system" width="128" height="107"/>
+        <image name="mood-good" width="48" height="48"/>
+        <image name="mood-happy" width="48" height="48"/>
+        <image name="mood-okay" width="48" height="48"/>
+        <image name="mood-very_happy" width="48" height="48"/>
         <image name="multiply.circle" catalog="system" width="128" height="123"/>
         <image name="photo" catalog="system" width="128" height="93"/>
         <image name="umbrella" catalog="system" width="124" height="128"/>
+        <namedColor name="AccentColor">
+            <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <namedColor name="Background">
             <color red="0.94900000095367432" green="0.94499999284744263" blue="0.97299998998641968" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
