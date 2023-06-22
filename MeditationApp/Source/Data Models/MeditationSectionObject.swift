@@ -8,19 +8,32 @@
 import Foundation
 import RealmSwift
 
-enum SectionType: String {
-  case prepare
-  case sound
+@objc enum SectionType: Int, RealmEnum {
   case duration
+  case sound
   case music
 }
 
-class MeditationSectionObject : Object {
-    @objc dynamic var duration = 0.0
-    @objc dynamic var type = K.SectionTypes.duration
+@objc enum Source: Int, RealmEnum {
+    // use the Assets/Sounds folder as the source
+    case local
     
-    // if type is sound. the data is the path to the sound if type is duration then data is an empty string
-    @objc dynamic var data = ""
+    // use a server source
+    case server
+}
+
+class MeditationSectionObject : Object {
+    // Section Type can be a duration or a sound or backgroudn music
+    @objc dynamic var type = SectionType.duration
+    
+    // The duration in seconds
+    @objc dynamic var duration = 0.0
+    
+    // if type is sound. the data is the path to the sound if type is duration then soundPath is an empty string
+    @objc dynamic var soundPath = ""
+    
+    // The source of of the soundPath
+    @objc dynamic var source = Source.local
     
     var parentMeditation = LinkingObjects(fromType: MeditationObject.self, property: "meditationObjects")
 }

@@ -8,13 +8,6 @@
 struct K {
     static let appName = "Meditation App"
     
-    struct SectionTypes {
-        static let prepare = "prepare"
-        static let duration = "duration"
-        static let sound = "sound"
-        static let music = "music"
-    }
-    
     struct UserDefaults {
         static let displayStatus = "isDisplayStatusLocked"
     }

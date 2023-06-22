@@ -37,7 +37,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     func fillTestData() {
         let realm = try! Realm()
-                
+                        
         do {
             try realm.write {
                 realm.deleteAll()
@@ -55,16 +55,25 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         meditationB.subtitle = "Nature"
         
         let sectionA = MeditationSectionObject()
-        sectionA.type = K.SectionTypes.prepare
-        sectionA.duration = 5
+        sectionA.duration = 60 * 5
+        
+        let sectionC = MeditationSectionObject()
+        sectionC.type = .sound
+        sectionC.soundPath = "boen-300g"
+        sectionC.source = .local
+        
+        let sectionD = MeditationSectionObject()
+        sectionD.type = .sound
+        sectionD.soundPath = "boen-500g"
+        sectionD.source = .server
         
         let sectionB = MeditationSectionObject()
-        sectionB.type = K.SectionTypes.duration
-        sectionB.duration = 15
+        sectionB.duration = 60 * 10
 
         meditationA.meditationObjects.append(sectionA)
+        meditationA.meditationObjects.append(sectionD)
         meditationA.meditationObjects.append(sectionB)
-
+        meditationA.meditationObjects.append(sectionC)
 
         do {
             try realm.write {
