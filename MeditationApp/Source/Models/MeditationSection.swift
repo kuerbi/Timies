@@ -9,19 +9,14 @@ import Foundation
 
 typealias Seconds = Int
 
-enum MeditationSectionType {
-    case duration
-    case sound
-}
-
 class MeditationSection {
     let title: String
     let instruction: String?
     let duration: Seconds
     let soundName: String?
-    let type: MeditationSectionType
+    let type: SectionType
         
-    init(title: String, instruction: String?, duration: Seconds = 0, soundName: String?, type: MeditationSectionType) {
+    init(title: String, instruction: String?, duration: Seconds = 0, soundName: String?, type: SectionType) {
         self.title = title
         self.instruction = instruction
         self.duration = duration
