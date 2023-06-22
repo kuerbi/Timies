@@ -27,7 +27,7 @@ class MeditationSectionObject : Object {
     @objc dynamic var type = SectionType.duration
     
     // The duration in seconds
-    @objc dynamic var duration = 0.0
+    @objc dynamic var duration = 0
     
     // if type is sound. the data is the path to the sound if type is duration then soundPath is an empty string
     @objc dynamic var soundPath = ""
@@ -36,4 +36,27 @@ class MeditationSectionObject : Object {
     @objc dynamic var source = Source.local
     
     var parentMeditation = LinkingObjects(fromType: MeditationObject.self, property: "meditationObjects")
+    
+    static func fromMeditationSection(_ meditationSection: MeditationSection) -> MeditationSectionObject {
+        let meditationSectionObject = MeditationSectionObject()
+        
+        meditationSectionObject.type = meditationSection.type
+        meditationSectionObject.duration = meditationSection.duration
+        meditationSectionObject.soundPath = meditationSection.soundName ?? ""
+        
+        return meditationSectionObject
+    }
+    
+    func toMeditationSection() -> MeditationSection {
+        switch type {
+            case .duration:
+                return MeditationSection.duration(duration)
+    
+            case .sound:
+                return MeditationSection.sound(soundPath)
+            
+            case .music:
+                return MeditationSection.music(soundPath)
+        }
+    }
 }

@@ -29,6 +29,10 @@ class MeditationSection {
         MeditationSection(title: "", instruction: "", soundName: soundName, type: .sound)
     }
     
+    static func music(_ soundName: String) -> MeditationSection {
+        MeditationSection(title: "", instruction: "", soundName: soundName, type: .music)
+    }
+    
     static func prepare(_ duration: Int) -> MeditationSection {
         return MeditationSection(title: "Warm Up", instruction: "Take a comfortable position", duration: duration, soundName: "prepare", type: .duration)
     }
