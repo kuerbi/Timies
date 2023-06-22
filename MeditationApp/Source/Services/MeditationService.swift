@@ -244,6 +244,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
             realm.add(meditationSessionObject)
         }
         
+        self.audioPlayer?.setVolume(0.0, fadeDuration: 1)
+        
         changeState(.finished)
     }
     

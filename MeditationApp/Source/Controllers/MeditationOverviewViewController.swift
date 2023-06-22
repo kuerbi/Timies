@@ -12,7 +12,7 @@ class MeditationOverviewViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var meditateButton: GradientButton!
     
-    var selectedRow: Int = 1
+    var selectedRow: Int = 0
     var meditation = MeditationService.main
     
     var meditations: Results<MeditationObject>?
