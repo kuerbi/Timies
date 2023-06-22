@@ -24,7 +24,11 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     private var seconds: Int = 0
     private var _totalDuration: Int = 0
     private var saveSeconds: Int = 0
-    private var sections: [MeditationSection] = []
+    private var sections: [MeditationSection] = [] {
+        didSet {
+            cachedLastDurationSectionNumber = nil
+        }
+    }
     private var meditationObject: MeditationObject?
     private var startDate: Date?
     private var endDate: Date?
@@ -226,7 +230,6 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     
-    
     func finish() {
         // Save Session
         let meditationSessionObject = MeditationSessionObject()
@@ -240,9 +243,13 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
             realm.add(meditationSessionObject)
         }
         
-        endMeditation()
         changeState(.finished)
-        changeState(.none)
+    }
+    
+    
+    func prefinish() {
+        endMeditation()
+        changeState(.prefinished)
     }
     
     private func prepareSound() {
@@ -360,7 +367,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                 }
             }
         } else {
-            finish()
+            prefinish()
         }
     }
     

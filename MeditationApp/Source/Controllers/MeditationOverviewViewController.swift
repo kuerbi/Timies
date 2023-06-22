@@ -31,15 +31,18 @@ class MeditationOverviewViewController: UIViewController {
         tableView.register(UINib(nibName: "MeditationCell", bundle: nil), forCellReuseIdentifier: "MeditationCell")
         tableView.backgroundColor = UIColor.clear
         tableView.selectRow(at: indexPath, animated: false, scrollPosition: .bottom)
-
-        navigationController?.navigationBar.isHidden = false
-        navigationItem.hidesBackButton = true
         
-        tabBarController?.tabBar.isHidden = false
-
         UITableViewCell.appearance().selectedBackgroundView = UIView()
     }
     
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        navigationController?.navigationBar.isHidden = false
+        tabBarController?.tabBar.isHidden = false
+        navigationItem.hidesBackButton = true
+    }
     
     @IBAction func meditateButtonPressed(_ sender: GradientButton) {
         if let m = meditations?[selectedRow] {

@@ -63,7 +63,7 @@ class DisruptMeditationAlertViewController: UIViewController {
     
     func yesTouchesEnds() {
         if isFinishMeditation {
-            meditation.finish()
+            meditation.prefinish()
         } else {
             meditation.cancel()
         }

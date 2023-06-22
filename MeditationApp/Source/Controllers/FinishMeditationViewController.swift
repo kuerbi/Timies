@@ -8,6 +8,7 @@
 import UIKit
 
 class FinishMeditationViewController: UIViewController {
+    let meditation = MeditationService.main
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -19,6 +20,9 @@ class FinishMeditationViewController: UIViewController {
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesEnded(touches, with: event)
         
-        performSegue(withIdentifier: "GoToMeditationOverview", sender: self)
+        if let navigationController = self.navigationController {
+            navigationController.popToRootViewController(animated: false)
+            meditation.finish()
+        }
     }
 }

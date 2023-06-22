@@ -188,18 +188,15 @@ extension MeditationViewController: MeditationDelegate {
     
     func meditation(_ meditation: MeditationService, sectionChanged: MeditationSection) {
         finishButton.isEnabled = meditation.currentSectionNumber > 0
+        skipButton.isEnabled = meditation.currentSectionNumber != meditation.lastDurationSectionNumber()
         
-        if(meditation.currentSectionNumber == meditation.lastDurationSectionNumber()) {
-            skipButton.isEnabled = false
-        }
-        
-        if ( meditation.currentSectionNumber == meditation.numberOfSections ) {
+        if (meditation.currentSectionNumber == meditation.numberOfSections ) {
             print("LAST SECTION")
         }
     }
     
     func meditation(_ meditation: MeditationService, oldState: MeditationState, newState: MeditationState) {
-        if newState == .finished {
+        if newState == .prefinished {
             UIScreen.main.brightness = lastBrightness
             performSegue(withIdentifier: "GoToFinishMeditation", sender: self)
         } else if newState == .canceled {
