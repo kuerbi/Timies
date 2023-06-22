@@ -68,7 +68,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         sectionD.source = .server
         
         let sectionB = MeditationSectionObject()
-        sectionB.duration = 60 * 5
+        sectionB.duration = 10
 
         meditationA.sectionObjects.append(sectionA)
         meditationA.sectionObjects.append(sectionD)

@@ -168,7 +168,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     func start() {
-        // Reset
+        // Stop Audio
         self.audioPlayer?.stop()
         self.audioPlayer = nil
         
@@ -219,6 +219,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         
         _paused = true
         timer?.invalidate()
+        timer = nil
         changeState(.pause)
     }
     
@@ -311,6 +312,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     private func executeSections() {
+        print("executeSections")
+        
         if hasNextSection() {
             if currentSection.type == .sound {
                 self.prepareSound()
@@ -338,37 +341,44 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                         executeSections()
                     }
                     
-                    timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
-                        self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
+                    // only create a timer if we have none
+                    if timer == nil {
+                        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
+                            self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
 
-                        if !self._paused {
-                            if self.seconds < self.currentSection.duration {
-                                if !self.hasSkipppedNextSection {
-                                    self.seconds += 1
-                                }
-                               
-                                // Don't count the prepare time as meditation duration
-                                if self.currentSectionNumber != 0 {
+                            if !self._paused {
+                                if self.seconds < self.currentSection.duration {
                                     if !self.hasSkipppedNextSection {
-                                        self._totalDuration += 1
+                                        self.seconds += 1
                                     }
+                                   
+                                    // Don't count the prepare time as meditation duration
+                                    if self.currentSectionNumber != 0 {
+                                        if !self.hasSkipppedNextSection {
+                                            self._totalDuration += 1
+                                        }
+                                    }
+                                } else {
+                                    self.timer?.invalidate()
+                                    self.timer = nil
+                                    
+                                    self.nextSection()
+                                    self.executeSections()
                                 }
-                            } else {
-                                timer.invalidate()
-                                
-                                self.nextSection()
+                            }
+                            
+                            if self.hasSkipppedNextSection {
+                                self.hasSkipppedNextSection = false
+                                self.timer?.invalidate()
+                                self.timer = nil
                                 self.executeSections()
                             }
                         }
                         
-                        if self.hasSkipppedNextSection {
-                            self.hasSkipppedNextSection = false
-                            timer.invalidate()
-                            self.executeSections()
-                        }
+                        timer?.fire()
                     }
-                
-                timer?.fire()
+   
+               
                 }
             }
         } else {
