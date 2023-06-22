@@ -230,13 +230,14 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     
-    func finish() {
+    func finish(withMood mood: Moods) {
         // Save Session
         let meditationSessionObject = MeditationSessionObject()
         
         meditationSessionObject.meditation = meditationObject
         meditationSessionObject.startDate = startDate!
         meditationSessionObject.totalDuration = totalDuration
+        meditationSessionObject.mood = mood
         meditationSessionObject.endDate = Date()
         
         try! realm.write {

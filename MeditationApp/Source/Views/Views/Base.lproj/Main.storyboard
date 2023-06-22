@@ -274,6 +274,7 @@ comfortable position</string>
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="mood-okay" translatesAutoresizingMaskIntoConstraints="NO" id="XZj-s2-SI4">
                                         <rect key="frame" x="84.666666666666686" y="0.0" width="160" height="160"/>
+                                        <color key="tintColor" name="MyBlack"/>
                                         <constraints>
                                             <constraint firstAttribute="width" constant="160" id="9PZ-fH-f4v"/>
                                             <constraint firstAttribute="height" constant="160" id="D2N-Xt-xwa"/>
@@ -284,6 +285,7 @@ comfortable position</string>
                                         <subviews>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BF7-Qy-vpU" userLabel="ButtonOkay">
                                                 <rect key="frame" x="0.0" y="0.0" width="76.333333333333329" height="62"/>
+                                                <color key="tintColor" name="MyBlack"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" image="mood-okay" imagePadding="0.0"/>
                                                 <connections>
@@ -292,6 +294,7 @@ comfortable position</string>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="vqM-IN-7Rk" userLabel="ButtonGood">
                                                 <rect key="frame" x="84.333333333333343" y="0.0" width="76.333333333333343" height="62"/>
+                                                <color key="tintColor" name="MyBlack"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" image="mood-good" imagePadding="0.0"/>
                                                 <connections>
@@ -300,6 +303,7 @@ comfortable position</string>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6yh-mP-EoP" userLabel="ButtonHappy">
                                                 <rect key="frame" x="168.66666666666666" y="0.0" width="76" height="62"/>
+                                                <color key="tintColor" name="MyBlack"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" image="mood-happy" imagePadding="0.0"/>
                                                 <connections>
@@ -308,6 +312,7 @@ comfortable position</string>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Xyj-7s-pMM" userLabel="ButtonVeryHappy">
                                                 <rect key="frame" x="252.66666666666671" y="0.0" width="76.333333333333343" height="62"/>
+                                                <color key="tintColor" name="MyBlack"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" image="mood-very_happy" imagePadding="0.0"/>
                                                 <connections>
@@ -323,10 +328,10 @@ comfortable position</string>
                                 </constraints>
                             </stackView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="K6w-2r-scy">
-                                <rect key="frame" x="118.66666666666669" y="770" width="156" height="56"/>
+                                <rect key="frame" x="88.666666666666686" y="761" width="216" height="65"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="56" id="Gaq-QF-Lkv"/>
-                                    <constraint firstAttribute="width" constant="156" id="lYv-BD-cte"/>
+                                    <constraint firstAttribute="height" constant="65" id="Gaq-QF-Lkv"/>
+                                    <constraint firstAttribute="width" constant="216" id="lYv-BD-cte"/>
                                 </constraints>
                                 <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                 <state key="normal" title="Button"/>
@@ -339,24 +344,35 @@ comfortable position</string>
                                     <action selector="doneButtonPressed:" destination="vVO-As-tjC" eventType="touchUpInside" id="p0W-ce-aBW"/>
                                 </connections>
                             </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="I am very happy" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lY1-IZ-PfL">
-                                <rect key="frame" x="109.00000000000001" y="252.66666666666666" width="175.33333333333337" height="31.333333333333343"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="26"/>
-                                <color key="textColor" name="MyBlack"/>
-                                <nil key="highlightedColor"/>
-                            </label>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="AYx-uH-SyQ" userLabel="Feel Label Stack View">
+                                <rect key="frame" x="166" y="219.33333333333334" width="61" height="64.666666666666657"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="I feel" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lY1-IZ-PfL">
+                                        <rect key="frame" x="0.0" y="0.0" width="61" height="31.333333333333332"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="26"/>
+                                        <color key="textColor" name="MyBlack"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="okay" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ljL-DJ-kKT">
+                                        <rect key="frame" x="0.0" y="33.333333333333314" width="61" height="31.333333333333329"/>
+                                        <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="26"/>
+                                        <color key="textColor" name="MyBlack"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="B9f-Al-wMv"/>
                         <color key="backgroundColor" name="Background"/>
                         <constraints>
                             <constraint firstItem="B9f-Al-wMv" firstAttribute="trailing" secondItem="Q41-IK-LUP" secondAttribute="trailing" constant="32" id="1u9-Hc-M4m"/>
-                            <constraint firstItem="lY1-IZ-PfL" firstAttribute="centerX" secondItem="kp6-mm-TaV" secondAttribute="centerX" id="60W-kV-m7G"/>
                             <constraint firstItem="Q41-IK-LUP" firstAttribute="leading" secondItem="B9f-Al-wMv" secondAttribute="leading" constant="32" id="A1X-vc-tN0"/>
                             <constraint firstItem="K6w-2r-scy" firstAttribute="centerX" secondItem="kp6-mm-TaV" secondAttribute="centerX" id="IHt-Rh-w7c"/>
+                            <constraint firstItem="AYx-uH-SyQ" firstAttribute="centerX" secondItem="kp6-mm-TaV" secondAttribute="centerX" id="PKn-bp-LYC"/>
                             <constraint firstItem="Q41-IK-LUP" firstAttribute="centerX" secondItem="kp6-mm-TaV" secondAttribute="centerX" id="a8w-7k-kig"/>
                             <constraint firstItem="Q41-IK-LUP" firstAttribute="centerY" secondItem="kp6-mm-TaV" secondAttribute="centerY" id="dFk-ru-yLV"/>
                             <constraint firstItem="uYd-LB-FeD" firstAttribute="centerX" secondItem="kp6-mm-TaV" secondAttribute="centerX" id="e75-yC-4yT"/>
-                            <constraint firstItem="Q41-IK-LUP" firstAttribute="top" secondItem="lY1-IZ-PfL" secondAttribute="bottom" constant="16" id="fHp-E9-I5u"/>
+                            <constraint firstItem="Q41-IK-LUP" firstAttribute="top" secondItem="AYx-uH-SyQ" secondAttribute="bottom" constant="16" id="hGz-pf-1Tw"/>
                             <constraint firstItem="uYd-LB-FeD" firstAttribute="top" secondItem="B9f-Al-wMv" secondAttribute="top" constant="16" id="or7-NW-zoE"/>
                             <constraint firstItem="B9f-Al-wMv" firstAttribute="bottom" secondItem="K6w-2r-scy" secondAttribute="bottom" constant="16" id="pRE-Ha-0z8"/>
                         </constraints>
@@ -364,6 +380,7 @@ comfortable position</string>
                     <navigationItem key="navigationItem" id="2O8-xP-cbW"/>
                     <connections>
                         <outlet property="bigMood" destination="XZj-s2-SI4" id="tWB-Ph-dPl"/>
+                        <outlet property="feelLabel" destination="ljL-DJ-kKT" id="hJw-k6-bag"/>
                         <outlet property="goodMoodButton" destination="vqM-IN-7Rk" id="TKC-QI-afM"/>
                         <outlet property="happyMoodButton" destination="6yh-mP-EoP" id="2Kn-XF-B1O"/>
                         <outlet property="okayMoodButton" destination="BF7-Qy-vpU" id="byO-ut-ayd"/>

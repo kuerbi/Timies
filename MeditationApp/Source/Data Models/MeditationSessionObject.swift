@@ -9,6 +9,7 @@ import Foundation
 import RealmSwift
 
 @objc enum Moods: Int, RealmEnum {
+  case unknown
   case okay
   case good
   case happy
