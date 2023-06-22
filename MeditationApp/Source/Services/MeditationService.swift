@@ -24,7 +24,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     private var seconds: Int = 0
     private var _totalDuration: Int = 0
     private var saveSeconds: Int = 0
-    private var hasSkipppedNextSection = false
+    private var hasSkippedNextSection = false
 
     private var sections: [MeditationSection] = [] {
         didSet {
@@ -304,9 +304,9 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         
     func skipSection() {
         // Only when we have a next section and the skip process is done we can skip the section
-        if hasNextSection() && !hasSkipppedNextSection {
+        if hasNextSection() && !hasSkippedNextSection {
             nextSection()
-            hasSkipppedNextSection = true
+            hasSkippedNextSection = true
             timer?.fire()
         }
     }
@@ -317,8 +317,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                 self.prepareSound()
                 self.audioPlayer?.play()
                 
-                if self.hasSkipppedNextSection {
-                    self.hasSkipppedNextSection = false
+                if self.hasSkippedNextSection {
+                    self.hasSkippedNextSection = false
                     executeSections()
                 }
                 
@@ -326,8 +326,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                 executeSections()
             } else if currentSection.type == .duration {
                 if currentSection.duration == 0 {
-                    if self.hasSkipppedNextSection {
-                        self.hasSkipppedNextSection = false
+                    if self.hasSkippedNextSection {
+                        self.hasSkippedNextSection = false
            
                         executeSections()
                     }
@@ -335,17 +335,17 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                     nextSection()
                     executeSections()
                 } else {
-                    if self.hasSkipppedNextSection {
-                        self.hasSkipppedNextSection = false
+                    if self.hasSkippedNextSection {
+                        self.hasSkippedNextSection = false
            
                         executeSections()
                     }
                     
                     // only create a timer if we have none
                     if timer == nil {
-                        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in                          
-                            if self.hasSkipppedNextSection {
-                                self.hasSkipppedNextSection = false
+                        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
+                            if self.hasSkippedNextSection {
+                                self.hasSkippedNextSection = false
                                 self.timer?.invalidate()
                                 self.timer = nil
                                 self.executeSections()
@@ -354,13 +354,13 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
 
                                 if !self._paused {
                                     if self.seconds < self.currentSection.duration {
-                                        if !self.hasSkipppedNextSection {
+                                        if !self.hasSkippedNextSection {
                                             self.seconds += 1
                                         }
                                        
                                         // Don't count the prepare time as meditation duration
                                         if self.currentSectionNumber != 0 {
-                                            if !self.hasSkipppedNextSection {
+                                            if !self.hasSkippedNextSection {
                                                 self._totalDuration += 1
                                             }
                                         }
