@@ -328,6 +328,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                 if currentSection.duration == 0 {
                     if self.hasSkipppedNextSection {
                         self.hasSkipppedNextSection = false
+           
                         executeSections()
                     }
                     
@@ -336,42 +337,45 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                 } else {
                     if self.hasSkipppedNextSection {
                         self.hasSkipppedNextSection = false
+           
                         executeSections()
                     }
                     
                     // only create a timer if we have none
                     if timer == nil {
-                        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
+                        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in                          
                             if self.hasSkipppedNextSection {
                                 self.hasSkipppedNextSection = false
-                                self.seconds = 0
                                 self.timer?.invalidate()
                                 self.timer = nil
                                 self.executeSections()
-                            }
-                            
-                            self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
+                            } else {
+                                self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
 
-                            if !self._paused {
-                                if self.seconds < self.currentSection.duration {
-                                    if !self.hasSkipppedNextSection {
-                                        self.seconds += 1
-                                    }
-                                   
-                                    // Don't count the prepare time as meditation duration
-                                    if self.currentSectionNumber != 0 {
+                                if !self._paused {
+                                    if self.seconds < self.currentSection.duration {
                                         if !self.hasSkipppedNextSection {
-                                            self._totalDuration += 1
+                                            self.seconds += 1
                                         }
+                                       
+                                        // Don't count the prepare time as meditation duration
+                                        if self.currentSectionNumber != 0 {
+                                            if !self.hasSkipppedNextSection {
+                                                self._totalDuration += 1
+                                            }
+                                        }
+                                    } else {
+                                        self.timer?.invalidate()
+                                        self.timer = nil
+                                        
+                                        self.nextSection()
+                                        self.executeSections()
                                     }
-                                } else {
-                                    self.timer?.invalidate()
-                                    self.timer = nil
-                                    
-                                    self.nextSection()
-                                    self.executeSections()
                                 }
                             }
+                            
+
+                            
                         }
                         
                         timer?.fire()
