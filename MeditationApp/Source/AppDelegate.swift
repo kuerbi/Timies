@@ -55,7 +55,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         meditationB.subtitle = "Nature"
         
         let sectionA = MeditationSectionObject()
-        sectionA.duration = 0
+        sectionA.duration = 5
         
         let sectionC = MeditationSectionObject()
         sectionC.type = .sound
@@ -68,7 +68,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         sectionD.source = .server
         
         let sectionB = MeditationSectionObject()
-        sectionB.duration = 5
+        sectionB.duration = 60 * 5
 
         meditationA.sectionObjects.append(sectionA)
         meditationA.sectionObjects.append(sectionD)

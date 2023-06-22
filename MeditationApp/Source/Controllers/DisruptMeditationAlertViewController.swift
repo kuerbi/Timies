@@ -103,12 +103,14 @@ class DisruptMeditationAlertViewController: UIViewController {
     }
     
     private func setTexts(finish: Bool) {
+        let meditationDuration = Utils.toMinuteString(meditation.totalDuration)
+        
         if finish {
             titleText = "Finish Meditation"
-            bodyText = "Your mediation was paused. You meditated for 15 minutes. Do you really want to finish the meditation now?"
+            bodyText = "Your meditation was paused. You meditated for \(meditationDuration). Do you really want to finish the meditation now?"
         } else {
             titleText = "Cancel Meditation"
-            bodyText = "Your mediation was paused. You meditated for 15 minutes. Do you really want to cancel the meditation now?"
+            bodyText = "Your meditation was paused. You meditated for \(meditationDuration). Do you really want to cancel the meditation now?"
         }
     }
     

@@ -23,9 +23,15 @@ class Utils {
     }
     
     static func toMinuteString(_ seconds: Int) -> String {
-        let minutes = Int(seconds / 60)
-    
-        return minutes <= 1 ? "1 Minute" : String(format: "%2d Minutes", minutes)
+        let minutes = seconds / 60
+        
+        if minutes == 0 {
+            return "0 Minutes"
+        } else if minutes == 1 {
+            return "1 Minute"
+        } else {
+            return String(format: "%2d Minutes", minutes)
+        }
     }
     
     static func soundNameToURL(_ name: String, withExtension: String = "mp3") -> URL? {
