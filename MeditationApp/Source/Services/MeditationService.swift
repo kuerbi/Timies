@@ -10,9 +10,9 @@ import AVFoundation
 import RealmSwift
 
 class MeditationService: NSObject, AVAudioPlayerDelegate {
-    var delegate: MeditationDelegate?
-    
     static var main = MeditationService()
+
+    var delegate: MeditationDelegate?
     
     private var timer: Timer?
     private var audioPlayer: AVAudioPlayer?
@@ -24,6 +24,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     private var seconds: Int = 0
     private var _totalDuration: Int = 0
     private var saveSeconds: Int = 0
+    private var hasSkipppedNextSection = false
+
     private var sections: [MeditationSection] = [] {
         didSet {
             cachedLastDurationSectionNumber = nil
@@ -292,14 +294,13 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     func nextSection()  {
         if hasNextSection() {
             self.seconds = 0
+            
             self._currentSectionNumber += 1
             
             self.delegate?.meditation(self, sectionChanged: self.currentSection)
         }
     }
-    
-    private var hasSkipppedNextSection = false
-    
+        
     func skipSection() {
         // Only when we have a next section and the skip process is done we can skip the section
         if hasNextSection() && !hasSkipppedNextSection {
@@ -324,7 +325,6 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                 executeSections()
             } else if currentSection.type == .duration {
                 if currentSection.duration == 0 {
-                    
                     if self.hasSkipppedNextSection {
                         self.hasSkipppedNextSection = false
                         executeSections()
