@@ -116,7 +116,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         self.sections = sections
         
         // we need to add a last section so that the previous section gets executed
-        self.sections.append(MeditationSection.finalSection())
+        self.sections.append(MeditationSection.final())
     }
     
     func interrupted() {

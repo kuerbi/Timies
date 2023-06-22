@@ -47,18 +47,9 @@ class MeditationOverviewViewController: UIViewController {
         }
                 
         meditation.setSections([
-            MeditationSection.prepareSection(duration: 5),
-            MeditationSection(
-                title: "Gong",
-                instruction: "",
-                soundName: "boen-300g",
-                type: .sound),
-            MeditationSection(
-                title: "Meditation B",
-                instruction: "",
-                duration: 20,
-                soundName: nil,
-                type: .duration),
+            MeditationSection.prepare(5),
+            MeditationSection.sound("boen-500g"),
+            MeditationSection.duration(10)
         ])
     }
     

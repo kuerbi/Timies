@@ -30,15 +30,19 @@ class MeditationSection {
     }
     
     // Creates a Sound Section
-    static func soundSection(soundName: String) {
-        
+    static func sound(_ soundName: String) -> MeditationSection {
+        MeditationSection(title: "", instruction: "", soundName: soundName, type: .sound)
     }
     
-    static func prepareSection(duration: Int) -> MeditationSection {
+    static func prepare(_ duration: Int) -> MeditationSection {
         return MeditationSection(title: "Warm Up", instruction: "Take a comfortable position", duration: duration, soundName: "prepare", type: .duration)
     }
     
-    static func finalSection() -> MeditationSection {
+    static func duration(_ duration: Int) -> MeditationSection {
+        return MeditationSection(title: "Meditation", instruction: "", duration: duration, soundName: "", type: .duration)
+    }
+    
+    static func final() -> MeditationSection {
         return MeditationSection(title: "Finish", instruction: "", soundName: nil, type: .duration)
     }
 }
