@@ -166,16 +166,6 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                     <constraint firstAttribute="width" constant="200" id="cBQ-h4-5Wf"/>
                                 </constraints>
                             </view>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SR4-LK-8FB">
-                                <rect key="frame" x="159" y="779.66666666666663" width="75" height="46.333333333333371"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Skip">
-                                    <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
-                                </buttonConfiguration>
-                                <connections>
-                                    <action selector="skipButtonPressed:" destination="Nvx-3O-cOz" eventType="touchUpInside" id="zAF-2m-2ke"/>
-                                </connections>
-                            </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5mB-uO-8dI" userLabel="Instruction">
                                 <rect key="frame" x="32" y="531" width="329" height="62.333333333333371"/>
                                 <string key="text">Take a 
@@ -190,6 +180,16 @@ comfortable position</string>
                                 <buttonConfiguration key="configuration" style="plain" image="multiply.circle" catalog="system"/>
                                 <connections>
                                     <action selector="cancelButtonPressed:" destination="Nvx-3O-cOz" eventType="touchUpInside" id="HIJ-yj-oju"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SR4-LK-8FB">
+                                <rect key="frame" x="159" y="703.66666666666663" width="75" height="46.333333333333371"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Skip">
+                                    <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="skipButtonPressed:" destination="Nvx-3O-cOz" eventType="touchUpInside" id="zAF-2m-2ke"/>
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tjZ-cO-acy" customClass="BorderedButton" customModule="MeditationApp" customModuleProvider="target">
@@ -223,7 +223,7 @@ comfortable position</string>
                             <constraint firstItem="BNs-Ex-mmE" firstAttribute="bottom" secondItem="tjZ-cO-acy" secondAttribute="bottom" constant="16" id="YKV-mn-jqz"/>
                             <constraint firstItem="fUT-P1-X72" firstAttribute="top" secondItem="MYe-EF-TCY" secondAttribute="bottom" id="h3l-bJ-Ti4"/>
                             <constraint firstItem="SR4-LK-8FB" firstAttribute="centerX" secondItem="cVz-Kg-ruK" secondAttribute="centerX" id="r0t-0j-qwC"/>
-                            <constraint firstItem="BNs-Ex-mmE" firstAttribute="bottom" secondItem="SR4-LK-8FB" secondAttribute="bottom" constant="16" id="s6K-Dx-y5J"/>
+                            <constraint firstItem="tjZ-cO-acy" firstAttribute="top" secondItem="SR4-LK-8FB" secondAttribute="bottom" constant="16" id="s6K-Dx-y5J"/>
                             <constraint firstItem="MYe-EF-TCY" firstAttribute="top" secondItem="BNs-Ex-mmE" secondAttribute="top" id="u0c-EZ-PXx"/>
                         </constraints>
                     </view>
@@ -396,10 +396,10 @@ comfortable position</string>
         <image name="photo" catalog="system" width="128" height="93"/>
         <image name="umbrella" catalog="system" width="124" height="128"/>
         <namedColor name="Background">
-            <color red="0.94901960784313721" green="0.94509803921568625" blue="0.97254901960784312" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+            <color red="0.94900000095367432" green="0.94499999284744263" blue="0.97299998998641968" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
         <namedColor name="MyBlack">
-            <color red="0.4392156862745098" green="0.4392156862745098" blue="0.4392156862745098" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+            <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>

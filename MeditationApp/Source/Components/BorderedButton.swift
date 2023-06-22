@@ -14,6 +14,12 @@ class BorderedButton: UIButton {
         }
     }
     
+    override var isEnabled: Bool {
+        didSet {
+            updateBorderColor()
+        }
+    }
+    
     override func layoutSubviews() {
         super.layoutSubviews()
         setupAppearance()
@@ -33,10 +39,15 @@ class BorderedButton: UIButton {
     private func setupAppearance() {
         layer.cornerRadius = 16
         layer.borderWidth = 2.0
+        
         updateBorderColor()
     }
     
     private func updateBorderColor() {
-        layer.borderColor = (isHighlighted || isTracking) ? tintColor.withAlphaComponent(0.5).cgColor : tintColor.cgColor
+        if isEnabled {
+            layer.borderColor = (isHighlighted || isTracking) ? tintColor.withAlphaComponent(0.5).cgColor : tintColor.cgColor
+        } else {
+            layer.borderColor = titleColor(for: .disabled)?.cgColor
+        }
     }
 }

@@ -186,13 +186,8 @@ extension MeditationViewController: MeditationDelegate {
         }
     }
     
-    func meditation(_ meditation: MeditationService, sectionChanged: MeditationSection) {        
-        if meditation.currentSectionNumber < meditation.numberOfSections - 2 {
-            finishButton.isHidden = true
-        } else {
-            SkipButton.isHidden = true
-            finishButton.isHidden = false
-        }
+    func meditation(_ meditation: MeditationService, sectionChanged: MeditationSection) {
+        finishButton.isEnabled = meditation.currentSectionNumber > 0
     }
     
     func meditation(_ meditation: MeditationService, oldState: MeditationState, newState: MeditationState) {
