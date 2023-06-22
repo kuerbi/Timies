@@ -30,7 +30,8 @@ class FinishMeditationViewController: UIViewController {
         veryHappyMoodButton.isSelected = false
     }
     
-    @IBAction func moodButtonPressed(_ sender: UIButton) {
+    
+    @IBAction func moodButtonDown(_ sender: UIButton) {
         var select = true
         
         if sender == okayMoodButton {
@@ -63,7 +64,7 @@ class FinishMeditationViewController: UIViewController {
         
         sender.isSelected = select
     }
-    
+        
     @IBAction func doneButtonPressed(_ sender: UIButton) {
         if let navigationController = self.navigationController {
             navigationController.popToRootViewController(animated: false)
