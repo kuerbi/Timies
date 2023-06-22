@@ -50,11 +50,55 @@ class FinishMeditationViewController: UIViewController {
         veryHappyMoodButton.isSelected = false
     }
     
+    func deselectAll() {
+        okayMoodButton.isSelected = false
+        goodMoodButton.isSelected = false
+        happyMoodButton.isSelected = false
+        veryHappyMoodButton.isSelected = false
+    }
+    
+    func updateMood() {
+        switch mood {
+            case .unknown:
+                feelLabel.text = "Unknown"
+                bigMood.image = nil
+            
+            case .okay:
+                feelLabel.text = "Okay"
+                bigMood.image = UIImage(named: "mood-okay")
+                okayMoodButton.isSelected = true
+            
+            case .good:
+                feelLabel.text = "Good"
+                bigMood.image = UIImage(named: "mood-good")
+                goodMoodButton.isSelected = true
+
+            case .happy:
+                feelLabel.text = "Happy"
+                bigMood.image = UIImage(named: "mood-happy")
+                happyMoodButton.isSelected = true
+
+            case .veryhappy:
+                feelLabel.text = "Very Happy"
+                bigMood.image = UIImage(named: "mood-very_happy")
+                veryHappyMoodButton.isSelected = true
+        }
+    }
+    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
         titleLabel.text = titleWords.randomElement()
         setPointsLabelFrom(points: meditation.totalDuration)
+        
+        deselectAll()
+        
+        let lastMood = UserDefaults.standard.integer(forKey: K.UserDefaults.mood)
+        
+        print("LAST MOOD: \(lastMood)")
+        
+        mood = Moods(rawValue: lastMood)!
+        updateMood()
     }
     
     
@@ -78,16 +122,13 @@ class FinishMeditationViewController: UIViewController {
         if sender.isSelected {
             select = false
             bigMood.image = nil
-            feelLabel.text = "None"
+            feelLabel.text = "Unknown"
             mood = .unknown
         } else {
             bigMood.image = sender.imageView?.image
         }
         
-        okayMoodButton.isSelected = false
-        goodMoodButton.isSelected = false
-        happyMoodButton.isSelected = false
-        veryHappyMoodButton.isSelected = false
+        deselectAll()
         
         sender.isSelected = select
     }
@@ -96,6 +137,8 @@ class FinishMeditationViewController: UIViewController {
         if let navigationController = self.navigationController {
             navigationController.popToRootViewController(animated: false)
         }
+        
+        UserDefaults.standard.set(mood.rawValue, forKey: K.UserDefaults.mood)
         
         meditation.finish(withMood: mood)
     }
