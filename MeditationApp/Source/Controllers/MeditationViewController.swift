@@ -173,17 +173,17 @@ class MeditationViewController: UIViewController {
         super.touchesBegan(touches, with: event)
         
         lightOn = !lightOn
+        
+        meditation(meditation, timeLeftInSeconds: meditation.timeLeftInSeconds)
     }
 }
 
 extension MeditationViewController: MeditationDelegate {
     func meditation(_ meditation: MeditationService, timeLeftInSeconds: Int) {
-        if meditation.currentSectionNumber == 0 {
-            timerView.text = "\(timeLeftInSeconds)"
-        } else {
-            timerView.text = Utils.secondsToClockFormat(timeLeftInSeconds)
+        if lightOn {
+            // The first section is always the prepare section
+            timerView.text = meditation.currentSectionNumber == 0 ? "\(timeLeftInSeconds)" : Utils.secondsToClockFormat(timeLeftInSeconds)
         }
-       
     }
     
     func meditation(_ meditation: MeditationService, sectionChanged: MeditationSection) {        
