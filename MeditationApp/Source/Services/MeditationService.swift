@@ -342,7 +342,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                         self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
 
                         if !self._paused {
-                            if self.seconds < self.currentSection.duration + 1 {
+                            if self.seconds < self.currentSection.duration {
                                 if !self.hasSkipppedNextSection {
                                     self.seconds += 1
                                 }
