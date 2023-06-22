@@ -27,4 +27,8 @@ class Utils {
     
         return minutes <= 1 ? "1 Minute" : String(format: "%2d Minutes", minutes)
     }
+    
+    static func soundNameToURL(_ name: String, withExtension: String = "mp3") -> URL? {
+        return Bundle.main.url(forResource: name, withExtension: withExtension, subdirectory: "Assets/Sounds")
+    }
 }

@@ -47,38 +47,18 @@ class MeditationOverviewViewController: UIViewController {
         }
                 
         meditation.setSections([
+            MeditationSection.prepareSection(duration: 5),
             MeditationSection(
-                name: "3 Sek Vorbereitung",
-                duration: 5,
-                type: .duration),
-            MeditationSection(
-                name: "Gong",
-                soundUrl: Bundle.main.url(forResource: "boen-300g", withExtension: "mp3", subdirectory: "Assets/Sounds"),
+                title: "Gong",
+                instruction: "",
+                soundName: "boen-300g",
                 type: .sound),
             MeditationSection(
-                name: "Meditation B",
+                title: "Meditation B",
+                instruction: "",
                 duration: 20,
+                soundName: nil,
                 type: .duration),
-            MeditationSection(
-                name: "Gong",
-                soundUrl: Bundle.main.url(forResource: "boen-500g", withExtension: "mp3", subdirectory: "Assets/Sounds"),
-                type: .sound),
-            MeditationSection(
-                name: "Meditation B",
-                duration: 20,
-                type: .duration),
-            MeditationSection(
-                name: "Gong",
-                soundUrl: Bundle.main.url(forResource: "boen-700g", withExtension: "mp3", subdirectory: "Assets/Sounds"),
-                type: .sound),
-            MeditationSection(
-                name: "Meditation B",
-                duration: 30,
-                type: .duration),
-            MeditationSection(
-                name: "Gong",
-                soundUrl: Bundle.main.url(forResource: "boen-900g", withExtension: "mp3", subdirectory: "Assets/Sounds"),
-                type: .sound),
         ])
     }
     
