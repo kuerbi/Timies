@@ -107,6 +107,28 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         delegate?.meditation(self, oldState: lastState, newState: _state)
     }
     
+    private var cachedLastDurationSectionNumber: Int?
+    
+    func lastDurationSectionNumber() -> Int {
+        if let cachedLastDurationSectionNumber = cachedLastDurationSectionNumber {
+            return cachedLastDurationSectionNumber
+        } else {
+            var durationSectionNumber = 0
+            var c = 0
+            
+            for section in sections {
+                if (section.type == .duration) {
+                    durationSectionNumber = c
+                    c += 1
+                }
+            }
+            
+            cachedLastDurationSectionNumber = durationSectionNumber
+            
+            return durationSectionNumber
+        }
+    }
+    
     func initWithDataFromRealm(_ meditationObject: MeditationObject) {
         self.meditationObject = meditationObject
         

@@ -229,10 +229,10 @@ comfortable position</string>
                     </view>
                     <navigationItem key="navigationItem" title="Prepare Meditation" id="mKb-MY-pwt"/>
                     <connections>
-                        <outlet property="SkipButton" destination="SR4-LK-8FB" id="n1I-Oc-npa"/>
                         <outlet property="cancelButton" destination="YXU-Kt-WyE" id="OAT-ks-SGV"/>
                         <outlet property="finishButton" destination="tjZ-cO-acy" id="t3m-1w-UdW"/>
                         <outlet property="instructionLabel" destination="5mB-uO-8dI" id="BFX-UZ-drW"/>
+                        <outlet property="skipButton" destination="SR4-LK-8FB" id="n1I-Oc-npa"/>
                         <outlet property="subtitleLabel" destination="fUT-P1-X72" id="0sG-AG-cwV"/>
                         <outlet property="timerView" destination="lzd-lh-jyc" id="ErH-xb-Qcu"/>
                         <outlet property="titleLabel" destination="MYe-EF-TCY" id="jDl-j0-eyM"/>

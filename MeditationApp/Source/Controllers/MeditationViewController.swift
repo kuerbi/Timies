@@ -13,7 +13,7 @@ class MeditationViewController: UIViewController {
     @IBOutlet weak var timerView: TimerView!
     @IBOutlet weak var cancelButton: UIButton!
     @IBOutlet weak var instructionLabel: UILabel!
-    @IBOutlet weak var SkipButton: UIButton!
+    @IBOutlet weak var skipButton: UIButton!
     @IBOutlet weak var finishButton: BorderedButton!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
@@ -188,6 +188,14 @@ extension MeditationViewController: MeditationDelegate {
     
     func meditation(_ meditation: MeditationService, sectionChanged: MeditationSection) {
         finishButton.isEnabled = meditation.currentSectionNumber > 0
+        
+        if(meditation.currentSectionNumber == meditation.lastDurationSectionNumber()) {
+            skipButton.isEnabled = false
+        }
+        
+        if ( meditation.currentSectionNumber == meditation.numberOfSections ) {
+            print("LAST SECTION")
+        }
     }
     
     func meditation(_ meditation: MeditationService, oldState: MeditationState, newState: MeditationState) {
