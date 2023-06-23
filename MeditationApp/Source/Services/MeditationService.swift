@@ -345,8 +345,6 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     private func executeSections() {
-        print(currentSection.type.rawValue)
-        
         if self.hasSkippedNextSection {
             self.hasSkippedNextSection = false
             executeSections()
