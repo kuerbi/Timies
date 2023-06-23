@@ -151,9 +151,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         // Add all sections
         meditationObject.sectionObjects.forEach { sectionObject in
             let section = sectionObject.toMeditationSection()
-            
-            print("TEST \(section.duration)")
-            
+                        
             self.sections.append(section)
         }
         
@@ -331,11 +329,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     func nextSection()  {
         if hasNextSection() {
             self.seconds = 0
-            
-            print("Duration: \(self.currentSection.duration)")
-            
+                        
             self._currentSectionNumber += 1
-            
             self.delegate?.meditation(self, sectionChanged: self.currentSection)
         }
     }

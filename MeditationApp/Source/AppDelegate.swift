@@ -58,42 +58,47 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         sectionA.type = .duration
         sectionA.duration = 3
         
-        meditationA.sectionObjects.append(sectionA)
-
         let sectionB = MeditationSectionObject()
         sectionB.type = .music
         sectionB.soundPath = "rain"
         sectionB.source = .local
-        
-        meditationA.sectionObjects.append(sectionB)
-
         
         let sectionC = MeditationSectionObject()
         sectionC.type = .sound
         sectionC.soundPath = "boen-300g"
         sectionC.source = .local
         
-        meditationA.sectionObjects.append(sectionC)
-        
         let sectionD = MeditationSectionObject()
-        sectionD.type = .sound
+        sectionD.type = .duration
         sectionD.soundPath = "nilllll"
-        sectionD.duration = 22
+        sectionD.duration = 120
         
-        meditationA.sectionObjects.append(sectionD)
-
-                
         let sectionE = MeditationSectionObject()
-        sectionD.type = .sound
-        sectionD.soundPath = "prepare"
-        sectionD.source = .local
+        sectionE.type = .sound
+        sectionE.soundPath = "prepare"
+        sectionE.source = .local
         
-        meditationA.sectionObjects.append(sectionE)
         
+
         do {
             try realm.write {
+   
                 realm.add(meditationA)
+                
+                meditationA.sectionObjects.append(sectionA)
+                meditationA.sectionObjects.append(sectionB)
+                meditationA.sectionObjects.append(sectionC)
+                meditationA.sectionObjects.append(sectionD)
+                meditationA.sectionObjects.append(sectionE)
+                
                 realm.add(meditationB)
+            }
+            
+            try realm.write {
+                meditationA.sectionObjects.append(sectionD)
+                realm.add(meditationA, update: .modified)
+
+                print("FOO")
             }
         } catch {
             print("Error saving \(error)")
