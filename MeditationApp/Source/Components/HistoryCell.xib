@@ -56,6 +56,11 @@
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="dateLabel" destination="maI-Tg-FaK" id="ddB-PJ-ouV"/>
+                <outlet property="durationLabel" destination="ZD9-If-NFE" id="djY-o8-Xss"/>
+                <outlet property="moodImage" destination="kbj-CW-OEo" id="zj6-4m-Rr9"/>
+            </connections>
             <point key="canvasLocation" x="-24.427480916030532" y="9.8591549295774659"/>
         </tableViewCell>
     </objects>

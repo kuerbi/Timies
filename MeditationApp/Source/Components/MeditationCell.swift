@@ -18,7 +18,7 @@ class MeditationCell: UITableViewCell {
             return super.frame
         }
         set (newFrame) {
-            var frame =  newFrame
+            var frame = newFrame
             frame.origin.y += 4
             frame.size.height -= 2 * 4
             super.frame = frame

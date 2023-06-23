@@ -6,12 +6,20 @@
 //
 
 import UIKit
+import RealmSwift
 
 class HistoryViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
     
+    var meditationSessions: Results<MeditationSessionObject>?
+    let dateFormatter = DateFormatter()
+    
+    let realm = try! Realm()
+
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        loadMeditationSessions()
 
         tableView.backgroundColor = UIColor.clear
         tableView.delegate = self
@@ -20,27 +28,37 @@ class HistoryViewController: UIViewController {
         tableView.separatorColor = .none
         tableView.separatorColor = UIColor.clear
         
+        dateFormatter.dateFormat = "yyyy-MM-dd"
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        tableView.reloadData()
+    }
+    
+    func loadMeditationSessions() {
+        meditationSessions = realm.objects(MeditationSessionObject.self).sorted(by: ["startDate"])
     }
 }
 
 extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 100
+        return meditationSessions?.count ?? 0
     }
 
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 70.0
+        return 72.0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "HistoryCell", for: indexPath) as! HistoryCell
         
-      
-        return cell
-    }
-    
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        // Handle cell selection
+        if let meditationSession = meditationSessions?[indexPath.row] {
+            cell.dateLabel.text = dateFormatter.string(from: meditationSession.startDate)
+            cell.durationLabel.text = Utils.toMinuteString(meditationSession.totalDuration)
+           // cell.moodImage.image = getImageNameFromMood(meditationSession.mood)
+        }
         
+        return cell
     }
 }

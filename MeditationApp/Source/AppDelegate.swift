@@ -22,10 +22,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             do {
                 try FileManager.default.removeItem(atPath: defaultPath!)
             } catch {
-                
+
             }
             #endif
-            
+
             _ = try Realm()
             fillTestData()
         } catch {

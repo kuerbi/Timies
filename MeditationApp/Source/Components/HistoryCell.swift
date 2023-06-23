@@ -8,6 +8,10 @@
 import UIKit
 
 class HistoryCell: UITableViewCell {
+    @IBOutlet weak var moodImage: UIImageView!
+    @IBOutlet weak var dateLabel: UILabel!
+    @IBOutlet weak var durationLabel: UILabel!
+    
     override var frame: CGRect {
         get {
             return super.frame
