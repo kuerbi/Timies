@@ -206,10 +206,10 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
             if !_finishedPlaying {
                 self.soundAudioPlayer?.volume = 1.0
                 self.soundAudioPlayer?.play()
-                
-                self.musicAudioPlayer?.volume = 1.0
-                self.musicAudioPlayer?.play()
             }
+            
+            self.musicAudioPlayer?.volume = 1.0
+            self.musicAudioPlayer?.play()
       
             seconds = saveSeconds
             _paused = false
