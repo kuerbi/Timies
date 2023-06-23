@@ -47,56 +47,54 @@ class SpecialButton: BorderedButton {
         
         addOverlayLayer()
         setupLabel()
+        
+        addTarget(self, action: #selector(touchDown(_:)), for: .touchDown)
+        addTarget(self, action: #selector(touchUpInside(_:)), for: .touchUpInside)
+        addTarget(self, action: #selector(touchUpOutside(_:)), for: .touchUpOutside)
     }
     
-    override func beginTracking(_ touch: UITouch, with event: UIEvent?) -> Bool {
-        let isTracking = super.beginTracking(touch, with: event)
+    private func fillButtonAnimation(positive: Bool, seconds: CGFloat) {
         let timeInterval = 0.01
-
-        fillLevel = 0.0
 
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: timeInterval, repeats: true, block: { timer in
-            self.fillLevel += (self.bounds.width / self.fillSeconds) * timeInterval
-
-            if self.fillLevel >= self.bounds.width {
-                timer.invalidate()
-            }
-        })
-
-        return isTracking
-    }
-
-    override func endTracking(_ touch: UITouch?, with event: UIEvent?) {
-        super.endTracking(touch, with: event)
-
-        timer?.invalidate()
-
-        if let touchLocation = touch?.location(in: superview) {
-            if !frame.contains(touchLocation) {
-                fillLevel = 0.0
+            if positive {
+                self.fillLevel += (self.bounds.width / seconds) * timeInterval
+                
+                if self.fillLevel >= self.bounds.width {
+                    timer.invalidate()
+                }
             } else {
-                if fillLevel < bounds.width {
-                    fillLevel = 0.0
-                } else {
-                    touchesEndedFinished()
+                self.fillLevel -= (self.bounds.width / seconds) * timeInterval
+                
+                if self.fillLevel >= self.bounds.width {
+                    timer.invalidate()
                 }
             }
-        }
+
+         
+        })
+    }
+    
+    @objc func touchDown(_ sender: UIButton) {
+        print("TOUCH DOWN")
+        fillLevel = 0.0
+        fillButtonAnimation(positive: true, seconds: fillSeconds)
     }
         
-    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
-        super.touchesMoved(touches, with: event)
-
-        if let touch = touches.first {
-             let touchLocation = touch.location(in: superview)
-                if !frame.contains(touchLocation) {
-                    if timer!.isValid {
-                         fillLevel = 0.0
-                         timer?.invalidate()
-                    }
-                }
+    @objc func touchUpInside(_ sender: UIButton) {
+        timer?.invalidate()
+        
+        if fillLevel >= bounds.width {
+            touchesEndedFinished()
+        } else {
+            fillButtonAnimation(positive: false, seconds: fillSeconds / 2)
         }
+    }
+    
+    @objc func touchUpOutside(_ sender: UIButton) {
+        timer?.invalidate()
+        fillLevel = 0.0
     }
     
     func fill(level: CGFloat) {
