@@ -19,6 +19,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         do {
             #if DEBUG
             let defaultPath = Realm.Configuration.defaultConfiguration.fileURL?.path
+            print(defaultPath)
             do {
                 try FileManager.default.removeItem(atPath: defaultPath!)
             } catch {
@@ -37,7 +38,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     
     func fillTestData() {
         let realm = try! Realm()
-                        
+        
         do {
             try realm.write {
                 realm.deleteAll()
@@ -62,11 +63,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         sectionB.type = .music
         sectionB.soundPath = "rain"
         sectionB.source = .local
+        sectionB.duration = 0
         
         let sectionC = MeditationSectionObject()
         sectionC.type = .sound
         sectionC.soundPath = "boen-300g"
         sectionC.source = .local
+        sectionC.duration = 0
         
         let sectionD = MeditationSectionObject()
         sectionD.type = .duration
@@ -77,31 +80,25 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         sectionE.type = .sound
         sectionE.soundPath = "prepare"
         sectionE.source = .local
+        sectionE.duration = 0
         
         
-
+        
         do {
             try realm.write {
-   
+                
                 realm.add(meditationA)
                 
                 meditationA.sectionObjects.append(sectionA)
-                meditationA.sectionObjects.append(sectionB)
                 meditationA.sectionObjects.append(sectionC)
+                meditationA.sectionObjects.append(sectionB)
                 meditationA.sectionObjects.append(sectionD)
                 meditationA.sectionObjects.append(sectionE)
                 
                 realm.add(meditationB)
             }
-            
-            try realm.write {
-                meditationA.sectionObjects.append(sectionD)
-                realm.add(meditationA, update: .modified)
-
-                print("FOO")
-            }
         } catch {
-            print("Error saving \(error)")
+            
         }
     }
 
