@@ -290,9 +290,12 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     private func prepareMusic() {
         guard let soundName = sections[self.currentSectionNumber].soundName else { return }
         
+        self.musicAudioPlayer?.stop()
+        
         do {
             if let audioData = Utils.soundNameToAudioData(soundName) {
                 self.musicAudioPlayer = try AVAudioPlayer(data: audioData)
+                self.musicAudioPlayer?.numberOfLoops = -1
                 self.musicAudioPlayer?.prepareToPlay()
                 self.musicAudioPlayer?.delegate = self
             } else {
@@ -309,7 +312,6 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         self.soundAudioPlayer?.setVolume(0.0, fadeDuration: 2)
         self.musicAudioPlayer?.setVolume(0.0, fadeDuration: 2)
 
-        
         Timer.scheduledTimer(withTimeInterval: 2, repeats: false) { timer in
             self.soundAudioPlayer?.stop()
             self.soundAudioPlayer = nil
