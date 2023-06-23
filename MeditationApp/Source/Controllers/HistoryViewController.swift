@@ -10,6 +10,7 @@ import RealmSwift
 
 class HistoryViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
+    @IBOutlet weak var infoLabel: UILabel!
     
     var meditationSessions: Results<MeditationSessionObject>?
     let dateFormatter = DateFormatter()
@@ -34,6 +35,10 @@ class HistoryViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         tableView.reloadData()
+        
+        if let meditationSessions = meditationSessions {
+            infoLabel.isHidden = meditationSessions.count > 0
+        }
     }
     
     func loadMeditationSessions() {
