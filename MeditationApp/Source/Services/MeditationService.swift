@@ -15,7 +15,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     var delegate: MeditationDelegate?
     
     private var timer: Timer?
-    private var audioPlayer: AVAudioPlayer?
+    private var soundAudioPlayer: AVAudioPlayer?
+    private var musicAudioPlayer: AVAudioPlayer?
     private var _isActive: Bool = false
     private var _finishedPlaying: Bool = false
     private var _timeLeftInSeconds: Int = 0
@@ -98,8 +99,10 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     deinit {
         timer?.invalidate()
         timer = nil
-        audioPlayer?.stop()
-        audioPlayer = nil
+        soundAudioPlayer?.stop()
+        soundAudioPlayer = nil
+        musicAudioPlayer?.stop()
+        musicAudioPlayer = nil
     }
     
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
@@ -169,8 +172,10 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     
     func start() {
         // Stop Audio
-        self.audioPlayer?.stop()
-        self.audioPlayer = nil
+        self.soundAudioPlayer?.stop()
+        self.soundAudioPlayer = nil
+        self.musicAudioPlayer?.stop()
+        self.musicAudioPlayer = nil
         
         _paused = false
         _isActive = true
@@ -190,8 +195,11 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     func resume() {
         if state != .runs {
             if !_finishedPlaying {
-                self.audioPlayer?.volume = 1.0
-                self.audioPlayer?.play()
+                self.soundAudioPlayer?.volume = 1.0
+                self.soundAudioPlayer?.play()
+                
+                self.musicAudioPlayer?.volume = 1.0
+                self.musicAudioPlayer?.play()
             }
       
             seconds = saveSeconds
@@ -212,9 +220,11 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         saveSeconds = seconds
         
         if forceStop {
-            self.audioPlayer?.stop()
+            self.soundAudioPlayer?.stop()
+            self.musicAudioPlayer?.stop()
         } else {
-            self.audioPlayer?.setVolume(0.0, fadeDuration: 2)
+            self.soundAudioPlayer?.setVolume(0.0, fadeDuration: 2)
+            self.musicAudioPlayer?.setVolume(0.0, fadeDuration: 2)
         }
         
         _paused = true
@@ -247,8 +257,9 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
             realm.add(meditationSessionObject)
         }
         
-        self.audioPlayer?.setVolume(0.0, fadeDuration: 1)
-        
+        self.soundAudioPlayer?.setVolume(0.0, fadeDuration: 1)
+        self.musicAudioPlayer?.setVolume(0.0, fadeDuration: 1)
+
         changeState(.finished)
     }
     
@@ -263,11 +274,27 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         
         do {
             if let audioData = Utils.soundNameToAudioData(soundName) {
-                self.audioPlayer = try AVAudioPlayer(data: audioData)
-                self.audioPlayer?.prepareToPlay()
-                self.audioPlayer?.delegate = self
+                self.soundAudioPlayer = try AVAudioPlayer(data: audioData)
+                self.soundAudioPlayer?.prepareToPlay()
+                self.soundAudioPlayer?.delegate = self
             } else {
                 print("Soundfile not found")
+            }
+        } catch {
+            
+        }
+    }
+    
+    private func prepareMusic() {
+        guard let soundName = sections[self.currentSectionNumber].soundName else { return }
+        
+        do {
+            if let audioData = Utils.soundNameToAudioData(soundName) {
+                self.musicAudioPlayer = try AVAudioPlayer(data: audioData)
+                self.musicAudioPlayer?.prepareToPlay()
+                self.musicAudioPlayer?.delegate = self
+            } else {
+                print("Musicfile not found")
             }
         } catch {
             
@@ -277,11 +304,16 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     func cancel() {
         endMeditation()
         
-        self.audioPlayer?.setVolume(0.0, fadeDuration: 2)
+        self.soundAudioPlayer?.setVolume(0.0, fadeDuration: 2)
+        self.musicAudioPlayer?.setVolume(0.0, fadeDuration: 2)
+
         
         Timer.scheduledTimer(withTimeInterval: 2, repeats: false) { timer in
-            self.audioPlayer?.stop()
-            self.audioPlayer = nil
+            self.soundAudioPlayer?.stop()
+            self.soundAudioPlayer = nil
+            
+            self.musicAudioPlayer?.stop()
+            self.musicAudioPlayer = nil
         }
         
         changeState(.canceled)
@@ -318,9 +350,16 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         }
         
         if hasNextSection() {
+            if currentSection.type == .music {
+                self.prepareMusic()
+                self.musicAudioPlayer?.play()
+
+                nextSection()
+                executeSections()
+            } else
             if currentSection.type == .sound {
                 self.prepareSound()
-                self.audioPlayer?.play()
+                self.soundAudioPlayer?.play()
 
                 nextSection()
                 executeSections()

@@ -55,36 +55,31 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         meditationB.subtitle = "Nature"
         
         let sectionA = MeditationSectionObject()
-        sectionA.duration = 60 * 5
+        sectionA.duration = 5
+        
+        let sectionB = MeditationSectionObject()
+        sectionB.type = .music
+        sectionB.soundPath = "rain"
+        sectionB.source = .local
         
         let sectionC = MeditationSectionObject()
         sectionC.type = .sound
         sectionC.soundPath = "boen-300g"
         sectionC.source = .local
-        sectionC.duration = 10
         
         let sectionD = MeditationSectionObject()
-        sectionD.type = .sound
-        sectionD.soundPath = "boen-500g"
-        sectionD.source = .local
-        sectionD.duration = 15
+        sectionD.duration = 60
         
         let sectionE = MeditationSectionObject()
         sectionD.type = .sound
         sectionD.soundPath = "prepare"
         sectionD.source = .local
-        sectionD.duration = 15
         
-        let sectionB = MeditationSectionObject()
-        sectionB.duration = 10
-
         meditationA.sectionObjects.append(sectionA)
-        meditationA.sectionObjects.append(sectionD)
         meditationA.sectionObjects.append(sectionB)
-        meditationA.sectionObjects.append(sectionD)
+        meditationA.sectionObjects.append(sectionC)
         meditationA.sectionObjects.append(sectionD)
         meditationA.sectionObjects.append(sectionE)
-        meditationA.sectionObjects.append(sectionC)
 
         do {
             try realm.write {
