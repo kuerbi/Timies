@@ -77,7 +77,6 @@ class SpecialButton: BorderedButton {
     }
     
     @objc func touchDown(_ sender: UIButton) {
-        print("TOUCH DOWN")
         fillLevel = 0.0
         fillButtonAnimation(positive: true, seconds: fillSeconds)
     }
@@ -144,5 +143,9 @@ class SpecialButton: BorderedButton {
     deinit {
         timer?.invalidate()
         timer = nil
+        
+        removeTarget(self, action: #selector(touchDown(_:)), for: .touchDown)
+        removeTarget(self, action: #selector(touchUpInside(_:)), for: .touchUpInside)
+        removeTarget(self, action: #selector(touchUpOutside(_:)), for: .touchUpOutside)
     }
 }
