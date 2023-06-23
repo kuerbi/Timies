@@ -312,35 +312,23 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     private func executeSections() {
+        if self.hasSkippedNextSection {
+            self.hasSkippedNextSection = false
+            executeSections()
+        }
+        
         if hasNextSection() {
             if currentSection.type == .sound {
                 self.prepareSound()
                 self.audioPlayer?.play()
-                
-                if self.hasSkippedNextSection {
-                    self.hasSkippedNextSection = false
-                    executeSections()
-                }
-                
+
                 nextSection()
                 executeSections()
             } else if currentSection.type == .duration {
                 if currentSection.duration == 0 {
-                    if self.hasSkippedNextSection {
-                        self.hasSkippedNextSection = false
-           
-                        executeSections()
-                    }
-                    
                     nextSection()
                     executeSections()
                 } else {
-                    if self.hasSkippedNextSection {
-                        self.hasSkippedNextSection = false
-           
-                        executeSections()
-                    }
-                    
                     // only create a timer if we have none
                     if timer == nil {
                         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in

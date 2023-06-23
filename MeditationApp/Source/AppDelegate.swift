@@ -69,12 +69,21 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         sectionD.source = .local
         sectionD.duration = 15
         
+        let sectionE = MeditationSectionObject()
+        sectionD.type = .sound
+        sectionD.soundPath = "prepare"
+        sectionD.source = .local
+        sectionD.duration = 15
+        
         let sectionB = MeditationSectionObject()
         sectionB.duration = 10
 
         meditationA.sectionObjects.append(sectionA)
         meditationA.sectionObjects.append(sectionD)
         meditationA.sectionObjects.append(sectionB)
+        meditationA.sectionObjects.append(sectionD)
+        meditationA.sectionObjects.append(sectionD)
+        meditationA.sectionObjects.append(sectionE)
         meditationA.sectionObjects.append(sectionC)
 
         do {
