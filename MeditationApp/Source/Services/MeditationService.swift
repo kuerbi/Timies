@@ -22,6 +22,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     private var _timeLeftInSeconds: Int = 0
     private var _paused: Bool = false
     private var _currentSectionNumber: Int = 0
+    private var _currentDurationSectionNumber: Int = 0
     private var seconds: Int = 0
     private var _totalDuration: Int = 0
     private var saveSeconds: Int = 0
@@ -56,6 +57,12 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     var currentSectionNumber: Int {
         get {
             _currentSectionNumber
+        }
+    }
+    
+    var currentDurationSectionNumber: Int {
+        get {
+            _currentDurationSectionNumber
         }
     }
     
@@ -182,6 +189,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         _isActive = true
         isInterrupted = false
         _currentSectionNumber = 0
+        _currentDurationSectionNumber = 0
         _totalDuration = 0
         
         startDate = Date()
@@ -331,8 +339,13 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     func nextSection()  {
         if hasNextSection() {
             self.seconds = 0
-                        
+            
             self._currentSectionNumber += 1
+            
+            if self.currentSection.type == .duration {
+                self._currentDurationSectionNumber += 1
+            }
+            
             self.delegate?.meditation(self, sectionChanged: self.currentSection)
         }
     }

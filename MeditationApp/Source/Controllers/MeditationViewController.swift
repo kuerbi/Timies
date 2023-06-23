@@ -198,7 +198,12 @@ extension MeditationViewController: MeditationDelegate {
     
     func meditation(_ meditation: MeditationService, sectionChanged: MeditationSection) {
         finishButton.isEnabled = meditation.currentSectionNumber > 0
-        skipButton.isEnabled = meditation.currentSectionNumber != meditation.lastDurationSectionNumber()
+        skipButton.isEnabled = meditation.currentDurationSectionNumber != meditation.lastDurationSectionNumber() - 1
+        
+        print("currentSectionNumber \(meditation.currentDurationSectionNumber)")
+        print("lastDurationSectionNumber \(meditation.lastDurationSectionNumber())")
+
+
         
         if (meditation.currentSectionNumber == meditation.numberOfSections ) {
             print("LAST SECTION")

@@ -82,6 +82,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         sectionE.source = .local
         sectionE.duration = 0
         
+        let sectionF = MeditationSectionObject()
+        sectionF.type = .duration
+        sectionF.soundPath = "nilllll"
+        sectionF.duration = 120
+        
         
         
         do {
@@ -94,6 +99,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 meditationA.sectionObjects.append(sectionB)
                 meditationA.sectionObjects.append(sectionD)
                 meditationA.sectionObjects.append(sectionE)
+                meditationA.sectionObjects.append(sectionF)
                 
                 realm.add(meditationB)
             }
