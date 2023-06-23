@@ -468,12 +468,24 @@ comfortable position</string>
         <!--History-->
         <scene sceneID="gES-M8-8WU">
             <objects>
-                <viewController id="Vfe-zv-ayt" sceneMemberID="viewController">
+                <viewController id="Vfe-zv-ayt" customClass="HistoryViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="krd-hD-reL">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="JK8-YU-zj2">
+                                <rect key="frame" x="16" y="116" width="343" height="502"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="cwN-S6-Xo9"/>
                         <color key="backgroundColor" name="Background"/>
+                        <constraints>
+                            <constraint firstItem="cwN-S6-Xo9" firstAttribute="trailing" secondItem="JK8-YU-zj2" secondAttribute="trailing" constant="16" id="dbS-tH-vwe"/>
+                            <constraint firstItem="JK8-YU-zj2" firstAttribute="top" secondItem="cwN-S6-Xo9" secondAttribute="top" id="i1h-RA-aa0"/>
+                            <constraint firstItem="cwN-S6-Xo9" firstAttribute="bottom" secondItem="JK8-YU-zj2" secondAttribute="bottom" id="iww-TQ-x0r"/>
+                            <constraint firstItem="JK8-YU-zj2" firstAttribute="leading" secondItem="cwN-S6-Xo9" secondAttribute="leading" constant="16" id="wUs-So-oJ2"/>
+                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="History" id="lv5-To-mUv"/>
                 </viewController>
