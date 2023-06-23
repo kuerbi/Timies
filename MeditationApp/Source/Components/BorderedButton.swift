@@ -53,7 +53,7 @@ class BorderedButton: UIButton {
         if isEnabled {
             layer.borderColor = (isHighlighted || isTracking) ? tintColor.withAlphaComponent(0.5).cgColor : tintColor.cgColor
         } else {
-            layer.borderColor = titleColor(for: .disabled)?.cgColor
+            layer.borderColor = titleLabel?.textColor.cgColor
         }
     }
 }
