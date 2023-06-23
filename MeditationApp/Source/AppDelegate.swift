@@ -55,20 +55,22 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         meditationB.subtitle = "Nature"
         
         let sectionA = MeditationSectionObject()
+        sectionA.type = .duration
         sectionA.duration = 5
         
-        let sectionB = MeditationSectionObject()
-        sectionB.type = .music
-        sectionB.soundPath = "rain"
-        sectionB.source = .local
-        
-        let sectionC = MeditationSectionObject()
-        sectionC.type = .sound
-        sectionC.soundPath = "boen-300g"
-        sectionC.source = .local
+//        let sectionB = MeditationSectionObject()
+//        sectionB.type = .music
+//        sectionB.soundPath = "rain"
+//        sectionB.source = .local
+//
+//        let sectionC = MeditationSectionObject()
+//        sectionC.type = .sound
+//        sectionC.soundPath = "boen-300g"
+//        sectionC.source = .local
         
         let sectionD = MeditationSectionObject()
-        sectionD.duration = 60
+        sectionD.type = .duration
+        sectionD.duration = 120
         
         let sectionE = MeditationSectionObject()
         sectionD.type = .sound
@@ -76,8 +78,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         sectionD.source = .local
         
         meditationA.sectionObjects.append(sectionA)
-        meditationA.sectionObjects.append(sectionB)
-        meditationA.sectionObjects.append(sectionC)
+//        meditationA.sectionObjects.append(sectionB)
+//        meditationA.sectionObjects.append(sectionC)
         meditationA.sectionObjects.append(sectionD)
         meditationA.sectionObjects.append(sectionE)
 

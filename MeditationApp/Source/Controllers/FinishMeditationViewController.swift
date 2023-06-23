@@ -102,9 +102,7 @@ class FinishMeditationViewController: UIViewController {
         deselectAll()
         
         let lastMood = UserDefaults.standard.integer(forKey: K.UserDefaults.mood)
-        
-        print("LAST MOOD: \(lastMood)")
-        
+     
         mood = Moods(rawValue: lastMood)!
         updateMood()
     }

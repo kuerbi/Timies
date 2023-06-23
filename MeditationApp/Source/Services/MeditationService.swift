@@ -265,6 +265,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     
     
     func prefinish() {
+        
         endMeditation()
         changeState(.prefinished)
     }
@@ -328,6 +329,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         if hasNextSection() {
             self.seconds = 0
             
+            print("Duration: \(self.currentSection.duration)")
+            
             self._currentSectionNumber += 1
             
             self.delegate?.meditation(self, sectionChanged: self.currentSection)
@@ -344,12 +347,16 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     private func executeSections() {
+        print(currentSection.type.rawValue)
+        
         if self.hasSkippedNextSection {
             self.hasSkippedNextSection = false
             executeSections()
         }
         
-        if hasNextSection() {
+        if !hasNextSection() {
+            prefinish()
+        } else {
             if currentSection.type == .music {
                 self.prepareMusic()
                 self.musicAudioPlayer?.play()
@@ -407,13 +414,11 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                         
                         timer?.fire()
                     }
-   
-               
                 }
             }
-        } else {
-            prefinish()
         }
+       
+        
     }
     
     private func startSections() {
