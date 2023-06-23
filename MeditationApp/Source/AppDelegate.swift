@@ -55,37 +55,26 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         meditationB.title = "Angstlösen"
         meditationB.subtitle = "Nature"
         
-        let sectionA = MeditationSectionObject()
-        sectionA.type = .duration
-        sectionA.duration = 3
+        let sectionPrepare = MeditationSectionObject()
+        sectionPrepare.type = .duration
+        sectionPrepare.duration = 3
         
-        let sectionB = MeditationSectionObject()
-        sectionB.type = .music
-        sectionB.soundPath = "rain"
-        sectionB.source = .local
-        sectionB.duration = 0
+        let sectionMusic = MeditationSectionObject()
+        sectionMusic.type = .music
+        sectionMusic.soundPath = "rain"
+        sectionMusic.source = .local
+        sectionMusic.duration = 0
         
-        let sectionC = MeditationSectionObject()
-        sectionC.type = .sound
-        sectionC.soundPath = "boen-300g"
-        sectionC.source = .local
-        sectionC.duration = 0
+        let sectionSound = MeditationSectionObject()
+        sectionSound.type = .sound
+        sectionSound.soundPath = "boen-300g"
+        sectionSound.source = .local
+        sectionSound.duration = 0
         
-        let sectionD = MeditationSectionObject()
-        sectionD.type = .duration
-        sectionD.soundPath = "nilllll"
-        sectionD.duration = 120
+        let sectionDuration = MeditationSectionObject()
+        sectionDuration.type = .duration
+        sectionDuration.duration = 120
         
-        let sectionE = MeditationSectionObject()
-        sectionE.type = .sound
-        sectionE.soundPath = "prepare"
-        sectionE.source = .local
-        sectionE.duration = 0
-        
-        let sectionF = MeditationSectionObject()
-        sectionF.type = .duration
-        sectionF.soundPath = "nilllll"
-        sectionF.duration = 120
         
         
         
@@ -94,12 +83,21 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 
                 realm.add(meditationA)
                 
-                meditationA.sectionObjects.append(sectionA)
-                meditationA.sectionObjects.append(sectionC)
-                meditationA.sectionObjects.append(sectionB)
-                meditationA.sectionObjects.append(sectionD)
-                meditationA.sectionObjects.append(sectionE)
-                meditationA.sectionObjects.append(sectionF)
+                meditationA.sectionObjects.append(sectionPrepare)
+                meditationA.sectionObjects.append(sectionMusic)
+                meditationA.sectionObjects.append(sectionSound)
+                meditationA.sectionObjects.append(sectionDuration)
+                meditationA.sectionObjects.append(sectionSound)
+                meditationA.sectionObjects.append(sectionDuration)
+                meditationA.sectionObjects.append(sectionSound)
+                meditationA.sectionObjects.append(sectionDuration)
+                meditationA.sectionObjects.append(sectionSound)
+                meditationA.sectionObjects.append(sectionSound)
+                meditationA.sectionObjects.append(sectionSound)
+
+
+
+
                 
                 realm.add(meditationB)
             }
