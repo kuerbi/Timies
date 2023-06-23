@@ -42,6 +42,10 @@ class MeditationOverviewViewController: UIViewController {
         navigationController?.navigationBar.isHidden = false
         tabBarController?.tabBar.isHidden = false
         navigationItem.hidesBackButton = true
+        
+        if let tabBarController = self.tabBarController, meditation.state == .finished {
+            tabBarController.selectedIndex = 2
+        }
     }
     
     @IBAction func meditateButtonPressed(_ sender: GradientButton) {
