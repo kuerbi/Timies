@@ -11,13 +11,14 @@ class HistoryCell: UITableViewCell {
 
     override func awakeFromNib() {
         super.awakeFromNib()
-        // Initialization code
+        
+        backgroundColor = UIColor(named: "MyWhite")
+        
+        layer.cornerRadius = 16.0
+        layer.borderWidth = 0.0
+        layer.borderColor = UIColor(named: "MyBlack")?.cgColor
+        layer.masksToBounds = true
+        
+       
     }
-
-    override func setSelected(_ selected: Bool, animated: Bool) {
-        super.setSelected(selected, animated: animated)
-
-        // Configure the view for the selected state
-    }
-    
 }

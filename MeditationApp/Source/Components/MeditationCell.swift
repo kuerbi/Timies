@@ -33,11 +33,11 @@ class MeditationCell: UITableViewCell {
         // Customize cell's appearance
         backgroundColor = UIColor.clear
         
-        contentView.layer.cornerRadius = 8.0
-        contentView.layer.borderWidth = 2.0
-        contentView.layer.borderColor = isSelected ? UIColor(named: "Positive")?.cgColor : UIColor.clear.cgColor
-        contentView.layer.masksToBounds = true
-        contentView.frame = contentView.frame.insetBy(dx: 0.0, dy: 3.0)
+        layer.cornerRadius = 16.0
+        layer.borderWidth = 2.0
+        layer.borderColor = isSelected ? UIColor(named: "Positive")?.cgColor : UIColor.clear.cgColor
+        layer.masksToBounds = true
+        
     }
     
     func setData(_ data: MeditationObject) {

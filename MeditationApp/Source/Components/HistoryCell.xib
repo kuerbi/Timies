@@ -22,7 +22,7 @@
                         <rect key="frame" x="16" y="0.0" width="288" height="72"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="Tvv-a1-Kdd">
-                                <rect key="frame" x="0.0" y="16.000000000000004" width="233" height="40.333333333333343"/>
+                                <rect key="frame" x="0.0" y="16.000000000000004" width="240" height="40.333333333333343"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="23.06.2023" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="maI-Tg-FaK">
                                         <rect key="frame" x="0.0" y="0.0" width="65.333333333333329" height="14.333333333333334"/>
@@ -38,8 +38,9 @@
                                     </label>
                                 </subviews>
                             </stackView>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="kbj-CW-OEo">
-                                <rect key="frame" x="233" y="8" width="55" height="56"/>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="mood-very_happy" translatesAutoresizingMaskIntoConstraints="NO" id="kbj-CW-OEo">
+                                <rect key="frame" x="240" y="11.666666666666668" width="48" height="48.666666666666657"/>
+                                <color key="tintColor" name="MyBlack"/>
                                 <constraints>
                                     <constraint firstAttribute="width" secondItem="kbj-CW-OEo" secondAttribute="height" multiplier="55:56" id="2Gc-Ju-iuc"/>
                                 </constraints>
@@ -59,6 +60,7 @@
         </tableViewCell>
     </objects>
     <resources>
+        <image name="mood-very_happy" width="48" height="48"/>
         <namedColor name="MyBlack">
             <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
