@@ -55,6 +55,6 @@ class MeditationCell: UITableViewCell {
     func setData(_ data: MeditationObject) {
         titleLabel.text = data.title
         subtitleLabel.text = data.subtitle
-        durationLabel.text = Utils.toMinuteString(data.duration())
+        durationLabel.text = Utils.toMinuteOrSecondsString(data.duration())
     }
 }

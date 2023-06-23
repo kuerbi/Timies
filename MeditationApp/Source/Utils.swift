@@ -23,15 +23,25 @@ class Utils {
         }
     }
     
-    static func toMinuteString(_ seconds: Int) -> String {
-        let minutes = seconds / 60
-        
-        if minutes == 0 {
-            return "0 Minutes"
-        } else if minutes == 1 {
-            return "1 Minute"
+    static func toMinuteOrSecondsString(_ seconds: Int) -> String {
+        if seconds < 60 {
+            if seconds == 0 {
+                return "0 Seconds"
+            } else if seconds == 1 {
+                return "1 Second"
+            } else {
+                return String(format: "%1d Seconds", seconds)
+            }
         } else {
-            return String(format: "%1d Minutes", minutes)
+            let minutes = seconds / 60
+            
+            if minutes == 0 {
+                return "0 Minutes"
+            } else if minutes == 1 {
+                return "1 Minute"
+            } else {
+                return String(format: "%1d Minutes", minutes)
+            }
         }
     }
     

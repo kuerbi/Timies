@@ -56,7 +56,7 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
         
         if let meditationSession = meditationSessions?[indexPath.row] {
             cell.dateLabel.text = dateFormatter.string(from: meditationSession.startDate)
-            cell.durationLabel.text = Utils.toMinuteString(meditationSession.totalDuration)
+            cell.durationLabel.text = Utils.toMinuteOrSecondsString(meditationSession.totalDuration)
             
             switch meditationSession.mood {
                 case .unknown:

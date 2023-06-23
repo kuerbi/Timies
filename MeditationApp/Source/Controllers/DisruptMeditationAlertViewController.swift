@@ -103,7 +103,7 @@ class DisruptMeditationAlertViewController: UIViewController {
     }
     
     private func setTexts(finish: Bool) {
-        let meditationDuration = Utils.toMinuteString(meditation.totalDuration)
+        let meditationDuration = Utils.toMinuteOrSecondsString(meditation.totalDuration)
         
         if finish {
             titleText = "Finish Meditation"
