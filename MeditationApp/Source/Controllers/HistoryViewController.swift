@@ -37,7 +37,8 @@ class HistoryViewController: UIViewController {
     }
     
     func loadMeditationSessions() {
-        meditationSessions = realm.objects(MeditationSessionObject.self).sorted(by: ["startDate"])
+        meditationSessions = realm.objects(MeditationSessionObject.self).sorted(byKeyPath: "startDate", ascending: false)
+        
     }
 }
 
@@ -56,7 +57,23 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
         if let meditationSession = meditationSessions?[indexPath.row] {
             cell.dateLabel.text = dateFormatter.string(from: meditationSession.startDate)
             cell.durationLabel.text = Utils.toMinuteString(meditationSession.totalDuration)
-           // cell.moodImage.image = getImageNameFromMood(meditationSession.mood)
+            
+            switch meditationSession.mood {
+                case .unknown:
+                    cell.moodImage.image = nil
+                
+                case .okay:
+                    cell.moodImage.image = UIImage(named: "mood-okay")
+                
+                case .good:
+                    cell.moodImage.image = UIImage(named: "mood-good")
+
+                case .happy:
+                    cell.moodImage.image = UIImage(named: "mood-happy")
+
+                case .veryhappy:
+                    cell.moodImage.image = UIImage(named: "mood-very_happy")
+            }
         }
         
         return cell
