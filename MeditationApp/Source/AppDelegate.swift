@@ -67,7 +67,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         let sectionD = MeditationSectionObject()
         sectionD.type = .duration
-        sectionD.duration = 12
+        sectionD.duration = 14
                 
         let sectionE = MeditationSectionObject()
         sectionD.type = .sound

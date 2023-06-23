@@ -27,7 +27,7 @@ class MeditationSectionObject : Object {
     @objc dynamic var type = SectionType.duration
     
     // The duration in seconds
-    @Persisted var duration = 5
+    @Persisted var duration = 0
     
     // if type is sound. the data is the path to the sound if type is duration then soundPath is an empty string
     @objc dynamic var soundPath = ""
