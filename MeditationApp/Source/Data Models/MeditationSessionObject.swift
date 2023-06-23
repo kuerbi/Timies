@@ -17,9 +17,15 @@ import RealmSwift
 }
 
 final class MeditationSessionObject: Object {
+    @objc dynamic var id: String = UUID().uuidString
+
     @objc dynamic var meditation: MeditationObject?
     @objc dynamic var mood: Moods = .okay
     @objc dynamic var totalDuration: Seconds = 0
     @objc dynamic var startDate: Date = Date()
     @objc dynamic var endDate: Date = Date()
+    
+    override static func primaryKey() -> String? {
+        return "id"
+    }
 }

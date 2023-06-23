@@ -9,6 +9,7 @@ import RealmSwift
 import Foundation
 
 final class MeditationObject: Object {
+    @objc dynamic var id: String = UUID().uuidString
     @objc dynamic var title = ""
     @objc dynamic var subtitle = ""
     
@@ -23,4 +24,8 @@ final class MeditationObject: Object {
     }
     
     let sectionObjects = List<MeditationSectionObject>()
+    
+    override static func primaryKey() -> String? {
+        return "id"
+    }
 }
