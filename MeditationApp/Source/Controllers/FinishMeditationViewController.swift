@@ -19,6 +19,7 @@ class FinishMeditationViewController: UIViewController {
     @IBOutlet weak var feelLabel: UILabel!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var pointsLabel: UILabel!
+    @IBOutlet weak var cancelButton: SpecialButton!
     
     var mood: Moods = .unknown
     
@@ -44,10 +45,17 @@ class FinishMeditationViewController: UIViewController {
         super.viewDidLoad()
         
         // Do any additional setup after loading the view.
-        okayMoodButton.isSelected = true
-        goodMoodButton.isSelected = false
-        happyMoodButton.isSelected = false
-        veryHappyMoodButton.isSelected = false
+       deselectAll()
+       cancelButton.touchesEndedFinished = cancelTouchesEndedFinished
+        
+    }
+    
+    func cancelTouchesEndedFinished() {
+        if let navigationController = self.navigationController {
+            navigationController.popToRootViewController(animated: false)
+        }
+        
+        meditation.cancel()
     }
     
     func deselectAll() {
@@ -133,7 +141,7 @@ class FinishMeditationViewController: UIViewController {
         sender.isSelected = select
     }
         
-    @IBAction func doneButtonPressed(_ sender: UIButton) {
+    @IBAction func finishButtonPressed(_ sender: UIButton) {
         if let navigationController = self.navigationController {
             navigationController.popToRootViewController(animated: false)
         }

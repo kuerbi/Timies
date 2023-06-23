@@ -249,7 +249,7 @@ comfortable position</string>
             <objects>
                 <viewController id="vVO-As-tjC" customClass="FinishMeditationViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="kp6-mm-TaV">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="-5" translatesAutoresizingMaskIntoConstraints="NO" id="uYd-LB-FeD">
@@ -349,38 +349,55 @@ comfortable position</string>
                                     </stackView>
                                 </subviews>
                             </stackView>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="K6w-2r-scy">
-                                <rect key="frame" x="88.666666666666686" y="761" width="216" height="65"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="65" id="Gaq-QF-Lkv"/>
-                                    <constraint firstAttribute="width" constant="216" id="lYv-BD-cte"/>
-                                </constraints>
-                                <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Done" cornerStyle="fixed">
-                                    <backgroundConfiguration key="background" cornerRadius="16">
-                                        <color key="backgroundColor" name="AccentColor"/>
-                                    </backgroundConfiguration>
-                                </buttonConfiguration>
-                                <connections>
-                                    <action selector="doneButtonPressed:" destination="vVO-As-tjC" eventType="touchUpInside" id="p0W-ce-aBW"/>
-                                </connections>
-                            </button>
+                            <stackView opaque="NO" contentMode="scaleToFill" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="n3Z-E2-W2f">
+                                <rect key="frame" x="16" y="761" width="361" height="65"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="sNP-er-5ue" customClass="SpecialButton" customModule="MeditationApp" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="0.0" width="173.66666666666666" height="65"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="65" id="aSv-Ta-oCs"/>
+                                        </constraints>
+                                        <color key="tintColor" name="Destructive"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Cancel" cornerStyle="fixed">
+                                            <backgroundConfiguration key="background" cornerRadius="16"/>
+                                        </buttonConfiguration>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="K6w-2r-scy">
+                                        <rect key="frame" x="187.66666666666663" y="0.0" width="173.33333333333337" height="65"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="65" id="Gaq-QF-Lkv"/>
+                                        </constraints>
+                                        <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="Finish" cornerStyle="fixed">
+                                            <backgroundConfiguration key="background" cornerRadius="16">
+                                                <color key="backgroundColor" name="Positive"/>
+                                            </backgroundConfiguration>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="finishButtonPressed:" destination="vVO-As-tjC" eventType="touchUpInside" id="p0W-ce-aBW"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="B9f-Al-wMv"/>
                         <color key="backgroundColor" name="Background"/>
                         <constraints>
                             <constraint firstItem="P1n-BK-NOz" firstAttribute="centerX" secondItem="kp6-mm-TaV" secondAttribute="centerX" id="3Ry-3g-uOt"/>
-                            <constraint firstItem="K6w-2r-scy" firstAttribute="centerX" secondItem="kp6-mm-TaV" secondAttribute="centerX" id="IHt-Rh-w7c"/>
+                            <constraint firstItem="n3Z-E2-W2f" firstAttribute="leading" secondItem="B9f-Al-wMv" secondAttribute="leading" constant="16" id="AXa-X8-CER"/>
+                            <constraint firstItem="B9f-Al-wMv" firstAttribute="bottom" secondItem="n3Z-E2-W2f" secondAttribute="bottom" constant="16" id="T2H-GH-Xef"/>
                             <constraint firstItem="P1n-BK-NOz" firstAttribute="centerY" secondItem="kp6-mm-TaV" secondAttribute="centerY" id="Tzf-kX-ddh"/>
+                            <constraint firstItem="B9f-Al-wMv" firstAttribute="trailing" secondItem="n3Z-E2-W2f" secondAttribute="trailing" constant="16" id="Yoa-0f-A1a"/>
                             <constraint firstItem="uYd-LB-FeD" firstAttribute="centerX" secondItem="kp6-mm-TaV" secondAttribute="centerX" id="e75-yC-4yT"/>
                             <constraint firstItem="uYd-LB-FeD" firstAttribute="top" secondItem="B9f-Al-wMv" secondAttribute="top" constant="16" id="or7-NW-zoE"/>
-                            <constraint firstItem="B9f-Al-wMv" firstAttribute="bottom" secondItem="K6w-2r-scy" secondAttribute="bottom" constant="16" id="pRE-Ha-0z8"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="2O8-xP-cbW"/>
                     <connections>
                         <outlet property="bigMood" destination="XZj-s2-SI4" id="tWB-Ph-dPl"/>
+                        <outlet property="cancelButton" destination="sNP-er-5ue" id="OTT-dV-G0i"/>
                         <outlet property="feelLabel" destination="ljL-DJ-kKT" id="hJw-k6-bag"/>
                         <outlet property="goodMoodButton" destination="vqM-IN-7Rk" id="TKC-QI-afM"/>
                         <outlet property="happyMoodButton" destination="6yh-mP-EoP" id="2Kn-XF-B1O"/>
@@ -508,14 +525,17 @@ comfortable position</string>
         <image name="multiply.circle" catalog="system" width="128" height="123"/>
         <image name="photo" catalog="system" width="128" height="93"/>
         <image name="umbrella" catalog="system" width="124" height="128"/>
-        <namedColor name="AccentColor">
-            <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
         <namedColor name="Background">
             <color red="0.94900000095367432" green="0.94499999284744263" blue="0.97299998998641968" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
+        <namedColor name="Destructive">
+            <color red="1" green="0.0" blue="0.53700000047683716" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <namedColor name="MyBlack">
             <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
+        <namedColor name="Positive">
+            <color red="0.45899999141693115" green="0.98400002717971802" blue="0.58399999141693115" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
