@@ -23,13 +23,11 @@ import RealmSwift
 }
 
 class MeditationSectionObject : Object {
-    @objc dynamic var id = UUID().uuidString
-
     // Section Type can be a duration or a sound or backgroudn music
     @objc dynamic var type = SectionType.duration
     
     // The duration in seconds
-    @objc dynamic var duration = 3
+    @Persisted var duration = 5
     
     // if type is sound. the data is the path to the sound if type is duration then soundPath is an empty string
     @objc dynamic var soundPath = ""
@@ -38,10 +36,6 @@ class MeditationSectionObject : Object {
     @objc dynamic var source = Source.local
     
     var parentMeditation = LinkingObjects(fromType: MeditationObject.self, property: "sectionObjects")
-    
-    override static func primaryKey() -> String? {
-        return "id"
-    }
     
     static func fromMeditationSection(_ meditationSection: MeditationSection) -> MeditationSectionObject {
         let meditationSectionObject = MeditationSectionObject()

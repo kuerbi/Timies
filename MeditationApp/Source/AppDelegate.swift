@@ -46,9 +46,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             print("Error saving category \(error)")
         }
         
-        let meditationA = MeditationObject()
-        meditationA.title = "Achtsamkeit"
-        meditationA.subtitle = "Silent"
         
         let meditationB = MeditationObject()
         meditationB.title = "Angstlösen"
@@ -56,7 +53,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         let sectionA = MeditationSectionObject()
         sectionA.type = .duration
-        sectionA.duration = 3
+        sectionA.duration = 1
         
         let sectionB = MeditationSectionObject()
         sectionB.type = .music
@@ -70,19 +67,24 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         let sectionD = MeditationSectionObject()
         sectionD.type = .duration
-        sectionD.duration = 120
-        
+        sectionD.duration = 12
+                
         let sectionE = MeditationSectionObject()
         sectionD.type = .sound
         sectionD.soundPath = "prepare"
         sectionD.source = .local
+        
+        let meditationA = MeditationObject()
+        meditationA.title = "Achtsamkeit"
+        meditationA.subtitle = "Silent"
+        
         
         meditationA.sectionObjects.append(sectionA)
         meditationA.sectionObjects.append(sectionB)
         meditationA.sectionObjects.append(sectionC)
         meditationA.sectionObjects.append(sectionD)
         meditationA.sectionObjects.append(sectionE)
-
+        
         do {
             try realm.write {
                 realm.add(meditationA)
