@@ -16,6 +16,8 @@ class MeditationOverviewViewController: UIViewController {
     
     var meditations: Results<MeditationObject>?
     
+    var selectedMeditation: MeditationObject?
+    
     let realm = try! Realm()
     
     override func viewDidLoad() {
@@ -61,6 +63,17 @@ class MeditationOverviewViewController: UIViewController {
             performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
         }
     }
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        super.prepare(for: segue, sender: sender)
+        
+        if (segue.identifier == K.Segues.goMeditationDetail) {
+            let vc = segue.destination as! MeditationDetailViewController
+            vc.meditationObject = selectedMeditation
+        }
+        
+        print(segue.destination)
+    }
 }
 
 //MARK: - TableView
@@ -87,6 +100,12 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         // Handle cell selection
         
-        performSegue(withIdentifier: K.Segues.goMeditationDetail, sender: self)
+        if let meditationObject = meditations?[indexPath.row] {
+            selectedMeditation = meditationObject
+            
+            performSegue(withIdentifier: K.Segues.goMeditationDetail, sender: self)
+        }
+        
+        
     }
 }

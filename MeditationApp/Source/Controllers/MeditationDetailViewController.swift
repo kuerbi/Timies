@@ -10,10 +10,21 @@ import UIKit
 class MeditationDetailViewController: UIViewController {
     @IBOutlet weak var startMeditationButton: UIButton!
     
+    var meditationObject: MeditationObject?
+    
+    let meditation = MeditationService.main
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
+    }
+    
+    
+    @IBAction func startMeditationButtonPressed(_ sender: UIButton) {
+        meditation.initWithDataFromRealm(meditationObject!)
+    
+        performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
     }
     
 
