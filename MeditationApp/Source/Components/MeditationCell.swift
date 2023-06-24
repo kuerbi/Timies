@@ -37,9 +37,7 @@ class MeditationCell: UITableViewCell {
     
     override func awakeFromNib() {
         super.awakeFromNib()
-        
-        indicatorImage.alpha = 0.0
-        
+                
         let longPressRecognizer = UILongPressGestureRecognizer(target: self, action: #selector(handleLongPress(_:)))
         longPressRecognizer.minimumPressDuration = 0.5
         contentView.addGestureRecognizer(longPressRecognizer)
@@ -57,7 +55,6 @@ class MeditationCell: UITableViewCell {
         super.setSelected(selected, animated: animated)
 
         // Configure the view for the selected state
-        indicatorImage.alpha = selected ? 1.0 : 0.0
     }
     
     override func layoutSubviews() {
