@@ -75,9 +75,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         sectionDuration.type = .duration
         sectionDuration.duration = 120
         
-        
-        
-        
         do {
             try realm.write {
                 
@@ -101,9 +98,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                     meditation.sectionObjects.append(sectionSound)
                 }
                 
-               
-
-
+                meditationB.sectionObjects.append(sectionPrepare)
+                meditationB.sectionObjects.append(sectionSound)
+                meditationB.sectionObjects.append(sectionDuration)
 
 
                 
