@@ -41,10 +41,21 @@ class MeditationSection {
         return MeditationSection(soundName: nil, type: .duration)
     }
     
-    func getValue() -> String {
+    func getName() -> String {
         switch type {
             case .duration:
                 return "Meditation"
+            case .sound:
+                return "Sound"
+            case .music:
+                return "Music"
+        }
+    }
+    
+    func getValue() -> String {
+        switch type {
+            case .duration:
+                return Utils.toMinuteOrSecondsString(duration)
             case .sound:
                 return soundName!
             case .music:
