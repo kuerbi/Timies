@@ -286,11 +286,12 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     func playFirstMusic() {
         for section in sections {
             if (section.type == .music) {
-                print("???")
-
-                DispatchQueue.global(qos: .background).async { [unowned self] in
+                DispatchQueue.global(qos: .userInteractive).async { [unowned self] in
                     prepareMusic(section: section)
+                    musicAudioPlayer?.numberOfLoops = -1
                     musicAudioPlayer?.play()
+                    musicAudioPlayer?.setVolume(0.0, fadeDuration: 0)
+                    // musicAudioPlayer?.setVolume(1.0, fadeDuration: 3)
                 }
     
                 break
