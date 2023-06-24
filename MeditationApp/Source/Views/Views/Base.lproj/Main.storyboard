@@ -167,7 +167,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                             </stackView>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" bounces="NO" dataMode="prototypes" style="plain" separatorStyle="none" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="FQG-0J-hvJ" userLabel="Sections Table View">
                                 <rect key="frame" x="16" y="464.33333333333331" width="343" height="240.66666666666669"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="backgroundColor" name="Background"/>
                             </tableView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OHD-FH-gHt" userLabel="Start Meditation Button">
                                 <rect key="frame" x="112.66666666666669" y="721" width="150" height="65"/>
@@ -192,7 +192,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                             </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="PxO-jh-OT7"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" name="Background"/>
                         <constraints>
                             <constraint firstItem="Q2P-E7-Nv9" firstAttribute="top" secondItem="PxO-jh-OT7" secondAttribute="top" constant="16" id="0ty-JR-oDP"/>
                             <constraint firstItem="FQG-0J-hvJ" firstAttribute="top" secondItem="BH7-Am-yLB" secondAttribute="bottom" constant="8" id="4fc-3u-hlI"/>
