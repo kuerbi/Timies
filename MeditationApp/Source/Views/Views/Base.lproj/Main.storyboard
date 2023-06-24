@@ -128,9 +128,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                             <constraint firstItem="mxn-aK-PfM" firstAttribute="trailing" secondItem="4r8-Uq-ulh" secondAttribute="trailing" constant="16" id="kBR-eK-wYg"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Meditations" id="6RH-AK-xD8">
-                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="a7a-85-4eG"/>
-                    </navigationItem>
+                    <navigationItem key="navigationItem" title="Meditations" id="6RH-AK-xD8"/>
                     <connections>
                         <outlet property="createMeditationButton" destination="qSL-jH-egp" id="Hwp-fN-XSU"/>
                         <outlet property="tableView" destination="4r8-Uq-ulh" id="0MW-bf-Q3j"/>
