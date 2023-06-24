@@ -58,8 +58,12 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
         
         if let section = meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
-            cell.titleLabel.text = section.title
-            cell.valueLabel.text = Utils.toMinuteOrSecondsString(section.duration)
+            if section.type == .duration {
+                cell.titleLabel.text = section.title
+                cell.valueLabel.text = Utils.toMinuteOrSecondsString(section.duration)
+            } else {
+                cell.valueLabel.text = section.getValue()
+            }
         }
         
         return cell

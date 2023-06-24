@@ -44,4 +44,15 @@ class MeditationSection {
     static func final() -> MeditationSection {
         return MeditationSection(title: "Finish", instruction: "", soundName: nil, type: .duration)
     }
+    
+    func getValue() -> String {
+        switch type {
+            case .duration:
+                return "Meditation"
+            case .sound:
+                return soundName!
+            case .music:
+                return soundName!
+        }
+    }
 }
