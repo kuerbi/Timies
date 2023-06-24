@@ -133,11 +133,28 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         <outlet property="createMeditationButton" destination="qSL-jH-egp" id="Hwp-fN-XSU"/>
                         <outlet property="tableView" destination="4r8-Uq-ulh" id="0MW-bf-Q3j"/>
                         <segue destination="Nvx-3O-cOz" kind="show" identifier="GoToMeditation" id="qaZ-P1-2AT"/>
+                        <segue destination="BEJ-HY-tYW" kind="show" identifier="GoMeditationDetail" id="6te-8q-cCS"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="1GK-aS-nAE" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-3392" y="3075"/>
+            <point key="canvasLocation" x="-3364" y="3075"/>
+        </scene>
+        <!--Meditation Detail View Controller-->
+        <scene sceneID="dAr-Zl-lM0">
+            <objects>
+                <viewController id="BEJ-HY-tYW" customClass="MeditationDetailViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="ByA-tu-jdq">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="802"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="PxO-jh-OT7"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="C3z-sT-sHO"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="QVD-w4-WLa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-2423" y="3075"/>
         </scene>
         <!--Prepare Meditation-->
         <scene sceneID="hZG-10-7aA">
@@ -546,7 +563,6 @@ comfortable position</string>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="qaZ-P1-2AT"/>
         <segue reference="btH-NJ-kTQ"/>
     </inferredMetricsTieBreakers>
     <color key="tintColor" name="AccentColor"/>

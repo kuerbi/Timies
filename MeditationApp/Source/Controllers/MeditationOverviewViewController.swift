@@ -87,6 +87,6 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         // Handle cell selection
         
-        print("OPEN MEDITATION")
+        performSegue(withIdentifier: K.Segues.goMeditationDetail, sender: self)
     }
 }
