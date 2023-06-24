@@ -47,12 +47,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             print("Error saving category \(error)")
         }
         
-        let meditationA = MeditationObject()
-        meditationA.title = "Achtsamkeit"
-        meditationA.subtitle = "Silent"
-        
         let meditationB = MeditationObject()
-        meditationB.title = "Angstlösen"
+        meditationB.title = "Release Fear"
         meditationB.subtitle = "Nature"
         
         let sectionPrepare = MeditationSectionObject()
@@ -80,8 +76,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 
                 for _ in 1...50 {
                     let meditation = MeditationObject()
-                    meditation.title = "Achtsamkeit"
-                    meditation.subtitle = "Stille"
+                    meditation.title = "Mindfullness"
+                    meditation.subtitle = "Silent"
                     
                     realm.add(meditation)
                     
