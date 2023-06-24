@@ -30,6 +30,12 @@ class MeditationDetailViewController: UIViewController {
         tableView.register(UINib(nibName: "SectionItemPreviewCell", bundle: nil), forCellReuseIdentifier: "SectionItemPreviewCell")
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        navigationController?.navigationBar.isHidden = false
+    }
+    
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {
         meditation.initWithDataFromRealm(meditationObject!)
     

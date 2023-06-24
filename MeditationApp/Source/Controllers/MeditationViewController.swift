@@ -207,7 +207,7 @@ extension MeditationViewController: MeditationDelegate {
             UIScreen.main.brightness = lastBrightness
             performSegue(withIdentifier: "GoToFinishMeditation", sender: self)
         } else if newState == .canceled {
-            performSegue(withIdentifier: "CancelMeditation", sender: self)
+            navigationController?.popViewController(animated: false)
         }
     }
 }
