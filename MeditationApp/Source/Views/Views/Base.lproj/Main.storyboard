@@ -100,20 +100,20 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 <rect key="frame" x="16" y="0.0" width="343" height="632"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </tableView>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qSL-jH-egp" customClass="GradientButton" customModule="MeditationApp" customModuleProvider="target">
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qSL-jH-egp" userLabel="Create Meditation Button">
                                 <rect key="frame" x="79.666666666666686" y="648" width="216" height="65"/>
                                 <constraints>
                                     <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="216" id="1YV-fC-tbU"/>
                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="65" id="T17-qQ-VrZ"/>
                                 </constraints>
-                                <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <color key="tintColor" name="Positive"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Meditate">
+                                <buttonConfiguration key="configuration" style="filled" imagePlacement="leading" title="Meditation" imagePadding="4" cornerStyle="capsule">
+                                    <imageReference key="image" image="plus" catalog="system" variableValue="1"/>
                                     <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
                                 </buttonConfiguration>
                                 <connections>
-                                    <action selector="meditateButtonPressed:" destination="87p-vR-WoU" eventType="touchUpInside" id="2Vg-n5-Zzf"/>
-                                    <segue destination="Nvx-3O-cOz" kind="show" identifier="GoToMeditation" animates="NO" id="8Wh-Ls-egq"/>
+                                    <action selector="createMeditationButtonPressed:" destination="87p-vR-WoU" eventType="touchUpInside" id="2Vg-n5-Zzf"/>
                                 </connections>
                             </button>
                         </subviews>
@@ -132,7 +132,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         <barButtonItem key="rightBarButtonItem" systemItem="add" id="a7a-85-4eG"/>
                     </navigationItem>
                     <connections>
-                        <outlet property="meditateButton" destination="qSL-jH-egp" id="Hwp-fN-XSU"/>
+                        <outlet property="createMeditationButton" destination="qSL-jH-egp" id="Hwp-fN-XSU"/>
                         <outlet property="tableView" destination="4r8-Uq-ulh" id="0MW-bf-Q3j"/>
                     </connections>
                 </viewController>
@@ -149,7 +149,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="S8v-s9-fYW" userLabel="Header Stack View">
-                                <rect key="frame" x="95" y="162" width="185" height="74.333333333333314"/>
+                                <rect key="frame" x="95" y="66" width="185" height="74.333333333333314"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Relaxation" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MYe-EF-TCY" userLabel="Title">
                                         <rect key="frame" x="0.0" y="0.0" width="185" height="43"/>
@@ -182,7 +182,7 @@ comfortable position</string>
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SR4-LK-8FB">
-                                <rect key="frame" x="150" y="590.66666666666663" width="75" height="46.333333333333371"/>
+                                <rect key="frame" x="150" y="639.66666666666663" width="75" height="46.333333333333371"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Skip">
                                     <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
@@ -192,7 +192,7 @@ comfortable position</string>
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tjZ-cO-acy" customClass="SpecialButton" customModule="MeditationApp" customModuleProvider="target">
-                                <rect key="frame" x="80" y="653" width="215" height="60"/>
+                                <rect key="frame" x="80" y="702" width="215" height="60"/>
                                 <constraints>
                                     <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="215" id="jLQ-CT-9qk"/>
                                     <constraint firstAttribute="height" constant="60" id="qcC-si-yLq"/>
@@ -215,7 +215,7 @@ comfortable position</string>
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="cancel" translatesAutoresizingMaskIntoConstraints="NO" id="YXU-Kt-WyE">
-                                <rect key="frame" x="16.000000000000004" y="162" width="63.333333333333343" height="45"/>
+                                <rect key="frame" x="16.000000000000004" y="66" width="63.333333333333343" height="45"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" image="multiply.circle" catalog="system">
                                     <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="26"/>
@@ -267,53 +267,53 @@ comfortable position</string>
             <objects>
                 <viewController id="vVO-As-tjC" customClass="FinishMeditationViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="kp6-mm-TaV">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="802"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="UTR-vC-3de">
-                                <rect key="frame" x="32" y="162" width="311" height="551"/>
+                                <rect key="frame" x="32" y="16" width="311" height="770"/>
                                 <subviews>
-                                    <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" alignment="center" spacing="-5" translatesAutoresizingMaskIntoConstraints="NO" id="uYd-LB-FeD" userLabel="Top Stack View">
-                                        <rect key="frame" x="38.000000000000014" y="0.0" width="235.33333333333337" height="69.333333333333329"/>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="-5" translatesAutoresizingMaskIntoConstraints="NO" id="uYd-LB-FeD" userLabel="Top Stack View">
+                                        <rect key="frame" x="38.000000000000014" y="0.0" width="235.33333333333337" height="81.333333333333329"/>
                                         <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="Marvelous" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zcq-0y-q27" userLabel="Title">
-                                                <rect key="frame" x="1.6666666666666714" y="0.0" width="231.66666666666663" height="43"/>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Marvelous" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zcq-0y-q27" userLabel="Title">
+                                                <rect key="frame" x="1.6666666666666714" y="0.0" width="231.66666666666663" height="55"/>
                                                 <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="46"/>
                                                 <color key="textColor" name="MyBlack"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="You got 5 light points" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ObE-Rh-JFR">
-                                                <rect key="frame" x="0.0" y="38" width="235.33333333333334" height="31.333333333333329"/>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You got 5 light points" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ObE-Rh-JFR">
+                                                <rect key="frame" x="0.0" y="50.000000000000007" width="235.33333333333334" height="31.333333333333336"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="26"/>
                                                 <color key="textColor" name="MyBlack"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                         </subviews>
                                     </stackView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="How do you feel?" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cHW-Mk-X3z">
-                                        <rect key="frame" x="59.666666666666671" y="69.333333333333343" width="191.66666666666663" height="31.333333333333329"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="How do you feel?" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cHW-Mk-X3z">
+                                        <rect key="frame" x="59.666666666666671" y="150.33333333333334" width="191.66666666666663" height="31.333333333333343"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="26"/>
                                         <color key="textColor" name="MyBlack"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" image="mood-okay" translatesAutoresizingMaskIntoConstraints="NO" id="XZj-s2-SI4">
-                                        <rect key="frame" x="25.666666666666657" y="100.66666666666669" width="260" height="260"/>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="mood-okay" translatesAutoresizingMaskIntoConstraints="NO" id="XZj-s2-SI4">
+                                        <rect key="frame" x="25.666666666666657" y="250.66666666666669" width="260" height="260"/>
                                         <color key="tintColor" name="MyBlack"/>
                                         <constraints>
                                             <constraint firstAttribute="width" secondItem="XZj-s2-SI4" secondAttribute="height" multiplier="1:1" id="IYY-Sn-9wV"/>
                                             <constraint firstAttribute="height" constant="260" id="q4q-Ah-FaY"/>
                                         </constraints>
                                     </imageView>
-                                    <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="L0n-J2-qCZ" userLabel="Bottom Stack View">
-                                        <rect key="frame" x="0.0" y="360.66666666666663" width="311" height="190.33333333333337"/>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="L0n-J2-qCZ" userLabel="Bottom Stack View">
+                                        <rect key="frame" x="0.0" y="579.66666666666663" width="311" height="190.33333333333337"/>
                                         <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="okay" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ljL-DJ-kKT">
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="okay" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ljL-DJ-kKT">
                                                 <rect key="frame" x="0.0" y="0.0" width="311" height="31.333333333333332"/>
                                                 <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="26"/>
                                                 <color key="textColor" name="MyBlack"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" distribution="fillEqually" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="ATt-xx-c59" userLabel="Moods Stack View">
+                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="ATt-xx-c59" userLabel="Moods Stack View">
                                                 <rect key="frame" x="0.0" y="47.333333333333371" width="311" height="62"/>
                                                 <subviews>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="BF7-Qy-vpU" userLabel="ButtonOkay">
@@ -354,7 +354,7 @@ comfortable position</string>
                                                     </button>
                                                 </subviews>
                                             </stackView>
-                                            <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="n3Z-E2-W2f" userLabel="Buttons Stack View">
+                                            <stackView opaque="NO" contentMode="scaleToFill" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="n3Z-E2-W2f" userLabel="Buttons Stack View">
                                                 <rect key="frame" x="0.0" y="125.33333333333337" width="311" height="65"/>
                                                 <subviews>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="sNP-er-5ue" customClass="SpecialButton" customModule="MeditationApp" customModuleProvider="target">
@@ -559,6 +559,7 @@ comfortable position</string>
         <image name="mood-very_happy" width="48" height="48"/>
         <image name="multiply.circle" catalog="system" width="128" height="123"/>
         <image name="photo" catalog="system" width="128" height="93"/>
+        <image name="plus" catalog="system" width="128" height="113"/>
         <image name="umbrella" catalog="system" width="124" height="128"/>
         <namedColor name="AccentColor">
             <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

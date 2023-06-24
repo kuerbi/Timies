@@ -10,7 +10,7 @@ import RealmSwift
 
 class MeditationOverviewViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
-    @IBOutlet weak var meditateButton: GradientButton!
+    @IBOutlet weak var createMeditationButton: UIButton!
     
     var selectedRow: Int = 0
     var meditation = MeditationService.main
@@ -32,6 +32,8 @@ class MeditationOverviewViewController: UIViewController {
         tableView.backgroundColor = UIColor.clear
         tableView.selectRow(at: indexPath, animated: false, scrollPosition: .bottom)
         
+        createMeditationButton.tintColor = UIColor(named: "PositiveGradient")
+        
         UITableViewCell.appearance().selectedBackgroundView = UIView()
     }
     
@@ -48,10 +50,8 @@ class MeditationOverviewViewController: UIViewController {
         }
     }
     
-    @IBAction func meditateButtonPressed(_ sender: GradientButton) {
-        if let m = meditations?[selectedRow] {
-            meditation.initWithDataFromRealm(m)
-        }
+    @IBAction func createMeditationButtonPressed(_ sender: UIButton) {
+        print("GOTO MEDITATION")
     }
     
     func loadMeditations() {

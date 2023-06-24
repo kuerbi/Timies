@@ -81,19 +81,27 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         do {
             try realm.write {
                 
-                realm.add(meditationA)
+                for _ in 1...50 {
+                    let meditation = MeditationObject()
+                    meditation.title = "Achtsamkeit"
+                    meditation.subtitle = "Stille"
+                    
+                    realm.add(meditation)
+                    
+                    meditation.sectionObjects.append(sectionPrepare)
+                    meditation.sectionObjects.append(sectionMusic)
+                    meditation.sectionObjects.append(sectionSound)
+                    meditation.sectionObjects.append(sectionDuration)
+                    meditation.sectionObjects.append(sectionSound)
+                    meditation.sectionObjects.append(sectionDuration)
+                    meditation.sectionObjects.append(sectionSound)
+                    meditation.sectionObjects.append(sectionDuration)
+                    meditation.sectionObjects.append(sectionSound)
+                    meditation.sectionObjects.append(sectionSound)
+                    meditation.sectionObjects.append(sectionSound)
+                }
                 
-                meditationA.sectionObjects.append(sectionPrepare)
-                meditationA.sectionObjects.append(sectionMusic)
-                meditationA.sectionObjects.append(sectionSound)
-                meditationA.sectionObjects.append(sectionDuration)
-                meditationA.sectionObjects.append(sectionSound)
-                meditationA.sectionObjects.append(sectionDuration)
-                meditationA.sectionObjects.append(sectionSound)
-                meditationA.sectionObjects.append(sectionDuration)
-                meditationA.sectionObjects.append(sectionSound)
-                meditationA.sectionObjects.append(sectionSound)
-                meditationA.sectionObjects.append(sectionSound)
+               
 
 
 
