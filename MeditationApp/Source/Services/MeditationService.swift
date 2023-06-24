@@ -116,7 +116,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         _finishedPlaying = true
     }
     
-    private func changeState(_ meditationState: MeditationState) {
+    func changeState(_ meditationState: MeditationState) {
         let lastState = _state
         _state = meditationState
     

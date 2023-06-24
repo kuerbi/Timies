@@ -16,7 +16,9 @@ class HistoryViewController: UIViewController {
     let dateFormatter = DateFormatter()
     
     let realm = try! Realm()
-
+    
+    let meditation = MeditationService.main
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -39,6 +41,9 @@ class HistoryViewController: UIViewController {
         if let meditationSessions = meditationSessions {
             infoLabel.isHidden = meditationSessions.count > 0
         }
+        
+        // so that we don't go back to history again
+        meditation.changeState(.none)
     }
     
     func loadMeditationSessions() {
