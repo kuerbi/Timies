@@ -41,7 +41,7 @@ class MeditationCell: UITableViewCell {
         indicatorImage.alpha = 0.0
         
         let longPressRecognizer = UILongPressGestureRecognizer(target: self, action: #selector(handleLongPress(_:)))
-        longPressRecognizer.minimumPressDuration = 1.0
+        longPressRecognizer.minimumPressDuration = 0.5
         contentView.addGestureRecognizer(longPressRecognizer)
     }
     
