@@ -10,15 +10,11 @@ import Foundation
 typealias Seconds = Int
 
 class MeditationSection {
-    let title: String
-    let instruction: String?
     let duration: Seconds
     let soundName: String?
     let type: SectionType
         
-    init(title: String, instruction: String?, duration: Seconds = 0, soundName: String?, type: SectionType) {
-        self.title = title
-        self.instruction = instruction
+    init(duration: Seconds = 0, soundName: String?, type: SectionType) {
         self.duration = duration
         self.soundName = soundName
         self.type = type
@@ -26,23 +22,23 @@ class MeditationSection {
     
     // Creates a Sound Section
     static func sound(_ soundName: String) -> MeditationSection {
-        MeditationSection(title: "", instruction: "", soundName: soundName, type: .sound)
+        MeditationSection(soundName: soundName, type: .sound)
     }
     
     static func music(_ soundName: String) -> MeditationSection {
-        MeditationSection(title: "", instruction: "", soundName: soundName, type: .music)
+        MeditationSection(soundName: soundName, type: .music)
     }
     
     static func prepare(_ duration: Int) -> MeditationSection {
-        return MeditationSection(title: "Warm Up", instruction: "Take a comfortable position", duration: duration, soundName: "prepare", type: .duration)
+        return MeditationSection(duration: duration, soundName: "prepare", type: .duration)
     }
     
     static func duration(_ duration: Int) -> MeditationSection {
-        return MeditationSection(title: "Meditation", instruction: "", duration: duration, soundName: "", type: .duration)
+        return MeditationSection(duration: duration, soundName: "", type: .duration)
     }
     
     static func final() -> MeditationSection {
-        return MeditationSection(title: "Finish", instruction: "", soundName: nil, type: .duration)
+        return MeditationSection(soundName: nil, type: .duration)
     }
     
     func getValue() -> String {

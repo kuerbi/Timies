@@ -59,7 +59,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         
         if let section = meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
             if section.type == .duration {
-                cell.titleLabel.text = section.title
+                cell.titleLabel.text = "foo"
                 cell.valueLabel.text = Utils.toMinuteOrSecondsString(section.duration)
             } else {
                 cell.valueLabel.text = section.getValue()
