@@ -166,7 +166,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 </subviews>
                             </stackView>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="FQG-0J-hvJ" userLabel="Sections Table View">
-                                <rect key="frame" x="16" y="0.0" width="343" height="705"/>
+                                <rect key="frame" x="16" y="464.33333333333331" width="343" height="240.66666666666669"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </tableView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OHD-FH-gHt" userLabel="Start Meditation Button">
@@ -189,11 +189,11 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="Q2P-E7-Nv9" firstAttribute="top" secondItem="PxO-jh-OT7" secondAttribute="top" constant="16" id="0ty-JR-oDP"/>
-                            <constraint firstItem="OHD-FH-gHt" firstAttribute="top" secondItem="FQG-0J-hvJ" secondAttribute="bottom" constant="16" id="G3k-fj-V8N"/>
                             <constraint firstItem="OHD-FH-gHt" firstAttribute="centerX" secondItem="ByA-tu-jdq" secondAttribute="centerX" id="PMD-Z3-h7l"/>
+                            <constraint firstItem="FQG-0J-hvJ" firstAttribute="height" secondItem="ByA-tu-jdq" secondAttribute="height" multiplier="0.3" id="RMn-x6-mAq"/>
                             <constraint firstItem="PxO-jh-OT7" firstAttribute="trailing" secondItem="FQG-0J-hvJ" secondAttribute="trailing" constant="16" id="Uu8-nc-eW2"/>
                             <constraint firstItem="PxO-jh-OT7" firstAttribute="bottom" secondItem="OHD-FH-gHt" secondAttribute="bottom" constant="16" id="Xcm-kc-to0"/>
-                            <constraint firstItem="FQG-0J-hvJ" firstAttribute="top" secondItem="PxO-jh-OT7" secondAttribute="top" id="Z9C-me-ap5"/>
+                            <constraint firstItem="OHD-FH-gHt" firstAttribute="top" secondItem="FQG-0J-hvJ" secondAttribute="bottom" constant="16" id="gNd-fH-qYN"/>
                             <constraint firstItem="Q2P-E7-Nv9" firstAttribute="centerX" secondItem="ByA-tu-jdq" secondAttribute="centerX" id="iS9-cM-n5K"/>
                             <constraint firstItem="FQG-0J-hvJ" firstAttribute="centerX" secondItem="ByA-tu-jdq" secondAttribute="centerX" id="j6B-0i-cRS"/>
                             <constraint firstItem="FQG-0J-hvJ" firstAttribute="leading" secondItem="PxO-jh-OT7" secondAttribute="leading" constant="16" id="vnA-0W-JZR"/>

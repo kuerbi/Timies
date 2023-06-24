@@ -44,11 +44,11 @@ class MeditationSection {
     func getName() -> String {
         switch type {
             case .duration:
-                return "Meditation"
+                return "Meditate for"
             case .sound:
-                return "Sound"
+                return "Play Sound"
             case .music:
-                return "Music"
+                return "Play Music"
         }
     }
     
