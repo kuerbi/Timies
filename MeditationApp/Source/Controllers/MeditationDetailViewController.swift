@@ -11,6 +11,7 @@ class MeditationDetailViewController: UIViewController {
     @IBOutlet weak var startMeditationButton: UIButton!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
+    @IBOutlet weak var tableView: UITableView!
     
     var meditationObject: MeditationObject?
     
@@ -23,8 +24,11 @@ class MeditationDetailViewController: UIViewController {
         
         titleLabel.text = meditationObject!.title
         subtitleLabel.text = meditationObject!.subtitle
+        
+        tableView.delegate = self
+        tableView.dataSource = self
+        tableView.register(UINib(nibName: "HistoryCell", bundle: nil), forCellReuseIdentifier: "HistoryCell")
     }
-    
     
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {
         meditation.initWithDataFromRealm(meditationObject!)
@@ -32,7 +36,6 @@ class MeditationDetailViewController: UIViewController {
         performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
     }
     
-
     /*
     // MARK: - Navigation
 
@@ -43,4 +46,19 @@ class MeditationDetailViewController: UIViewController {
     }
     */
 
+}
+
+//MARK: - TableViewDelegates
+extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSource {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return 5
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "HistoryCell", for: indexPath) as! HistoryCell
+        
+        return cell
+    }
+    
+    
 }
