@@ -65,8 +65,6 @@ class DisruptMeditationAlertViewController: UIViewController {
         
         updateHistorySwitch.isOn = !updateHistorySwitch.isOn
         isFinishMeditation = updateHistorySwitch.isOn
-        
-        print("TOUCH END")
     }
     
     func yesTouchesEnds() {

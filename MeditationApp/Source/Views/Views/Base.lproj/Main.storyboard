@@ -341,10 +341,10 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
             </objects>
             <point key="canvasLocation" x="-4879" y="3664"/>
         </scene>
-        <!--Finish Meditation View Controller-->
+        <!--Meditation Prefinish View Controller-->
         <scene sceneID="hI5-zc-xer">
             <objects>
-                <viewController id="vVO-As-tjC" customClass="FinishMeditationViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="vVO-As-tjC" customClass="MeditationPrefinishViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="kp6-mm-TaV">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="802"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>

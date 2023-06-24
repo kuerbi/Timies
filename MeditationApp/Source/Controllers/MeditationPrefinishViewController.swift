@@ -7,7 +7,7 @@
 
 import UIKit
 
-class FinishMeditationViewController: UIViewController {
+class MeditationPrefinishViewController: UIViewController {
     let meditation = MeditationService.main
     
     @IBOutlet weak var bigMood: UIImageView!
@@ -47,12 +47,17 @@ class FinishMeditationViewController: UIViewController {
         // Do any additional setup after loading the view.
        deselectAll()
        cancelButton.touchesEndedFinished = cancelTouchesEndedFinished
-        
     }
     
     func cancelTouchesEndedFinished() {
         if let navigationController = self.navigationController {
-            navigationController.popToRootViewController(animated: false)
+            
+            if let targetViewController = navigationController.viewControllers.dropLast(2).last {
+                navigationController.popToViewController(targetViewController, animated: false)
+            } else {
+                navigationController.popToRootViewController(animated: false)
+            }
+            
         }
         
         meditation.cancel()
