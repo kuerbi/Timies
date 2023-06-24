@@ -82,14 +82,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                     realm.add(meditation)
                     
                     meditation.sectionObjects.append(sectionPrepare)
+                    meditation.sectionObjects.append(sectionSound)
                     meditation.sectionObjects.append(sectionMusic)
-                    meditation.sectionObjects.append(sectionSound)
                     meditation.sectionObjects.append(sectionDuration)
                     meditation.sectionObjects.append(sectionSound)
                     meditation.sectionObjects.append(sectionDuration)
                     meditation.sectionObjects.append(sectionSound)
                     meditation.sectionObjects.append(sectionDuration)
                     meditation.sectionObjects.append(sectionSound)
+                    meditation.sectionObjects.append(sectionDuration)
                     meditation.sectionObjects.append(sectionSound)
                     meditation.sectionObjects.append(sectionSound)
                 }

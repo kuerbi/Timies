@@ -243,6 +243,17 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     private func endMeditation() {
+        self.soundAudioPlayer?.setVolume(0.0, fadeDuration: 2)
+        self.musicAudioPlayer?.setVolume(0.0, fadeDuration: 2)
+
+        Timer.scheduledTimer(withTimeInterval: 2, repeats: false) { timer in
+            self.soundAudioPlayer?.stop()
+            self.soundAudioPlayer = nil
+            
+            self.musicAudioPlayer?.stop()
+            self.musicAudioPlayer = nil
+        }
+        
         timer?.invalidate()
         timer = nil
         _isActive = false
@@ -316,17 +327,6 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     
     func cancel() {
         endMeditation()
-        
-        self.soundAudioPlayer?.setVolume(0.0, fadeDuration: 2)
-        self.musicAudioPlayer?.setVolume(0.0, fadeDuration: 2)
-
-        Timer.scheduledTimer(withTimeInterval: 2, repeats: false) { timer in
-            self.soundAudioPlayer?.stop()
-            self.soundAudioPlayer = nil
-            
-            self.musicAudioPlayer?.stop()
-            self.musicAudioPlayer = nil
-        }
         
         changeState(.canceled)
         changeState(.none)
