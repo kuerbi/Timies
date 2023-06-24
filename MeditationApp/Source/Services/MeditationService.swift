@@ -283,9 +283,26 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         changeState(.finished)
     }
     
+    func playFirstMusic() {
+        for section in sections {
+            if (section.type == .music) {
+                print("???")
+
+                DispatchQueue.global(qos: .background).async { [unowned self] in
+                    prepareMusic(section: section)
+                    musicAudioPlayer?.play()
+                }
+    
+                break
+            }
+        }
+    }
+    
+    func stopMusic() {
+        musicAudioPlayer?.stop()
+    }
     
     func prefinish() {
-        
         endMeditation()
         changeState(.prefinished)
     }
@@ -306,8 +323,8 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         }
     }
     
-    private func prepareMusic() {
-        guard let soundName = sections[self.currentSectionNumber].soundName else { return }
+    private func prepareMusic(section: MeditationSection) {
+        guard let soundName = section.soundName else { return }
         
         self.musicAudioPlayer?.stop()
         
@@ -369,7 +386,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
             prefinish()
         } else {
             if currentSection.type == .music {
-                self.prepareMusic()
+                self.prepareMusic(section: currentSection)
                 self.musicAudioPlayer?.play()
 
                 nextSection()

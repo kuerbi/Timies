@@ -45,6 +45,9 @@ class MeditationOverviewViewController: UIViewController {
         tabBarController?.tabBar.isHidden = false
         navigationItem.hidesBackButton = true
         
+        // No Sound
+        meditation.stopMusic()
+        
         if let tabBarController = self.tabBarController, meditation.state == .finished {
             tabBarController.selectedIndex = 2
         }
@@ -71,6 +74,7 @@ class MeditationOverviewViewController: UIViewController {
         if (segue.identifier == K.Segues.goMeditationDetail) {
             let vc = segue.destination as! MeditationDetailViewController
             vc.meditationObject = selectedMeditation
+            meditation.initWithDataFromRealm(selectedMeditation!)
         }
     }
 }

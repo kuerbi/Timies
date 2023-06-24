@@ -36,11 +36,11 @@ class MeditationDetailViewController: UIViewController {
                 
         navigationController?.navigationBar.isHidden = false
         tabBarController?.tabBar.isHidden = false
+        
+        meditation.playFirstMusic()
     }
     
-    @IBAction func startMeditationButtonPressed(_ sender: UIButton) {
-        meditation.initWithDataFromRealm(meditationObject!)
-    
+    @IBAction func startMeditationButtonPressed(_ sender: UIButton) {    
         performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
     }
     
