@@ -52,7 +52,7 @@ class NotificationManager {
         content.title = "Notification Title"
         content.body = "Notification Body"
         content.sound = UNNotificationSound.default
-
+    
         var dateComponents = DateComponents()
         dateComponents.hour = hour
         dateComponents.minute = minute

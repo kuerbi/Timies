@@ -15,6 +15,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         //MARK: - Authorization
         NotificationManager().requestAuthorization()
+        UNUserNotificationCenter.current().delegate = self
         
         do {
             #if DEBUG
@@ -126,3 +127,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 }
 
+extension AppDelegate: UNUserNotificationCenterDelegate {
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
+         // Handle the notification response here
+         let notification = response.notification
+         // Extract relevant information from the notification and perform the desired action
+        
+        print("YEAH NOTIFICATION")
+        
+         // Call the completion handler when you're finished handling the notification
+         completionHandler()
+     }
+}
