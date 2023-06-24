@@ -56,24 +56,25 @@ class SpecialButton: BorderedButton {
     private func fillButtonAnimation(positive: Bool, seconds: CGFloat) {
         let timeInterval = 0.01
 
-        timer?.invalidate()
-        timer = Timer.scheduledTimer(withTimeInterval: timeInterval, repeats: true, block: { timer in
-            if positive {
-                self.fillLevel += (self.bounds.width / seconds) * timeInterval
-                
-                if self.fillLevel >= self.bounds.width {
-                    timer.invalidate()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+            self.timer?.invalidate()
+            self.timer = Timer.scheduledTimer(withTimeInterval: timeInterval, repeats: true, block: { timer in
+                if positive {
+                    self.fillLevel += (self.bounds.width / seconds) * timeInterval
+                    
+                    if self.fillLevel >= self.bounds.width {
+                        timer.invalidate()
+                        self.touchesEndedFinished()
+                    }
+                } else {
+                    self.fillLevel -= (self.bounds.width / seconds) * timeInterval
+                    
+                    if self.fillLevel >= self.bounds.width {
+                        timer.invalidate()
+                    }
                 }
-            } else {
-                self.fillLevel -= (self.bounds.width / seconds) * timeInterval
-                
-                if self.fillLevel >= self.bounds.width {
-                    timer.invalidate()
-                }
-            }
-
-         
-        })
+            })
+        }
     }
     
     @objc func touchDown(_ sender: UIButton) {
