@@ -57,6 +57,13 @@ class MeditationOverviewViewController: UIViewController {
     func loadMeditations() {
         meditations = realm.objects(MeditationObject.self)
     }
+    
+    func longPressedOnCell(cell: MeditationCell) {
+        if let meditationObject = cell.meditationObject {
+            meditation.initWithDataFromRealm(meditationObject)
+            performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
+        }
+    }
 }
 
 //MARK: - TableView
@@ -73,7 +80,8 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
         let cell = tableView.dequeueReusableCell(withIdentifier: "MeditationCell", for: indexPath) as! MeditationCell
         
         if let m = meditations?[indexPath.row] {
-            cell.setData(m)
+            cell.setMeditationObject(m)
+            cell.longPressedAction = longPressedOnCell
         }
         
         return cell

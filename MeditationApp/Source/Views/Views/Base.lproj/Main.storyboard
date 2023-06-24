@@ -113,7 +113,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 </buttonConfiguration>
                                 <connections>
                                     <action selector="meditateButtonPressed:" destination="87p-vR-WoU" eventType="touchUpInside" id="2Vg-n5-Zzf"/>
-                                    <segue destination="Nvx-3O-cOz" kind="show" animates="NO" id="8Wh-Ls-egq"/>
+                                    <segue destination="Nvx-3O-cOz" kind="show" identifier="GoToMeditation" animates="NO" id="8Wh-Ls-egq"/>
                                 </connections>
                             </button>
                         </subviews>

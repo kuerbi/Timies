@@ -13,5 +13,9 @@ struct K {
         static let mood = "UserMood"
     }
     
+    struct Segues {
+        static let goToMeditation = "GoToMeditation"
+    }
+    
     static let lockcompletePackage = "com.apple.springboard.lockcomplete"
 }

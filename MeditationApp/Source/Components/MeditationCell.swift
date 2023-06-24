@@ -13,6 +13,16 @@ class MeditationCell: UITableViewCell {
     @IBOutlet weak var durationLabel: UILabel!
     @IBOutlet weak var indicatorImage: UIImageView!
     
+    var longPressedAction: ((MeditationCell) -> Void)? = nil
+
+    private var _meditationObject: MeditationObject?
+    
+    var meditationObject: MeditationObject? {
+        get {
+            return _meditationObject
+        }
+    }
+
     override var frame: CGRect {
         get {
             return super.frame
@@ -27,9 +37,20 @@ class MeditationCell: UITableViewCell {
     
     override func awakeFromNib() {
         super.awakeFromNib()
-        // Initialization code
         
         indicatorImage.alpha = 0.0
+        
+        let longPressRecognizer = UILongPressGestureRecognizer(target: self, action: #selector(handleLongPress(_:)))
+        longPressRecognizer.minimumPressDuration = 1.0
+        contentView.addGestureRecognizer(longPressRecognizer)
+    }
+    
+    @objc func handleLongPress(_ recognizer: UILongPressGestureRecognizer) {
+        if recognizer.state == .began {
+            if let longPressedAction = longPressedAction {
+                longPressedAction(self)
+            }
+        }
     }
 
     override func setSelected(_ selected: Bool, animated: Bool) {
@@ -49,12 +70,13 @@ class MeditationCell: UITableViewCell {
         layer.borderWidth = 2.0
         layer.borderColor = isSelected ? UIColor(named: "Positive")?.cgColor : UIColor.clear.cgColor
         layer.masksToBounds = true
-        
     }
     
-    func setData(_ data: MeditationObject) {
-        titleLabel.text = data.title
-        subtitleLabel.text = data.subtitle
-        durationLabel.text = Utils.toMinuteOrSecondsString(data.duration())
+    func setMeditationObject(_ meditationObject: MeditationObject) {
+        self._meditationObject = meditationObject
+
+        titleLabel.text = meditationObject.title
+        subtitleLabel.text = meditationObject.subtitle
+        durationLabel.text = Utils.toMinuteOrSecondsString(meditationObject.duration())
     }
 }
