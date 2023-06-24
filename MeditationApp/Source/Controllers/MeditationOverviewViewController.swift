@@ -71,8 +71,6 @@ class MeditationOverviewViewController: UIViewController {
             let vc = segue.destination as! MeditationDetailViewController
             vc.meditationObject = selectedMeditation
         }
-        
-        print(segue.destination)
     }
 }
 
