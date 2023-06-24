@@ -29,8 +29,10 @@ class MeditationCell: UITableViewCell {
         }
         set (newFrame) {
             var frame = newFrame
-            frame.origin.y += 4
-            frame.size.height -= 2 * 4
+            frame.origin.y += 6
+            frame.origin.x += 5
+            frame.size.height -= 2 * 6
+            frame.size.width -= 10
             super.frame = frame
         }
     }
@@ -51,22 +53,27 @@ class MeditationCell: UITableViewCell {
         }
     }
 
-    override func setSelected(_ selected: Bool, animated: Bool) {
-        super.setSelected(selected, animated: animated)
-
-        // Configure the view for the selected state
-    }
-    
     override func layoutSubviews() {
         super.layoutSubviews()
 
-        // Customize cell's appearance
-        backgroundColor = UIColor.clear
+        backgroundColor = .clear
         
+        layer.masksToBounds = false
         layer.cornerRadius = 16.0
         layer.borderWidth = 2.0
         layer.borderColor = isSelected ? UIColor(named: "Positive")?.cgColor : UIColor.clear.cgColor
-        layer.masksToBounds = true
+        
+        clipsToBounds = false
+        layer.isOpaque = true
+        layer.shouldRasterize = false
+        
+        layer.shadowOpacity = 0.45
+        layer.shadowRadius = 4
+        layer.shadowOffset = CGSize(width: 0, height: 0)
+        layer.shadowColor = UIColor.black.cgColor
+        
+        contentView.backgroundColor = .white
+        contentView.layer.cornerRadius = 16.0
     }
     
     func setMeditationObject(_ meditationObject: MeditationObject) {
