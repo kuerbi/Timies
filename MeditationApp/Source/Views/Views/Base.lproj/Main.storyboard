@@ -195,6 +195,8 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                     </navigationItem>
                     <connections>
                         <outlet property="startMeditationButton" destination="OHD-FH-gHt" id="dT9-lP-Wm1"/>
+                        <outlet property="subtitleLabel" destination="iKO-mZ-Vj0" id="c8E-Ip-atx"/>
+                        <outlet property="titleLabel" destination="fbk-CD-bfz" id="fG1-Yv-Cch"/>
                         <segue destination="Nvx-3O-cOz" kind="show" identifier="GoToMeditation" animates="NO" id="v4i-gN-TKf"/>
                     </connections>
                 </viewController>

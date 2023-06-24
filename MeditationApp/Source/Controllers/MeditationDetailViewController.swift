@@ -9,6 +9,8 @@ import UIKit
 
 class MeditationDetailViewController: UIViewController {
     @IBOutlet weak var startMeditationButton: UIButton!
+    @IBOutlet weak var titleLabel: UILabel!
+    @IBOutlet weak var subtitleLabel: UILabel!
     
     var meditationObject: MeditationObject?
     
@@ -18,6 +20,9 @@ class MeditationDetailViewController: UIViewController {
         super.viewDidLoad()
 
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
+        
+        titleLabel.text = meditationObject!.title
+        subtitleLabel.text = meditationObject!.subtitle
     }
     
     
