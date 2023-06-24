@@ -93,15 +93,15 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
             <objects>
                 <viewController storyboardIdentifier="MeditationOverview" useStoryboardIdentifierAsRestorationIdentifier="YES" id="87p-vR-WoU" customClass="MeditationOverviewViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Dlz-Ot-n6D">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="802"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="4r8-Uq-ulh">
-                                <rect key="frame" x="16" y="0.0" width="343" height="632"/>
+                                <rect key="frame" x="16" y="0.0" width="343" height="802"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </tableView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qSL-jH-egp" userLabel="Create Meditation Button">
-                                <rect key="frame" x="79.666666666666686" y="648" width="216" height="65"/>
+                                <rect key="frame" x="79.666666666666686" y="721" width="216" height="65"/>
                                 <constraints>
                                     <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="216" id="1YV-fC-tbU"/>
                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="65" id="T17-qQ-VrZ"/>
@@ -123,7 +123,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                             <constraint firstItem="mxn-aK-PfM" firstAttribute="bottom" secondItem="qSL-jH-egp" secondAttribute="bottom" constant="16" id="9Id-ev-wCX"/>
                             <constraint firstItem="qSL-jH-egp" firstAttribute="centerX" secondItem="Dlz-Ot-n6D" secondAttribute="centerX" id="FGn-6R-YiS"/>
                             <constraint firstItem="4r8-Uq-ulh" firstAttribute="leading" secondItem="mxn-aK-PfM" secondAttribute="leading" constant="16" id="Ss1-WY-Zzz"/>
-                            <constraint firstItem="qSL-jH-egp" firstAttribute="top" secondItem="4r8-Uq-ulh" secondAttribute="bottom" constant="16" id="iUl-xb-1eK"/>
+                            <constraint firstItem="mxn-aK-PfM" firstAttribute="bottom" secondItem="4r8-Uq-ulh" secondAttribute="bottom" id="XnW-Hs-e6A"/>
                             <constraint firstItem="4r8-Uq-ulh" firstAttribute="top" secondItem="Dlz-Ot-n6D" secondAttribute="top" id="jFy-TW-WXI"/>
                             <constraint firstItem="mxn-aK-PfM" firstAttribute="trailing" secondItem="4r8-Uq-ulh" secondAttribute="trailing" constant="16" id="kBR-eK-wYg"/>
                         </constraints>
@@ -134,6 +134,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                     <connections>
                         <outlet property="createMeditationButton" destination="qSL-jH-egp" id="Hwp-fN-XSU"/>
                         <outlet property="tableView" destination="4r8-Uq-ulh" id="0MW-bf-Q3j"/>
+                        <segue destination="Nvx-3O-cOz" kind="show" identifier="GoToMeditation" id="qaZ-P1-2AT"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="1GK-aS-nAE" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -145,11 +146,11 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
             <objects>
                 <viewController id="Nvx-3O-cOz" customClass="MeditationViewController" customModule="MeditationApp" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="cVz-Kg-ruK">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="812"/>
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="802"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="S8v-s9-fYW" userLabel="Header Stack View">
-                                <rect key="frame" x="95" y="66" width="185" height="74.333333333333314"/>
+                                <rect key="frame" x="95" y="16" width="185" height="74.333333333333329"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Relaxation" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MYe-EF-TCY" userLabel="Title">
                                         <rect key="frame" x="0.0" y="0.0" width="185" height="43"/>
@@ -166,7 +167,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 </subviews>
                             </stackView>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lzd-lh-jyc" customClass="TimerView" customModule="MeditationApp" customModuleProvider="target">
-                                <rect key="frame" x="87.666666666666686" y="284" width="200" height="200"/>
+                                <rect key="frame" x="87.666666666666686" y="279" width="200" height="200"/>
                                 <color key="backgroundColor" systemColor="systemBlueColor"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="200" id="9sC-Ne-VPp"/>
@@ -174,7 +175,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 </constraints>
                             </view>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5mB-uO-8dI" userLabel="Instruction">
-                                <rect key="frame" x="32" y="516" width="311" height="62.333333333333371"/>
+                                <rect key="frame" x="32" y="510.99999999999994" width="311" height="62.333333333333314"/>
                                 <string key="text">Take a 
 comfortable position</string>
                                 <fontDescription key="fontDescription" type="system" pointSize="26"/>
@@ -182,7 +183,7 @@ comfortable position</string>
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SR4-LK-8FB">
-                                <rect key="frame" x="150" y="639.66666666666663" width="75" height="46.333333333333371"/>
+                                <rect key="frame" x="150" y="663.66666666666663" width="75" height="46.333333333333371"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Skip">
                                     <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
@@ -192,7 +193,7 @@ comfortable position</string>
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tjZ-cO-acy" customClass="SpecialButton" customModule="MeditationApp" customModuleProvider="target">
-                                <rect key="frame" x="80" y="702" width="215" height="60"/>
+                                <rect key="frame" x="80" y="726" width="215" height="60"/>
                                 <constraints>
                                     <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="215" id="jLQ-CT-9qk"/>
                                     <constraint firstAttribute="height" constant="60" id="qcC-si-yLq"/>
@@ -206,7 +207,7 @@ comfortable position</string>
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your meditation begins in" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vd7-a5-WGa">
-                                <rect key="frame" x="80" y="205.66666666666666" width="215" height="62.333333333333343"/>
+                                <rect key="frame" x="80" y="200.66666666666666" width="215" height="62.333333333333343"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="215" id="9sH-we-Irw"/>
                                 </constraints>
@@ -215,7 +216,7 @@ comfortable position</string>
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="cancel" translatesAutoresizingMaskIntoConstraints="NO" id="YXU-Kt-WyE">
-                                <rect key="frame" x="16.000000000000004" y="66" width="63.333333333333343" height="45"/>
+                                <rect key="frame" x="16.000000000000004" y="16" width="63.333333333333343" height="45"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" image="multiply.circle" catalog="system">
                                     <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="26"/>
@@ -260,7 +261,7 @@ comfortable position</string>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="vk5-5R-HKB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-4138.3999999999996" y="3981.8590704647681"/>
+            <point key="canvasLocation" x="-4879" y="3664"/>
         </scene>
         <!--Finish Meditation View Controller-->
         <scene sceneID="hI5-zc-xer">
@@ -547,7 +548,8 @@ comfortable position</string>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="YVJ-QC-yiw"/>
+        <segue reference="qaZ-P1-2AT"/>
+        <segue reference="btH-NJ-kTQ"/>
     </inferredMetricsTieBreakers>
     <color key="tintColor" name="AccentColor"/>
     <resources>
