@@ -612,7 +612,7 @@ comfortable position</string>
         <segue reference="v4i-gN-TKf"/>
         <segue reference="YVJ-QC-yiw"/>
     </inferredMetricsTieBreakers>
-    <color key="tintColor" name="AccentColor"/>
+    <color key="tintColor" red="0.34509803919999998" green="0.33725490200000002" blue="0.83921568629999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
     <resources>
         <image name="gearshape" catalog="system" width="128" height="123"/>
         <image name="graduationcap" catalog="system" width="128" height="107"/>
@@ -624,9 +624,6 @@ comfortable position</string>
         <image name="photo" catalog="system" width="128" height="93"/>
         <image name="plus" catalog="system" width="128" height="113"/>
         <image name="umbrella" catalog="system" width="124" height="128"/>
-        <namedColor name="AccentColor">
-            <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
         <namedColor name="Background">
             <color red="0.94900000095367432" green="0.94499999284744263" blue="0.97299998998641968" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
