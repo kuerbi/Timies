@@ -31,6 +31,7 @@ class MeditationOverviewViewController: UIViewController {
         tableView.register(UINib(nibName: "MeditationCell", bundle: nil), forCellReuseIdentifier: "MeditationCell")
         tableView.backgroundColor = UIColor.clear
         tableView.selectRow(at: indexPath, animated: false, scrollPosition: .bottom)
+        tableView.contentInset.bottom = createMeditationButton.bounds.height + 25.0
         
         createMeditationButton.tintColor = UIColor(named: "PositiveGradient")
         
