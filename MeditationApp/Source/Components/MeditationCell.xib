@@ -19,19 +19,19 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="CrF-wY-TXw">
-                        <rect key="frame" x="16" y="14.333333333333336" width="98" height="71.666666666666657"/>
+                        <rect key="frame" x="15.999999999999993" y="14.666666666666664" width="103.33333333333331" height="70.666666666666686"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="s9Q-ca-Kic">
-                                <rect key="frame" x="0.0" y="0.0" width="98" height="39.666666666666664"/>
+                                <rect key="frame" x="0.0" y="0.0" width="103.33333333333333" height="43.333333333333336"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="241" verticalCompressionResistancePriority="745" text="Relaxation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BXR-gO-SPt">
-                                        <rect key="frame" x="0.0" y="0.0" width="98" height="20.333333333333332"/>
-                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="103.33333333333333" height="24"/>
+                                        <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="20"/>
                                         <color key="textColor" name="MyBlack"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ocean Sound" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AwE-95-pj7">
-                                        <rect key="frame" x="0.0" y="20.333333333333329" width="98" height="19.333333333333329"/>
+                                        <rect key="frame" x="0.0" y="24" width="103.33333333333333" height="19.333333333333329"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                         <color key="textColor" name="MyBlack"/>
                                         <nil key="highlightedColor"/>
@@ -39,27 +39,27 @@
                                 </subviews>
                             </stackView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="15 Minutes" lineBreakMode="tailTruncation" baselineAdjustment="none" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rYT-lT-ELA">
-                                <rect key="frame" x="0.0" y="47.666666666666664" width="98" height="23.999999999999993"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                                <rect key="frame" x="0.0" y="51.333333333333336" width="103.33333333333333" height="19.333333333333336"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                 <color key="textColor" name="MyBlack"/>
                                 <nil key="highlightedColor"/>
                             </label>
                         </subviews>
                     </stackView>
                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="chevron.right" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="5My-FC-Xt9">
-                        <rect key="frame" x="358" y="40" width="24" height="20.333333333333329"/>
+                        <rect key="frame" x="362" y="16.666666666666664" width="20" height="16.333333333333336"/>
                         <color key="tintColor" name="MyBlack"/>
                         <constraints>
-                            <constraint firstAttribute="height" constant="24" id="0C7-v2-jn5"/>
-                            <constraint firstAttribute="width" constant="24" id="qW7-aF-hOm"/>
+                            <constraint firstAttribute="height" constant="20" id="0C7-v2-jn5"/>
+                            <constraint firstAttribute="width" constant="20" id="qW7-aF-hOm"/>
                         </constraints>
                     </imageView>
                 </subviews>
                 <color key="backgroundColor" name="MyWhite"/>
                 <constraints>
-                    <constraint firstItem="5My-FC-Xt9" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="G0T-gC-5sm"/>
                     <constraint firstItem="CrF-wY-TXw" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="c6l-Li-jRf"/>
                     <constraint firstAttribute="trailing" secondItem="5My-FC-Xt9" secondAttribute="trailing" constant="8" id="lef-2K-huO"/>
+                    <constraint firstItem="5My-FC-Xt9" firstAttribute="top" secondItem="BXR-gO-SPt" secondAttribute="top" id="nS2-dN-BTj"/>
                     <constraint firstItem="CrF-wY-TXw" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="16" id="tjr-Zb-R7U"/>
                 </constraints>
             </tableViewCellContentView>
@@ -76,7 +76,7 @@
     <resources>
         <image name="chevron.right" catalog="system" width="97" height="128"/>
         <namedColor name="MyBlack">
-            <color red="0.4392156862745098" green="0.4392156862745098" blue="0.4392156862745098" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+            <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
         <namedColor name="MyWhite">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
