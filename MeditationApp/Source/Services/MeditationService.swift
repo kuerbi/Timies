@@ -269,7 +269,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
         
         meditationSessionObject.meditation = meditationObject
         meditationSessionObject.startDate = startDate!
-        meditationSessionObject.totalDuration = totalDuration
+        meditationSessionObject.duration = totalDuration
         meditationSessionObject.mood = mood
         meditationSessionObject.endDate = Date()
         
