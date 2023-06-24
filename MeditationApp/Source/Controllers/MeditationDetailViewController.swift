@@ -8,11 +8,12 @@
 import UIKit
 
 class MeditationDetailViewController: UIViewController {
-
+    @IBOutlet weak var startMeditationButton: UIButton!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // Do any additional setup after loading the view.
+        startMeditationButton.tintColor = UIColor(named: "MyGreen")
     }
     
 
