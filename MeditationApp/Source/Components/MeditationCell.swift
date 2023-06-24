@@ -61,7 +61,7 @@ class MeditationCell: UITableViewCell {
         layer.masksToBounds = false
         layer.cornerRadius = 16.0
         layer.borderWidth = 2.0
-        layer.borderColor = isSelected ? UIColor(named: "Positive")?.cgColor : UIColor.clear.cgColor
+        layer.borderColor = isSelected ? UIColor(named: "PositiveGradient")?.cgColor : UIColor.clear.cgColor
         
         clipsToBounds = false
         layer.isOpaque = true

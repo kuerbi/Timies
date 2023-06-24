@@ -12,7 +12,6 @@ class MeditationOverviewViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var createMeditationButton: UIButton!
     
-    var selectedRow: Int = 0
     var meditation = MeditationService.main
     
     var meditations: Results<MeditationObject>?
@@ -23,14 +22,11 @@ class MeditationOverviewViewController: UIViewController {
         super.viewDidLoad()
         
         loadMeditations()
-        
-        let indexPath = IndexPath(row: selectedRow, section: 0)
-                
+                        
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(UINib(nibName: "MeditationCell", bundle: nil), forCellReuseIdentifier: "MeditationCell")
         tableView.backgroundColor = UIColor.clear
-        tableView.selectRow(at: indexPath, animated: false, scrollPosition: .bottom)
         tableView.contentInset.bottom = createMeditationButton.bounds.height + 25.0
         
         createMeditationButton.tintColor = UIColor(named: "PositiveGradient")
@@ -91,10 +87,6 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         // Handle cell selection
         
-        if(selectedRow == indexPath.row) {
-            // TODO: Open the meditation
-        } else {
-            selectedRow = indexPath.row
-        }
+        print("OPEN MEDITATION")
     }
 }
