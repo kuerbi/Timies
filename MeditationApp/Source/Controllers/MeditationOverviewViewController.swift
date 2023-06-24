@@ -29,7 +29,7 @@ class MeditationOverviewViewController: UIViewController {
         tableView.backgroundColor = UIColor.clear
         tableView.contentInset.bottom = createMeditationButton.bounds.height + 25.0
         
-        createMeditationButton.tintColor = UIColor(named: "PositiveGradient")
+        createMeditationButton.tintColor = UIColor(named: "MyGreen")
         
         UITableViewCell.appearance().selectedBackgroundView = UIView()
     }
