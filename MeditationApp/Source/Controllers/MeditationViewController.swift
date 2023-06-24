@@ -17,6 +17,7 @@ class MeditationViewController: UIViewController {
     @IBOutlet weak var finishButton: SpecialButton!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
+    @IBOutlet weak var sectionLabel: UILabel!
     
     // Meditation
     var meditation = MeditationService.main
@@ -198,8 +199,13 @@ extension MeditationViewController: MeditationDelegate {
     
     func meditation(_ meditation: MeditationService, sectionChanged: MeditationSection) {
         finishButton.isEnabled = meditation.currentSectionNumber > 0
-        skipButton.isEnabled = meditation.currentDurationSectionNumber != meditation.lastDurationSectionNumber() - 1
+        skipButton.isEnabled = meditation.currentDurationSectionNumber != meditation.lastDurationSectionNumber()
         
+        // First Section is always the prepare Section
+        if (meditation.currentDurationSectionNumber > 0) {
+            sectionLabel.text = "Section \(meditation.currentDurationSectionNumber) / \(meditation.lastDurationSectionNumber())"
+            instructionLabel.text = "Meditate"
+        }
     }
     
     func meditation(_ meditation: MeditationService, oldState: MeditationState, newState: MeditationState) {

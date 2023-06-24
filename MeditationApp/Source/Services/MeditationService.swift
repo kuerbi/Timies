@@ -139,7 +139,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                 }
             }
             
-            cachedLastDurationSectionNumber = durationSectionNumber
+            cachedLastDurationSectionNumber = durationSectionNumber - 1
             
             return durationSectionNumber
         }

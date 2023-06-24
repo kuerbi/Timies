@@ -253,10 +253,8 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                     <constraint firstAttribute="width" constant="200" id="cBQ-h4-5Wf"/>
                                 </constraints>
                             </view>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5mB-uO-8dI" userLabel="Instruction">
-                                <rect key="frame" x="32" y="510.99999999999994" width="311" height="62.333333333333314"/>
-                                <string key="text">Take a 
-comfortable position</string>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Get Ready!" textAlignment="center" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5mB-uO-8dI" userLabel="Instruction">
+                                <rect key="frame" x="32" y="510.99999999999994" width="311" height="31.333333333333314"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="26"/>
                                 <color key="textColor" name="MyBlack"/>
                                 <nil key="highlightedColor"/>
@@ -285,8 +283,8 @@ comfortable position</string>
                                     <action selector="finishButtonPressed:" destination="Nvx-3O-cOz" eventType="touchUpInside" id="ax1-hU-TQV"/>
                                 </connections>
                             </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your meditation begins in" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vd7-a5-WGa">
-                                <rect key="frame" x="80" y="200.66666666666666" width="215" height="62.333333333333343"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Preparation" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vd7-a5-WGa" userLabel="Section">
+                                <rect key="frame" x="80" y="231.66666666666666" width="215" height="31.333333333333343"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="215" id="9sH-we-Irw"/>
                                 </constraints>
@@ -330,6 +328,7 @@ comfortable position</string>
                         <outlet property="cancelButton" destination="YXU-Kt-WyE" id="OAT-ks-SGV"/>
                         <outlet property="finishButton" destination="tjZ-cO-acy" id="t3m-1w-UdW"/>
                         <outlet property="instructionLabel" destination="5mB-uO-8dI" id="BFX-UZ-drW"/>
+                        <outlet property="sectionLabel" destination="Vd7-a5-WGa" id="cPA-vg-dA6"/>
                         <outlet property="skipButton" destination="SR4-LK-8FB" id="n1I-Oc-npa"/>
                         <outlet property="subtitleLabel" destination="fUT-P1-X72" id="0sG-AG-cwV"/>
                         <outlet property="timerView" destination="lzd-lh-jyc" id="ErH-xb-Qcu"/>
