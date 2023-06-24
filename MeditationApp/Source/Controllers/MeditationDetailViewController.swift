@@ -27,7 +27,7 @@ class MeditationDetailViewController: UIViewController {
         
         tableView.delegate = self
         tableView.dataSource = self
-        tableView.register(UINib(nibName: "HistoryCell", bundle: nil), forCellReuseIdentifier: "HistoryCell")
+        tableView.register(UINib(nibName: "SectionItemPreviewCell", bundle: nil), forCellReuseIdentifier: "SectionItemPreviewCell")
     }
     
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {
@@ -51,11 +51,16 @@ class MeditationDetailViewController: UIViewController {
 //MARK: - TableViewDelegates
 extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 5
+        return meditationObject?.sectionObjects.count ?? 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "HistoryCell", for: indexPath) as! HistoryCell
+        let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
+        
+        if let section = meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
+            cell.titleLabel.text = section.title
+            cell.valueLabel.text = Utils.toMinuteOrSecondsString(section.duration)
+        }
         
         return cell
     }
