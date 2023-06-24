@@ -33,8 +33,9 @@ class MeditationDetailViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        
+                
         navigationController?.navigationBar.isHidden = false
+        tabBarController?.tabBar.isHidden = false
     }
     
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {
