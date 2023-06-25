@@ -66,7 +66,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
         <!--Meditation-->
         <scene sceneID="Kgq-yr-blU">
             <objects>
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="9I1-kP-Hyo" customClass="MeditationNavigationController" customModule="MindfulMaker" sceneMemberID="viewController">
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="9I1-kP-Hyo" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Meditation" id="HSD-6J-X7o">
                         <imageReference key="image" image="graduationcap" catalog="system" symbolScale="large"/>
                     </tabBarItem>
