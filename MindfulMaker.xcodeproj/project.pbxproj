@@ -108,19 +108,53 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		4C2E954D2A48339400D20878 /* Meditations */ = {
+			isa = PBXGroup;
+			children = (
+				4CEFD0C32A40BC1000A02FB2 /* MeditationPrefinishViewController.swift */,
+				4CA3E20F2A3C846D00BE9E2F /* MeditationNavigationController.swift */,
+				4C90C7F52A46E58E00964C45 /* MeditationDetailViewController.swift */,
+				4C5CEEDA2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift */,
+				4C9104F22A404C8000C9DB46 /* MeditationViewController.swift */,
+				4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */,
+				4CEFD0BE2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib */,
+			);
+			path = Meditations;
+			sourceTree = "<group>";
+		};
+		4C2E954E2A4833D700D20878 /* History */ = {
+			isa = PBXGroup;
+			children = (
+				4C6E9EAE2A45AA9F005C821C /* HistoryViewController.swift */,
+			);
+			path = History;
+			sourceTree = "<group>";
+		};
+		4C2E954F2A4833E700D20878 /* common */ = {
+			isa = PBXGroup;
+			children = (
+				4CA1B80A2A4744C1007061A5 /* MyTabBarController.swift */,
+			);
+			path = common;
+			sourceTree = "<group>";
+		};
+		4C2E95502A48341200D20878 /* Meditation */ = {
+			isa = PBXGroup;
+			children = (
+				4C5747C32A371D4D00D63C9C /* MeditationSection.swift */,
+				4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */,
+				4C5747CA2A372C8E00D63C9C /* MeditationDelegate.swift */,
+			);
+			path = Meditation;
+			sourceTree = "<group>";
+		};
 		4C5747BF2A37180900D63C9C /* Controllers */ = {
 			isa = PBXGroup;
 			children = (
-				4CA3E20F2A3C846D00BE9E2F /* MeditationNavigationController.swift */,
+				4C2E954F2A4833E700D20878 /* common */,
+				4C2E954D2A48339400D20878 /* Meditations */,
+				4C2E954E2A4833D700D20878 /* History */,
 				4CA3E2112A3C85F300BE9E2F /* SetupViewController.swift */,
-				4C5CEEDA2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift */,
-				4C9104F22A404C8000C9DB46 /* MeditationViewController.swift */,
-				4CEFD0C32A40BC1000A02FB2 /* MeditationPrefinishViewController.swift */,
-				4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */,
-				4CEFD0BE2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib */,
-				4C6E9EAE2A45AA9F005C821C /* HistoryViewController.swift */,
-				4C90C7F52A46E58E00964C45 /* MeditationDetailViewController.swift */,
-				4CA1B80A2A4744C1007061A5 /* MyTabBarController.swift */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -146,9 +180,7 @@
 		4C5747C52A371D5300D63C9C /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				4C5747C32A371D4D00D63C9C /* MeditationSection.swift */,
-				4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */,
-				4C5747CA2A372C8E00D63C9C /* MeditationDelegate.swift */,
+				4C2E95502A48341200D20878 /* Meditation */,
 			);
 			path = Models;
 			sourceTree = "<group>";
