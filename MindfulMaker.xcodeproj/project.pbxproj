@@ -111,8 +111,8 @@
 			children = (
 				4C5CEEDA2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift */,
 				4C90C7F52A46E58E00964C45 /* MeditationDetailViewController.swift */,
-				4CEFD0C32A40BC1000A02FB2 /* MeditationPrefinishViewController.swift */,
 				4C9104F22A404C8000C9DB46 /* MeditationViewController.swift */,
+				4CEFD0C32A40BC1000A02FB2 /* MeditationPrefinishViewController.swift */,
 				4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */,
 				4CEFD0BE2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib */,
 			);
