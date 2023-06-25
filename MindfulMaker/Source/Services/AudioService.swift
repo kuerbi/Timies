@@ -16,7 +16,7 @@ enum AudioPlayerType: Int {
     case guide
 }
 
-class AudioService: NSObject {
+class AudioService {
     private static var fadeDuration: TimeInterval = 2
     
     private var soundAudioPlayer: AVAudioPlayer?
@@ -71,6 +71,10 @@ class AudioService: NSObject {
                 audioPlayer = try AVAudioPlayer(data: audioData)
                 audioPlayer?.prepareToPlay()
                 
+                if playerType == .music {
+                    audioPlayer?.numberOfLoops = -1
+                }
+                
                 setAudioPlayerForType(playerType: playerType, audioPlayer)
             } else {
                 print("Error in loadAudio Mayb the path: \(path) is incorrect")
@@ -86,7 +90,6 @@ class AudioService: NSObject {
                 soundAudioPlayer?.play()
             case .music:
                 musicAudioPlayer?.play()
-                musicAudioPlayer?.numberOfLoops = -1
             case .affirmation:
                 affirmationAudioPlayer?.play()
             case .guide:
@@ -150,7 +153,6 @@ class AudioService: NSObject {
     
     func setCorrectVolumeForAll() {
         // TODO: Depending on what types are played the volume is different. For Example: if we have guide + music at the same time. the music volume is less than 1
-        
         setVolume(1.0, playerType: .music)
         setVolume(1.0, playerType: .sound)
     }
