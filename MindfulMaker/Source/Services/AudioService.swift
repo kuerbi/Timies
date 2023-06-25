@@ -10,13 +10,13 @@ import Foundation
 import AVFoundation
 
 enum AudioPlayerType: Int {
-    // A sound is only play once
+    // A sound, affirmation and guide is only play once
     case sound
-    
-    // music is play endless
-    case music
     case affirmation
     case guide
+    
+    // music is playing endless
+    case music
 }
 
 class AudioService {
