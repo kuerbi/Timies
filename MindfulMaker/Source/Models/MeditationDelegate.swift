@@ -1,0 +1,14 @@
+//
+//  MeditationDelegate.swift
+//  MindfulMaker
+//
+//  Created by Michael Golenia on 12.06.23.
+//
+
+import Foundation
+
+protocol MeditationDelegate {
+    func meditation(_ meditation: MeditationService, timeLeftInSeconds: Int)
+    func meditation(_ meditation: MeditationService, sectionChanged: MeditationSection)
+    func meditation(_ meditation: MeditationService, oldState: MeditationState, newState: MeditationState)
+}

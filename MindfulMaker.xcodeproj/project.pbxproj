@@ -1,0 +1,618 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4C5747C42A371D4D00D63C9C /* MeditationSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5747C32A371D4D00D63C9C /* MeditationSection.swift */; };
+		4C5747C92A37290000D63C9C /* MeditationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5747C82A37290000D63C9C /* MeditationService.swift */; };
+		4C5747CB2A372C8E00D63C9C /* MeditationDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5747CA2A372C8E00D63C9C /* MeditationDelegate.swift */; };
+		4C5CEED82A3F41E300B8CD98 /* MeditationCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5CEED62A3F41E300B8CD98 /* MeditationCell.swift */; };
+		4C5CEED92A3F41E300B8CD98 /* MeditationCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C5CEED72A3F41E300B8CD98 /* MeditationCell.xib */; };
+		4C5CEEDB2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5CEEDA2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift */; };
+		4C6BC33F2A39C3F2001F3E79 /* MeditationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */; };
+		4C6BC3452A39F985001F3E79 /* UIPickerView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6BC3442A39F985001F3E79 /* UIPickerView+Extension.swift */; };
+		4C6E9EAF2A45AAA0005C821C /* HistoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6E9EAE2A45AA9F005C821C /* HistoryViewController.swift */; };
+		4C6E9EB22A45AB54005C821C /* HistoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6E9EB02A45AB54005C821C /* HistoryCell.swift */; };
+		4C6E9EB32A45AB54005C821C /* HistoryCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C6E9EB12A45AB54005C821C /* HistoryCell.xib */; };
+		4C8FAE0C2A39C2C0000FBFE0 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4C8FAE082A39C2BF000FBFE0 /* LaunchScreen.storyboard */; };
+		4C8FAE0D2A39C2C0000FBFE0 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4C8FAE0A2A39C2C0000FBFE0 /* Main.storyboard */; };
+		4C90C7F62A46E58F00964C45 /* MeditationDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C90C7F52A46E58E00964C45 /* MeditationDetailViewController.swift */; };
+		4C9104EB2A3F94AE00C9DB46 /* MeditationObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C9104EA2A3F94AE00C9DB46 /* MeditationObject.swift */; };
+		4C9104F32A404C8000C9DB46 /* MeditationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C9104F22A404C8000C9DB46 /* MeditationViewController.swift */; };
+		4C991E702A37169000C0102A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C991E6F2A37169000C0102A /* AppDelegate.swift */; };
+		4C991E722A37169000C0102A /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C991E712A37169000C0102A /* SceneDelegate.swift */; };
+		4C991E792A37169300C0102A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4C991E782A37169300C0102A /* Assets.xcassets */; };
+		4CA1B8082A46F9EF007061A5 /* SectionItemPreviewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA1B8062A46F9EF007061A5 /* SectionItemPreviewCell.swift */; };
+		4CA1B8092A46F9EF007061A5 /* SectionItemPreviewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CA1B8072A46F9EF007061A5 /* SectionItemPreviewCell.xib */; };
+		4CA1B80B2A4744C1007061A5 /* MyTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA1B80A2A4744C1007061A5 /* MyTabBarController.swift */; };
+		4CA1B80D2A477D29007061A5 /* AudioService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA1B80C2A477D29007061A5 /* AudioService.swift */; };
+		4CA3E2102A3C846D00BE9E2F /* MeditationNavigationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA3E20F2A3C846D00BE9E2F /* MeditationNavigationController.swift */; };
+		4CA3E2122A3C85F300BE9E2F /* SetupViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA3E2112A3C85F300BE9E2F /* SetupViewController.swift */; };
+		4CA3E21E2A3CBD8F00BE9E2F /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA3E21D2A3CBD8F00BE9E2F /* TimerView.swift */; };
+		4CDFB5462A3B3004006BEDC2 /* BorderedButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDFB5452A3B3004006BEDC2 /* BorderedButton.swift */; };
+		4CDFB54E2A3C7F88006BEDC2 /* MeditationReasonCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDFB54C2A3C7F88006BEDC2 /* MeditationReasonCell.swift */; };
+		4CDFB54F2A3C7F88006BEDC2 /* MeditationReasonCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CDFB54D2A3C7F88006BEDC2 /* MeditationReasonCell.xib */; };
+		4CEFD0BF2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */; };
+		4CEFD0C02A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CEFD0BE2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib */; };
+		4CEFD0C22A40748D00A02FB2 /* SpecialButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0C12A40748D00A02FB2 /* SpecialButton.swift */; };
+		4CEFD0C42A40BC1000A02FB2 /* MeditationPrefinishViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0C32A40BC1000A02FB2 /* MeditationPrefinishViewController.swift */; };
+		4CEFD0C92A41951900A02FB2 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0C82A41951800A02FB2 /* NotificationManager.swift */; };
+		4CEFD0CB2A4198FE00A02FB2 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0CA2A4198FE00A02FB2 /* Constants.swift */; };
+		4CEFD0CE2A41C54C00A02FB2 /* Realm in Frameworks */ = {isa = PBXBuildFile; productRef = 4CEFD0CD2A41C54C00A02FB2 /* Realm */; };
+		4CEFD0D02A41C54C00A02FB2 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 4CEFD0CF2A41C54C00A02FB2 /* RealmSwift */; };
+		4CEFD0D22A41C70B00A02FB2 /* MeditationSectionObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0D12A41C70B00A02FB2 /* MeditationSectionObject.swift */; };
+		4CEFD0D62A41CCDF00A02FB2 /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0D52A41CCDF00A02FB2 /* Utils.swift */; };
+		4CEFD0DF2A42ED5D00A02FB2 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4CEFD0DE2A42ED5D00A02FB2 /* AVFoundation.framework */; };
+		4CEFD0E32A4366B900A02FB2 /* MeditationSessionObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0E22A4366B900A02FB2 /* MeditationSessionObject.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		4C5747C32A371D4D00D63C9C /* MeditationSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSection.swift; sourceTree = "<group>"; };
+		4C5747C82A37290000D63C9C /* MeditationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationService.swift; sourceTree = "<group>"; };
+		4C5747CA2A372C8E00D63C9C /* MeditationDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationDelegate.swift; sourceTree = "<group>"; };
+		4C5CEED62A3F41E300B8CD98 /* MeditationCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationCell.swift; sourceTree = "<group>"; };
+		4C5CEED72A3F41E300B8CD98 /* MeditationCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MeditationCell.xib; sourceTree = "<group>"; };
+		4C5CEEDA2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationOverviewViewController.swift; sourceTree = "<group>"; };
+		4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MeditationState.swift; sourceTree = "<group>"; };
+		4C6BC3442A39F985001F3E79 /* UIPickerView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIPickerView+Extension.swift"; sourceTree = "<group>"; };
+		4C6E9EAE2A45AA9F005C821C /* HistoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryViewController.swift; sourceTree = "<group>"; };
+		4C6E9EB02A45AB54005C821C /* HistoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryCell.swift; sourceTree = "<group>"; };
+		4C6E9EB12A45AB54005C821C /* HistoryCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HistoryCell.xib; sourceTree = "<group>"; };
+		4C8FAE092A39C2BF000FBFE0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Views/Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		4C8FAE0B2A39C2C0000FBFE0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Views/Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		4C90C7F52A46E58E00964C45 /* MeditationDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationDetailViewController.swift; sourceTree = "<group>"; };
+		4C9104EA2A3F94AE00C9DB46 /* MeditationObject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationObject.swift; sourceTree = "<group>"; };
+		4C9104F22A404C8000C9DB46 /* MeditationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationViewController.swift; sourceTree = "<group>"; };
+		4C991E6C2A37169000C0102A /* MindfulMaker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MindfulMaker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4C991E6F2A37169000C0102A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		4C991E712A37169000C0102A /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		4C991E782A37169300C0102A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4C991E7D2A37169300C0102A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4CA1B8062A46F9EF007061A5 /* SectionItemPreviewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionItemPreviewCell.swift; sourceTree = "<group>"; };
+		4CA1B8072A46F9EF007061A5 /* SectionItemPreviewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionItemPreviewCell.xib; sourceTree = "<group>"; };
+		4CA1B80A2A4744C1007061A5 /* MyTabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyTabBarController.swift; sourceTree = "<group>"; };
+		4CA1B80C2A477D29007061A5 /* AudioService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioService.swift; sourceTree = "<group>"; };
+		4CA3E20F2A3C846D00BE9E2F /* MeditationNavigationController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MeditationNavigationController.swift; sourceTree = "<group>"; };
+		4CA3E2112A3C85F300BE9E2F /* SetupViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupViewController.swift; sourceTree = "<group>"; };
+		4CA3E21D2A3CBD8F00BE9E2F /* TimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerView.swift; sourceTree = "<group>"; };
+		4CDFB5452A3B3004006BEDC2 /* BorderedButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BorderedButton.swift; sourceTree = "<group>"; };
+		4CDFB54C2A3C7F88006BEDC2 /* MeditationReasonCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationReasonCell.swift; sourceTree = "<group>"; };
+		4CDFB54D2A3C7F88006BEDC2 /* MeditationReasonCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MeditationReasonCell.xib; sourceTree = "<group>"; };
+		4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisruptMeditationAlertViewController.swift; sourceTree = "<group>"; };
+		4CEFD0BE2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DisruptMeditationAlertViewController.xib; sourceTree = "<group>"; };
+		4CEFD0C12A40748D00A02FB2 /* SpecialButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpecialButton.swift; sourceTree = "<group>"; };
+		4CEFD0C32A40BC1000A02FB2 /* MeditationPrefinishViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationPrefinishViewController.swift; sourceTree = "<group>"; };
+		4CEFD0C82A41951800A02FB2 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		4CEFD0CA2A4198FE00A02FB2 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		4CEFD0D12A41C70B00A02FB2 /* MeditationSectionObject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionObject.swift; sourceTree = "<group>"; };
+		4CEFD0D52A41CCDF00A02FB2 /* Utils.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Utils.swift; sourceTree = "<group>"; };
+		4CEFD0DE2A42ED5D00A02FB2 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		4CEFD0E22A4366B900A02FB2 /* MeditationSessionObject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSessionObject.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4C991E692A37169000C0102A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4CEFD0DF2A42ED5D00A02FB2 /* AVFoundation.framework in Frameworks */,
+				4CEFD0D02A41C54C00A02FB2 /* RealmSwift in Frameworks */,
+				4CEFD0CE2A41C54C00A02FB2 /* Realm in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4C5747BF2A37180900D63C9C /* Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				4CA3E20F2A3C846D00BE9E2F /* MeditationNavigationController.swift */,
+				4CA3E2112A3C85F300BE9E2F /* SetupViewController.swift */,
+				4C5CEEDA2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift */,
+				4C9104F22A404C8000C9DB46 /* MeditationViewController.swift */,
+				4CEFD0C32A40BC1000A02FB2 /* MeditationPrefinishViewController.swift */,
+				4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */,
+				4CEFD0BE2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib */,
+				4C6E9EAE2A45AA9F005C821C /* HistoryViewController.swift */,
+				4C90C7F52A46E58E00964C45 /* MeditationDetailViewController.swift */,
+				4CA1B80A2A4744C1007061A5 /* MyTabBarController.swift */,
+			);
+			path = Controllers;
+			sourceTree = "<group>";
+		};
+		4C5747C22A3718A500D63C9C /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				4CDFB5452A3B3004006BEDC2 /* BorderedButton.swift */,
+				4CDFB54C2A3C7F88006BEDC2 /* MeditationReasonCell.swift */,
+				4CDFB54D2A3C7F88006BEDC2 /* MeditationReasonCell.xib */,
+				4CA3E21D2A3CBD8F00BE9E2F /* TimerView.swift */,
+				4C5CEED62A3F41E300B8CD98 /* MeditationCell.swift */,
+				4C5CEED72A3F41E300B8CD98 /* MeditationCell.xib */,
+				4CEFD0C12A40748D00A02FB2 /* SpecialButton.swift */,
+				4C6E9EB02A45AB54005C821C /* HistoryCell.swift */,
+				4C6E9EB12A45AB54005C821C /* HistoryCell.xib */,
+				4CA1B8062A46F9EF007061A5 /* SectionItemPreviewCell.swift */,
+				4CA1B8072A46F9EF007061A5 /* SectionItemPreviewCell.xib */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		4C5747C52A371D5300D63C9C /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				4C5747C32A371D4D00D63C9C /* MeditationSection.swift */,
+				4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */,
+				4C5747CA2A372C8E00D63C9C /* MeditationDelegate.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		4C8FAE0E2A39C2DE000FBFE0 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				4C8FAE082A39C2BF000FBFE0 /* LaunchScreen.storyboard */,
+				4C8FAE0A2A39C2C0000FBFE0 /* Main.storyboard */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		4C991E632A37169000C0102A = {
+			isa = PBXGroup;
+			children = (
+				4C991E6E2A37169000C0102A /* MindfulMaker */,
+				4C991E6D2A37169000C0102A /* Products */,
+				4CEFD0DD2A42ED5C00A02FB2 /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		4C991E6D2A37169000C0102A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4C991E6C2A37169000C0102A /* MindfulMaker.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		4C991E6E2A37169000C0102A /* MindfulMaker */ = {
+			isa = PBXGroup;
+			children = (
+				4CE9FC052A3F9020001775D5 /* Source */,
+				4C991E782A37169300C0102A /* Assets.xcassets */,
+				4C991E7D2A37169300C0102A /* Info.plist */,
+			);
+			path = MindfulMaker;
+			sourceTree = "<group>";
+		};
+		4CE9FC042A3F8FF5001775D5 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				4C6BC3442A39F985001F3E79 /* UIPickerView+Extension.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		4CE9FC052A3F9020001775D5 /* Source */ = {
+			isa = PBXGroup;
+			children = (
+				4C991E6F2A37169000C0102A /* AppDelegate.swift */,
+				4C991E712A37169000C0102A /* SceneDelegate.swift */,
+				4CEFD0CA2A4198FE00A02FB2 /* Constants.swift */,
+				4CEFD0D52A41CCDF00A02FB2 /* Utils.swift */,
+				4CE9FC042A3F8FF5001775D5 /* Extensions */,
+				4CEFD0DA2A4229F500A02FB2 /* Manager */,
+				4CEFD0C52A40C01800A02FB2 /* Data Models */,
+				4CEFD0D72A41D94200A02FB2 /* Services */,
+				4C5747C52A371D5300D63C9C /* Models */,
+				4C5747C22A3718A500D63C9C /* Components */,
+				4C5747BF2A37180900D63C9C /* Controllers */,
+				4C8FAE0E2A39C2DE000FBFE0 /* Views */,
+			);
+			path = Source;
+			sourceTree = "<group>";
+		};
+		4CEFD0C52A40C01800A02FB2 /* Data Models */ = {
+			isa = PBXGroup;
+			children = (
+				4C9104EA2A3F94AE00C9DB46 /* MeditationObject.swift */,
+				4CEFD0D12A41C70B00A02FB2 /* MeditationSectionObject.swift */,
+				4CEFD0E22A4366B900A02FB2 /* MeditationSessionObject.swift */,
+			);
+			path = "Data Models";
+			sourceTree = "<group>";
+		};
+		4CEFD0D72A41D94200A02FB2 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				4C5747C82A37290000D63C9C /* MeditationService.swift */,
+				4CA1B80C2A477D29007061A5 /* AudioService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		4CEFD0DA2A4229F500A02FB2 /* Manager */ = {
+			isa = PBXGroup;
+			children = (
+				4CEFD0C82A41951800A02FB2 /* NotificationManager.swift */,
+			);
+			path = Manager;
+			sourceTree = "<group>";
+		};
+		4CEFD0DD2A42ED5C00A02FB2 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				4CEFD0DE2A42ED5D00A02FB2 /* AVFoundation.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4C991E6B2A37169000C0102A /* MindfulMaker */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4C991E802A37169300C0102A /* Build configuration list for PBXNativeTarget "MindfulMaker" */;
+			buildPhases = (
+				4C991E682A37169000C0102A /* Sources */,
+				4C991E692A37169000C0102A /* Frameworks */,
+				4C991E6A2A37169000C0102A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MindfulMaker;
+			packageProductDependencies = (
+				4CEFD0CD2A41C54C00A02FB2 /* Realm */,
+				4CEFD0CF2A41C54C00A02FB2 /* RealmSwift */,
+			);
+			productName = MindfulMaker;
+			productReference = 4C991E6C2A37169000C0102A /* MindfulMaker.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4C991E642A37169000C0102A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1430;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					4C991E6B2A37169000C0102A = {
+						CreatedOnToolsVersion = 14.3;
+					};
+				};
+			};
+			buildConfigurationList = 4C991E672A37169000C0102A /* Build configuration list for PBXProject "MindfulMaker" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4C991E632A37169000C0102A;
+			packageReferences = (
+				4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */,
+			);
+			productRefGroup = 4C991E6D2A37169000C0102A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4C991E6B2A37169000C0102A /* MindfulMaker */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4C991E6A2A37169000C0102A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4C5CEED92A3F41E300B8CD98 /* MeditationCell.xib in Resources */,
+				4CA1B8092A46F9EF007061A5 /* SectionItemPreviewCell.xib in Resources */,
+				4C6E9EB32A45AB54005C821C /* HistoryCell.xib in Resources */,
+				4C991E792A37169300C0102A /* Assets.xcassets in Resources */,
+				4C8FAE0D2A39C2C0000FBFE0 /* Main.storyboard in Resources */,
+				4C8FAE0C2A39C2C0000FBFE0 /* LaunchScreen.storyboard in Resources */,
+				4CEFD0C02A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib in Resources */,
+				4CDFB54F2A3C7F88006BEDC2 /* MeditationReasonCell.xib in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4C991E682A37169000C0102A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4CEFD0D22A41C70B00A02FB2 /* MeditationSectionObject.swift in Sources */,
+				4C5747CB2A372C8E00D63C9C /* MeditationDelegate.swift in Sources */,
+				4C5747C42A371D4D00D63C9C /* MeditationSection.swift in Sources */,
+				4CA3E2122A3C85F300BE9E2F /* SetupViewController.swift in Sources */,
+				4CEFD0D62A41CCDF00A02FB2 /* Utils.swift in Sources */,
+				4C5CEEDB2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift in Sources */,
+				4CEFD0E32A4366B900A02FB2 /* MeditationSessionObject.swift in Sources */,
+				4C90C7F62A46E58F00964C45 /* MeditationDetailViewController.swift in Sources */,
+				4CA3E21E2A3CBD8F00BE9E2F /* TimerView.swift in Sources */,
+				4CEFD0C22A40748D00A02FB2 /* SpecialButton.swift in Sources */,
+				4C9104F32A404C8000C9DB46 /* MeditationViewController.swift in Sources */,
+				4C9104EB2A3F94AE00C9DB46 /* MeditationObject.swift in Sources */,
+				4C5747C92A37290000D63C9C /* MeditationService.swift in Sources */,
+				4CA1B80B2A4744C1007061A5 /* MyTabBarController.swift in Sources */,
+				4CA1B8082A46F9EF007061A5 /* SectionItemPreviewCell.swift in Sources */,
+				4C6E9EB22A45AB54005C821C /* HistoryCell.swift in Sources */,
+				4CDFB54E2A3C7F88006BEDC2 /* MeditationReasonCell.swift in Sources */,
+				4C6BC3452A39F985001F3E79 /* UIPickerView+Extension.swift in Sources */,
+				4C5CEED82A3F41E300B8CD98 /* MeditationCell.swift in Sources */,
+				4C991E702A37169000C0102A /* AppDelegate.swift in Sources */,
+				4CA1B80D2A477D29007061A5 /* AudioService.swift in Sources */,
+				4CEFD0BF2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift in Sources */,
+				4C6E9EAF2A45AAA0005C821C /* HistoryViewController.swift in Sources */,
+				4CDFB5462A3B3004006BEDC2 /* BorderedButton.swift in Sources */,
+				4CA3E2102A3C846D00BE9E2F /* MeditationNavigationController.swift in Sources */,
+				4C991E722A37169000C0102A /* SceneDelegate.swift in Sources */,
+				4CEFD0C42A40BC1000A02FB2 /* MeditationPrefinishViewController.swift in Sources */,
+				4C6BC33F2A39C3F2001F3E79 /* MeditationState.swift in Sources */,
+				4CEFD0C92A41951900A02FB2 /* NotificationManager.swift in Sources */,
+				4CEFD0CB2A4198FE00A02FB2 /* Constants.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		4C8FAE082A39C2BF000FBFE0 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				4C8FAE092A39C2BF000FBFE0 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		4C8FAE0A2A39C2C0000FBFE0 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				4C8FAE0B2A39C2C0000FBFE0 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		4C991E7E2A37169300C0102A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		4C991E7F2A37169300C0102A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4C991E812A37169300C0102A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LJCV4NW7P4;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MindfulMaker/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Mindful Maker";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIStatusBarStyle = "";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.michaelgolenia.MindfulMaker;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4C991E822A37169300C0102A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LJCV4NW7P4;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MindfulMaker/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Mindful Maker";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIStatusBarStyle = "";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.michaelgolenia.MindfulMaker;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4C991E672A37169000C0102A /* Build configuration list for PBXProject "MindfulMaker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4C991E7E2A37169300C0102A /* Debug */,
+				4C991E7F2A37169300C0102A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4C991E802A37169300C0102A /* Build configuration list for PBXNativeTarget "MindfulMaker" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4C991E812A37169300C0102A /* Debug */,
+				4C991E822A37169300C0102A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/realm/realm-swift.git";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4CEFD0CD2A41C54C00A02FB2 /* Realm */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */;
+			productName = Realm;
+		};
+		4CEFD0CF2A41C54C00A02FB2 /* RealmSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */;
+			productName = RealmSwift;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 4C991E642A37169000C0102A /* Project object */;
+}
