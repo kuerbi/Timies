@@ -162,17 +162,9 @@
 		4C5747C22A3718A500D63C9C /* Components */ = {
 			isa = PBXGroup;
 			children = (
-				4CDFB5452A3B3004006BEDC2 /* BorderedButton.swift */,
-				4CDFB54C2A3C7F88006BEDC2 /* MeditationReasonCell.swift */,
-				4CDFB54D2A3C7F88006BEDC2 /* MeditationReasonCell.xib */,
-				4CA3E21D2A3CBD8F00BE9E2F /* TimerView.swift */,
-				4C5CEED62A3F41E300B8CD98 /* MeditationCell.swift */,
-				4C5CEED72A3F41E300B8CD98 /* MeditationCell.xib */,
-				4CEFD0C12A40748D00A02FB2 /* SpecialButton.swift */,
-				4C6E9EB02A45AB54005C821C /* HistoryCell.swift */,
-				4C6E9EB12A45AB54005C821C /* HistoryCell.xib */,
-				4CA1B8062A46F9EF007061A5 /* SectionItemPreviewCell.swift */,
-				4CA1B8072A46F9EF007061A5 /* SectionItemPreviewCell.xib */,
+				4C7BF7572A48AF09000034BC /* common */,
+				4C7BF7562A48AEF7000034BC /* meditation */,
+				4C7BF7582A48AF16000034BC /* History */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -183,6 +175,38 @@
 				4C2E95502A48341200D20878 /* Meditation */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		4C7BF7562A48AEF7000034BC /* meditation */ = {
+			isa = PBXGroup;
+			children = (
+				4CA1B8062A46F9EF007061A5 /* SectionItemPreviewCell.swift */,
+				4CA1B8072A46F9EF007061A5 /* SectionItemPreviewCell.xib */,
+				4CDFB54C2A3C7F88006BEDC2 /* MeditationReasonCell.swift */,
+				4CDFB54D2A3C7F88006BEDC2 /* MeditationReasonCell.xib */,
+				4CA3E21D2A3CBD8F00BE9E2F /* TimerView.swift */,
+				4C5CEED62A3F41E300B8CD98 /* MeditationCell.swift */,
+				4C5CEED72A3F41E300B8CD98 /* MeditationCell.xib */,
+			);
+			path = meditation;
+			sourceTree = "<group>";
+		};
+		4C7BF7572A48AF09000034BC /* common */ = {
+			isa = PBXGroup;
+			children = (
+				4CDFB5452A3B3004006BEDC2 /* BorderedButton.swift */,
+				4CEFD0C12A40748D00A02FB2 /* SpecialButton.swift */,
+			);
+			path = common;
+			sourceTree = "<group>";
+		};
+		4C7BF7582A48AF16000034BC /* History */ = {
+			isa = PBXGroup;
+			children = (
+				4C6E9EB02A45AB54005C821C /* HistoryCell.swift */,
+				4C6E9EB12A45AB54005C821C /* HistoryCell.xib */,
+			);
+			path = History;
 			sourceTree = "<group>";
 		};
 		4C8FAE0E2A39C2DE000FBFE0 /* Views */ = {
