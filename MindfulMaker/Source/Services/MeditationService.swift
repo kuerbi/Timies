@@ -267,7 +267,7 @@ class MeditationService: NSObject {
             if (section.type == .music) {
                 DispatchQueue.global(qos: .userInteractive).async { [unowned self] in
                     audioService.loadAudio(path: section.path!, playerType: .music)
-                    audioService.setVolume(0.5, playerType: .music)
+                    audioService.setVolume(0.25, playerType: .music, fadeDuration: 0.0)
                     audioService.playAudio(playerType: .music)
                 }
 

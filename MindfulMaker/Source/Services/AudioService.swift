@@ -97,16 +97,16 @@ class AudioService {
         }
     }
     
-    func setVolume(_ volume: Float, playerType: AudioPlayerType) {
+    func setVolume(_ volume: Float, playerType: AudioPlayerType, fadeDuration: TimeInterval = AudioService.fadeDuration) {
         switch playerType {
             case .sound:
-                soundAudioPlayer?.setVolume(volume, fadeDuration: AudioService.fadeDuration)
+                soundAudioPlayer?.setVolume(volume, fadeDuration: fadeDuration)
             case .music:
-                musicAudioPlayer?.setVolume(volume, fadeDuration: AudioService.fadeDuration)
+                musicAudioPlayer?.setVolume(volume, fadeDuration: fadeDuration)
             case .affirmation:
-                affirmationAudioPlayer?.setVolume(volume, fadeDuration: AudioService.fadeDuration)
+                affirmationAudioPlayer?.setVolume(volume, fadeDuration: fadeDuration)
             case .guide:
-                guideAudioPlayer?.setVolume(volume, fadeDuration: AudioService.fadeDuration)
+                guideAudioPlayer?.setVolume(volume, fadeDuration: fadeDuration)
         }
     }
     
