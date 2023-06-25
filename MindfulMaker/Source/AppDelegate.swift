@@ -60,13 +60,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         let sectionMusic = MeditationSectionObject()
         sectionMusic.type = .music
-        sectionMusic.soundPath = "rain"
+        sectionMusic.path = "rain"
         sectionMusic.source = .local
         sectionMusic.duration = 0
         
         let sectionSound = MeditationSectionObject()
         sectionSound.type = .sound
-        sectionSound.soundPath = "boen-300g"
+        sectionSound.path = "boen-300g"
         sectionSound.source = .local
         sectionSound.duration = 0
         

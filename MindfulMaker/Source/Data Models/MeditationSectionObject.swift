@@ -34,8 +34,8 @@ class MeditationSectionObject : Object {
     // The duration in seconds
     @objc dynamic var duration = 0
     
-    // if type is sound. the data is the path to the sound if type is duration then soundPath is an empty string
-    @objc dynamic var soundPath = ""
+    // the path to the resource. this can be a local asset or a url
+    @objc dynamic var path = ""
     
     // The source of of the soundPath
     @objc dynamic var source = Source.local
@@ -51,7 +51,7 @@ class MeditationSectionObject : Object {
         
         meditationSectionObject.type = meditationSection.type
         meditationSectionObject.duration = meditationSection.duration
-        meditationSectionObject.soundPath = meditationSection.path ?? ""
+        meditationSectionObject.path = meditationSection.path ?? ""
         
         return meditationSectionObject
     }
@@ -62,22 +62,22 @@ class MeditationSectionObject : Object {
                 return MeditationSection.duration(duration)
 
             case .sound:
-                return MeditationSection.sound(soundPath)
+                return MeditationSection.sound(path)
             
             case .music:
-                return MeditationSection.music(soundPath)
+                return MeditationSection.music(path)
             
             case .picture:
                 // TODO: Create MeditationSection.picture
-                return MeditationSection.music(soundPath)
+                return MeditationSection.music(path)
             
             case .affirmation:
                 // TODO: Create MeditationSection.affirmation
-                return MeditationSection.music(soundPath)
+                return MeditationSection.music(path)
             
             case .guide:
             // TODO: Create MeditationSection.guide
-                return MeditationSection.music(soundPath)
+                return MeditationSection.music(path)
         }
     }
 }
