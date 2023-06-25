@@ -73,8 +73,6 @@ class MeditationDetailViewController: UIViewController {
         
         let headerView = UIView(frame: CGRect(x: 0, y:0, width: tableView.frame.width, height: 100))
         
-        headerView.backgroundColor = UIColor.red
-
         // Create the view you want to center within the header
         meditationHeader.translatesAutoresizingMaskIntoConstraints = false
 
