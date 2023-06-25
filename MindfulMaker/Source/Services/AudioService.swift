@@ -80,7 +80,7 @@ class AudioService {
                 
                 setAudioPlayerForType(playerType: playerType, audioPlayer)
             } else {
-                print("Error in loadAudio Mayb the path: \(path) is incorrect")
+                print("Error in loadAudio maybe the path: \(path) is incorrect")
             }
         } catch {
             print("Error loadAudio \(error)")
