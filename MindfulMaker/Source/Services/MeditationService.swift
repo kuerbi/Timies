@@ -177,6 +177,9 @@ class MeditationService: NSObject {
         audioService.stopAll()
         audioService.deleteAll()
         
+        // TODO:
+        // audioService.loadAll()
+        
         _paused = false
         _isActive = true
         isInterrupted = false
@@ -195,14 +198,9 @@ class MeditationService: NSObject {
     
     func resume() {
         if state != .runs {
-            if !_finishedPlaying {
-                audioService.playAudio(playerType: .sound)
-            }
-
-            // TODO: audioService.playAllAudio
-            audioService.setVolume(1.0, playerType: .music)
-            audioService.playAudio(playerType: .music)
-      
+            audioService.playAllAudios()
+            audioService.setCorrectVolumeForAll()
+            
             seconds = saveSeconds
             _paused = false
             
@@ -221,7 +219,7 @@ class MeditationService: NSObject {
         saveSeconds = seconds
         
         if forceStop {
-            audioService.stopAll()
+            audioService.pauseAll()
         } else {
             audioService.setVolumeForAll(0)
         }

@@ -16,13 +16,15 @@ enum AudioPlayerType: Int {
     case guide
 }
 
-class AudioService {
+class AudioService: NSObject, AVAudioPlayerDelegate {
     private static var fadeDuration: TimeInterval = 2
     
     private var soundAudioPlayer: AVAudioPlayer?
     private var musicAudioPlayer: AVAudioPlayer?
     private var affirmationAudioPlayer: AVAudioPlayer?
     private var guideAudioPlayer: AVAudioPlayer?
+    
+    private var finishedPlaying: [Bool] = [false, false, false, false]
     
     private var allHasStopped = false
     
@@ -33,6 +35,13 @@ class AudioService {
         guideAudioPlayer?.stop()
         
         allHasStopped = true
+    }
+    
+    func pauseAll() {
+        soundAudioPlayer?.pause()
+        musicAudioPlayer?.pause()
+        affirmationAudioPlayer?.pause()
+        guideAudioPlayer?.pause()
     }
     
     func deleteAll() {
@@ -114,6 +123,20 @@ class AudioService {
         }
     }
     
+    func pause(playerType: AudioPlayerType) {
+        switch playerType {
+            case .sound:
+                soundAudioPlayer?.pause()
+            case .music:
+                musicAudioPlayer?.pause()
+            case .affirmation:
+                affirmationAudioPlayer?.pause()
+            case .guide:
+                guideAudioPlayer?.pause()
+        }
+    }
+    
+    
     func setVolumeForAll(_ volume: Float) {
         soundAudioPlayer?.setVolume(volume, fadeDuration: AudioService.fadeDuration)
         musicAudioPlayer?.setVolume(volume, fadeDuration: AudioService.fadeDuration)
@@ -121,5 +144,29 @@ class AudioService {
         guideAudioPlayer?.setVolume(volume, fadeDuration: AudioService.fadeDuration)
     }
     
+    func playAllAudios() {
+        soundAudioPlayer?.play()
+        musicAudioPlayer?.play()
+        affirmationAudioPlayer?.play()
+        guideAudioPlayer?.play()
+    }
     
+    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        if player == soundAudioPlayer {
+            finishedPlaying[AudioPlayerType.sound.rawValue] = true
+        } else if player == musicAudioPlayer {
+            finishedPlaying[AudioPlayerType.music.rawValue] = true
+        } else if player == affirmationAudioPlayer {
+            finishedPlaying[AudioPlayerType.affirmation.rawValue] = true
+        } else if player == guideAudioPlayer {
+            finishedPlaying[AudioPlayerType.guide.rawValue] = true
+        }
+    }
+    
+    func setCorrectVolumeForAll() {
+        // TODO: Depending on what types are played the volume is different. For Example: if we have guide + music at the same time. the music volume is less than 1
+        
+        setVolume(1.0, playerType: .music)
+        setVolume(1.0, playerType: .sound)
+    }
 }
