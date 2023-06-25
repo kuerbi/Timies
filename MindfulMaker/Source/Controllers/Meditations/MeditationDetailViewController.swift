@@ -11,10 +11,13 @@ class MeditationDetailViewController: UIViewController {
     @IBOutlet weak var startMeditationButton: UIButton!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
-    
-    @IBOutlet weak var tableView: MeditationDetailTableView!
+    @IBOutlet weak var tableView: UITableView!
     
     @IBOutlet var meditationHeader: UIStackView!
+    
+    var statsHeader: UILabel?
+    var reminderHeader: UILabel?
+    var sectionsHeader: UILabel?
     
     var meditationObject: MeditationObject?
     
@@ -23,6 +26,10 @@ class MeditationDetailViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        statsHeader = sectionHeader("Stats")
+        reminderHeader = sectionHeader("Reminder")
+        sectionsHeader = sectionHeader("Sections")
+        
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
         
         titleLabel.text = meditationObject!.title
@@ -34,6 +41,7 @@ class MeditationDetailViewController: UIViewController {
         tableView.backgroundColor = .clear
                 
         meditationHeader.removeFromSuperview()
+        
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -49,6 +57,39 @@ class MeditationDetailViewController: UIViewController {
         performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
     }
     
+    func sectionHeader(_ text: String) -> UILabel {
+        let label = UILabel()
+        
+        label.text = text
+        label.textColor = UIColor(named: "MyBlack")!
+        label.font = UIFont.systemFont(ofSize: 24, weight: .regular)
+        
+        return label
+    }
+    
+    func headerSection() -> UIView {
+        let meditationHeader = meditationHeader!
+        
+        let headerView = UIView(frame: CGRect(x: 0, y:0, width: tableView.frame.width, height: 100))
+        
+        headerView.backgroundColor = UIColor.red
+
+        // Create the view you want to center within the header
+        meditationHeader.translatesAutoresizingMaskIntoConstraints = false
+
+        // Add the centered view to the header view
+        headerView.addSubview(meditationHeader)
+
+        // Create Auto Layout constraints to center the view horizontally and vertically
+        NSLayoutConstraint.activate([
+            meditationHeader.centerXAnchor.constraint(equalTo: headerView.centerXAnchor),
+            meditationHeader.topAnchor.constraint(equalTo: headerView.topAnchor, constant: 0.0)
+        ])
+   
+        return headerView
+    }
+        
+    
     /*
     // MARK: - Navigation
 
@@ -63,46 +104,32 @@ class MeditationDetailViewController: UIViewController {
 
 //MARK: - TableViewDelegates
 extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSource {
-    func tableView(_ tableView: UITableView, willDisplayHeaderView view: UIView, forSection section: Int) {
-        if let headerView = view as? UITableViewHeaderFooterView {
-            headerView.layer.zPosition = 0
-        }
+    
+    func testView() -> UIView {
+        let testView = UIView(frame: CGRect(x: 0, y:0, width: tableView.frame.width, height: 20))
+        testView.backgroundColor = UIColor.green
+        return testView
     }
     
+
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
-        print(section)
         
         if section == 0 {
-            let meditationHeader = meditationHeader!
-            
-            let headerView = UIView(frame: CGRect(x: 0, y:0, width: tableView.frame.width, height: 100))
-            
-            headerView.backgroundColor = UIColor.red
-
-            // Create the view you want to center within the header
-            meditationHeader.translatesAutoresizingMaskIntoConstraints = false
-
-            // Add the centered view to the header view
-            headerView.addSubview(meditationHeader)
-
-            // Create Auto Layout constraints to center the view horizontally and vertically
-            NSLayoutConstraint.activate([
-                meditationHeader.centerXAnchor.constraint(equalTo: headerView.centerXAnchor),
-                meditationHeader.topAnchor.constraint(equalTo: headerView.topAnchor, constant: 0.0)
-            ])
-       
-            return headerView
+            return headerSection()
+        } else if section == 1 {
+            return statsHeader
+        } else if section == 2 {
+            return reminderHeader
+        } else {
+            return sectionsHeader
         }
-        
-        return UIView()
-      
     }
     
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         if section == 0 {
             return meditationHeader.frame.height + 20.0
         } else {
-            return 0
+            return statsHeader?.frame.height ?? 0
         }
     }
     
@@ -111,21 +138,32 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return meditationObject?.sectionObjects.count ?? 0
+        
+        if section == 3 {
+            return meditationObject?.sectionObjects.count ?? 0
+        }
+        
+        return 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
         
-        if let section = meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
-       
+        if indexPath.section == 3 {
+            let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
             
-            cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.getName()
-            cell.valueLabel.text = section.getValue()
+            if let section = meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
+           
+                cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.getName()
+                cell.valueLabel.text = section.getValue()
+                
+            }
             
+            return cell
+        } else {
+           return UITableViewCell()
         }
         
-        return cell
+    
     }
     
     
