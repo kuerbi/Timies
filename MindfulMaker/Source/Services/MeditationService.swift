@@ -215,18 +215,14 @@ class MeditationService: NSObject {
         _paused = false
     }
     
-    func pause(forceStop: Bool = false) {
+    func pause() {
         saveSeconds = seconds
-        
-        if forceStop {
-            audioService.pauseAll()
-        } else {
-            audioService.setVolumeForAll(0)
-        }
-        
+        audioService.pauseAll()
+       
         _paused = true
         timer?.invalidate()
         timer = nil
+        
         changeState(.pause)
     }
     

@@ -113,7 +113,7 @@ class MeditationViewController: UIViewController {
         UIScreen.main.brightness = lastBrightness
         
         if meditation.isActive && !meditation.isInterrupted {
-            meditation.pause(forceStop: true)
+            meditation.pause()
         }
     }
     
