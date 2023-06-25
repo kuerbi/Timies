@@ -16,16 +16,13 @@ enum AudioPlayerType: Int {
     case guide
 }
 
-class AudioService: NSObject, AVAudioPlayerDelegate {
+class AudioService: NSObject {
     private static var fadeDuration: TimeInterval = 2
     
     private var soundAudioPlayer: AVAudioPlayer?
     private var musicAudioPlayer: AVAudioPlayer?
     private var affirmationAudioPlayer: AVAudioPlayer?
     private var guideAudioPlayer: AVAudioPlayer?
-    
-    private var finishedPlaying: [Bool] = [false, false, false, false]
-    
     private var allHasStopped = false
     
     func stopAll() {
@@ -149,18 +146,6 @@ class AudioService: NSObject, AVAudioPlayerDelegate {
         musicAudioPlayer?.play()
         affirmationAudioPlayer?.play()
         guideAudioPlayer?.play()
-    }
-    
-    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        if player == soundAudioPlayer {
-            finishedPlaying[AudioPlayerType.sound.rawValue] = true
-        } else if player == musicAudioPlayer {
-            finishedPlaying[AudioPlayerType.music.rawValue] = true
-        } else if player == affirmationAudioPlayer {
-            finishedPlaying[AudioPlayerType.affirmation.rawValue] = true
-        } else if player == guideAudioPlayer {
-            finishedPlaying[AudioPlayerType.guide.rawValue] = true
-        }
     }
     
     func setCorrectVolumeForAll() {
