@@ -62,6 +62,11 @@
                     <constraint firstItem="5My-FC-Xt9" firstAttribute="top" secondItem="BXR-gO-SPt" secondAttribute="top" id="nS2-dN-BTj"/>
                     <constraint firstItem="CrF-wY-TXw" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="16" id="tjr-Zb-R7U"/>
                 </constraints>
+                <variation key="default">
+                    <mask key="subviews">
+                        <exclude reference="5My-FC-Xt9"/>
+                    </mask>
+                </variation>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
