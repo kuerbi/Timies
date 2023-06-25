@@ -7,7 +7,7 @@
 
 import UIKit
 
-class MeditationDetailViewOldController: UIViewController {
+class MeditationDetailViewController: UIViewController {
     @IBOutlet weak var startMeditationButton: UIButton!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
@@ -57,7 +57,7 @@ class MeditationDetailViewOldController: UIViewController {
 }
 
 //MARK: - TableViewDelegates
-extension MeditationDetailViewOldController: UITableViewDelegate, UITableViewDataSource {
+extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return meditationObject?.sectionObjects.count ?? 0
     }
