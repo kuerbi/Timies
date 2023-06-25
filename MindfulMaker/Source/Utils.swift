@@ -45,6 +45,7 @@ class Utils {
         }
     }
     
+    // DEPRECATED
     static func soundNameToAudioData(_ name: String) -> Data? {
         return NSDataAsset(name: name)?.data
     }
