@@ -10,7 +10,10 @@ import Foundation
 import AVFoundation
 
 enum AudioPlayerType: Int {
+    // A sound is only play once
     case sound
+    
+    // music is play endless
     case music
     case affirmation
     case guide
@@ -110,7 +113,7 @@ class AudioService {
         }
     }
     
-    func stop(playerType: AudioPlayerType) {
+    func stopAudio(playerType: AudioPlayerType) {
         switch playerType {
             case .sound:
                 soundAudioPlayer?.stop()

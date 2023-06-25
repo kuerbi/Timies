@@ -277,7 +277,7 @@ class MeditationService: NSObject {
     }
     
     func stopMusic() {
-        audioService.stop(playerType: .music)
+        audioService.stopAudio(playerType: .music)
     }
     
     func prefinish() {
@@ -330,6 +330,7 @@ class MeditationService: NSObject {
         } else {
             if currentSection.type == .music {
                 audioService.loadAudio(path: currentSection.path!, playerType: .music)
+                audioService.setCorrectVolumeForAll()
                 audioService.playAudio(playerType: .music)
 
                 nextSection()
@@ -337,6 +338,7 @@ class MeditationService: NSObject {
             } else
             if currentSection.type == .sound {
                 audioService.loadAudio(path: currentSection.path!, playerType: .sound)
+                audioService.setCorrectVolumeForAll()
                 audioService.playAudio(playerType: .sound)
 
                 nextSection()
