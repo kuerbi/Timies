@@ -11,7 +11,10 @@ class MeditationDetailViewController: UIViewController {
     @IBOutlet weak var startMeditationButton: UIButton!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
-    @IBOutlet weak var tableView: UITableView!
+    
+    @IBOutlet weak var tableView: MeditationDetailTableView!
+    
+    @IBOutlet var meditationHeader: UIStackView!
     
     var meditationObject: MeditationObject?
     
@@ -29,6 +32,8 @@ class MeditationDetailViewController: UIViewController {
         tableView.dataSource = self
         tableView.register(UINib(nibName: "SectionItemPreviewCell", bundle: nil), forCellReuseIdentifier: "SectionItemPreviewCell")
         tableView.backgroundColor = .clear
+                
+        meditationHeader.removeFromSuperview()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -58,6 +63,53 @@ class MeditationDetailViewController: UIViewController {
 
 //MARK: - TableViewDelegates
 extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSource {
+    func tableView(_ tableView: UITableView, willDisplayHeaderView view: UIView, forSection section: Int) {
+        if let headerView = view as? UITableViewHeaderFooterView {
+            headerView.layer.zPosition = 0
+        }
+    }
+    
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        print(section)
+        
+        if section == 0 {
+            let meditationHeader = meditationHeader!
+            
+            let headerView = UIView(frame: CGRect(x: 0, y:0, width: tableView.frame.width, height: 100))
+            
+            headerView.backgroundColor = UIColor.red
+
+            // Create the view you want to center within the header
+            meditationHeader.translatesAutoresizingMaskIntoConstraints = false
+
+            // Add the centered view to the header view
+            headerView.addSubview(meditationHeader)
+
+            // Create Auto Layout constraints to center the view horizontally and vertically
+            NSLayoutConstraint.activate([
+                meditationHeader.centerXAnchor.constraint(equalTo: headerView.centerXAnchor),
+                meditationHeader.topAnchor.constraint(equalTo: headerView.topAnchor, constant: 0.0)
+            ])
+       
+            return headerView
+        }
+        
+        return UIView()
+      
+    }
+    
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        if section == 0 {
+            return meditationHeader.frame.height + 20.0
+        } else {
+            return 0
+        }
+    }
+    
+    func numberOfSections(in tableView: UITableView) -> Int {
+        return 4
+    }
+    
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return meditationObject?.sectionObjects.count ?? 0
     }
