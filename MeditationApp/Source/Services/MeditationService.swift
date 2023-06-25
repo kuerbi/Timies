@@ -291,7 +291,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
                     musicAudioPlayer?.numberOfLoops = -1
                     musicAudioPlayer?.play()
                     musicAudioPlayer?.setVolume(0.0, fadeDuration: 0)
-                    // musicAudioPlayer?.setVolume(1.0, fadeDuration: 3)
+                    musicAudioPlayer?.setVolume(1.0, fadeDuration: 3)
                 }
     
                 break

@@ -513,7 +513,7 @@
 				DEVELOPMENT_TEAM = LJCV4NW7P4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MeditationApp/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Meditaiton;
+				INFOPLIST_KEY_CFBundleDisplayName = "Mindful Maker";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -545,7 +545,7 @@
 				DEVELOPMENT_TEAM = LJCV4NW7P4;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MeditationApp/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Meditaiton;
+				INFOPLIST_KEY_CFBundleDisplayName = "Mindful Maker";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -577,7 +577,7 @@
 				4C991E7F2A37169300C0102A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 		4C991E802A37169300C0102A /* Build configuration list for PBXNativeTarget "MeditationApp" */ = {
 			isa = XCConfigurationList;
@@ -586,7 +586,7 @@
 				4C991E822A37169300C0102A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 
