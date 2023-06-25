@@ -11,12 +11,12 @@ typealias Seconds = Int
 
 class MeditationSection {
     let duration: Seconds
-    let soundName: String?
+    let path: String?
     let type: SectionType
         
     init(duration: Seconds = 0, soundName: String?, type: SectionType) {
         self.duration = duration
-        self.soundName = soundName
+        self.path = soundName
         self.type = type
     }
     
@@ -30,36 +30,48 @@ class MeditationSection {
     }
     
     static func prepare(_ duration: Int) -> MeditationSection {
-        return MeditationSection(duration: duration, soundName: "prepare", type: .duration)
+        return MeditationSection(duration: duration, soundName: "prepare", type: .timer)
     }
     
     static func duration(_ duration: Int) -> MeditationSection {
-        return MeditationSection(duration: duration, soundName: "", type: .duration)
+        return MeditationSection(duration: duration, soundName: "", type: .timer)
     }
     
     static func final() -> MeditationSection {
-        return MeditationSection(soundName: nil, type: .duration)
+        return MeditationSection(soundName: nil, type: .timer)
     }
     
     func getName() -> String {
         switch type {
-            case .duration:
+            case .timer:
                 return "Meditate for"
             case .sound:
                 return "Play Sound"
             case .music:
                 return "Play Music"
+            case .picture:
+                return "Show Picture"
+            case .affirmation:
+                return "Affirmation"
+            case .guide:
+                return "Guided"
         }
     }
     
     func getValue() -> String {
         switch type {
-            case .duration:
+            case .timer:
                 return Utils.toMinuteOrSecondsString(duration)
             case .sound:
-                return soundName!
+                return path!
             case .music:
-                return soundName!
+                return path!
+            case .picture:
+                return path!
+            case .affirmation:
+                return path!
+            case .guide:
+                return path!
         }
     }
 }

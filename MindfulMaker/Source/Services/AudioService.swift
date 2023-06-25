@@ -6,3 +6,9 @@
 //
 
 import Foundation
+import AVFoundation
+
+class AudioService {
+    private var soundAudioPlayer: AVAudioPlayer?
+    private var musicAudioPlayer: AVAudioPlayer?
+}

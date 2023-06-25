@@ -9,9 +9,12 @@ import Foundation
 import RealmSwift
 
 @objc enum SectionType: Int, RealmEnum {
-  case duration
+  case timer
   case sound
   case music
+  case picture
+  case affirmation
+  case guide
 }
 
 @objc enum Source: Int, RealmEnum {
@@ -26,7 +29,7 @@ class MeditationSectionObject : Object {
     @objc dynamic var id: String = UUID().uuidString
 
     // Section Type can be a duration or a sound or backgroudn music
-    @objc dynamic var type = SectionType.duration
+    @objc dynamic var type = SectionType.timer
     
     // The duration in seconds
     @objc dynamic var duration = 0
@@ -48,20 +51,32 @@ class MeditationSectionObject : Object {
         
         meditationSectionObject.type = meditationSection.type
         meditationSectionObject.duration = meditationSection.duration
-        meditationSectionObject.soundPath = meditationSection.soundName ?? ""
+        meditationSectionObject.soundPath = meditationSection.path ?? ""
         
         return meditationSectionObject
     }
     
     func toMeditationSection() -> MeditationSection {
         switch type {
-            case .duration:
+            case .timer:
                 return MeditationSection.duration(duration)
-    
+
             case .sound:
                 return MeditationSection.sound(soundPath)
             
             case .music:
+                return MeditationSection.music(soundPath)
+            
+            case .picture:
+                // TODO: Create MeditationSection.picture
+                return MeditationSection.music(soundPath)
+            
+            case .affirmation:
+                // TODO: Create MeditationSection.affirmation
+                return MeditationSection.music(soundPath)
+            
+            case .guide:
+            // TODO: Create MeditationSection.guide
                 return MeditationSection.music(soundPath)
         }
     }

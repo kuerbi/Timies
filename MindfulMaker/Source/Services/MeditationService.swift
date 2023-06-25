@@ -133,7 +133,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
             var c = 0
             
             for section in sections {
-                if (section.type == .duration) {
+                if (section.type == .timer) {
                     durationSectionNumber = c
                     c += 1
                 }
@@ -309,7 +309,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     private func prepareSound() {
-        guard let soundName = sections[self.currentSectionNumber].soundName else { return }
+        guard let soundName = sections[self.currentSectionNumber].path else { return }
         
         do {
             if let audioData = Utils.soundNameToAudioData(soundName) {
@@ -325,7 +325,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
     }
     
     private func prepareMusic(section: MeditationSection) {
-        guard let soundName = section.soundName else { return }
+        guard let soundName = section.path else { return }
         
         self.musicAudioPlayer?.stop()
         
@@ -360,7 +360,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
             
             self._currentSectionNumber += 1
             
-            if self.currentSection.type == .duration {
+            if self.currentSection.type == .timer {
                 self._currentDurationSectionNumber += 1
             }
             
@@ -399,7 +399,7 @@ class MeditationService: NSObject, AVAudioPlayerDelegate {
 
                 nextSection()
                 executeSections()
-            } else if currentSection.type == .duration {
+            } else if currentSection.type == .timer {
                 if currentSection.duration == 0 {
                     nextSection()
                     executeSections()
