@@ -44,9 +44,6 @@ class MeditationDetailViewController: UIViewController {
         tableView.backgroundColor = .clear
         
         tableView.contentInset.bottom = startMeditationButton.frame.height
-
-
-        meditationHeader.removeFromSuperview()
     }
     
     
@@ -72,7 +69,7 @@ class MeditationDetailViewController: UIViewController {
         
         let containerView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 40.0))
         containerView.addSubview(label)
-        
+                        
         label.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             label.topAnchor.constraint(equalTo: containerView.topAnchor),
@@ -84,17 +81,16 @@ class MeditationDetailViewController: UIViewController {
     }
     
     func headerSection() -> UIView {
+        meditationHeader.removeFromSuperview()
+
         let meditationHeader = meditationHeader!
+                
+        let headerView = UIView()
         
-        let headerView = UIView(frame: CGRect(x: 0, y:0, width: tableView.frame.width, height: 100))
-        
-        // Create the view you want to center within the header
         meditationHeader.translatesAutoresizingMaskIntoConstraints = false
 
-        // Add the centered view to the header view
         headerView.addSubview(meditationHeader)
 
-        // Create Auto Layout constraints to center the view horizontally and vertically
         NSLayoutConstraint.activate([
             meditationHeader.centerXAnchor.constraint(equalTo: headerView.centerXAnchor),
             meditationHeader.topAnchor.constraint(equalTo: headerView.topAnchor, constant: 0.0)
@@ -120,7 +116,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         if section == 0 {
-            return meditationHeader.frame.height + 20.0
+            return meditationHeader.frame.height
         } else {
             return statsHeader?.frame.height ?? 0
         }
