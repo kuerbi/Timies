@@ -570,29 +570,18 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 <inset key="separatorInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
                                 <sections/>
                             </tableView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You will gonna see a list here of your meditation sessions" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vy2-lE-B6g">
-                                <rect key="frame" x="0.0" y="83" width="375" height="646"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <color key="textColor" name="MyBlack"/>
-                                <nil key="highlightedColor"/>
-                            </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="cwN-S6-Xo9"/>
                         <color key="backgroundColor" name="Background"/>
                         <constraints>
-                            <constraint firstItem="Vy2-lE-B6g" firstAttribute="centerX" secondItem="krd-hD-reL" secondAttribute="centerX" id="4fe-Ay-LoN"/>
-                            <constraint firstItem="Vy2-lE-B6g" firstAttribute="centerY" secondItem="krd-hD-reL" secondAttribute="centerY" id="Aby-vJ-gkc"/>
-                            <constraint firstItem="cwN-S6-Xo9" firstAttribute="trailing" secondItem="Vy2-lE-B6g" secondAttribute="trailing" id="U6k-Yr-cNO"/>
                             <constraint firstItem="cwN-S6-Xo9" firstAttribute="trailing" secondItem="JK8-YU-zj2" secondAttribute="trailing" constant="16" id="dbS-tH-vwe"/>
                             <constraint firstItem="JK8-YU-zj2" firstAttribute="top" secondItem="cwN-S6-Xo9" secondAttribute="top" id="i1h-RA-aa0"/>
                             <constraint firstItem="cwN-S6-Xo9" firstAttribute="bottom" secondItem="JK8-YU-zj2" secondAttribute="bottom" id="iww-TQ-x0r"/>
-                            <constraint firstItem="cwN-S6-Xo9" firstAttribute="bottom" secondItem="Vy2-lE-B6g" secondAttribute="bottom" id="mgM-18-nbS"/>
                             <constraint firstItem="JK8-YU-zj2" firstAttribute="leading" secondItem="cwN-S6-Xo9" secondAttribute="leading" constant="16" id="wUs-So-oJ2"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="History" id="lv5-To-mUv"/>
                     <connections>
-                        <outlet property="infoLabel" destination="Vy2-lE-B6g" id="1YE-pq-Yi4"/>
                         <outlet property="tableView" destination="JK8-YU-zj2" id="RCl-JP-Fjd"/>
                     </connections>
                 </viewController>

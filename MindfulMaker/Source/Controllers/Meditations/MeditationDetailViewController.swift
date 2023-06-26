@@ -15,7 +15,6 @@ class MeditationDetailViewController: UIViewController {
     
     @IBOutlet var meditationHeader: UIStackView!
     
-    var statsHeader: UIView?
     var reminderHeader: UIView?
     var sectionsHeader: UIView?
     
@@ -26,7 +25,6 @@ class MeditationDetailViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        statsHeader = sectionHeader("Stats")
         reminderHeader = sectionHeader("Reminder")
         sectionsHeader = sectionHeader("Sections")
         
@@ -108,8 +106,6 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         if section == 0 {
             return headerSection()
         } else if section == 1 {
-            return statsHeader
-        } else if section == 2 {
             return reminderHeader
         } else {
             return sectionsHeader
@@ -120,34 +116,27 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         if section == 0 {
             return meditationHeader.frame.height
         } else {
-            return statsHeader?.frame.height ?? 0
+            return reminderHeader?.frame.height ?? 0
         }
     }
     
     func numberOfSections(in tableView: UITableView) -> Int {
-        return 4
+        return 3
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        if section == 1 || section == 2 {
-            return 1
+        if section == 0 {
+            return 0
         }
         
-        if section == 3 {
-            return meditationObject?.sectionObjects.count ?? 0
-        }
-        
-        return 0
+        return section <= 1 ? 1 : meditationObject?.sectionObjects.count ?? 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.section == 1 {
-            let cell = tableView.dequeueReusableCell(withIdentifier: "StatsCell", for: indexPath) as! StatsCell
-            return cell
-        } else if indexPath.section == 2 {
             let cell = tableView.dequeueReusableCell(withIdentifier: "ReminderCell", for: indexPath) as! ReminderCell
             return cell
-        } else {
+        } else if indexPath.section == 2 {
             let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
             
             if let section = meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
@@ -182,8 +171,6 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     }
                 }
                 
-           
-                
                 cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.getName()
                 cell.valueLabel.text = section.getValue()
                 
@@ -191,6 +178,8 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             
             return cell
         }
+        print("fool")
+        return UITableViewCell()
     }
     
     
