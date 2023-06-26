@@ -34,7 +34,7 @@ class MeditationDetailViewController: UIViewController {
         
         titleLabel.text = meditationObject!.title
         subtitleLabel.text = meditationObject!.subtitle
-        
+                
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(UINib(nibName: "SectionItemPreviewCell", bundle: nil), forCellReuseIdentifier: "SectionItemPreviewCell")
@@ -51,6 +51,8 @@ class MeditationDetailViewController: UIViewController {
         super.viewWillAppear(animated)
                 
         navigationController?.navigationBar.isHidden = false
+        navigationController?.interactivePopGestureRecognizer?.isEnabled = true
+        
         tabBarController?.tabBar.isHidden = false
         
         meditation.playFirstMusic()
