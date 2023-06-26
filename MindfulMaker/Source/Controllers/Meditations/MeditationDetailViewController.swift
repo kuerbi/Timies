@@ -39,6 +39,8 @@ class MeditationDetailViewController: UIViewController {
         tableView.dataSource = self
         tableView.register(UINib(nibName: "SectionItemPreviewCell", bundle: nil), forCellReuseIdentifier: "SectionItemPreviewCell")
         tableView.register(UINib(nibName: "StatsCell", bundle: nil), forCellReuseIdentifier: "StatsCell")
+        tableView.register(UINib(nibName: "ReminderCell", bundle: nil), forCellReuseIdentifier: "ReminderCell")
+
         tableView.backgroundColor = .clear
 
         meditationHeader.removeFromSuperview()
@@ -101,16 +103,7 @@ class MeditationDetailViewController: UIViewController {
 
 //MARK: - TableViewDelegates
 extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSource {
-    
-    func testView() -> UIView {
-        let testView = UIView(frame: CGRect(x: 0, y:0, width: tableView.frame.width, height: 20))
-        testView.backgroundColor = UIColor.green
-        return testView
-    }
-    
-
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
-        
         if section == 0 {
             return headerSection()
         } else if section == 1 {
@@ -135,7 +128,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        if section == 1 {
+        if section == 1 || section == 2 {
             return 1
         }
         
@@ -150,10 +143,17 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         if indexPath.section == 1 {
             let cell = tableView.dequeueReusableCell(withIdentifier: "StatsCell", for: indexPath) as! StatsCell
             return cell
-        }
-        
-        if indexPath.section == 3 {
+        } else if indexPath.section == 2 {
+            let cell = tableView.dequeueReusableCell(withIdentifier: "ReminderCell", for: indexPath) as! ReminderCell
+            return cell
+        } else {
             let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
+            
+            if let lastRow = meditationObject?.sectionObjects.count {
+                if indexPath.row == lastRow - 1 {
+                    cell.applyBottomShadow()
+                }
+            }
             
             if let section = meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
            
@@ -163,11 +163,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             }
             
             return cell
-        } else {
-           return UITableViewCell()
         }
-        
-    
     }
     
     

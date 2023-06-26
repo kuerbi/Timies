@@ -12,17 +12,7 @@ class StatsCell: UITableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
-    }
-
-    override func setSelected(_ selected: Bool, animated: Bool) {
-        super.setSelected(selected, animated: animated)
-
-        // Configure the view for the selected state
-    }
-    
-    override func layoutSubviews() {
-        super.layoutSubviews()
-
+        
         layer.masksToBounds = false
         layer.cornerRadius = 16.0
         
@@ -39,5 +29,4 @@ class StatsCell: UITableViewCell {
         contentView.backgroundColor = .white
         contentView.layer.cornerRadius = 16.0
     }
-    
 }

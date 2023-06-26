@@ -18,30 +18,45 @@ class SectionItemPreviewCell: UITableViewCell {
         set (newFrame) {
             var frame = newFrame
             frame.origin.y += 6
-            frame.origin.x += 5
             frame.size.height -= 2 * 6
-            frame.size.width -= 10
             super.frame = frame
         }
     }
-    
+        
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
                 
         layer.masksToBounds = false
         layer.cornerRadius = 16.0
-        
+
         clipsToBounds = false
         layer.isOpaque = true
         layer.shouldRasterize = false
-        
+
         layer.shadowColor = UIColor.black.cgColor
         layer.shadowOffset = CGSize(width: 0, height: 3)
         layer.shadowOpacity = 0.2
         layer.shadowRadius = 0
         layer.masksToBounds = false
-        
+
+        contentView.layer.cornerRadius = 16.0
+    }
+    
+    func applyBottomShadow() {
+        layer.masksToBounds = false
+        layer.cornerRadius = 16.0
+
+        clipsToBounds = false
+        layer.isOpaque = true
+        layer.shouldRasterize = false
+
+        layer.shadowColor = UIColor.black.cgColor
+        layer.shadowOffset = CGSize(width: 0, height: 3)
+        layer.shadowOpacity = 0.2
+        layer.shadowRadius = 0
+        layer.masksToBounds = false
+
         contentView.layer.cornerRadius = 16.0
     }
 }
