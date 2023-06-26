@@ -19,19 +19,19 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="I would like to start this meditation every day at 08:00" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SVC-4L-Gca" userLabel="message">
-                        <rect key="frame" x="32" y="32" width="256" height="47"/>
-                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <rect key="frame" x="32" y="16" width="256" height="79"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="20"/>
                         <color key="textColor" name="MyBlack"/>
                         <nil key="highlightedColor"/>
                     </label>
                 </subviews>
                 <color key="backgroundColor" name="MyWhite"/>
                 <constraints>
-                    <constraint firstItem="SVC-4L-Gca" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="32" id="17C-6N-VCh"/>
+                    <constraint firstItem="SVC-4L-Gca" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="16" id="17C-6N-VCh"/>
                     <constraint firstItem="SVC-4L-Gca" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="4TE-7w-bjk"/>
                     <constraint firstItem="SVC-4L-Gca" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="32" id="Oo0-hV-3Al"/>
                     <constraint firstItem="SVC-4L-Gca" firstAttribute="centerX" secondItem="H2p-sc-9uM" secondAttribute="centerX" id="eA7-oZ-JGt"/>
-                    <constraint firstAttribute="bottom" secondItem="SVC-4L-Gca" secondAttribute="bottom" constant="32" id="veI-Wg-bgo"/>
+                    <constraint firstAttribute="bottom" secondItem="SVC-4L-Gca" secondAttribute="bottom" constant="16" id="veI-Wg-bgo"/>
                     <constraint firstAttribute="trailing" secondItem="SVC-4L-Gca" secondAttribute="trailing" constant="32" id="zma-2V-adE"/>
                 </constraints>
             </tableViewCellContentView>
