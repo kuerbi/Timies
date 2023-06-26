@@ -15,9 +15,9 @@ class MeditationDetailViewController: UIViewController {
     
     @IBOutlet var meditationHeader: UIStackView!
     
-    var statsHeader: UILabel?
-    var reminderHeader: UILabel?
-    var sectionsHeader: UILabel?
+    var statsHeader: UIView?
+    var reminderHeader: UIView?
+    var sectionsHeader: UIView?
     
     var meditationObject: MeditationObject?
     
@@ -40,7 +40,7 @@ class MeditationDetailViewController: UIViewController {
         tableView.register(UINib(nibName: "SectionItemPreviewCell", bundle: nil), forCellReuseIdentifier: "SectionItemPreviewCell")
         tableView.register(UINib(nibName: "StatsCell", bundle: nil), forCellReuseIdentifier: "StatsCell")
         tableView.backgroundColor = .clear
-                
+
         meditationHeader.removeFromSuperview()
         
     }
@@ -58,14 +58,24 @@ class MeditationDetailViewController: UIViewController {
         performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
     }
     
-    func sectionHeader(_ text: String) -> UILabel {
+    func sectionHeader(_ text: String) -> UIView {
         let label = UILabel()
         
         label.text = text
         label.textColor = UIColor(named: "MyBlack")!
         label.font = UIFont.systemFont(ofSize: 24, weight: .regular)
         
-        return label
+        let containerView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 40.0))
+        containerView.addSubview(label)
+        
+        label.translatesAutoresizingMaskIntoConstraints = false
+        NSLayoutConstraint.activate([
+            label.topAnchor.constraint(equalTo: containerView.topAnchor),
+            label.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
+            label.trailingAnchor.constraint(equalTo: containerView.trailingAnchor),
+        ])
+        
+        return containerView
     }
     
     func headerSection() -> UIView {
@@ -87,18 +97,6 @@ class MeditationDetailViewController: UIViewController {
    
         return headerView
     }
-        
-    
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
-    }
-    */
-
 }
 
 //MARK: - TableViewDelegates

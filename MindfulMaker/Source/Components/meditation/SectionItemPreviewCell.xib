@@ -19,16 +19,16 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" translatesAutoresizingMaskIntoConstraints="NO" id="yiA-hb-0cj">
-                        <rect key="frame" x="0.0" y="12" width="320" height="20"/>
+                        <rect key="frame" x="16" y="12" width="288" height="20"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="adsfadfasdfasdf" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zsv-Wz-3tK" userLabel="title">
-                                <rect key="frame" x="0.0" y="0.0" width="117.66666666666667" height="20"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zsv-Wz-3tK" userLabel="title">
+                                <rect key="frame" x="0.0" y="0.0" width="27.333333333333332" height="20"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                 <color key="textColor" name="MyBlack"/>
                                 <nil key="highlightedColor"/>
                             </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="value" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pb3-ze-etI" userLabel="value">
-                                <rect key="frame" x="281.66666666666669" y="0.0" width="38.333333333333314" height="20"/>
+                                <rect key="frame" x="249.66666666666671" y="0.0" width="38.333333333333343" height="20"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                 <color key="textColor" name="MyBlack"/>
                                 <nil key="highlightedColor"/>
@@ -36,10 +36,11 @@
                         </subviews>
                     </stackView>
                 </subviews>
+                <color key="backgroundColor" name="MyWhite"/>
                 <constraints>
                     <constraint firstAttribute="bottom" secondItem="yiA-hb-0cj" secondAttribute="bottom" constant="12" id="9SF-77-Gkz"/>
-                    <constraint firstItem="yiA-hb-0cj" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="WBr-cy-maR"/>
-                    <constraint firstAttribute="trailing" secondItem="yiA-hb-0cj" secondAttribute="trailing" id="sUs-3R-6cJ"/>
+                    <constraint firstItem="yiA-hb-0cj" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="16" id="WBr-cy-maR"/>
+                    <constraint firstAttribute="trailing" secondItem="yiA-hb-0cj" secondAttribute="trailing" constant="16" id="sUs-3R-6cJ"/>
                     <constraint firstItem="yiA-hb-0cj" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="12" id="wRm-Kw-pJm"/>
                 </constraints>
             </tableViewCellContentView>
@@ -54,6 +55,9 @@
     <resources>
         <namedColor name="MyBlack">
             <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
+        <namedColor name="MyWhite">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
     </resources>
 </document>
