@@ -156,13 +156,14 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     if indexPath.row == 0 {
                         let frame = CGRect(x: 0, y: 0, width: tableView.frame.width, height: cell.contentView.frame.height)
                         
-                        let maskPath = UIBezierPath(roundedRect: frame, byRoundingCorners: [.topLeft, .topRight], cornerRadii: CGSize(width: 16, height: 0))
+                        let maskPath = UIBezierPath(roundedRect: frame, byRoundingCorners: [.topLeft, .topRight], cornerRadii: CGSize(width: 16, height: 16))
                         
                         let maskLayer = CAShapeLayer()
                         maskLayer.path = maskPath.cgPath
                         
                         cell.contentView.layer.mask = maskLayer
-                        
+                        cell.layer.cornerRadius = 16
+                                                
                     } else if indexPath.row == lastRow - 1 {
                         cell.layer.shadowColor = UIColor.black.cgColor
                         cell.layer.shadowOffset = CGSize(width: 0, height: 3)
