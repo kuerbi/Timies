@@ -149,12 +149,6 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         } else {
             let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
             
-            if let lastRow = meditationObject?.sectionObjects.count {
-                if indexPath.row == lastRow - 1 {
-                    cell.applyBottomShadow()
-                }
-            }
-            
             if let section = meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
            
                 cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.getName()
