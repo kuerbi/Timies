@@ -136,7 +136,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         if section == 1 {
-            return 3
+            return 1
         }
         
         if section == 3 {
