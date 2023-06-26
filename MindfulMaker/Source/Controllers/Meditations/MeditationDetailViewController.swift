@@ -154,7 +154,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                            
                 if let lastRow = meditationObject?.sectionObjects.count {
                     if indexPath.row == 0 {
-                        let frame = CGRect(x: 0, y: 0, width: tableView.frame.width, height: cell.contentView.frame.height)
+                        let frame = CGRect(x: 0, y: 0, width: tableView.frame.width, height: 48)
                         
                         let maskPath = UIBezierPath(roundedRect: frame, byRoundingCorners: [.topLeft, .topRight], cornerRadii: CGSize(width: 16, height: 16))
                         
@@ -171,7 +171,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                         cell.layer.shadowRadius = 0
                         cell.layer.cornerRadius = 16
                         
-                        let frame = CGRect(x: 0, y: 0, width: tableView.frame.width, height: cell.contentView.frame.height)
+                        let frame = CGRect(x: 0, y: 0, width: tableView.frame.width, height: 42)
                         
                         let maskPath = UIBezierPath(roundedRect: frame, byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: 16, height: 16))
                         
