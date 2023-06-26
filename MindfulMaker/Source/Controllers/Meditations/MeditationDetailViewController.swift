@@ -42,10 +42,13 @@ class MeditationDetailViewController: UIViewController {
         tableView.register(UINib(nibName: "ReminderCell", bundle: nil), forCellReuseIdentifier: "ReminderCell")
 
         tableView.backgroundColor = .clear
+        
+        tableView.contentInset.bottom = startMeditationButton.frame.height
+
 
         meditationHeader.removeFromSuperview()
-        
     }
+    
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
