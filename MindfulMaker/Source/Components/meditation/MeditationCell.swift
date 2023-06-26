@@ -60,17 +60,16 @@ class MeditationCell: UITableViewCell {
         
         layer.masksToBounds = false
         layer.cornerRadius = 16.0
-        layer.borderWidth = 1.0
-        layer.borderColor = UIColor(named: "MyGreen")?.cgColor
         
         clipsToBounds = false
         layer.isOpaque = true
         layer.shouldRasterize = false
         
         layer.shadowColor = UIColor.black.cgColor
-        layer.shadowOffset = CGSize(width: 0, height: 2)
+        layer.shadowOffset = CGSize(width: 0, height: 3)
         layer.shadowOpacity = 0.2
-        layer.shadowRadius = 4
+        layer.shadowRadius = 0
+        layer.masksToBounds = false
         
         contentView.backgroundColor = .white
         contentView.layer.cornerRadius = 16.0
