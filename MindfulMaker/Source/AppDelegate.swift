@@ -57,7 +57,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         sectionPrepare.duration = 3
         
         let sectionMusic = MeditationSectionObject()
-        sectionMusic.type = .music
+        sectionMusic.type = .timer
         sectionMusic.path = "rain"
         sectionMusic.source = .local
         sectionMusic.duration = 0
