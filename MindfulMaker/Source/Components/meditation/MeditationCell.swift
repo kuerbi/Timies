@@ -55,8 +55,6 @@ class MeditationCell: UITableViewCell {
 
     override func layoutSubviews() {
         super.layoutSubviews()
-
-        backgroundColor = .clear
         
         layer.masksToBounds = false
         layer.cornerRadius = 16.0
@@ -71,7 +69,6 @@ class MeditationCell: UITableViewCell {
         layer.shadowRadius = 0
         layer.masksToBounds = false
         
-        contentView.backgroundColor = .white
         contentView.layer.cornerRadius = 16.0
     }
     

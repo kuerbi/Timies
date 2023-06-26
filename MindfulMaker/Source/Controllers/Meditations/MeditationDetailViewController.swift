@@ -151,7 +151,38 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
             
             if let section = meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
+                           
+                if let lastRow = meditationObject?.sectionObjects.count {
+                    if indexPath.row == 0 {
+                        let frame = CGRect(x: 0, y: 0, width: tableView.frame.width, height: cell.contentView.frame.height)
+                        
+                        let maskPath = UIBezierPath(roundedRect: frame, byRoundingCorners: [.topLeft, .topRight], cornerRadii: CGSize(width: 16, height: 0))
+                        
+                        let maskLayer = CAShapeLayer()
+                        maskLayer.path = maskPath.cgPath
+                        
+                        cell.contentView.layer.mask = maskLayer
+                        
+                    } else if indexPath.row == lastRow - 1 {
+                        cell.layer.shadowColor = UIColor.black.cgColor
+                        cell.layer.shadowOffset = CGSize(width: 0, height: 3)
+                        cell.layer.shadowOpacity = 0.2
+                        cell.layer.shadowRadius = 0
+                        cell.layer.cornerRadius = 16
+                        
+                        let frame = CGRect(x: 0, y: 0, width: tableView.frame.width, height: cell.contentView.frame.height)
+                        
+                        let maskPath = UIBezierPath(roundedRect: frame, byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: 16, height: 16))
+                        
+                        let maskLayer = CAShapeLayer()
+                        maskLayer.path = maskPath.cgPath
+                        
+                        cell.contentView.layer.mask = maskLayer
+                    }
+                }
+                
            
+                
                 cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.getName()
                 cell.valueLabel.text = section.getValue()
                 
