@@ -10,6 +10,7 @@ import UIKit
 class ReasonsAlertViewController: UIViewController {
     @IBOutlet weak var placeholderView: UIView!
     @IBOutlet weak var stackView: UIStackView!
+    @IBOutlet weak var containerView: UIView!
     
     var tableView: UITableView?
     
@@ -30,13 +31,12 @@ class ReasonsAlertViewController: UIViewController {
         placeholderView.backgroundColor = .clear
         
         setupTableView()
+        setupContainerView()
     }
     
     func setupTableView() {
         tableView = UITableView(frame: placeholderView.frame)
-        
-      //  tableView?.copyConstraints(from: placeholderView)
-                
+    
         tableView?.dataSource = self
         tableView?.delegate = self
         tableView?.register(UINib(nibName: "ReasonCell", bundle: nil), forCellReuseIdentifier: "ReasonCell")
@@ -46,6 +46,10 @@ class ReasonsAlertViewController: UIViewController {
         tableView?.delegate = self
         tableView?.dataSource = self
         tableView?.register(UINib(nibName: "ReasonCell", bundle: nil), forCellReuseIdentifier: "ReasonCell")
+    }
+    
+    func setupContainerView() {
+        containerView.layer.cornerRadius = 16
     }
 
     func show() {
@@ -59,7 +63,7 @@ class ReasonsAlertViewController: UIViewController {
     
     
     @IBAction func okayButtonPressed(_ sender: UIButton) {
-        
+        dismiss(animated: true)
     }
 }
 
