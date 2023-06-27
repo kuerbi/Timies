@@ -12,6 +12,7 @@ class ReasonsAlertViewController: UIViewController {
     @IBOutlet weak var stackView: UIStackView!
     @IBOutlet weak var containerView: UIView!
     
+    @IBOutlet weak var okayButton: UIButton!
     
     var tableView: UITableView?
     
@@ -76,6 +77,7 @@ extension ReasonsAlertViewController: UITableViewDelegate, UITableViewDataSource
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.beginUpdates()
+        okayButton.isEnabled = true
         tableView.endUpdates()
     }
     

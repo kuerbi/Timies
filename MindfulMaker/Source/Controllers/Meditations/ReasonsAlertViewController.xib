@@ -13,6 +13,7 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ReasonsAlertViewController" customModule="MindfulMaker" customModuleProvider="target">
             <connections>
                 <outlet property="containerView" destination="zqQ-gJ-9jD" id="g8x-PJ-DgV"/>
+                <outlet property="okayButton" destination="zUx-va-5XJ" id="QMN-nr-bs0"/>
                 <outlet property="placeholderView" destination="NBS-YY-Dap" id="29e-iI-kMZ"/>
                 <outlet property="stackView" destination="Btj-U6-hIV" id="fMj-hy-SAP"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
@@ -35,12 +36,12 @@
                                     <color key="textColor" name="MyBlack"/>
                                     <nil key="highlightedColor"/>
                                 </label>
-                                <view userInteractionEnabled="NO" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="NBS-YY-Dap" userLabel="PlaceholderView">
+                                <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="NBS-YY-Dap" userLabel="PlaceholderView">
                                     <rect key="frame" x="0.0" y="41.333333333333314" width="329" height="589.66666666666674"/>
                                     <color key="backgroundColor" red="0.1843137255" green="0.97647058819999999" blue="0.36862745099999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                     <color key="tintColor" red="0.1843137255" green="0.97647058819999999" blue="0.36862745099999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 </view>
-                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zUx-va-5XJ">
+                                <button opaque="NO" contentMode="scaleToFill" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zUx-va-5XJ">
                                     <rect key="frame" x="84.666666666666686" y="647" width="160" height="48"/>
                                     <constraints>
                                         <constraint firstAttribute="width" constant="160" id="40T-O3-QeF"/>
@@ -63,6 +64,7 @@
                         <constraint firstAttribute="trailing" secondItem="Btj-U6-hIV" secondAttribute="trailing" constant="16" id="Way-gY-Vfn"/>
                         <constraint firstItem="Btj-U6-hIV" firstAttribute="top" secondItem="zqQ-gJ-9jD" secondAttribute="top" constant="16" id="cBr-qO-jqe"/>
                         <constraint firstAttribute="bottom" secondItem="Btj-U6-hIV" secondAttribute="bottom" constant="16" id="e5q-UT-zjd"/>
+                        <constraint firstItem="NBS-YY-Dap" firstAttribute="height" secondItem="zqQ-gJ-9jD" secondAttribute="height" multiplier="0.811096" id="hXJ-9A-Y76"/>
                     </constraints>
                 </view>
             </subviews>
