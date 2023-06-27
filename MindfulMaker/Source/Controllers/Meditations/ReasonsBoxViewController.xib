@@ -27,7 +27,7 @@
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zqQ-gJ-9jD" userLabel="ContainerView">
                     <rect key="frame" x="16" y="75" width="361" height="727"/>
                     <subviews>
-                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Btj-U6-hIV">
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Btj-U6-hIV">
                             <rect key="frame" x="16" y="16" width="329" height="695"/>
                             <subviews>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="New Meditation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ONG-sU-g8g">
@@ -40,16 +40,16 @@
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Select a reason for your meditation" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yDe-dS-TRS">
-                                    <rect key="frame" x="31.666666666666657" y="40" width="265.66666666666674" height="42"/>
+                                    <rect key="frame" x="31.666666666666657" y="32" width="265.66666666666674" height="24"/>
                                     <constraints>
-                                        <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="42" id="MXf-6B-ZNt"/>
+                                        <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="24" id="MXf-6B-ZNt"/>
                                     </constraints>
                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                     <color key="textColor" name="MyBlack"/>
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="NBS-YY-Dap" userLabel="PlaceholderView">
-                                    <rect key="frame" x="0.0" y="90" width="329" height="533"/>
+                                    <rect key="frame" x="0.0" y="56" width="329" height="575"/>
                                     <color key="backgroundColor" red="0.1843137255" green="0.97647058819999999" blue="0.36862745099999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                     <color key="tintColor" red="0.1843137255" green="0.97647058819999999" blue="0.36862745099999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 </view>
