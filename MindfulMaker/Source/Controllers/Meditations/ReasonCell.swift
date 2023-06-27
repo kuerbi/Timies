@@ -23,7 +23,7 @@ class ReasonCell: UITableViewCell {
         super.setSelected(selected, animated: animated)
         
         if selected {
-            circleImageView.image = UIImage(systemName: "circle.circle")
+            circleImageView.image = UIImage(systemName: "checkmark.circle.fill")
             descriptionStack.isHidden = false
         } else {
             circleImageView.image = UIImage(systemName: "circle")

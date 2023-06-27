@@ -27,6 +27,7 @@
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="circle" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="ENU-7u-klu">
                                         <rect key="frame" x="0.0" y="0.99999999999999822" width="32" height="30.666666666666664"/>
+                                        <color key="tintColor" name="MyGreen"/>
                                         <constraints>
                                             <constraint firstAttribute="width" constant="32" id="Oes-zs-j4E"/>
                                             <constraint firstAttribute="height" constant="32" id="k2z-5u-IiD"/>
@@ -88,6 +89,9 @@
         <image name="circle" catalog="system" width="128" height="123"/>
         <namedColor name="MyBlack">
             <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
+        <namedColor name="MyGreen">
+            <color red="0.19599999487400055" green="0.72899997234344482" blue="0.48199999332427979" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
