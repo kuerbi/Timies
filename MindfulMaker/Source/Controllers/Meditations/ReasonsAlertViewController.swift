@@ -36,16 +36,16 @@ class ReasonsAlertViewController: UIViewController {
     
     func setupTableView() {
         tableView = UITableView(frame: placeholderView.frame)
-    
-        tableView?.dataSource = self
-        tableView?.delegate = self
-        tableView?.register(UINib(nibName: "ReasonCell", bundle: nil), forCellReuseIdentifier: "ReasonCell")
-
+        
         stackView.insertSubview(tableView!, at: 0)
-                
-        tableView?.delegate = self
+
         tableView?.dataSource = self
+        tableView?.delegate = self
         tableView?.register(UINib(nibName: "ReasonCell", bundle: nil), forCellReuseIdentifier: "ReasonCell")
+        tableView?.separatorStyle = .none
+        tableView?.allowsSelection = true
+        tableView?.showsVerticalScrollIndicator = false
+        tableView?.showsHorizontalScrollIndicator = false
     }
     
     func setupContainerView() {
@@ -74,9 +74,6 @@ extension ReasonsAlertViewController: UITableViewDelegate, UITableViewDataSource
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "ReasonCell", for: indexPath) as! ReasonCell
-        
-        
-        print(cell.frame)
         
         return cell
     }
