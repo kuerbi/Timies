@@ -40,7 +40,7 @@
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Select a reason for your meditation" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yDe-dS-TRS">
-                                    <rect key="frame" x="23" y="40" width="265.5" height="40"/>
+                                    <rect key="frame" x="23" y="40" width="265.5" height="24"/>
                                     <constraints>
                                         <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="24" id="MXf-6B-ZNt"/>
                                     </constraints>
@@ -49,12 +49,12 @@
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="NBS-YY-Dap" userLabel="PlaceholderView">
-                                    <rect key="frame" x="0.0" y="96" width="311" height="391"/>
+                                    <rect key="frame" x="0.0" y="80" width="311" height="423"/>
                                     <color key="backgroundColor" red="0.1843137255" green="0.97647058819999999" blue="0.36862745099999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                     <color key="tintColor" red="0.1843137255" green="0.97647058819999999" blue="0.36862745099999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 </view>
                                 <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zUx-va-5XJ">
-                                    <rect key="frame" x="75.5" y="503" width="160" height="64"/>
+                                    <rect key="frame" x="75.5" y="519" width="160" height="64"/>
                                     <constraints>
                                         <constraint firstAttribute="width" constant="160" id="40T-O3-QeF"/>
                                         <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="64" id="fM3-tt-7Lb"/>
@@ -73,7 +73,7 @@
                             <constraints>
                                 <constraint firstItem="ONG-sU-g8g" firstAttribute="centerX" secondItem="RIi-6l-DrM" secondAttribute="centerX" id="1QN-EE-gbL"/>
                                 <constraint firstItem="yDe-dS-TRS" firstAttribute="top" secondItem="ONG-sU-g8g" secondAttribute="bottom" constant="8" id="2jC-MX-o6h"/>
-                                <constraint firstAttribute="bottom" secondItem="zUx-va-5XJ" secondAttribute="bottom" constant="16" id="3h3-b3-pxm"/>
+                                <constraint firstAttribute="bottom" secondItem="zUx-va-5XJ" secondAttribute="bottom" id="3h3-b3-pxm"/>
                                 <constraint firstItem="NBS-YY-Dap" firstAttribute="leading" secondItem="RIi-6l-DrM" secondAttribute="leading" id="F3L-3c-Nwk"/>
                                 <constraint firstItem="yDe-dS-TRS" firstAttribute="centerX" secondItem="RIi-6l-DrM" secondAttribute="centerX" id="KVt-rg-8pS"/>
                                 <constraint firstItem="zUx-va-5XJ" firstAttribute="top" secondItem="NBS-YY-Dap" secondAttribute="bottom" constant="16" id="OQZ-k2-xmJ"/>
