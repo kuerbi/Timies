@@ -14,18 +14,13 @@ class MeditationService: NSObject {
 
     var delegate: MeditationDelegate?
     
-    private var timer: Timer?
     private var _isActive: Bool = false
-    private var _finishedPlaying: Bool = false
-    private var _timeLeftInSeconds: Int = 0
-    private var _paused: Bool = false
     private var _currentSectionNumber: Int = 0
     private var _currentDurationSectionNumber: Int = 0
-    private var seconds: Int = 0
-    private var _totalDuration: Int = 0
-    private var saveSeconds: Int = 0
-    private var hasSkippedNextSection = false
-
+    
+    var hasSkippedCurrentSection = false
+    var _totalDuration: Int = 0
+    
     private var sections: [MeditationSection] = [] {
         didSet {
             cachedLastDurationSectionNumber = nil
@@ -38,10 +33,6 @@ class MeditationService: NSObject {
     var audioService: AudioService = AudioService()
     
     let realm = try! Realm()
-    
-    var numberOfSections: Int {
-        return sections.count
-    }
     
     var isInterrupted: Bool = false
     
@@ -66,22 +57,12 @@ class MeditationService: NSObject {
         }
     }
     
-    var paused: Bool {
-        get {
-            _paused
-        }
-    }
-    
-    var timeLeftInSeconds: Int {
-        return self.currentSection.duration - self.seconds
-    }
-    
     /// Returns the progress of the meditation 0.5 means the meditation is 50% completed
-    var progress: CGFloat {
-        get {
-            CGFloat(self.seconds) / CGFloat(currentSection.duration)
-        }
-    }
+//    var progress: CGFloat {
+//        get {
+//            CGFloat(self.seconds) / CGFloat(currentSection.duration)
+//        }
+//    }
     
     var currentSection: MeditationSection {
         return sections[currentSectionNumber]
@@ -104,8 +85,6 @@ class MeditationService: NSObject {
     override private init() { }
     
     deinit {
-        timer?.invalidate()
-        timer = nil
         audioService.stopAll()
         audioService.deleteAll()
     }
@@ -157,14 +136,14 @@ class MeditationService: NSObject {
         }
         
         // Add final section
-        self.sections.append(MeditationSection.final())
+        self.sections.append(MeditationSectionTimer(duration: 0))
     }
         
     func setSections(_ sections: [MeditationSection]) {
         self.sections = sections
         
         // we need to add a last section so that the previous section gets executed
-        self.sections.append(MeditationSection.final())
+        self.sections.append(MeditationSectionTimer(duration: 0))
     }
     
     func interrupted() {
@@ -180,7 +159,6 @@ class MeditationService: NSObject {
         // TODO:
         // audioService.loadAll()
         
-        _paused = false
         _isActive = true
         isInterrupted = false
         _currentSectionNumber = 0
@@ -200,29 +178,20 @@ class MeditationService: NSObject {
         if state != .runs {
             audioService.playAllAudios()
             audioService.setCorrectVolumeForAll()
-            
-            seconds = saveSeconds
-            _paused = false
+                        
+            currentSection.resume()
             
             changeState(.runs)
             
             startSections()
         }
     }
-        
-    func resumeTimer() {
-        seconds = saveSeconds
-        _paused = false
-    }
-    
+            
     func pause() {
-        saveSeconds = seconds
         audioService.pauseAll()
-       
-        _paused = true
-        timer?.invalidate()
-        timer = nil
         
+        currentSection.pause()
+
         changeState(.pause)
     }
     
@@ -234,11 +203,11 @@ class MeditationService: NSObject {
             self.audioService.deleteAll()
         }
         
-        timer?.invalidate()
-        timer = nil
+        for section in sections {
+            section.clean()
+        }
+        
         _isActive = false
-        seconds = 0
-        saveSeconds = 0
         _currentSectionNumber = 0
     }
     
@@ -297,9 +266,7 @@ class MeditationService: NSObject {
     }
         
     func nextSection()  {
-        if hasNextSection() {
-            self.seconds = 0
-            
+        if hasNextSection() {            
             self._currentSectionNumber += 1
             
             if self.currentSection.type == .timer {
@@ -309,85 +276,31 @@ class MeditationService: NSObject {
             self.delegate?.meditation(self, sectionChanged: self.currentSection)
         }
     }
-        
+            
     func skipSection() {
         // Only when we have a next section and the skip process is done we can skip the section
-        if hasNextSection() && !hasSkippedNextSection {
-            nextSection()
-            hasSkippedNextSection = true
-            timer?.fire()
+        if hasNextSection() && !hasSkippedCurrentSection {
+            hasSkippedCurrentSection = true
+            
+            (currentSection as? MeditationSectionTimer)?.timer?.fire()
         }
     }
     
     private func executeSections() {
-        if self.hasSkippedNextSection {
-            self.hasSkippedNextSection = false
+        if self.hasSkippedCurrentSection {
+            self.hasSkippedCurrentSection = false
+            nextSection()
             executeSections()
         }
         
-        if !hasNextSection() {
+        if !hasNextSection() || !isActive {
             prefinish()
         } else {
-            if currentSection.type == .music {
-                audioService.loadAudio(path: currentSection.path!, playerType: .music)
-                audioService.setCorrectVolumeForAll()
-                audioService.playAudio(playerType: .music)
-
-                nextSection()
-                executeSections()
-            } else
-            if currentSection.type == .sound {
-                audioService.loadAudio(path: currentSection.path!, playerType: .sound)
-                audioService.setCorrectVolumeForAll()
-                audioService.playAudio(playerType: .sound)
-
-                nextSection()
-                executeSections()
-            } else if currentSection.type == .timer {
-                if currentSection.duration == 0 {
-                    nextSection()
-                    executeSections()
-                } else {
-                    // only create a timer if we have none
-                    if timer == nil {
-                        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
-                            if self.hasSkippedNextSection {
-                                self.hasSkippedNextSection = false
-                                self.timer?.invalidate()
-                                self.timer = nil
-                                self.executeSections()
-                            } else {
-                                self.delegate?.meditation(self, timeLeftInSeconds: self.timeLeftInSeconds)
-
-                                if !self._paused {
-                                    if self.seconds < self.currentSection.duration {
-                                        if !self.hasSkippedNextSection {
-                                            self.seconds += 1
-                                        }
-                                       
-                                        // Don't count the prepare time as meditation duration
-                                        if self.currentSectionNumber != 0 {
-                                            if !self.hasSkippedNextSection {
-                                                self._totalDuration += 1
-                                            }
-                                        }
-                                    } else {
-                                        self.timer?.invalidate()
-                                        self.timer = nil
-                                        
-                                        self.nextSection()
-                                        self.executeSections()
-                                    }
-                                }
-                            }
-                            
-
-                            
-                        }
-                        
-                        timer?.fire()
-                    }
-                }
+            (self.currentSection as? MeditationSectionAudio)?.audioService = self.audioService
+            
+            currentSection.execute(self) {
+                self.nextSection()
+                self.executeSections()
             }
         }
     }

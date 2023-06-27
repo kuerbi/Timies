@@ -149,8 +149,8 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     }
                 }
                 
-                cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.getName()
-                cell.valueLabel.text = section.getValue()
+                cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.description
+                cell.valueLabel.text = section.value
                 
             }
             

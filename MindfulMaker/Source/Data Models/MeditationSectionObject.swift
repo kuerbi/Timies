@@ -50,7 +50,9 @@ class MeditationSectionObject : Object {
         let meditationSectionObject = MeditationSectionObject()
         
         meditationSectionObject.type = meditationSection.type
-        meditationSectionObject.duration = meditationSection.duration
+        
+        meditationSectionObject.duration = (meditationSection as? MeditationSectionTimer)?.duration ?? 0
+        
         meditationSectionObject.path = meditationSection.path ?? ""
         
         return meditationSectionObject
@@ -59,25 +61,25 @@ class MeditationSectionObject : Object {
     func toMeditationSection() -> MeditationSection {
         switch type {
             case .timer:
-                return MeditationSection.duration(duration)
+                return MeditationSectionTimer(duration: duration)
 
             case .sound:
-                return MeditationSection.sound(path)
+                return MeditationSectionSound(path: path)
             
             case .music:
-                return MeditationSection.music(path)
+                return MeditationSectionMusic(path: path)
             
             case .picture:
                 // TODO: Create MeditationSection.picture
-                return MeditationSection.music(path)
+                return MeditationSectionMusic(path: path)
             
             case .affirmation:
                 // TODO: Create MeditationSection.affirmation
-                return MeditationSection.music(path)
+                return MeditationSectionAffirmation(path: path)
             
             case .guide:
             // TODO: Create MeditationSection.guide
-                return MeditationSection.music(path)
+                return MeditationSectionMusic(path: path)
         }
     }
 }

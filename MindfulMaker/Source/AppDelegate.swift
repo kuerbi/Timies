@@ -70,7 +70,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         let sectionDuration = MeditationSectionObject()
         sectionDuration.type = .timer
-        sectionDuration.duration = 120
+        sectionDuration.duration = 5
         
         do {
             try realm.write {

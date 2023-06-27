@@ -124,7 +124,7 @@ class MeditationViewController: UIViewController {
     }
     
     @objc func appDidEnterBackground() {
-        if meditation.isActive && meditation.paused && !meditation.isInterrupted {
+        if meditation.isActive && meditation.state == .pause && !meditation.isInterrupted {
             notificationManager.showPauseNotification()
         }
     }
@@ -187,8 +187,13 @@ class MeditationViewController: UIViewController {
         super.touchesBegan(touches, with: event)
         
         lightOn = !lightOn
+                
+        if meditation.currentSection is MeditationSectionTimer {
+            let currentSection = meditation.currentSection as! MeditationSectionTimer
+            
+            meditation(meditation, timeLeftInSeconds: currentSection.timeLeftInSeconds)
+        }
         
-        meditation(meditation, timeLeftInSeconds: meditation.timeLeftInSeconds)
     }
 }
 

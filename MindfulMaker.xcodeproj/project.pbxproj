@@ -22,6 +22,10 @@
 		4C7BF75C2A48B032000034BC /* StatsCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C7BF75A2A48B032000034BC /* StatsCell.xib */; };
 		4C7BF7632A49836B000034BC /* ReminderCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7BF7612A49836B000034BC /* ReminderCell.swift */; };
 		4C7BF7642A49836B000034BC /* ReminderCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C7BF7622A49836B000034BC /* ReminderCell.xib */; };
+		4C7BF7672A4ACF17000034BC /* MeditationSectionTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7BF7662A4ACF17000034BC /* MeditationSectionTimer.swift */; };
+		4C7BF7692A4ACF57000034BC /* MeditationSectionSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7BF7682A4ACF57000034BC /* MeditationSectionSound.swift */; };
+		4C7BF76B2A4ACF74000034BC /* MeditationSectionMusic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7BF76A2A4ACF74000034BC /* MeditationSectionMusic.swift */; };
+		4C7BF76D2A4ACFA4000034BC /* MeditationSectionAffirmation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7BF76C2A4ACFA4000034BC /* MeditationSectionAffirmation.swift */; };
 		4C8FAE0C2A39C2C0000FBFE0 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4C8FAE082A39C2BF000FBFE0 /* LaunchScreen.storyboard */; };
 		4C8FAE0D2A39C2C0000FBFE0 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4C8FAE0A2A39C2C0000FBFE0 /* Main.storyboard */; };
 		4C90C7F62A46E58F00964C45 /* MeditationDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C90C7F52A46E58E00964C45 /* MeditationDetailViewController.swift */; };
@@ -69,6 +73,10 @@
 		4C7BF75A2A48B032000034BC /* StatsCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = StatsCell.xib; sourceTree = "<group>"; };
 		4C7BF7612A49836B000034BC /* ReminderCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderCell.swift; sourceTree = "<group>"; };
 		4C7BF7622A49836B000034BC /* ReminderCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ReminderCell.xib; sourceTree = "<group>"; };
+		4C7BF7662A4ACF17000034BC /* MeditationSectionTimer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionTimer.swift; sourceTree = "<group>"; };
+		4C7BF7682A4ACF57000034BC /* MeditationSectionSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionSound.swift; sourceTree = "<group>"; };
+		4C7BF76A2A4ACF74000034BC /* MeditationSectionMusic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionMusic.swift; sourceTree = "<group>"; };
+		4C7BF76C2A4ACFA4000034BC /* MeditationSectionAffirmation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionAffirmation.swift; sourceTree = "<group>"; };
 		4C8FAE092A39C2BF000FBFE0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Views/Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		4C8FAE0B2A39C2C0000FBFE0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Views/Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		4C90C7F52A46E58E00964C45 /* MeditationDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationDetailViewController.swift; sourceTree = "<group>"; };
@@ -146,7 +154,7 @@
 		4C2E95502A48341200D20878 /* Meditation */ = {
 			isa = PBXGroup;
 			children = (
-				4C5747C32A371D4D00D63C9C /* MeditationSection.swift */,
+				4C7BF7652A4ACF06000034BC /* MeditationSections */,
 				4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */,
 				4C5747CA2A372C8E00D63C9C /* MeditationDelegate.swift */,
 			);
@@ -216,6 +224,18 @@
 				4C6E9EB12A45AB54005C821C /* HistoryCell.xib */,
 			);
 			path = History;
+			sourceTree = "<group>";
+		};
+		4C7BF7652A4ACF06000034BC /* MeditationSections */ = {
+			isa = PBXGroup;
+			children = (
+				4C5747C32A371D4D00D63C9C /* MeditationSection.swift */,
+				4C7BF7662A4ACF17000034BC /* MeditationSectionTimer.swift */,
+				4C7BF7682A4ACF57000034BC /* MeditationSectionSound.swift */,
+				4C7BF76A2A4ACF74000034BC /* MeditationSectionMusic.swift */,
+				4C7BF76C2A4ACFA4000034BC /* MeditationSectionAffirmation.swift */,
+			);
+			path = MeditationSections;
 			sourceTree = "<group>";
 		};
 		4C8FAE0E2A39C2DE000FBFE0 /* Views */ = {
@@ -404,6 +424,7 @@
 				4CEFD0D22A41C70B00A02FB2 /* MeditationSectionObject.swift in Sources */,
 				4C5747CB2A372C8E00D63C9C /* MeditationDelegate.swift in Sources */,
 				4C5747C42A371D4D00D63C9C /* MeditationSection.swift in Sources */,
+				4C7BF76B2A4ACF74000034BC /* MeditationSectionMusic.swift in Sources */,
 				4CA3E2122A3C85F300BE9E2F /* SetupViewController.swift in Sources */,
 				4CEFD0D62A41CCDF00A02FB2 /* Utils.swift in Sources */,
 				4C5CEEDB2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift in Sources */,
@@ -422,12 +443,15 @@
 				4CDFB54E2A3C7F88006BEDC2 /* MeditationReasonCell.swift in Sources */,
 				4C6BC3452A39F985001F3E79 /* UIPickerView+Extension.swift in Sources */,
 				4C5CEED82A3F41E300B8CD98 /* MeditationCell.swift in Sources */,
+				4C7BF76D2A4ACFA4000034BC /* MeditationSectionAffirmation.swift in Sources */,
 				4C991E702A37169000C0102A /* AppDelegate.swift in Sources */,
 				4CA1B80D2A477D29007061A5 /* AudioService.swift in Sources */,
+				4C7BF7692A4ACF57000034BC /* MeditationSectionSound.swift in Sources */,
 				4CEFD0BF2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift in Sources */,
 				4C6E9EAF2A45AAA0005C821C /* HistoryViewController.swift in Sources */,
 				4CDFB5462A3B3004006BEDC2 /* BorderedButton.swift in Sources */,
 				4C991E722A37169000C0102A /* SceneDelegate.swift in Sources */,
+				4C7BF7672A4ACF17000034BC /* MeditationSectionTimer.swift in Sources */,
 				4CEFD0C42A40BC1000A02FB2 /* MeditationPrefinishViewController.swift in Sources */,
 				4C6BC33F2A39C3F2001F3E79 /* MeditationState.swift in Sources */,
 				4CEFD0C92A41951900A02FB2 /* NotificationManager.swift in Sources */,
