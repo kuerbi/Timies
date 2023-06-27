@@ -9,6 +9,9 @@ import UIKit
 
 class ReasonsAlertViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
+    @IBOutlet weak var stackView: UIStackView!
+    
+    var test: UITableView?
     
     init() {
         super.init(nibName: "ReasonsAlertViewController", bundle: Bundle(for: ReasonsAlertViewController.self))
@@ -23,6 +26,18 @@ class ReasonsAlertViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        test = UITableView(frame: tableView.frame)
+        
+        test?.copyConstraints(from: tableView)
+        
+        print("laksdjfa \(tableView.frame)")
+        
+        test?.dataSource = self
+        test?.delegate = self
+        test?.register(UINib(nibName: "ReasonCell", bundle: nil), forCellReuseIdentifier: "ReasonCell")
+
+        stackView.addSubview(test!)
         
         setupTableView()
     }
