@@ -9,9 +9,8 @@ import UIKit
 
 class ReasonsBoxViewController: UIViewController {
     @IBOutlet weak var placeholderView: UIView!
-    @IBOutlet weak var stackView: UIStackView!
+    @IBOutlet weak var viewForPlaceholder: UIView!
     @IBOutlet weak var containerView: UIView!
-    
     @IBOutlet weak var okayButton: UIButton!
     
     var tableView: UITableView?
@@ -39,7 +38,7 @@ class ReasonsBoxViewController: UIViewController {
     func setupTableView() {
         tableView = UITableView(frame: placeholderView.frame)
         
-        stackView.insertSubview(tableView!, at: 0)
+        viewForPlaceholder.insertSubview(tableView!, at: 0)
 
         tableView?.dataSource = self
         tableView?.delegate = self
