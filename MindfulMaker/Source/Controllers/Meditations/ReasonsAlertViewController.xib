@@ -40,15 +40,15 @@
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="NBS-YY-Dap" userLabel="PlaceholderView">
-                                    <rect key="frame" x="0.0" y="48" width="329" height="589"/>
+                                    <rect key="frame" x="0.0" y="48" width="329" height="567"/>
                                     <color key="backgroundColor" red="0.1843137255" green="0.97647058819999999" blue="0.36862745099999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                     <color key="tintColor" red="0.1843137255" green="0.97647058819999999" blue="0.36862745099999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 </view>
                                 <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zUx-va-5XJ">
-                                    <rect key="frame" x="84.666666666666686" y="653" width="160" height="42"/>
+                                    <rect key="frame" x="84.666666666666686" y="631" width="160" height="64"/>
                                     <constraints>
                                         <constraint firstAttribute="width" constant="160" id="40T-O3-QeF"/>
-                                        <constraint firstAttribute="height" priority="999" constant="42" id="fM3-tt-7Lb"/>
+                                        <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="64" id="fM3-tt-7Lb"/>
                                     </constraints>
                                     <color key="tintColor" name="MyGreen"/>
                                     <state key="normal" title="Button"/>
