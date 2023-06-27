@@ -8,10 +8,10 @@
 import UIKit
 
 class ReasonsAlertViewController: UIViewController {
-    @IBOutlet weak var tableView: UITableView!
+    @IBOutlet weak var placeholderView: UIView!
     @IBOutlet weak var stackView: UIStackView!
     
-    var test: UITableView?
+    var tableView: UITableView?
     
     init() {
         super.init(nibName: "ReasonsAlertViewController", bundle: Bundle(for: ReasonsAlertViewController.self))
@@ -27,25 +27,25 @@ class ReasonsAlertViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        test = UITableView(frame: tableView.frame)
-        
-        test?.copyConstraints(from: tableView)
-        
-        print("laksdjfa \(tableView.frame)")
-        
-        test?.dataSource = self
-        test?.delegate = self
-        test?.register(UINib(nibName: "ReasonCell", bundle: nil), forCellReuseIdentifier: "ReasonCell")
-
-        stackView.addSubview(test!)
+        placeholderView.backgroundColor = .clear
         
         setupTableView()
     }
     
     func setupTableView() {
-        tableView.delegate = self
-        tableView.dataSource = self
-        tableView.register(UINib(nibName: "ReasonCell", bundle: nil), forCellReuseIdentifier: "ReasonCell")
+        tableView = UITableView(frame: placeholderView.frame)
+        
+      //  tableView?.copyConstraints(from: placeholderView)
+                
+        tableView?.dataSource = self
+        tableView?.delegate = self
+        tableView?.register(UINib(nibName: "ReasonCell", bundle: nil), forCellReuseIdentifier: "ReasonCell")
+
+        stackView.insertSubview(tableView!, at: 0)
+                
+        tableView?.delegate = self
+        tableView?.dataSource = self
+        tableView?.register(UINib(nibName: "ReasonCell", bundle: nil), forCellReuseIdentifier: "ReasonCell")
     }
 
     func show() {
