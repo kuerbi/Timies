@@ -86,6 +86,11 @@ extension ReasonsAlertViewController: UITableViewDelegate, UITableViewDataSource
         let cell = tableView.dequeueReusableCell(withIdentifier: "ReasonCell", for: indexPath) as! ReasonCell
         
         cell.titleLabel.text = meditationReasonList[indexPath.row].title
+        
+//        cell.titleLabel.numberOfLines = 0
+//        cell.titleLabel.lineBreakMode = NSLineBreakMode.byWordWrapping
+//        cell.titleLabel.sizeToFit()
+        
         cell.descriptionLabel.text = meditationReasonList[indexPath.row].description
         
         return cell
