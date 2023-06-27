@@ -140,7 +140,9 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
             
             if let section = meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
-                           
+                cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.description
+                cell.valueLabel.text = section.value
+                
                 if let lastRow = meditationObject?.sectionObjects.count {
                     if indexPath.row == 0 {
                         cell.applyDesignForFirstCell(cellSize: CGSize(width: tableView.frame.width, height: 48))
@@ -148,10 +150,6 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                         cell.applyDesignForLastCell(cellSize: CGSize(width: tableView.frame.width, height: 48))
                     }
                 }
-                
-                cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.description
-                cell.valueLabel.text = section.value
-                
             }
             
             return cell

@@ -43,6 +43,10 @@
                                         <nil key="highlightedColor"/>
                                     </label>
                                 </subviews>
+                                <constraints>
+                                    <constraint firstItem="ZD9-If-NFE" firstAttribute="top" secondItem="maI-Tg-FaK" secondAttribute="bottom" constant="2" id="852-2T-V9c"/>
+                                    <constraint firstItem="ZD9-If-NFE" firstAttribute="top" secondItem="maI-Tg-FaK" secondAttribute="bottom" constant="2" id="bYe-5T-O1v"/>
+                                </constraints>
                             </stackView>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="mood-very_happy" translatesAutoresizingMaskIntoConstraints="NO" id="kbj-CW-OEo">
                                 <rect key="frame" x="241" y="0.0" width="47" height="48"/>

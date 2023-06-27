@@ -31,11 +31,14 @@ class SectionItemPreviewCell: UITableViewCell {
         layer.cornerRadius = cornerRadius
     }
     
+    // TODO: Fix me
     func applyDesignForLastCell(cellSize: CGSize) {
         let frame = CGRect(x: 0, y: 0, width: cellSize.width, height: cellSize.height)
         
         let maskPath = UIBezierPath(roundedRect: frame, byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
         
+//        let shadowMaskPath = UIBezierPath(roundedRect: frame.offsetBy(dx: 0, dy: -12), byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
+//
         let maskLayer = CAShapeLayer()
         maskLayer.path = maskPath.cgPath
         
@@ -43,8 +46,10 @@ class SectionItemPreviewCell: UITableViewCell {
         layer.shadowOffset = CGSize(width: 0, height: 3)
         layer.shadowOpacity = 0.2
         layer.shadowRadius = 0
-        layer.cornerRadius = cornerRadius
+//        layer.shadowPath = shadowMaskPath.cgPath
         
         contentView.layer.mask = maskLayer
+        layer.cornerRadius = cornerRadius
+
     }
 }
