@@ -507,16 +507,16 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 <rect key="frame" x="16" y="16" width="343" height="615"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="svK-o2-CDk" userLabel="MeditationHeader">
-                                        <rect key="frame" x="79" y="0.0" width="185" height="74.5"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="343" height="74.5"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Relaxation" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IRl-3k-44A" userLabel="Title">
-                                                <rect key="frame" x="0.0" y="0.0" width="185" height="43"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="343" height="43"/>
                                                 <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="36"/>
                                                 <color key="textColor" name="MyBlack"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ocean Sound" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RVJ-rR-zo4" userLabel="Subtitle">
-                                                <rect key="frame" x="0.0" y="43" width="185" height="31.5"/>
+                                                <rect key="frame" x="0.0" y="43" width="343" height="31.5"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="26"/>
                                                 <color key="textColor" name="MyBlack"/>
                                                 <nil key="highlightedColor"/>
@@ -554,12 +554,13 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                     <constraint firstAttribute="trailing" secondItem="TlQ-w1-J6N" secondAttribute="trailing" id="6ue-on-GXy"/>
                                     <constraint firstItem="svK-o2-CDk" firstAttribute="top" secondItem="dwb-Jp-1XW" secondAttribute="top" id="C76-8V-BQ7"/>
                                     <constraint firstAttribute="trailing" secondItem="vGc-HO-FMz" secondAttribute="trailing" id="DcJ-23-84i"/>
+                                    <constraint firstItem="vGc-HO-FMz" firstAttribute="top" secondItem="TlQ-w1-J6N" secondAttribute="bottom" constant="16" id="LtE-4F-bUH"/>
                                     <constraint firstAttribute="bottom" secondItem="vGc-HO-FMz" secondAttribute="bottom" id="MNa-EG-2XI"/>
-                                    <constraint firstItem="svK-o2-CDk" firstAttribute="centerX" secondItem="dwb-Jp-1XW" secondAttribute="centerX" id="P6m-pr-B5d"/>
+                                    <constraint firstItem="svK-o2-CDk" firstAttribute="leading" secondItem="dwb-Jp-1XW" secondAttribute="leading" id="NdB-re-Zan"/>
                                     <constraint firstItem="vGc-HO-FMz" firstAttribute="leading" secondItem="dwb-Jp-1XW" secondAttribute="leading" id="Wcl-mP-7fV"/>
                                     <constraint firstItem="TlQ-w1-J6N" firstAttribute="leading" secondItem="dwb-Jp-1XW" secondAttribute="leading" id="ZZX-PX-kmh"/>
-                                    <constraint firstItem="TlQ-w1-J6N" firstAttribute="top" secondItem="svK-o2-CDk" secondAttribute="bottom" constant="16" id="iw9-vh-n59"/>
-                                    <constraint firstItem="vGc-HO-FMz" firstAttribute="top" secondItem="TlQ-w1-J6N" secondAttribute="bottom" constant="16" id="wWf-Ci-1pc"/>
+                                    <constraint firstItem="TlQ-w1-J6N" firstAttribute="top" secondItem="svK-o2-CDk" secondAttribute="bottom" constant="16" id="lKM-UX-OxM"/>
+                                    <constraint firstAttribute="trailing" secondItem="svK-o2-CDk" secondAttribute="trailing" id="u18-ti-9b4"/>
                                 </constraints>
                             </view>
                         </subviews>
@@ -572,7 +573,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                             <constraint firstItem="BOL-7l-vVT" firstAttribute="trailing" secondItem="dwb-Jp-1XW" secondAttribute="trailing" constant="16" id="zuk-NS-06V"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" id="Xd6-jz-8Hj"/>
+                    <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="Xd6-jz-8Hj"/>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="FiQ-4U-gZB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
