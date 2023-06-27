@@ -86,7 +86,10 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.beginUpdates()
+        
+        self.selectedReason = meditationReasonList[indexPath.row]
         okayButton.isEnabled = true
+        
         tableView.endUpdates()
     }
     
@@ -99,9 +102,5 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
         return cell
     }
     
-    func tableView(_ tableView: UITableView, didDeselectRowAt indexPath: IndexPath) {
-        self.selectedReason = meditationReasonList[indexPath.row]
-        
-        print(self.selectedReason)
-    }
+    
 }

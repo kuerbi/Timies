@@ -8,6 +8,7 @@
 import UIKit
 
 class CreateOrEditMeditation: UIViewController {
+    @IBOutlet weak var titleLabel: UILabel!
     
     let reasonsBoxViewController = ReasonsBoxViewController()
     
@@ -20,7 +21,7 @@ class CreateOrEditMeditation: UIViewController {
     }
     
     func updateValues(meditationReason: MeditationReason?) {
-        print(meditationReason)
+        titleLabel.text = meditationReason?.title
     }
 
     /*

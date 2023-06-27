@@ -574,6 +574,9 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="Xd6-jz-8Hj"/>
+                    <connections>
+                        <outlet property="titleLabel" destination="IRl-3k-44A" id="Vnh-DA-NS3"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="FiQ-4U-gZB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
