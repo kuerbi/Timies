@@ -176,13 +176,6 @@
 			path = Meditation;
 			sourceTree = "<group>";
 		};
-		4C4BBA3F2A4AD9CD0014C6FD /* New Group */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = "New Group";
-			sourceTree = "<group>";
-		};
 		4C5747BF2A37180900D63C9C /* Controllers */ = {
 			isa = PBXGroup;
 			children = (
@@ -197,7 +190,6 @@
 		4C5747C22A3718A500D63C9C /* Components */ = {
 			isa = PBXGroup;
 			children = (
-				4C4BBA3F2A4AD9CD0014C6FD /* New Group */,
 				4C7BF7572A48AF09000034BC /* common */,
 				4C7BF7562A48AEF7000034BC /* meditation */,
 				4C7BF7582A48AF16000034BC /* History */,
