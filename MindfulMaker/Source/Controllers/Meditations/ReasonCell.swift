@@ -10,6 +10,7 @@ import UIKit
 class ReasonCell: UITableViewCell {
     @IBOutlet weak var circleImageView: UIImageView!
     @IBOutlet weak var descriptionLabel: UILabel!
+    @IBOutlet weak var titleLabel: UILabel!
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -26,9 +27,6 @@ class ReasonCell: UITableViewCell {
             circleImageView.image = UIImage(systemName: "circle")
             descriptionLabel.isHidden = true
         }
-
-        // Configure the view for the selected state
-        print("SELECTED")
     }
     
 }

@@ -60,6 +60,7 @@
             <connections>
                 <outlet property="circleImageView" destination="ENU-7u-klu" id="tbh-xP-5DZ"/>
                 <outlet property="descriptionLabel" destination="cHS-ea-YRP" id="4Nw-iW-SJi"/>
+                <outlet property="titleLabel" destination="8a8-58-bVe" id="Zaj-rD-xA6"/>
             </connections>
             <point key="canvasLocation" x="0.0" y="47.887323943661976"/>
         </tableViewCell>

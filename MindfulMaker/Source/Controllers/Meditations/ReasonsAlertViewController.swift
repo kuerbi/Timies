@@ -71,7 +71,7 @@ class ReasonsAlertViewController: UIViewController {
 
 extension ReasonsAlertViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 100
+        return meditationReasonList.count
     }
     
 
@@ -83,6 +83,9 @@ extension ReasonsAlertViewController: UITableViewDelegate, UITableViewDataSource
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "ReasonCell", for: indexPath) as! ReasonCell
+        
+        cell.titleLabel.text = meditationReasonList[indexPath.row].title
+        cell.descriptionLabel.text = meditationReasonList[indexPath.row].description
         
         return cell
     }

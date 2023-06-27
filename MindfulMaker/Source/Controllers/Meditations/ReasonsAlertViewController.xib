@@ -31,8 +31,8 @@
                             <rect key="frame" x="16" y="16" width="329" height="695"/>
                             <subviews>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="New Meditation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ONG-sU-g8g">
-                                    <rect key="frame" x="87.333333333333329" y="0.0" width="154.33333333333337" height="25.333333333333332"/>
-                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="21"/>
+                                    <rect key="frame" x="84.333333333333329" y="0.0" width="160.33333333333337" height="25.333333333333332"/>
+                                    <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="21"/>
                                     <color key="textColor" name="MyBlack"/>
                                     <nil key="highlightedColor"/>
                                 </label>
