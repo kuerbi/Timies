@@ -52,7 +52,9 @@
                                     </constraints>
                                     <color key="tintColor" name="MyGreen"/>
                                     <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="filled" title="Okay" cornerStyle="capsule" titleAlignment="center"/>
+                                    <buttonConfiguration key="configuration" style="filled" title="Okay" cornerStyle="capsule" titleAlignment="center">
+                                        <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
+                                    </buttonConfiguration>
                                     <connections>
                                         <action selector="okayButtonPressed:" destination="-1" eventType="touchUpInside" id="1PA-Tl-KRk"/>
                                     </connections>
