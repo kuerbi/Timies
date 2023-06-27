@@ -12,6 +12,7 @@ class ReasonsAlertViewController: UIViewController {
     @IBOutlet weak var stackView: UIStackView!
     @IBOutlet weak var containerView: UIView!
     
+    
     var tableView: UITableView?
     
     init() {
@@ -70,6 +71,12 @@ class ReasonsAlertViewController: UIViewController {
 extension ReasonsAlertViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return 100
+    }
+    
+
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.beginUpdates()
+        tableView.endUpdates()
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {

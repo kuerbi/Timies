@@ -46,8 +46,9 @@
                                         <constraint firstAttribute="width" constant="160" id="40T-O3-QeF"/>
                                         <constraint firstAttribute="height" constant="48" id="fM3-tt-7Lb"/>
                                     </constraints>
+                                    <color key="tintColor" name="MyGreen"/>
                                     <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="filled" title="Okay"/>
+                                    <buttonConfiguration key="configuration" style="filled" title="Okay" cornerStyle="capsule" titleAlignment="center"/>
                                     <connections>
                                         <action selector="okayButtonPressed:" destination="-1" eventType="touchUpInside" id="1PA-Tl-KRk"/>
                                     </connections>
@@ -79,6 +80,9 @@
     <resources>
         <namedColor name="MyBlack">
             <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
+        <namedColor name="MyGreen">
+            <color red="0.19599999487400055" green="0.72899997234344482" blue="0.48199999332427979" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="MyWhite">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
