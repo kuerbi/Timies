@@ -152,8 +152,6 @@
 				4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */,
 				4C4BBA432A4ADEC80014C6FD /* ReasonsBoxViewController.xib */,
 				4C4BBA462A4AE24D0014C6FD /* CreateOrEditMeditation.swift */,
-				4C4BBA482A4AE4C20014C6FD /* ReasonCell.swift */,
-				4C4BBA492A4AE4C20014C6FD /* ReasonCell.xib */,
 			);
 			path = Meditations;
 			sourceTree = "<group>";
@@ -227,6 +225,8 @@
 				4C5CEED72A3F41E300B8CD98 /* MeditationCell.xib */,
 				4C7BF7612A49836B000034BC /* ReminderCell.swift */,
 				4C7BF7622A49836B000034BC /* ReminderCell.xib */,
+				4C4BBA482A4AE4C20014C6FD /* ReasonCell.swift */,
+				4C4BBA492A4AE4C20014C6FD /* ReasonCell.xib */,
 			);
 			path = meditation;
 			sourceTree = "<group>";
