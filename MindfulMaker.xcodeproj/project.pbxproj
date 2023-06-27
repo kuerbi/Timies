@@ -161,6 +161,13 @@
 			path = Meditation;
 			sourceTree = "<group>";
 		};
+		4C4BBA3F2A4AD9CD0014C6FD /* New Group */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = "New Group";
+			sourceTree = "<group>";
+		};
 		4C5747BF2A37180900D63C9C /* Controllers */ = {
 			isa = PBXGroup;
 			children = (
@@ -175,6 +182,7 @@
 		4C5747C22A3718A500D63C9C /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				4C4BBA3F2A4AD9CD0014C6FD /* New Group */,
 				4C7BF7572A48AF09000034BC /* common */,
 				4C7BF7562A48AEF7000034BC /* meditation */,
 				4C7BF7582A48AF16000034BC /* History */,
@@ -200,8 +208,6 @@
 				4CA3E21D2A3CBD8F00BE9E2F /* TimerView.swift */,
 				4C5CEED62A3F41E300B8CD98 /* MeditationCell.swift */,
 				4C5CEED72A3F41E300B8CD98 /* MeditationCell.xib */,
-				4C7BF7592A48B032000034BC /* StatsCell.swift */,
-				4C7BF75A2A48B032000034BC /* StatsCell.xib */,
 				4C7BF7612A49836B000034BC /* ReminderCell.swift */,
 				4C7BF7622A49836B000034BC /* ReminderCell.xib */,
 			);
@@ -220,6 +226,8 @@
 		4C7BF7582A48AF16000034BC /* History */ = {
 			isa = PBXGroup;
 			children = (
+				4C7BF7592A48B032000034BC /* StatsCell.swift */,
+				4C7BF75A2A48B032000034BC /* StatsCell.xib */,
 				4C6E9EB02A45AB54005C821C /* HistoryCell.swift */,
 				4C6E9EB12A45AB54005C821C /* HistoryCell.xib */,
 			);
