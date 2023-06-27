@@ -16,7 +16,8 @@ class SectionItemPreviewCell: UITableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
-       
+        
+        clipsToBounds = true
     }
     
     func applyDesignForFirstCell(cellSize: CGSize) {
@@ -27,32 +28,26 @@ class SectionItemPreviewCell: UITableViewCell {
         let maskLayer = CAShapeLayer()
         maskLayer.path = maskPath.cgPath
 
-        contentView.layer.mask = maskLayer
-        layer.cornerRadius = cornerRadius
+        layer.mask = maskLayer
     }
     
     // TODO: Fix me
     func applyDesignForLastCell(cellSize: CGSize) {
         let frame = CGRect(x: 0, y: 0, width: cellSize.width, height: cellSize.height)
-        
-        print(cellSize)
-        
+                
         let maskPath = UIBezierPath(roundedRect: frame, byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
         
-        let shadowMaskPath = UIBezierPath(roundedRect: frame.offsetBy(dx: 0, dy: 3), byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
-
         let maskLayer = CAShapeLayer()
         maskLayer.path = maskPath.cgPath
         
+        let shadowMaskPath = UIBezierPath(roundedRect: frame.offsetBy(dx: 0, dy: 3), byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
+
+        layer.mask = maskLayer
         layer.shadowColor = UIColor.black.cgColor
         layer.shadowOffset = CGSize(width: 0, height: 3)
         layer.shadowOpacity = 0.2
         layer.shadowRadius = 0
         layer.shadowPath = shadowMaskPath.cgPath
-        
-        contentView.layer.mask = maskLayer
-        layer.mask = maskLayer
-        layer.cornerRadius = cornerRadius
 
     }
 }

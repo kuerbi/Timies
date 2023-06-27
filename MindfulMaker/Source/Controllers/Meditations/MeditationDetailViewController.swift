@@ -33,14 +33,17 @@ class MeditationDetailViewController: UIViewController {
         titleLabel.text = meditationObject!.title
         subtitleLabel.text = meditationObject!.subtitle
                 
+        setupTableView()
+    }
+    
+    func setupTableView() {
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(UINib(nibName: "SectionItemPreviewCell", bundle: nil), forCellReuseIdentifier: "SectionItemPreviewCell")
         tableView.register(UINib(nibName: "StatsCell", bundle: nil), forCellReuseIdentifier: "StatsCell")
         tableView.register(UINib(nibName: "ReminderCell", bundle: nil), forCellReuseIdentifier: "ReminderCell")
-
         tableView.backgroundColor = .clear
-        
+        tableView.layer.masksToBounds = false
         tableView.contentInset.bottom = startMeditationButton.frame.height
     }
     
