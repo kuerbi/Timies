@@ -5,7 +5,9 @@
 //  Created by Michael Golenia on 27.06.23.
 //
 
+import Foundation
 import UIKit
+import Combine
 
 class ReasonsBoxViewController: UIViewController {
     @IBOutlet weak var placeholderView: UIView!
@@ -14,7 +16,9 @@ class ReasonsBoxViewController: UIViewController {
     @IBOutlet weak var okayButton: UIButton!
     
     var tableView: UITableView?
-    
+    var createOrEditMeditation: CreateOrEditMeditation?
+    var selectedReason: MeditationReason?
+        
     init() {
         super.init(nibName: "ReasonsBoxViewController", bundle: Bundle(for: ReasonsBoxViewController.self))
        
@@ -54,8 +58,10 @@ class ReasonsBoxViewController: UIViewController {
     func setupContainerView() {
         containerView.layer.cornerRadius = 16
     }
-
-    func show() {
+    
+    func show(createOrEditMeditation: CreateOrEditMeditation) {
+        self.createOrEditMeditation = createOrEditMeditation
+        
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
            let window = windowScene.windows.first,
            let rootViewController = window.rootViewController {
@@ -64,9 +70,10 @@ class ReasonsBoxViewController: UIViewController {
         }
     }
     
-    
     @IBAction func okayButtonPressed(_ sender: UIButton) {
-        dismiss(animated: true)
+        dismiss(animated: true) {
+            self.createOrEditMeditation?.updateValues(meditationReason: self.selectedReason)
+        }
     }
 }
 
@@ -89,5 +96,11 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
         cell.descriptionLabel.text = meditationReasonList[indexPath.row].description
         
         return cell
+    }
+    
+    func tableView(_ tableView: UITableView, didDeselectRowAt indexPath: IndexPath) {
+        self.selectedReason = meditationReasonList[indexPath.row]
+        
+        print(self.selectedReason)
     }
 }

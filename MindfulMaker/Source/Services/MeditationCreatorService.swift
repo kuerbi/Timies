@@ -8,5 +8,13 @@
 import Foundation
 
 class MeditationCreatorService {
+    static var main = MeditationCreatorService()
     
+    private init() {}
+    
+    var reason: MeditationReason?
+    
+    func reset() {
+        reason = nil
+    }
 }

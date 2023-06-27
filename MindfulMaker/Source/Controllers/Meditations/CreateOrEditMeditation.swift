@@ -9,14 +9,19 @@ import UIKit
 
 class CreateOrEditMeditation: UIViewController {
     
-    let reasonAlertViewController = ReasonsBoxViewController()
+    let reasonsBoxViewController = ReasonsBoxViewController()
+    
+    let meditationCreator = MeditationCreatorService.main
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        reasonAlertViewController.show()
+        reasonsBoxViewController.show(createOrEditMeditation: self)
     }
     
+    func updateValues(meditationReason: MeditationReason?) {
+        print(meditationReason)
+    }
 
     /*
     // MARK: - Navigation
