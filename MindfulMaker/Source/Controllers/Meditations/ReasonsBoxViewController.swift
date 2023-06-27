@@ -49,6 +49,7 @@ class ReasonsBoxViewController: UIViewController {
         tableView?.showsVerticalScrollIndicator = false
         tableView?.showsHorizontalScrollIndicator = false
         tableView?.bounces = false
+        tableView?.backgroundColor = UIColor.clear
     }
     
     func setupContainerView() {
