@@ -59,14 +59,13 @@ class ReasonsBoxViewController: UIViewController {
         containerView.layer.cornerRadius = 16
     }
     
-    func show(createOrEditMeditation: CreateOrEditMeditation) {
+    func show(createOrEditMeditation: CreateOrEditMeditation, animated: Bool) {
         self.createOrEditMeditation = createOrEditMeditation
         
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
            let window = windowScene.windows.first,
            let rootViewController = window.rootViewController {
-           rootViewController.present(self, animated: true, completion: nil)
-           view.alpha = 0.5
+           rootViewController.present(self, animated: animated, completion: nil)
         }
     }
     
