@@ -6,7 +6,6 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21678"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -22,8 +21,8 @@
                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" alignment="top" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="mps-KF-r6Q">
                         <rect key="frame" x="16" y="8" width="379" height="107"/>
                         <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="kVE-MF-GhO">
-                                <rect key="frame" x="0.0" y="0.0" width="379" height="32"/>
+                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" alignment="top" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="kVE-MF-GhO">
+                                <rect key="frame" x="0.0" y="0.0" width="379" height="107"/>
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="circle" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="ENU-7u-klu">
                                         <rect key="frame" x="0.0" y="0.99999999999999822" width="32" height="30.666666666666664"/>
@@ -33,39 +32,30 @@
                                             <constraint firstAttribute="height" constant="32" id="k2z-5u-IiD"/>
                                         </constraints>
                                     </imageView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="751" text="Verbesserte kognitive Funktion" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8a8-58-bVe" userLabel="title">
-                                        <rect key="frame" x="48" y="5.3333333333333339" width="331" height="21.666666666666664"/>
-                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
-                                        <color key="textColor" name="MyBlack"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                </subviews>
-                            </stackView>
-                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="diM-sg-LTZ" userLabel="DescriptionStack">
-                                <rect key="frame" x="0.0" y="40" width="379" height="67"/>
-                                <subviews>
-                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="yrk-JA-ZnN">
-                                        <rect key="frame" x="0.0" y="17.666666666666671" width="32" height="32"/>
-                                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                        <constraints>
-                                            <constraint firstAttribute="width" constant="32" id="6J6-TG-TaB"/>
-                                            <constraint firstAttribute="height" constant="32" id="YZX-v9-Cc7"/>
-                                        </constraints>
-                                    </view>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cHS-ea-YRP" userLabel="description">
-                                        <rect key="frame" x="48" y="0.0" width="331" height="67"/>
-                                        <string key="text">Ich praktiziere Meditation, um Stress abzubauen und innere Ruhe zu finden. Ich möchte lernen, meinen Geist zu beruhigen und eine tiefere Entspannung zu erleben.</string>
-                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                        <color key="textColor" name="MyBlack"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="ZyV-HM-Knd">
+                                        <rect key="frame" x="48" y="0.0" width="331" height="103"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="751" text="Verbesserte kognitive Funktion" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8a8-58-bVe" userLabel="title">
+                                                <rect key="frame" x="0.0" y="0.0" width="331" height="32"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" priority="999" constant="32" id="ive-sa-bIb"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
+                                                <color key="textColor" name="MyBlack"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cHS-ea-YRP" userLabel="description">
+                                                <rect key="frame" x="0.0" y="36" width="331" height="67"/>
+                                                <string key="text">Ich praktiziere Meditation, um Stress abzubauen und innere Ruhe zu finden. Ich möchte lernen, meinen Geist zu beruhigen und eine tiefere Entspannung zu erleben.</string>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <color key="textColor" name="MyBlack"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
                                 </subviews>
                             </stackView>
                         </subviews>
-                        <constraints>
-                            <constraint firstItem="diM-sg-LTZ" firstAttribute="leading" secondItem="mps-KF-r6Q" secondAttribute="leading" id="86d-2Y-dSi"/>
-                            <constraint firstAttribute="trailing" secondItem="diM-sg-LTZ" secondAttribute="trailing" id="S69-xO-LzM"/>
-                        </constraints>
                     </stackView>
                 </subviews>
                 <constraints>
@@ -78,8 +68,7 @@
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
                 <outlet property="circleImageView" destination="ENU-7u-klu" id="tbh-xP-5DZ"/>
-                <outlet property="descriptionLabel" destination="cHS-ea-YRP" id="4Nw-iW-SJi"/>
-                <outlet property="descriptionStack" destination="diM-sg-LTZ" id="POn-bn-7h8"/>
+                <outlet property="descriptionLabel" destination="cHS-ea-YRP" id="cE6-Xl-LRl"/>
                 <outlet property="titleLabel" destination="8a8-58-bVe" id="Zaj-rD-xA6"/>
             </connections>
             <point key="canvasLocation" x="67.938931297709928" y="28.52112676056338"/>
@@ -93,8 +82,5 @@
         <namedColor name="MyGreen">
             <color red="0.19599999487400055" green="0.72899997234344482" blue="0.48199999332427979" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
-        <systemColor name="systemBackgroundColor">
-            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-        </systemColor>
     </resources>
 </document>

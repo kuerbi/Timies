@@ -12,8 +12,6 @@ class ReasonCell: UITableViewCell {
     @IBOutlet weak var descriptionLabel: UILabel!
     @IBOutlet weak var titleLabel: UILabel!
     
-    @IBOutlet weak var descriptionStack: UIStackView!
-    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
@@ -24,10 +22,10 @@ class ReasonCell: UITableViewCell {
         
         if selected {
             circleImageView.image = UIImage(systemName: "checkmark.circle.fill")
-            descriptionStack.isHidden = false
+            descriptionLabel.isHidden = false
         } else {
             circleImageView.image = UIImage(systemName: "circle")
-            descriptionStack.isHidden = true
+            descriptionLabel.isHidden = true
         }
     }
     
