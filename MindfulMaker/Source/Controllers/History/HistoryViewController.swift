@@ -35,7 +35,7 @@ class HistoryViewController: UIViewController {
         
         dateFormatter.dateFormat = "yyyy-MM-dd"
         
-        statsHeader = sectionHeader("Stats")
+        statsHeader = UIView()
         historyHeader = sectionHeader("History")
     }
     
@@ -99,8 +99,11 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
     
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
        
-        return historyHeader?.frame.height ?? 0
+        if section == 1 {
+            return historyHeader?.frame.height ?? 0
+        }
         
+        return 0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
