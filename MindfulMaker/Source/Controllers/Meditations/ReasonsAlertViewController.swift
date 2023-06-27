@@ -8,7 +8,7 @@
 import UIKit
 
 class ReasonsAlertViewController: UIViewController {
-    
+    @IBOutlet weak var tableView: UITableView!
     
     init() {
         super.init(nibName: "ReasonsAlertViewController", bundle: Bundle(for: ReasonsAlertViewController.self))
@@ -23,22 +23,42 @@ class ReasonsAlertViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+        
+        setupTableView()
     }
-
+    
+    func setupTableView() {
+        tableView.delegate = self
+        tableView.dataSource = self
+        tableView.register(UINib(nibName: "ReasonCell", bundle: nil), forCellReuseIdentifier: "ReasonCell")
+    }
 
     func show() {
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
            let window = windowScene.windows.first,
            let rootViewController = window.rootViewController {
            rootViewController.present(self, animated: true, completion: nil)
-            view.alpha = 0.5
+           view.alpha = 0.5
         }
     }
     
     
     @IBAction func okayButtonPressed(_ sender: UIButton) {
         
+    }
+}
+
+extension ReasonsAlertViewController: UITableViewDelegate, UITableViewDataSource {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return 100
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "ReasonCell", for: indexPath) as! ReasonCell
+        
+        
+        print(cell.frame)
+        
+        return cell
     }
 }
