@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4C4BBA442A4ADEC80014C6FD /* ReasonsAlertViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4BBA422A4ADEC80014C6FD /* ReasonsAlertViewController.swift */; };
+		4C4BBA452A4ADEC80014C6FD /* ReasonsAlertViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C4BBA432A4ADEC80014C6FD /* ReasonsAlertViewController.xib */; };
+		4C4BBA472A4AE24D0014C6FD /* CreateOrEditMeditation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4BBA462A4AE24D0014C6FD /* CreateOrEditMeditation.swift */; };
 		4C5747C42A371D4D00D63C9C /* MeditationSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5747C32A371D4D00D63C9C /* MeditationSection.swift */; };
 		4C5747C92A37290000D63C9C /* MeditationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5747C82A37290000D63C9C /* MeditationService.swift */; };
 		4C5747CB2A372C8E00D63C9C /* MeditationDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5747CA2A372C8E00D63C9C /* MeditationDelegate.swift */; };
@@ -58,6 +61,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		4C4BBA422A4ADEC80014C6FD /* ReasonsAlertViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReasonsAlertViewController.swift; sourceTree = "<group>"; };
+		4C4BBA432A4ADEC80014C6FD /* ReasonsAlertViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ReasonsAlertViewController.xib; sourceTree = "<group>"; };
+		4C4BBA462A4AE24D0014C6FD /* CreateOrEditMeditation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateOrEditMeditation.swift; sourceTree = "<group>"; };
 		4C5747C32A371D4D00D63C9C /* MeditationSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSection.swift; sourceTree = "<group>"; };
 		4C5747C82A37290000D63C9C /* MeditationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationService.swift; sourceTree = "<group>"; };
 		4C5747CA2A372C8E00D63C9C /* MeditationDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationDelegate.swift; sourceTree = "<group>"; };
@@ -131,6 +137,9 @@
 				4CEFD0C32A40BC1000A02FB2 /* MeditationPrefinishViewController.swift */,
 				4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */,
 				4CEFD0BE2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib */,
+				4C4BBA422A4ADEC80014C6FD /* ReasonsAlertViewController.swift */,
+				4C4BBA432A4ADEC80014C6FD /* ReasonsAlertViewController.xib */,
+				4C4BBA462A4AE24D0014C6FD /* CreateOrEditMeditation.swift */,
 			);
 			path = Meditations;
 			sourceTree = "<group>";
@@ -418,6 +427,7 @@
 				4CEFD0C02A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib in Resources */,
 				4C7BF7642A49836B000034BC /* ReminderCell.xib in Resources */,
 				4CDFB54F2A3C7F88006BEDC2 /* MeditationReasonCell.xib in Resources */,
+				4C4BBA452A4ADEC80014C6FD /* ReasonsAlertViewController.xib in Resources */,
 				4C7BF75C2A48B032000034BC /* StatsCell.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -447,6 +457,7 @@
 				4C5747C92A37290000D63C9C /* MeditationService.swift in Sources */,
 				4CA1B80B2A4744C1007061A5 /* MyTabBarController.swift in Sources */,
 				4CA1B8082A46F9EF007061A5 /* SectionItemPreviewCell.swift in Sources */,
+				4C4BBA442A4ADEC80014C6FD /* ReasonsAlertViewController.swift in Sources */,
 				4C6E9EB22A45AB54005C821C /* HistoryCell.swift in Sources */,
 				4CDFB54E2A3C7F88006BEDC2 /* MeditationReasonCell.swift in Sources */,
 				4C6BC3452A39F985001F3E79 /* UIPickerView+Extension.swift in Sources */,
@@ -456,6 +467,7 @@
 				4CA1B80D2A477D29007061A5 /* AudioService.swift in Sources */,
 				4C7BF7692A4ACF57000034BC /* MeditationSectionSound.swift in Sources */,
 				4CEFD0BF2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift in Sources */,
+				4C4BBA472A4AE24D0014C6FD /* CreateOrEditMeditation.swift in Sources */,
 				4C6E9EAF2A45AAA0005C821C /* HistoryViewController.swift in Sources */,
 				4CDFB5462A3B3004006BEDC2 /* BorderedButton.swift in Sources */,
 				4C991E722A37169000C0102A /* SceneDelegate.swift in Sources */,
