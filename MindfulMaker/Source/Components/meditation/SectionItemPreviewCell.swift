@@ -16,8 +16,7 @@ class SectionItemPreviewCell: UITableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
-        
-        clipsToBounds = true
+        layer.masksToBounds = false
     }
     
     func applyDesignForFirstCell(cellSize: CGSize) {
