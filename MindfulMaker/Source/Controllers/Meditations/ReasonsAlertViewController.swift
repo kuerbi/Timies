@@ -48,6 +48,7 @@ class ReasonsAlertViewController: UIViewController {
         tableView?.allowsSelection = true
         tableView?.showsVerticalScrollIndicator = false
         tableView?.showsHorizontalScrollIndicator = false
+        tableView?.bounces = false
     }
     
     func setupContainerView() {
