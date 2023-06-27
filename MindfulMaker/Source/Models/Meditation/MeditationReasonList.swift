@@ -26,5 +26,4 @@ MeditationReason(
 MeditationReason(
     title: "Verbesserte Achtsamkeit",
     description: "Durch regelmäßige Achtsamkeitsmeditation können Sie lernen, im gegenwärtigen Moment präsent zu sein und Ihre Sinne zu schärfen. Dies kann Ihnen helfen, das Leben bewusster zu erleben und eine größere Wertschätzung für die kleinen Freuden des Alltags zu entwickeln."),
-
 ]

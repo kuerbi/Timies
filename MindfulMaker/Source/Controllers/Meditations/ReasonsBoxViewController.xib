@@ -10,7 +10,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ReasonsAlertViewController" customModule="MindfulMaker" customModuleProvider="target">
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ReasonsBoxViewController" customModule="MindfulMaker" customModuleProvider="target">
             <connections>
                 <outlet property="containerView" destination="zqQ-gJ-9jD" id="g8x-PJ-DgV"/>
                 <outlet property="okayButton" destination="zUx-va-5XJ" id="QMN-nr-bs0"/>
@@ -44,7 +44,7 @@
                                     <color key="backgroundColor" red="0.1843137255" green="0.97647058819999999" blue="0.36862745099999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                     <color key="tintColor" red="0.1843137255" green="0.97647058819999999" blue="0.36862745099999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 </view>
-                                <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zUx-va-5XJ">
+                                <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zUx-va-5XJ">
                                     <rect key="frame" x="84.666666666666686" y="631" width="160" height="64"/>
                                     <constraints>
                                         <constraint firstAttribute="width" constant="160" id="40T-O3-QeF"/>

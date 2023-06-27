@@ -7,7 +7,7 @@
 
 import UIKit
 
-class ReasonsAlertViewController: UIViewController {
+class ReasonsBoxViewController: UIViewController {
     @IBOutlet weak var placeholderView: UIView!
     @IBOutlet weak var stackView: UIStackView!
     @IBOutlet weak var containerView: UIView!
@@ -17,7 +17,7 @@ class ReasonsAlertViewController: UIViewController {
     var tableView: UITableView?
     
     init() {
-        super.init(nibName: "ReasonsAlertViewController", bundle: Bundle(for: ReasonsAlertViewController.self))
+        super.init(nibName: "ReasonsBoxViewController", bundle: Bundle(for: ReasonsBoxViewController.self))
        
         self.modalPresentationStyle = .overCurrentContext
         self.modalTransitionStyle = .crossDissolve
@@ -70,7 +70,7 @@ class ReasonsAlertViewController: UIViewController {
     }
 }
 
-extension ReasonsAlertViewController: UITableViewDelegate, UITableViewDataSource {
+extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return meditationReasonList.count
     }
@@ -86,11 +86,6 @@ extension ReasonsAlertViewController: UITableViewDelegate, UITableViewDataSource
         let cell = tableView.dequeueReusableCell(withIdentifier: "ReasonCell", for: indexPath) as! ReasonCell
         
         cell.titleLabel.text = meditationReasonList[indexPath.row].title
-        
-//        cell.titleLabel.numberOfLines = 0
-//        cell.titleLabel.lineBreakMode = NSLineBreakMode.byWordWrapping
-//        cell.titleLabel.sizeToFit()
-        
         cell.descriptionLabel.text = meditationReasonList[indexPath.row].description
         
         return cell

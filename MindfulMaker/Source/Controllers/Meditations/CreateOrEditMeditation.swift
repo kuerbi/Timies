@@ -9,7 +9,7 @@ import UIKit
 
 class CreateOrEditMeditation: UIViewController {
     
-    let reasonAlertViewController = ReasonsAlertViewController()
+    let reasonAlertViewController = ReasonsBoxViewController()
 
     override func viewDidLoad() {
         super.viewDidLoad()
