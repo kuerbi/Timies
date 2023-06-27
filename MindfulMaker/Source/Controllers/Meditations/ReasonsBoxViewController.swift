@@ -42,6 +42,7 @@ class ReasonsBoxViewController: UIViewController {
     func setupTableView() {
         tableView = UITableView(frame: placeholderView.frame)
         
+        placeholderView.removeFromSuperview()
         viewForPlaceholder.insertSubview(tableView!, at: 0)
 
         tableView?.dataSource = self
