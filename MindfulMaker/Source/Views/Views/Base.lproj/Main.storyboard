@@ -116,6 +116,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 </buttonConfiguration>
                                 <connections>
                                     <action selector="createMeditationButtonPressed:" destination="87p-vR-WoU" eventType="touchUpInside" id="2Vg-n5-Zzf"/>
+                                    <segue destination="srv-nR-FsC" kind="show" animates="NO" id="qYq-to-FMl"/>
                                 </connections>
                             </button>
                         </subviews>
@@ -492,7 +493,23 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="6WU-es-Z6c" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-2915.2671755725191" y="3981.6901408450708"/>
+            <point key="canvasLocation" x="-4086" y="3953"/>
+        </scene>
+        <!--View Controller-->
+        <scene sceneID="LfW-zp-g4Z">
+            <objects>
+                <viewController id="srv-nR-FsC" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="ZNl-52-cb8">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="802"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="BOL-7l-vVT"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="Xd6-jz-8Hj"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FiQ-4U-gZB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-3092" y="3843"/>
         </scene>
         <!--Garden-->
         <scene sceneID="osO-Bk-Afi">
@@ -630,8 +647,8 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="v4i-gN-TKf"/>
-        <segue reference="btH-NJ-kTQ"/>
+        <segue reference="qaZ-P1-2AT"/>
+        <segue reference="LI7-LZ-7PA"/>
     </inferredMetricsTieBreakers>
     <color key="tintColor" red="0.34509803919999998" green="0.33725490200000002" blue="0.83921568629999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
     <resources>
