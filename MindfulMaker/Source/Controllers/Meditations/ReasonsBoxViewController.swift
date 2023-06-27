@@ -17,7 +17,6 @@ class ReasonsBoxViewController: UIViewController {
     
     var tableView: UITableView?
     var createOrEditMeditation: CreateOrEditMeditation?
-    var selectedReason: MeditationReason?
         
     init() {
         super.init(nibName: "ReasonsBoxViewController", bundle: Bundle(for: ReasonsBoxViewController.self))
@@ -72,9 +71,7 @@ class ReasonsBoxViewController: UIViewController {
     }
     
     @IBAction func okayButtonPressed(_ sender: UIButton) {
-        dismiss(animated: true) {
-            self.createOrEditMeditation?.updateValues(meditationReason: self.selectedReason)
-        }
+        dismiss(animated: true)
     }
 }
 
@@ -86,8 +83,9 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.beginUpdates()
+                
+        createOrEditMeditation?.updateValues(meditationReason: meditationReasonList[indexPath.row])
         
-        self.selectedReason = meditationReasonList[indexPath.row]
         okayButton.isEnabled = true
         
         tableView.endUpdates()
