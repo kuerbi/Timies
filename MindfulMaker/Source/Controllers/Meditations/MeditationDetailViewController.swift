@@ -48,7 +48,9 @@ class MeditationDetailViewController: UIViewController {
         
         if isCreatingNew {
             let reasonsBoxViewController = ReasonsBoxViewController()
-            reasonsBoxViewController.show(parentController: self, animated: false)
+            reasonsBoxViewController.show(parentController: self, animated: false) {
+                self.tableView.reloadData()
+            }
         }
     }
     
@@ -153,15 +155,17 @@ class MeditationDetailViewController: UIViewController {
 
         let meditationHeader = meditationHeader!
                 
-        let headerView = UIView()
+        let headerView = UIView(frame: CGRect(x: 0, y: 0, width: view.bounds.width, height: 100))
         
         meditationHeader.translatesAutoresizingMaskIntoConstraints = false
 
         headerView.addSubview(meditationHeader)
 
         NSLayoutConstraint.activate([
-            meditationHeader.centerXAnchor.constraint(equalTo: headerView.centerXAnchor),
-            meditationHeader.topAnchor.constraint(equalTo: headerView.topAnchor, constant: 0.0)
+           // meditationHeader.centerXAnchor.constraint(equalTo: headerView.centerXAnchor),
+            meditationHeader.topAnchor.constraint(equalTo: headerView.topAnchor, constant: 0.0),
+            meditationHeader.leftAnchor.constraint(equalTo: headerView.leftAnchor, constant: 16),
+            meditationHeader.rightAnchor.constraint(equalTo: headerView.rightAnchor, constant: -16)
         ])
    
         return headerView
