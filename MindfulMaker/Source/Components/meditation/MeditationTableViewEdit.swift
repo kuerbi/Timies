@@ -18,7 +18,6 @@ final class MeditationTableViewEdit: MeditationTableView  {
         meditationDetailViewController.tableView.allowsSelection = true
         meditationDetailViewController.tableView.dragInteractionEnabled = true
         meditationDetailViewController.tableView.setEditing(true, animated: true)
-        meditationDetailViewController.tableView.reloadData()
     }
     
     override func numberOfSections(in tableView: UITableView) -> Int {
