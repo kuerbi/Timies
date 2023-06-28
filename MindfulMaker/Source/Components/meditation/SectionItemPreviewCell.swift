@@ -15,6 +15,8 @@ class SectionItemPreviewCell: UITableViewCell {
     
     private let cornerRadius = 16.0
     
+    var isLastCell: Bool = false
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
@@ -25,6 +27,9 @@ class SectionItemPreviewCell: UITableViewCell {
     override func setEditing(_ editing: Bool, animated: Bool) {
         super.setEditing(editing, animated: animated)
         
+        if isLastCell {
+            applyDesignForLastCell(cellBounds: bounds)
+        }
     }
         
     func applyDesignForFirstCell(cellBounds: CGRect) {

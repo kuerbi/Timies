@@ -227,7 +227,9 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 (cell as! SectionItemPreviewCell).applyDesignForFirstCell(cellBounds: cell.bounds)
             } else {
                 if let lastRow = meditationObject?.sectionObjects.count, indexPath.row == lastRow - 1 {
-                    (cell as! SectionItemPreviewCell).applyDesignForLastCell(cellBounds: cell.bounds)
+                    let previewCell = (cell as! SectionItemPreviewCell)
+                    previewCell.isLastCell = true
+                    previewCell.applyDesignForLastCell(cellBounds: cell.bounds)
                 }
             }
         }
