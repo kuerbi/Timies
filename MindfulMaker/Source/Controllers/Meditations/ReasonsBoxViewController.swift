@@ -16,7 +16,7 @@ class ReasonsBoxViewController: UIViewController {
     @IBOutlet weak var okayButton: UIButton!
     
     var tableView: UITableView?
-    var createOrEditMeditation: MeditationEditViewController?
+    var parentController: MeditationDetailViewController?
         
     init() {
         super.init(nibName: "ReasonsBoxViewController", bundle: Bundle(for: ReasonsBoxViewController.self))
@@ -59,8 +59,8 @@ class ReasonsBoxViewController: UIViewController {
         containerView.layer.cornerRadius = 16
     }
     
-    func show(createOrEditMeditation: MeditationEditViewController, animated: Bool) {
-        self.createOrEditMeditation = createOrEditMeditation
+    func show(parentController: MeditationDetailViewController, animated: Bool) {
+        self.parentController = parentController
         
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
            let window = windowScene.windows.first,
@@ -83,7 +83,7 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.beginUpdates()
                 
-        createOrEditMeditation?.updateValues(meditationReason: meditationReasonList[indexPath.row])
+        parentController?.updateValues(meditationReason: meditationReasonList[indexPath.row])
         
         okayButton.isEnabled = true
         

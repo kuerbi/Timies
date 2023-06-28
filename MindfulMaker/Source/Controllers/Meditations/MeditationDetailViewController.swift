@@ -48,7 +48,7 @@ class MeditationDetailViewController: UIViewController {
         
         if isCreatingNew {
             let reasonsBoxViewController = ReasonsBoxViewController()
-            reasonsBoxViewController.show(createOrEditMeditation: MeditationEditViewController(), animated: false)
+            reasonsBoxViewController.show(parentController: self, animated: false)
         }
     }
     
@@ -124,6 +124,10 @@ class MeditationDetailViewController: UIViewController {
         tableView.reloadData()
     }
     
+    func updateValues(meditationReason: MeditationReason?) {
+        titleLabel.text = meditationReason?.title
+    }
+    
     func sectionHeader(_ text: String) -> UIView {
         let label = UILabel()
         
@@ -140,7 +144,7 @@ class MeditationDetailViewController: UIViewController {
             label.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
             label.trailingAnchor.constraint(equalTo: containerView.trailingAnchor),
         ])
-        
+                
         return containerView
     }
     

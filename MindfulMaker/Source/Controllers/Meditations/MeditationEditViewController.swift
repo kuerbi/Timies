@@ -17,7 +17,7 @@ class MeditationEditViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        reasonsBoxViewController.show(createOrEditMeditation: self, animated: false)
+        // reasonsBoxViewController.show(createOrEditMeditation: self, animated: false)
     }
     
     func updateValues(meditationReason: MeditationReason?) {
