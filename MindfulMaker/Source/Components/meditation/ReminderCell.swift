@@ -8,7 +8,9 @@
 import UIKit
 
 class ReminderCell: UITableViewCell {
-
+    
+    @IBOutlet weak var editButton: UIButton!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
@@ -28,5 +30,7 @@ class ReminderCell: UITableViewCell {
         
         contentView.backgroundColor = .white
         contentView.layer.cornerRadius = 16.0
+        
+        editButton.isHidden = true
     }
 }

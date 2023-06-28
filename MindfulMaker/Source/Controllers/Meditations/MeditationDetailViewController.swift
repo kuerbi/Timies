@@ -106,12 +106,13 @@ class MeditationDetailViewController: UIViewController {
         if editModeOn {
             addCancelButton()
             addDoneButton()
-            startMeditationButton.isHidden = true
         } else {
             navigationItem.leftBarButtonItem = nil
             navigationItem.rightBarButtonItem = editButton
-            startMeditationButton.isHidden = false
         }
+        
+        startMeditationButton.isHidden = editModeOn
+        tableView.reloadData()
     }
     
     func sectionHeader(_ text: String) -> UIView {
@@ -189,6 +190,10 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.section == 1 {
             let cell = tableView.dequeueReusableCell(withIdentifier: "ReminderCell", for: indexPath) as! ReminderCell
+            
+            
+            cell.editButton.isHidden = !isEditing
+            
             return cell
         } else if indexPath.section == 2 {
             let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
