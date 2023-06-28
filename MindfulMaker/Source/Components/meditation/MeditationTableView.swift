@@ -12,6 +12,7 @@ class MeditationTableView: NSObject, UITableViewDelegate, UITableViewDataSource 
     
     init(meditationDetailViewController: MeditationDetailViewController) {
         self.meditationDetailViewController = meditationDetailViewController
+        
     }
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {

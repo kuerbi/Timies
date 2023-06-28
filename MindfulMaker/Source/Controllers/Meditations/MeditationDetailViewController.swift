@@ -67,6 +67,7 @@ class MeditationDetailViewController: UIViewController {
         tableView.register(UINib(nibName: "SectionItemPreviewCell", bundle: nil), forCellReuseIdentifier: "SectionItemPreviewCell")
         tableView.register(UINib(nibName: "StatsCell", bundle: nil), forCellReuseIdentifier: "StatsCell")
         tableView.register(UINib(nibName: "ReminderCell", bundle: nil), forCellReuseIdentifier: "ReminderCell")
+        tableView.register(UINib(nibName: "SectionItemAdd", bundle: nil), forCellReuseIdentifier: "SectionItemAdd")
         tableView.backgroundColor = .clear
         tableView.layer.masksToBounds = false
         tableView.contentInset.bottom = startMeditationButton.frame.height

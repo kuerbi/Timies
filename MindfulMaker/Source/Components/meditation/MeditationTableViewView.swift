@@ -10,6 +10,9 @@ import UIKit
 final class MeditationTableViewView: MeditationTableView {
     override init(meditationDetailViewController: MeditationDetailViewController) {
         super.init(meditationDetailViewController: meditationDetailViewController)
+        
+        print("VIEW")
+
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {

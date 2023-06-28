@@ -15,10 +15,9 @@ final class MeditationTableViewEdit: MeditationTableView {
 
         super.init(meditationDetailViewController: meditationDetailViewController)
         
-        meditationDetailViewController.tableView.register(UINib(nibName: "SectionItemAdd", bundle: nil), forCellReuseIdentifier: "SectionItemAdd")
         meditationDetailViewController.tableView.allowsSelection = true
     }
-            
+    
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if indexPath.section == 2 {
             
