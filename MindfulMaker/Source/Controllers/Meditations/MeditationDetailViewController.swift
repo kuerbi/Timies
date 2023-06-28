@@ -285,8 +285,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if isEditing {
-            if indexPath.section == 3 || indexPath.section == 2 {
-                
+            if indexPath.section == 2 {
                 if indexPath.row < meditationCreatorService!.sections.count {
                     selectedSection = meditationCreatorService!.sections[indexPath.row]
                 } else {
