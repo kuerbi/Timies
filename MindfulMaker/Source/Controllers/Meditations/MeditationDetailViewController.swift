@@ -221,19 +221,19 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         return 3
     }
     
-    func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
-        if indexPath.section == 2 {
-            if indexPath.row == 0 {
-                (cell as! SectionItemPreviewCell).applyDesignForFirstCell(cellBounds: cell.bounds)
-            } else {
-                if let lastRow = meditationObject?.sectionObjects.count, indexPath.row == lastRow - 1 {
-                    let previewCell = (cell as! SectionItemPreviewCell)
-                    previewCell.isLastCell = true
-                    previewCell.applyDesignForLastCell(cellBounds: cell.bounds)
-                }
-            }
-        }
-    }
+//    func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
+//        if indexPath.section == 2 {
+//            if indexPath.row == 0 {
+//                (cell as! SectionItemPreviewCell).applyDesignForFirstCell(cellBounds: cell.bounds)
+//            } else {
+//                if let lastRow = meditationObject?.sectionObjects.count, indexPath.row == lastRow - 1 {
+//                    let previewCell = (cell as! SectionItemPreviewCell)
+//                    previewCell.isLastCell = true
+//                    previewCell.applyDesignForLastCell(cellBounds: cell.bounds)
+//                }
+//            }
+//        }
+//    }
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         if section == 0 {
@@ -278,7 +278,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             // Prevent moving other rows to the position of the first row
             return
         }
-        
+    
         if sourceIndexPath.section == 2 && destinationIndexPath.section == 2 {
             let cellToMove = meditationCreatorService!.sections[sourceIndexPath.row]
             meditationCreatorService!.sections.remove(at: sourceIndexPath.row)

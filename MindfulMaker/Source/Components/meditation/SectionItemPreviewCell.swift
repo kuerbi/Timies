@@ -28,27 +28,27 @@ class SectionItemPreviewCell: UITableViewCell {
         super.setEditing(editing, animated: animated)
         
         if isLastCell {
-            applyDesignForLastCell(cellBounds: bounds)
+            // applyDesignForLastCell(cellBounds: bounds)
         }
     }
         
-    func applyDesignForFirstCell(cellBounds: CGRect) {
-        let maskPath = UIBezierPath(roundedRect: cellBounds, byRoundingCorners: [.topLeft, .topRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
-        
-        let maskLayer = CAShapeLayer()
-        maskLayer.path = maskPath.cgPath
-
-        layer.mask = maskLayer
-    }
-    
-    func applyDesignForLastCell(cellBounds: CGRect) {
-        let maskPath = UIBezierPath(roundedRect: cellBounds, byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
-        
-        let maskLayer = CAShapeLayer()
-        maskLayer.path = maskPath.cgPath
-
-        layer.mask = maskLayer
-    }
+//    func applyDesignForFirstCell(cellBounds: CGRect) {
+//        let maskPath = UIBezierPath(roundedRect: cellBounds, byRoundingCorners: [.topLeft, .topRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
+//
+//        let maskLayer = CAShapeLayer()
+//        maskLayer.path = maskPath.cgPath
+//
+//        layer.mask = maskLayer
+//    }
+//
+//    func applyDesignForLastCell(cellBounds: CGRect) {
+//        let maskPath = UIBezierPath(roundedRect: cellBounds, byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
+//
+//        let maskLayer = CAShapeLayer()
+//        maskLayer.path = maskPath.cgPath
+//
+//        layer.mask = maskLayer
+//    }
     
     func cleanDesign() {
         layer.shadowOpacity = 0.0
