@@ -253,6 +253,11 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                     <action selector="saveButtonPressed:" destination="IXq-L9-Kra" eventType="touchUpInside" id="8U9-s8-kUL"/>
                                 </connections>
                             </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Q5F-v2-9RK">
+                                <rect key="frame" x="153.5" y="16" width="68" height="35"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Timer"/>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="ayP-UA-39B"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -260,7 +265,9 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                             <constraint firstItem="z2S-pA-JCx" firstAttribute="leading" secondItem="ayP-UA-39B" secondAttribute="leading" constant="8" id="2Lv-WI-dcO"/>
                             <constraint firstItem="csF-L4-M6d" firstAttribute="centerX" secondItem="ZL4-aF-Oni" secondAttribute="centerX" id="8AT-hW-Q6w"/>
                             <constraint firstItem="ayP-UA-39B" firstAttribute="trailing" secondItem="5fN-zD-St2" secondAttribute="trailing" constant="8" id="Kha-Iy-nw5"/>
+                            <constraint firstItem="Q5F-v2-9RK" firstAttribute="top" secondItem="5fN-zD-St2" secondAttribute="top" id="TCA-WZ-1yw"/>
                             <constraint firstItem="csF-L4-M6d" firstAttribute="centerY" secondItem="ZL4-aF-Oni" secondAttribute="centerY" id="XDG-ft-o5d"/>
+                            <constraint firstItem="Q5F-v2-9RK" firstAttribute="centerX" secondItem="ZL4-aF-Oni" secondAttribute="centerX" id="dRI-pl-taZ"/>
                             <constraint firstItem="z2S-pA-JCx" firstAttribute="top" secondItem="ayP-UA-39B" secondAttribute="top" constant="16" id="huz-9F-r7B"/>
                             <constraint firstItem="5fN-zD-St2" firstAttribute="top" secondItem="ayP-UA-39B" secondAttribute="top" constant="16" id="wZ7-C3-t3r"/>
                         </constraints>
@@ -271,7 +278,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="hcO-TI-AlF" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-1599" y="3074"/>
+            <point key="canvasLocation" x="-1599.2" y="3073.313343328336"/>
         </scene>
         <!--Prepare Meditation-->
         <scene sceneID="hZG-10-7aA">
