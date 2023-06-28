@@ -43,7 +43,7 @@ final class MeditationTableViewEdit: MeditationTableView {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if indexPath.row ==  meditationCreatorService.sections.count {
-            print("SHOW BOOTOM SHEET")
+            meditationDetailViewController.performSegue(withIdentifier: K.Segues.openSectionEdit, sender: meditationDetailViewController)
         }
     }
     

@@ -67,6 +67,7 @@
 		4CFD7E532A4C2AFC00DC230D /* MeditationTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E522A4C2AFC00DC230D /* MeditationTableView.swift */; };
 		4CFD7E5A2A4C35DF00DC230D /* SectionItemAdd.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E582A4C35DF00DC230D /* SectionItemAdd.swift */; };
 		4CFD7E5B2A4C35DF00DC230D /* SectionItemAdd.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CFD7E592A4C35DF00DC230D /* SectionItemAdd.xib */; };
+		4CFD7E5D2A4C3B1400DC230D /* SheetEditSectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E5C2A4C3B1400DC230D /* SheetEditSectionViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -130,6 +131,7 @@
 		4CFD7E522A4C2AFC00DC230D /* MeditationTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationTableView.swift; sourceTree = "<group>"; };
 		4CFD7E582A4C35DF00DC230D /* SectionItemAdd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionItemAdd.swift; sourceTree = "<group>"; };
 		4CFD7E592A4C35DF00DC230D /* SectionItemAdd.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionItemAdd.xib; sourceTree = "<group>"; };
+		4CFD7E5C2A4C3B1400DC230D /* SheetEditSectionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SheetEditSectionViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -157,6 +159,7 @@
 				4CEFD0BE2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib */,
 				4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */,
 				4C4BBA432A4ADEC80014C6FD /* ReasonsBoxViewController.xib */,
+				4CFD7E5C2A4C3B1400DC230D /* SheetEditSectionViewController.swift */,
 			);
 			path = Meditations;
 			sourceTree = "<group>";
@@ -484,6 +487,7 @@
 				4C4BBA442A4ADEC80014C6FD /* ReasonsBoxViewController.swift in Sources */,
 				4C6E9EB22A45AB54005C821C /* HistoryCell.swift in Sources */,
 				4CDFB54E2A3C7F88006BEDC2 /* MeditationReasonCell.swift in Sources */,
+				4CFD7E5D2A4C3B1400DC230D /* SheetEditSectionViewController.swift in Sources */,
 				4C6BC3452A39F985001F3E79 /* UIPickerView+Extension.swift in Sources */,
 				4C5CEED82A3F41E300B8CD98 /* MeditationCell.swift in Sources */,
 				4CDE3ABE2A4B00490041F228 /* MeditationReason.swift in Sources */,

@@ -219,11 +219,27 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         <outlet property="tableView" destination="FQG-0J-hvJ" id="kyw-GR-8dQ"/>
                         <outlet property="titleLabel" destination="fbk-CD-bfz" id="fG1-Yv-Cch"/>
                         <segue destination="Nvx-3O-cOz" kind="show" identifier="GoToMeditation" animates="NO" id="v4i-gN-TKf"/>
+                        <segue destination="IXq-L9-Kra" kind="showDetail" identifier="OpenSectionEdit" id="6UN-ld-wmc"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="QVD-w4-WLa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-2423.1999999999998" y="3074.6305418719212"/>
+        </scene>
+        <!--Sheet Edit Section View Controller-->
+        <scene sceneID="17F-un-gAV">
+            <objects>
+                <viewController storyboardIdentifier="SheetEditSection" id="IXq-L9-Kra" customClass="SheetEditSectionViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="ZL4-aF-Oni">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="647"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="ayP-UA-39B"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="hcO-TI-AlF" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1599" y="3074"/>
         </scene>
         <!--Prepare Meditation-->
         <scene sceneID="hZG-10-7aA">
@@ -562,7 +578,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="9gg-Qt-95U" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-1172" y="2922"/>
+            <point key="canvasLocation" x="-737" y="2922"/>
         </scene>
         <!--Stats-->
         <scene sceneID="gES-M8-8WU">
