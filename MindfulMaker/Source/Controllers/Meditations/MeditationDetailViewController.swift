@@ -110,8 +110,8 @@ class MeditationDetailViewController: UIViewController {
         navigationItem.rightBarButtonItem = doneButton
     }
     
-  
-    @objc func cancelButtonPressed() {
+    
+    func finishEditing() {
         isEditing = false
         turnEditMode(on: isEditing)
         
@@ -119,9 +119,15 @@ class MeditationDetailViewController: UIViewController {
             navigationController?.popViewController(animated: true)
         }
     }
+  
+    @objc func cancelButtonPressed() {
+        // TODO: Show a dialog that the user will lose the data
+        finishEditing()
+    }
     
     @objc func doneButtonPressed() {
-        
+        // TODO: Save Meditation
+        finishEditing()
     }
     
     func turnEditMode(on editModeOn: Bool) {
