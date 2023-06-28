@@ -142,9 +142,12 @@ class MeditationDetailViewController: UIViewController {
         if editModeOn {
             addCancelButton()
             addDoneButton()
+            tableView.contentInset.bottom = 0
         } else {
             navigationItem.leftBarButtonItem = nil
             navigationItem.rightBarButtonItem = editButton
+            tableView.contentInset.bottom = startMeditationButton.frame.height
+
         }
         
         setupTableViewDelegates()

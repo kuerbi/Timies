@@ -28,12 +28,21 @@ class MeditationTableView: NSObject, UITableViewDelegate, UITableViewDataSource 
             return meditationDetailViewController.sectionHeaderMaster()
         } else if section == 1 {
             return meditationDetailViewController.reminderHeader
-        } else {
+        } else if section == 2 {
             return meditationDetailViewController.sectionsHeader
         }
+        
+        print("Häää")
+
+        return UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 16))
     }
     
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        if section == 3 {
+            print("????")
+            return 16
+        }
+        
         if section == 0 {
             return meditationDetailViewController.meditationHeader.frame.height
         } else {

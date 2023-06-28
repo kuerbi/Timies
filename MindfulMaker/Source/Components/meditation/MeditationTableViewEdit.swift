@@ -18,8 +18,12 @@ final class MeditationTableViewEdit: MeditationTableView {
         meditationDetailViewController.tableView.allowsSelection = true
     }
     
+    override func numberOfSections(in tableView: UITableView) -> Int {
+        return 4
+    }
+    
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        if indexPath.section == 2 {
+        if indexPath.section == 3 || indexPath.section == 2 {
             
             if indexPath.row < meditationCreatorService.sections.count {
                 meditationDetailViewController.selectedSection = meditationCreatorService.sections[indexPath.row]
@@ -36,8 +40,18 @@ final class MeditationTableViewEdit: MeditationTableView {
             return 0
         }
         
-        return section <= 1 ? 1 : meditationCreatorService.sections.count + 1
+        if section <= 1 {
+            return 1
+        }
+        
+        if section == 2 {
+            return meditationCreatorService.sections.count + 1
+        }
+        
+        return 1
     }
+    
+    
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.section == 1 {
@@ -67,16 +81,15 @@ final class MeditationTableViewEdit: MeditationTableView {
                 }
                 
                 return cell
-            } else {
+            }
+        } else {
                 let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemAdd", for: indexPath) as! SectionItemAdd
                 
                 return cell
-            }
-            
-     
         }
-
+        
         return UITableViewCell()
+
     }
     
 }
