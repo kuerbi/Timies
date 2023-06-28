@@ -502,93 +502,6 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
             </objects>
             <point key="canvasLocation" x="-4086" y="3953"/>
         </scene>
-        <!--Meditation Edit View Controller-->
-        <scene sceneID="LfW-zp-g4Z">
-            <objects>
-                <viewController id="srv-nR-FsC" customClass="MeditationEditViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="ZNl-52-cb8">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dwb-Jp-1XW">
-                                <rect key="frame" x="16" y="20" width="343" height="631"/>
-                                <subviews>
-                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="svK-o2-CDk" userLabel="MeditationHeader">
-                                        <rect key="frame" x="0.0" y="0.0" width="343" height="74.5"/>
-                                        <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IRl-3k-44A" userLabel="Title">
-                                                <rect key="frame" x="0.0" y="0.0" width="343" height="43"/>
-                                                <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="36"/>
-                                                <color key="textColor" name="MyBlack"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ocean Sound" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RVJ-rR-zo4" userLabel="Subtitle">
-                                                <rect key="frame" x="0.0" y="43" width="343" height="31.5"/>
-                                                <fontDescription key="fontDescription" type="system" pointSize="26"/>
-                                                <color key="textColor" name="MyBlack"/>
-                                                <nil key="highlightedColor"/>
-                                            </label>
-                                        </subviews>
-                                    </stackView>
-                                    <stackView opaque="NO" contentMode="scaleToFill" spacing="32" translatesAutoresizingMaskIntoConstraints="NO" id="vGc-HO-FMz">
-                                        <rect key="frame" x="0.0" y="567" width="343" height="64"/>
-                                        <subviews>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dU8-HD-s9K">
-                                                <rect key="frame" x="0.0" y="0.0" width="155.5" height="64"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="height" constant="64" id="I8u-Ss-2A5"/>
-                                                </constraints>
-                                                <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="filled" title="Cancel"/>
-                                            </button>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PH5-Jf-Tr7">
-                                                <rect key="frame" x="187.5" y="0.0" width="155.5" height="64"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="height" constant="64" id="bFn-fI-B48"/>
-                                                </constraints>
-                                                <state key="normal" title="Button"/>
-                                                <buttonConfiguration key="configuration" style="filled" title="Save"/>
-                                            </button>
-                                        </subviews>
-                                    </stackView>
-                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" bounces="NO" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" dataMode="prototypes" style="grouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="TlQ-w1-J6N">
-                                        <rect key="frame" x="0.0" y="90.5" width="343" height="460.5"/>
-                                        <color key="backgroundColor" name="MyGreen"/>
-                                    </tableView>
-                                </subviews>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <constraints>
-                                    <constraint firstAttribute="trailing" secondItem="TlQ-w1-J6N" secondAttribute="trailing" id="6ue-on-GXy"/>
-                                    <constraint firstItem="svK-o2-CDk" firstAttribute="top" secondItem="dwb-Jp-1XW" secondAttribute="top" id="C76-8V-BQ7"/>
-                                    <constraint firstAttribute="trailing" secondItem="vGc-HO-FMz" secondAttribute="trailing" id="DcJ-23-84i"/>
-                                    <constraint firstItem="vGc-HO-FMz" firstAttribute="top" secondItem="TlQ-w1-J6N" secondAttribute="bottom" constant="16" id="LtE-4F-bUH"/>
-                                    <constraint firstAttribute="bottom" secondItem="vGc-HO-FMz" secondAttribute="bottom" id="MNa-EG-2XI"/>
-                                    <constraint firstItem="svK-o2-CDk" firstAttribute="leading" secondItem="dwb-Jp-1XW" secondAttribute="leading" id="NdB-re-Zan"/>
-                                    <constraint firstItem="vGc-HO-FMz" firstAttribute="leading" secondItem="dwb-Jp-1XW" secondAttribute="leading" id="Wcl-mP-7fV"/>
-                                    <constraint firstItem="TlQ-w1-J6N" firstAttribute="leading" secondItem="dwb-Jp-1XW" secondAttribute="leading" id="ZZX-PX-kmh"/>
-                                    <constraint firstItem="TlQ-w1-J6N" firstAttribute="top" secondItem="svK-o2-CDk" secondAttribute="bottom" constant="16" id="lKM-UX-OxM"/>
-                                    <constraint firstAttribute="trailing" secondItem="svK-o2-CDk" secondAttribute="trailing" id="u18-ti-9b4"/>
-                                </constraints>
-                            </view>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="BOL-7l-vVT"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                        <constraints>
-                            <constraint firstItem="dwb-Jp-1XW" firstAttribute="leading" secondItem="BOL-7l-vVT" secondAttribute="leading" constant="16" id="G0r-nz-DnP"/>
-                            <constraint firstItem="BOL-7l-vVT" firstAttribute="bottom" secondItem="dwb-Jp-1XW" secondAttribute="bottom" constant="16" id="Okw-Kf-mPX"/>
-                            <constraint firstItem="dwb-Jp-1XW" firstAttribute="top" secondItem="BOL-7l-vVT" secondAttribute="top" id="hut-vf-Zkd"/>
-                            <constraint firstItem="BOL-7l-vVT" firstAttribute="trailing" secondItem="dwb-Jp-1XW" secondAttribute="trailing" constant="16" id="zuk-NS-06V"/>
-                        </constraints>
-                    </view>
-                    <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="Xd6-jz-8Hj"/>
-                    <connections>
-                        <outlet property="titleLabel" destination="IRl-3k-44A" id="Vnh-DA-NS3"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="FiQ-4U-gZB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="-3092" y="3843"/>
-        </scene>
         <!--Garden-->
         <scene sceneID="osO-Bk-Afi">
             <objects>
@@ -749,9 +662,6 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
         </namedColor>
         <namedColor name="MyBlack">
             <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
-        </namedColor>
-        <namedColor name="MyGreen">
-            <color red="0.19599999487400055" green="0.72899997234344482" blue="0.48199999332427979" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="Positive">
             <color red="0.45899999141693115" green="0.98400002717971802" blue="0.58399999141693115" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
