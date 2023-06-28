@@ -235,7 +235,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <pickerView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="csF-L4-M6d">
-                                <rect key="frame" x="28" y="216" width="320" height="216"/>
+                                <rect key="frame" x="27.5" y="215.5" width="320" height="216"/>
                             </pickerView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="z2S-pA-JCx">
                                 <rect key="frame" x="8" y="16" width="76.5" height="35"/>

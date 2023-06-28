@@ -71,7 +71,7 @@ class MeditationDetailViewController: UIViewController {
         tableView.register(UINib(nibName: "SectionItemAdd", bundle: nil), forCellReuseIdentifier: "SectionItemAdd")
         tableView.backgroundColor = .clear
         tableView.layer.masksToBounds = false
-        tableView.contentInset.bottom = startMeditationButton.frame.height
+        // tableView.contentInset.bottom = startMeditationButton.frame.height
     }
     
     func setupTableViewDelegates() {
@@ -144,12 +144,10 @@ class MeditationDetailViewController: UIViewController {
             addCancelButton()
             addDoneButton()
             tableView.contentInset.bottom = 0
-            tableView.reloadData()
         } else {
             navigationItem.leftBarButtonItem = nil
             navigationItem.rightBarButtonItem = editButton
             tableView.contentInset.bottom = startMeditationButton.frame.height
-            tableView.reloadData()
         }
         
         setupTableViewDelegates()

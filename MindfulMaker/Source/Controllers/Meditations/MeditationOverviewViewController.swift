@@ -29,7 +29,8 @@ class MeditationOverviewViewController: UIViewController {
         tableView.dataSource = self
         tableView.register(UINib(nibName: "MeditationCell", bundle: nil), forCellReuseIdentifier: "MeditationCell")
         tableView.backgroundColor = UIColor.clear
-        tableView.contentInset.bottom = createMeditationButton.frame.height + 24.0
+      
+        // tableView.contentInset.bottom = createMeditationButton.frame.height + 24.0
         
         createMeditationButton.tintColor = UIColor(named: "MyGreen")
         createMeditationButton.alpha = 0.75
