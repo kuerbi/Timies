@@ -500,10 +500,10 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
             </objects>
             <point key="canvasLocation" x="-4086" y="3953"/>
         </scene>
-        <!--Create Or Edit Meditation-->
+        <!--Meditation Edit View Controller-->
         <scene sceneID="LfW-zp-g4Z">
             <objects>
-                <viewController id="srv-nR-FsC" customClass="CreateOrEditMeditation" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="srv-nR-FsC" customClass="MeditationEditViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="ZNl-52-cb8">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="647"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>

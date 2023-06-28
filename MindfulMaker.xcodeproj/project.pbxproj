@@ -9,7 +9,7 @@
 /* Begin PBXBuildFile section */
 		4C4BBA442A4ADEC80014C6FD /* ReasonsBoxViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */; };
 		4C4BBA452A4ADEC80014C6FD /* ReasonsBoxViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C4BBA432A4ADEC80014C6FD /* ReasonsBoxViewController.xib */; };
-		4C4BBA472A4AE24D0014C6FD /* CreateOrEditMeditation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4BBA462A4AE24D0014C6FD /* CreateOrEditMeditation.swift */; };
+		4C4BBA472A4AE24D0014C6FD /* MeditationEditViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4BBA462A4AE24D0014C6FD /* MeditationEditViewController.swift */; };
 		4C4BBA4A2A4AE4C20014C6FD /* ReasonCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4BBA482A4AE4C20014C6FD /* ReasonCell.swift */; };
 		4C4BBA4B2A4AE4C20014C6FD /* ReasonCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C4BBA492A4AE4C20014C6FD /* ReasonCell.xib */; };
 		4C5747C42A371D4D00D63C9C /* MeditationSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5747C32A371D4D00D63C9C /* MeditationSection.swift */; };
@@ -68,7 +68,7 @@
 /* Begin PBXFileReference section */
 		4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReasonsBoxViewController.swift; sourceTree = "<group>"; };
 		4C4BBA432A4ADEC80014C6FD /* ReasonsBoxViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ReasonsBoxViewController.xib; sourceTree = "<group>"; };
-		4C4BBA462A4AE24D0014C6FD /* CreateOrEditMeditation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateOrEditMeditation.swift; sourceTree = "<group>"; };
+		4C4BBA462A4AE24D0014C6FD /* MeditationEditViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationEditViewController.swift; sourceTree = "<group>"; };
 		4C4BBA482A4AE4C20014C6FD /* ReasonCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReasonCell.swift; sourceTree = "<group>"; };
 		4C4BBA492A4AE4C20014C6FD /* ReasonCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ReasonCell.xib; sourceTree = "<group>"; };
 		4C5747C32A371D4D00D63C9C /* MeditationSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSection.swift; sourceTree = "<group>"; };
@@ -143,13 +143,13 @@
 			children = (
 				4C5CEEDA2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift */,
 				4C90C7F52A46E58E00964C45 /* MeditationDetailViewController.swift */,
+				4C4BBA462A4AE24D0014C6FD /* MeditationEditViewController.swift */,
 				4C9104F22A404C8000C9DB46 /* MeditationViewController.swift */,
 				4CEFD0C32A40BC1000A02FB2 /* MeditationPrefinishViewController.swift */,
 				4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */,
 				4CEFD0BE2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib */,
 				4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */,
 				4C4BBA432A4ADEC80014C6FD /* ReasonsBoxViewController.xib */,
-				4C4BBA462A4AE24D0014C6FD /* CreateOrEditMeditation.swift */,
 			);
 			path = Meditations;
 			sourceTree = "<group>";
@@ -477,7 +477,7 @@
 				4CA1B80D2A477D29007061A5 /* AudioService.swift in Sources */,
 				4C7BF7692A4ACF57000034BC /* MeditationSectionSound.swift in Sources */,
 				4CEFD0BF2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift in Sources */,
-				4C4BBA472A4AE24D0014C6FD /* CreateOrEditMeditation.swift in Sources */,
+				4C4BBA472A4AE24D0014C6FD /* MeditationEditViewController.swift in Sources */,
 				4C6E9EAF2A45AAA0005C821C /* HistoryViewController.swift in Sources */,
 				4CDFB5462A3B3004006BEDC2 /* BorderedButton.swift in Sources */,
 				4CDE3AC02A4B00780041F228 /* MeditationReasonList.swift in Sources */,

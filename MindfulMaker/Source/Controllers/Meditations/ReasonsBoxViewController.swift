@@ -16,7 +16,7 @@ class ReasonsBoxViewController: UIViewController {
     @IBOutlet weak var okayButton: UIButton!
     
     var tableView: UITableView?
-    var createOrEditMeditation: CreateOrEditMeditation?
+    var createOrEditMeditation: MeditationEditViewController?
         
     init() {
         super.init(nibName: "ReasonsBoxViewController", bundle: Bundle(for: ReasonsBoxViewController.self))
@@ -59,7 +59,7 @@ class ReasonsBoxViewController: UIViewController {
         containerView.layer.cornerRadius = 16
     }
     
-    func show(createOrEditMeditation: CreateOrEditMeditation, animated: Bool) {
+    func show(createOrEditMeditation: MeditationEditViewController, animated: Bool) {
         self.createOrEditMeditation = createOrEditMeditation
         
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,

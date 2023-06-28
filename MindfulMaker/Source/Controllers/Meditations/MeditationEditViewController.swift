@@ -7,7 +7,7 @@
 
 import UIKit
 
-class CreateOrEditMeditation: UIViewController {
+class MeditationEditViewController: UIViewController {
     @IBOutlet weak var titleLabel: UILabel!
     
     let reasonsBoxViewController = ReasonsBoxViewController()
