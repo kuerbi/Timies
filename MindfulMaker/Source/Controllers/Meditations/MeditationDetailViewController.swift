@@ -33,14 +33,23 @@ class MeditationDetailViewController: UIViewController {
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
         
+        setupTableView()
+        
         if let meditationObject = meditationObject {
             titleLabel.text = meditationObject.title
             subtitleLabel.text = meditationObject.subtitle
         }
         
         turnEditMode(on: isEditing)
-   
-        setupTableView()
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+        if isCreatingNew {
+            let reasonsBoxViewController = ReasonsBoxViewController()
+            reasonsBoxViewController.show(createOrEditMeditation: MeditationEditViewController(), animated: false)
+        }
     }
     
     func setupTableView() {
