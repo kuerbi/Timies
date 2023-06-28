@@ -8,7 +8,7 @@
 import Foundation
 
 class MeditationCreatorService {
-    var sections: [MeditationSection] = []
+    var sections: [MeditationSectionObject] = []
     
     // if this is nil we will create a new Meditation
     var meditationObject: MeditationObject?
@@ -19,7 +19,7 @@ class MeditationCreatorService {
         // convert to sections
         if let meditationObject = meditationObject {
             meditationObject.sectionObjects.forEach { sectionObject in
-                sections.append(sectionObject.toMeditationSection())
+                sections.append(sectionObject)
             }
         }
     }
@@ -29,8 +29,8 @@ class MeditationCreatorService {
     func reset() {
         reason = nil
     }
-    
-    func addSection(section: MeditationSection) {
-        sections.append(section)
-    }
+//    
+//    func addSection(section: MeditationSectionObject) {
+//        sections.append(section)
+//    }
 }
