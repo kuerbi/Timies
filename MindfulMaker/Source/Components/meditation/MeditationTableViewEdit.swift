@@ -20,7 +20,16 @@ final class MeditationTableViewEdit: MeditationTableView {
     }
             
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        meditationDetailViewController.performSegue(withIdentifier: K.Segues.openSectionEdit, sender: meditationDetailViewController)
+        if indexPath.section == 2 {
+            
+            if indexPath.row < meditationCreatorService.sections.count {
+                meditationDetailViewController.selectedSection = meditationCreatorService.sections[indexPath.row]
+            } else {
+                meditationDetailViewController.selectedSection = nil
+            }
+            
+            meditationDetailViewController.performSegue(withIdentifier: K.Segues.openSectionEdit, sender: meditationDetailViewController)
+        }
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -61,7 +70,7 @@ final class MeditationTableViewEdit: MeditationTableView {
                 return cell
             } else {
                 let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemAdd", for: indexPath) as! SectionItemAdd
-
+                
                 return cell
             }
             

@@ -27,6 +27,8 @@ class MeditationDetailViewController: UIViewController {
     
     var meditationTableView: MeditationTableView?
     
+    var selectedSection: MeditationSection?
+    
     var isCreatingNew: Bool = false
     
     override func viewDidLoad() {
@@ -192,6 +194,16 @@ class MeditationDetailViewController: UIViewController {
         ])
    
         return headerView
+    }
+        
+  
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        super.prepare(for: segue, sender: sender)
+        
+        if (segue.identifier == K.Segues.openSectionEdit) {
+            let vc = segue.destination as! SheetEditSectionViewController
+            vc.section = selectedSection
+        }
     }
 }
 

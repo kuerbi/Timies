@@ -14,6 +14,7 @@ class SheetEditSectionViewController: UIViewController, UISheetPresentationContr
     
     @IBOutlet weak var pickerView: UIPickerView!
     
+    var section: MeditationSection?
 
     func numberOfComponents(in pickerView: UIPickerView) -> Int {
         return 1
@@ -36,6 +37,8 @@ class SheetEditSectionViewController: UIViewController, UISheetPresentationContr
         sheetPresentationController?.detents = [.medium()]
         sheetPresentationController?.delegate = self
         sheetPresentationController?.selectedDetentIdentifier = .medium
+        
+        print(section)
         
         pickerView.delegate = self
         pickerView.dataSource = self
