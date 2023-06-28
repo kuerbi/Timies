@@ -69,22 +69,16 @@ final class MeditationTableViewEdit: MeditationTableView {
                     cell.valueLabel.text = section.value
                     cell.titleLabel.textColor = UIColor.tintColor
                     cell.valueLabel.textColor = UIColor.tintColor
-                    
-                    print("MeditationTableViewView EDIT")
-
                 }
                 
                 return cell
             }
-        } else {
+        } else if indexPath.section == 3 {
                 let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemAdd", for: indexPath) as! SectionItemAdd
                 
                 return cell
         }
-        
-        print("lfkajsdf")
-        print(indexPath.section)
-        
+                
         return UITableViewCell(frame: CGRect.zero)
 
     }

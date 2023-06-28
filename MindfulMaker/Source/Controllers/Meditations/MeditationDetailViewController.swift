@@ -18,6 +18,7 @@ class MeditationDetailViewController: UIViewController {
     
     var reminderHeader: UIView?
     var sectionsHeader: UIView?
+    var masterHeader: UIView?
     
     var meditationObject: MeditationObject?
     
@@ -38,6 +39,7 @@ class MeditationDetailViewController: UIViewController {
         
         reminderHeader = sectionHeader("Reminder")
         sectionsHeader = sectionHeader("Sections")
+        masterHeader = sectionHeaderMaster()
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
         

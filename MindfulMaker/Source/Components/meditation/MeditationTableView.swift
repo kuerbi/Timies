@@ -14,6 +14,8 @@ class MeditationTableView: NSObject, UITableViewDelegate, UITableViewDataSource 
         self.meditationDetailViewController = meditationDetailViewController
         
     }
+    
+  
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return 0
@@ -25,7 +27,7 @@ class MeditationTableView: NSObject, UITableViewDelegate, UITableViewDataSource 
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         if section == 0 {
-            return meditationDetailViewController.sectionHeaderMaster()
+            return meditationDetailViewController.masterHeader
         } else if section == 1 {
             return meditationDetailViewController.reminderHeader
         } else if section == 2 {
