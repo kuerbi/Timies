@@ -46,9 +46,14 @@ class SectionItemPreviewCell: UITableViewCell {
         
         let maskLayer = CAShapeLayer()
         maskLayer.path = maskPath.cgPath
-        
-        layer.mask = maskLayer
+                
+        layer.applyDefaultShadow()
         layer.masksToBounds = true
+        
+        let sublayer = CALayer()
+        sublayer.mask = maskLayer
+        
+        layer.addSublayer(sublayer)
     }
     
     func cleanDesign() {
