@@ -35,16 +35,47 @@ final class MeditationTableViewEdit: MeditationTableView  {
         return false
     }
     
+    func tableView(_ tableView: UITableView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
+        if indexPath.row == 0 {
+            return [] // Return an empty array for the first cell, making it not draggable
+        }
+        
+        let draggedItem = "FOO" /* Get the data for the dragged item at the indexPath */
+        
+        let itemProvider = NSItemProvider(object: draggedItem as NSItemProviderWriting)
+        let dragItem = UIDragItem(itemProvider: itemProvider)
+        dragItem.localObject = draggedItem
+        
+        return [dragItem]
+    }
+    
     func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
+        guard destinationIndexPath.row != 0 else {
+               // Prevent moving other rows to the position of the first row
+               return
+           }
+        
         if sourceIndexPath.section == 2 && destinationIndexPath.section == 2 {
             let cellToMove = meditationCreatorService.sections[sourceIndexPath.row]
             meditationCreatorService.sections.remove(at: sourceIndexPath.row)
             meditationCreatorService.sections.insert(cellToMove, at: destinationIndexPath.row)
+        
         }
     }
     
+    func tableView(_ tableView: UITableView, targetIndexPathForMoveFromRowAt sourceIndexPath: IndexPath, toProposedIndexPath proposedDestinationIndexPath: IndexPath) -> IndexPath {
+        // Check if the proposed destination is the first row
+        if proposedDestinationIndexPath.row == 0 {
+            // If so, return the source index path to prevent moving other rows to the first position
+            return sourceIndexPath
+        }
+        
+        // Allow moving to the proposed destination index path for other rows
+        return proposedDestinationIndexPath
+    }
+    
     func tableView(_ tableView: UITableView, canMoveRowAt indexPath: IndexPath) -> Bool {
-        return indexPath.section == 2
+        return indexPath.section == 2 && indexPath.row != 0
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
