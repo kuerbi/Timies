@@ -205,7 +205,34 @@ class MeditationDetailViewController: UIViewController {
 
 extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSource  {
     func numberOfSections(in tableView: UITableView) -> Int {
-        return tableView.isEditing ? 4 : 3
+        return 4
+    }
+    
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        if section == 0 {
+            return masterHeader
+        } else if section == 1 {
+            return reminderHeader
+        } else if section == 2 {
+            return sectionsHeader
+        }
+        
+        let view = UIView(frame: CGRect(x: 0, y: 0, width: tableView.frame.width, height: 0))
+                
+        return view
+    }
+    
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        if section == 3 {
+
+            return 0
+        }
+        
+        if section == 0 {
+            return meditationHeader.frame.height
+        } else {
+            return reminderHeader?.frame.height ?? 0
+        }
     }
     
     func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
