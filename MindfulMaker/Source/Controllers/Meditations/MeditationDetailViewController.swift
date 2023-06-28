@@ -25,9 +25,7 @@ class MeditationDetailViewController: UIViewController {
     var meditationCreatorService: MeditationCreatorService?
     
     let meditation = MeditationService.main
-    
-    var meditationTableView: MeditationTableView?
-    
+        
     var selectedSection: MeditationSectionObject?
     
     var isCreatingNew: Bool = false
