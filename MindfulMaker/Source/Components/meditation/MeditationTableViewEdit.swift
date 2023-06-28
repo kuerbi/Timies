@@ -16,6 +16,7 @@ final class MeditationTableViewEdit: MeditationTableView {
         self.meditationCreatorService = MeditationCreatorService(meditationObject: meditationDetailViewController.meditationObject)
         
         meditationDetailViewController.tableView.register(UINib(nibName: "SectionItemAdd", bundle: nil), forCellReuseIdentifier: "SectionItemAdd")
+        meditationDetailViewController.tableView.allowsSelection = true
     }
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
@@ -38,6 +39,12 @@ final class MeditationTableViewEdit: MeditationTableView {
     
     func numberOfSections(in tableView: UITableView) -> Int {
         return 3
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        if indexPath.row ==  meditationCreatorService.sections.count {
+            print("SHOW BOOTOM SHEET")
+        }
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
