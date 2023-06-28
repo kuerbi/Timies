@@ -12,6 +12,7 @@ class MeditationDetailViewController: UIViewController {
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
     @IBOutlet weak var tableView: UITableView!
+    @IBOutlet weak var editButton: UIBarButtonItem!
     
     @IBOutlet var meditationHeader: UIStackView!
     
@@ -21,6 +22,12 @@ class MeditationDetailViewController: UIViewController {
     var meditationObject: MeditationObject?
     
     let meditation = MeditationService.main
+    
+    var editMode: Bool = false {
+        didSet {
+            turnEditMode(on: editMode)
+        }
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -61,6 +68,41 @@ class MeditationDetailViewController: UIViewController {
     
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {    
         performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
+    }
+    
+    
+    @IBAction func editButtonPressed(_ sender: UIBarButtonItem) {
+        editMode = true
+    }
+    
+    private func addCancelButton() {
+        let cancelButton = UIBarButtonItem(title: "Cancel", style: .plain, target: self, action: #selector(cancelButtonPressed))
+
+        navigationItem.leftBarButtonItem = cancelButton
+    }
+    
+    private func addDoneButton() {
+        let doneButton = UIBarButtonItem(title: "Done", style: .plain, target: self, action: #selector(doneButtonPressed))
+        
+        navigationItem.rightBarButtonItem = doneButton
+    }
+    
+    @objc func cancelButtonPressed() {
+        editMode = false
+    }
+    
+    @objc func doneButtonPressed() {
+        
+    }
+    
+    func turnEditMode(on editModeOn: Bool) {
+        if editModeOn {
+            addCancelButton()
+            addDoneButton()
+        } else {
+            navigationItem.leftBarButtonItem = nil
+            navigationItem.rightBarButtonItem = editButton
+        }
     }
     
     func sectionHeader(_ text: String) -> UIView {
