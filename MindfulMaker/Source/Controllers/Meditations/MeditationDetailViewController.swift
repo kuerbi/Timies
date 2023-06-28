@@ -147,7 +147,6 @@ class MeditationDetailViewController: UIViewController {
             navigationItem.leftBarButtonItem = nil
             navigationItem.rightBarButtonItem = editButton
             tableView.contentInset.bottom = startMeditationButton.frame.height
-
         }
         
         setupTableViewDelegates()

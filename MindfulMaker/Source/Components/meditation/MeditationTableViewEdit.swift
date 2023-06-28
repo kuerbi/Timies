@@ -48,7 +48,7 @@ final class MeditationTableViewEdit: MeditationTableView {
             return meditationCreatorService.sections.count + 1
         }
         
-        return 1
+        return 0
     }
     
     

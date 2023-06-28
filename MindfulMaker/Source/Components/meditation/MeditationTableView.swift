@@ -32,8 +32,6 @@ class MeditationTableView: NSObject, UITableViewDelegate, UITableViewDataSource 
             return meditationDetailViewController.sectionsHeader
         }
         
-        print("Häää")
-
         return UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 16))
     }
     
