@@ -17,11 +17,19 @@ class MeditationCreatorService {
         self.meditationObject = meditationObject
         
         // convert to sections
+        
+        sections = []
+        
         if let meditationObject = meditationObject {
             meditationObject.sectionObjects.forEach { sectionObject in
                 sections.append(sectionObject)
+                
+                print(sectionObject)
             }
         }
+        
+        print("COUNT: \(sections.count)")
+        print("LSKDJF \(meditationObject?.sectionObjects.count)")
     }
     
     var reason: MeditationReason?

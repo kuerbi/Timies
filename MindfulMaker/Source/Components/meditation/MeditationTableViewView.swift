@@ -16,7 +16,6 @@ final class MeditationTableViewView: MeditationTableView {
         meditationDetailViewController.tableView.dragDelegate = nil
         meditationDetailViewController.tableView.dropDelegate = nil
         meditationDetailViewController.tableView.setEditing(false, animated: true)
-
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -43,7 +42,6 @@ final class MeditationTableViewView: MeditationTableView {
                 cell.titleLabel.textColor = UIColor(named: "MyBlack")
                 cell.valueLabel.textColor = UIColor(named: "MyBlack")
                 
-
                 cell.cleanDesign()
                 
                 if let lastRow = meditationDetailViewController.meditationObject?.sectionObjects.count {
