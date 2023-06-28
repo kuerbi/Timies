@@ -8,32 +8,8 @@
 import UIKit
 
 final class MeditationTableViewView: MeditationTableView {
-    var meditationDetailViewController: MeditationDetailViewController
-    
-    init(meditationDetailViewController: MeditationDetailViewController) {
-        self.meditationDetailViewController = meditationDetailViewController
-    }
-            
-    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
-        if section == 0 {
-            return meditationDetailViewController.sectionHeaderMaster()
-        } else if section == 1 {
-            return meditationDetailViewController.reminderHeader
-        } else {
-            return meditationDetailViewController.sectionsHeader
-        }
-    }
-    
-    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
-        if section == 0 {
-            return meditationDetailViewController.meditationHeader.frame.height
-        } else {
-            return meditationDetailViewController.reminderHeader?.frame.height ?? 0
-        }
-    }
-    
-    func numberOfSections(in tableView: UITableView) -> Int {
-        return 3
+    override init(meditationDetailViewController: MeditationDetailViewController) {
+        super.init(meditationDetailViewController: meditationDetailViewController)
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
