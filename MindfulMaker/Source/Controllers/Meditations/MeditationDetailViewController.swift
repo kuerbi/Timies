@@ -16,6 +16,8 @@ class MeditationDetailViewController: UIViewController {
     
     @IBOutlet var meditationHeader: UIStackView!
     
+    weak var reminderCell: ReminderCell?
+    
     var reminderHeader: UIView?
     var sectionsHeader: UIView?
     var masterHeader: UIView?
@@ -148,11 +150,13 @@ class MeditationDetailViewController: UIViewController {
         if editModeOn {
             addCancelButton()
             addDoneButton()
-           
+            
         } else {
             navigationItem.leftBarButtonItem = nil
             navigationItem.rightBarButtonItem = editButton
         }
+        
+        reminderCell?.editButton.isHidden = !editModeOn
     }
     
     func updateValues(meditationReason: MeditationReason?) {
@@ -245,7 +249,6 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         if section == 3 {
-
             return 0
         }
         
@@ -327,11 +330,9 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.section == 1 {
-            let cell = tableView.dequeueReusableCell(withIdentifier: "ReminderCell", for: indexPath) as! ReminderCell
+            reminderCell = tableView.dequeueReusableCell(withIdentifier: "ReminderCell", for: indexPath) as? ReminderCell
             
-            cell.editButton.isHidden = !isEditing
-            
-            return cell
+            return reminderCell!
         } else if indexPath.section == 2 {
             let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
             
