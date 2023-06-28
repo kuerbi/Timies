@@ -12,7 +12,7 @@ class MeditationEditViewController: UIViewController {
     
     let reasonsBoxViewController = ReasonsBoxViewController()
     
-    let meditationCreator = MeditationCreatorService.main
+   // let meditationCreator = MeditationCreatorService.main
 
     override func viewDidLoad() {
         super.viewDidLoad()

@@ -9,9 +9,11 @@ import UIKit
 
 class MeditationTableViewEdit: MeditationTableView {
     var meditationDetailViewController: MeditationDetailViewController
+    var meditationCreatorService: MeditationCreatorService
     
     init(meditationDetailViewController: MeditationDetailViewController) {
         self.meditationDetailViewController = meditationDetailViewController
+        self.meditationCreatorService = MeditationCreatorService(meditationObject: MeditationObject())
     }
             
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
@@ -41,14 +43,14 @@ class MeditationTableViewEdit: MeditationTableView {
             return 0
         }
         
-        return section <= 1 ? 1 : meditationDetailViewController.meditationObject?.sectionObjects.count ?? 0
+        return section <= 1 ? 1 : meditationCreatorService.sections.count
     }
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.section == 1 {
             let cell = tableView.dequeueReusableCell(withIdentifier: "ReminderCell", for: indexPath) as! ReminderCell
             
-            cell.editButton.isHidden = !meditationDetailViewController.isEditing
+            cell.editButton.isHidden = false
             
             return cell
         } else if indexPath.section == 2 {

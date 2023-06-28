@@ -8,9 +8,13 @@
 import Foundation
 
 class MeditationCreatorService {
-    static var main = MeditationCreatorService()
+    var sections: [MeditationSection] = []
     
-    private init() {}
+    var meditationObject: MeditationObject
+    
+    init(meditationObject: MeditationObject) {
+        self.meditationObject = meditationObject
+    }
     
     var reason: MeditationReason?
     
