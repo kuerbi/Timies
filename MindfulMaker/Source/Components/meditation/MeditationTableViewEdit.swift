@@ -82,7 +82,10 @@ final class MeditationTableViewEdit: MeditationTableView {
                 return cell
         }
         
-        return UITableViewCell()
+        print("lfkajsdf")
+        print(indexPath.section)
+        
+        return UITableViewCell(frame: CGRect.zero)
 
     }
     

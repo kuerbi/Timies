@@ -32,12 +32,15 @@ class MeditationTableView: NSObject, UITableViewDelegate, UITableViewDataSource 
             return meditationDetailViewController.sectionsHeader
         }
         
-        return UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 16))
+        let view = UIView(frame: CGRect(x: 0, y: 0, width: tableView.frame.width, height: 16))
+                
+        return view
     }
     
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         if section == 3 {
-            return 16
+
+            return 0
         }
         
         if section == 0 {
