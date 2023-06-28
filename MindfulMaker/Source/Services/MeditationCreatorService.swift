@@ -15,6 +15,13 @@ class MeditationCreatorService {
     
     init(meditationObject: MeditationObject?) {
         self.meditationObject = meditationObject
+        
+        // convert to sections
+        if let meditationObject = meditationObject {
+            meditationObject.sectionObjects.forEach { sectionObject in
+                sections.append(sectionObject.toMeditationSection())
+            }
+        }
     }
     
     var reason: MeditationReason?
