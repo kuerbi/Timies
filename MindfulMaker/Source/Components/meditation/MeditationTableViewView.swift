@@ -10,8 +10,12 @@ import UIKit
 final class MeditationTableViewView: MeditationTableView {
     override init(meditationDetailViewController: MeditationDetailViewController) {
         super.init(meditationDetailViewController: meditationDetailViewController)
-        
-        print("VIEW")
+
+        meditationDetailViewController.tableView.allowsSelection = false
+        meditationDetailViewController.tableView.dragInteractionEnabled = false
+        meditationDetailViewController.tableView.dragDelegate = nil
+        meditationDetailViewController.tableView.dropDelegate = nil
+        meditationDetailViewController.tableView.setEditing(false, animated: true)
 
     }
     

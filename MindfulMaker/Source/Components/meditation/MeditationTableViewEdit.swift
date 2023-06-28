@@ -7,19 +7,44 @@
 
 import UIKit
 
-final class MeditationTableViewEdit: MeditationTableView {
+final class MeditationTableViewEdit: MeditationTableView  {
     var meditationCreatorService: MeditationCreatorService
     
-    init(meditationDetailViewController: MeditationDetailViewController, meditationCreatorService: MeditationCreatorService) {
-        self.meditationCreatorService = meditationCreatorService
+    init(meditationDetailViewController: MeditationDetailViewController, meditationCreatorService: MeditationCreatorService) {        self.meditationCreatorService = meditationCreatorService
 
         super.init(meditationDetailViewController: meditationDetailViewController)
         
         meditationDetailViewController.tableView.allowsSelection = true
+        meditationDetailViewController.tableView.dragInteractionEnabled = true
+        meditationDetailViewController.tableView.setEditing(true, animated: true)
     }
     
     override func numberOfSections(in tableView: UITableView) -> Int {
         return 4
+    }
+    
+    func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
+        return indexPath.section == 2
+    }
+    
+    func tableView(_ tableView: UITableView, editingStyleForRowAt indexPath: IndexPath) -> UITableViewCell.EditingStyle {
+        return .none
+    }
+    
+    func tableView(_ tableView: UITableView, shouldIndentWhileEditingRowAt indexPath: IndexPath) -> Bool {
+        return false
+    }
+    
+    func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
+        if sourceIndexPath.section == 2 && destinationIndexPath.section == 2 {
+            let cellToMove = meditationCreatorService.sections[sourceIndexPath.row]
+            meditationCreatorService.sections.remove(at: sourceIndexPath.row)
+            meditationCreatorService.sections.insert(cellToMove, at: destinationIndexPath.row)
+        }
+    }
+    
+    func tableView(_ tableView: UITableView, canMoveRowAt indexPath: IndexPath) -> Bool {
+        return indexPath.section == 2
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
@@ -50,8 +75,6 @@ final class MeditationTableViewEdit: MeditationTableView {
         
         return 1
     }
-    
-    
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.section == 1 {

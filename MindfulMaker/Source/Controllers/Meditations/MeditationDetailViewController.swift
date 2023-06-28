@@ -73,7 +73,7 @@ class MeditationDetailViewController: UIViewController {
         tableView.register(UINib(nibName: "SectionItemAdd", bundle: nil), forCellReuseIdentifier: "SectionItemAdd")
         tableView.backgroundColor = .clear
         tableView.layer.masksToBounds = false
-        // tableView.contentInset.bottom = startMeditationButton.frame.height
+        tableView.allowsSelectionDuringEditing = true
     }
     
     func setupTableViewDelegates() {
