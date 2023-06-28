@@ -35,22 +35,8 @@ final class MeditationTableViewEdit: MeditationTableView  {
         return false
     }
     
-    func tableView(_ tableView: UITableView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
-        if indexPath.row == 0 {
-            return [] // Return an empty array for the first cell, making it not draggable
-        }
-        
-        let draggedItem = "FOO" /* Get the data for the dragged item at the indexPath */
-        
-        let itemProvider = NSItemProvider(object: draggedItem as NSItemProviderWriting)
-        let dragItem = UIDragItem(itemProvider: itemProvider)
-        dragItem.localObject = draggedItem
-        
-        return [dragItem]
-    }
-    
     func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
-        guard destinationIndexPath.row != 0 else {
+        guard destinationIndexPath.section != 2 && destinationIndexPath.row != 0 else {
                // Prevent moving other rows to the position of the first row
                return
            }
