@@ -233,9 +233,21 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                     <view key="view" contentMode="scaleToFill" id="ZL4-aF-Oni">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="647"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <pickerView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="csF-L4-M6d">
+                                <rect key="frame" x="28" y="216" width="320" height="216"/>
+                            </pickerView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="ayP-UA-39B"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="csF-L4-M6d" firstAttribute="centerX" secondItem="ZL4-aF-Oni" secondAttribute="centerX" id="8AT-hW-Q6w"/>
+                            <constraint firstItem="csF-L4-M6d" firstAttribute="centerY" secondItem="ZL4-aF-Oni" secondAttribute="centerY" id="XDG-ft-o5d"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="pickerView" destination="csF-L4-M6d" id="s7M-Xw-Sxy"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="hcO-TI-AlF" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
