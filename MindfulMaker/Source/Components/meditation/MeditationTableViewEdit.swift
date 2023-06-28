@@ -7,15 +7,17 @@
 
 import UIKit
 
-class MeditationTableViewEdit: MeditationTableView {
+final class MeditationTableViewEdit: MeditationTableView {
     var meditationDetailViewController: MeditationDetailViewController
     var meditationCreatorService: MeditationCreatorService
     
     init(meditationDetailViewController: MeditationDetailViewController) {
         self.meditationDetailViewController = meditationDetailViewController
-        self.meditationCreatorService = MeditationCreatorService(meditationObject: MeditationObject())
+        self.meditationCreatorService = MeditationCreatorService(meditationObject: meditationDetailViewController.meditationObject)
+        
+        meditationDetailViewController.tableView.register(UINib(nibName: "SectionItemAdd", bundle: nil), forCellReuseIdentifier: "SectionItemAdd")
     }
-            
+    
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         if section == 0 {
             return meditationDetailViewController.sectionHeaderMaster()
@@ -43,7 +45,7 @@ class MeditationTableViewEdit: MeditationTableView {
             return 0
         }
         
-        return section <= 1 ? 1 : meditationCreatorService.sections.count
+        return section <= 1 ? 1 : meditationCreatorService.sections.count + 1
     }
     
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -54,22 +56,30 @@ class MeditationTableViewEdit: MeditationTableView {
             
             return cell
         } else if indexPath.section == 2 {
-            let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
-            
-            if let section = meditationDetailViewController.meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
-                cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.description
-                cell.valueLabel.text = section.value
+            if indexPath.row < meditationCreatorService.sections.count {
+                let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
                 
-                if let lastRow = meditationDetailViewController.meditationObject?.sectionObjects.count {
-                    if indexPath.row == 0 {
-                        cell.applyDesignForFirstCell(cellSize: CGSize(width: tableView.frame.width, height: 48))
-                    } else if indexPath.row == lastRow - 1 {
-                        cell.applyDesignForLastCell(cellSize: CGSize(width: tableView.frame.width, height: 48))
+                if let section = meditationDetailViewController.meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
+                    cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.description
+                    cell.valueLabel.text = section.value
+                    
+                    if let lastRow = meditationDetailViewController.meditationObject?.sectionObjects.count {
+                        if indexPath.row == 0 {
+                            cell.applyDesignForFirstCell(cellSize: CGSize(width: tableView.frame.width, height: 48))
+                        } else if indexPath.row == lastRow - 1 {
+                            cell.applyDesignForLastCell(cellSize: CGSize(width: tableView.frame.width, height: 48))
+                        }
                     }
                 }
+                
+                return cell
+            } else {
+                let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemAdd", for: indexPath) as! SectionItemAdd
+
+                return cell
             }
             
-            return cell
+     
         }
 
         return UITableViewCell()

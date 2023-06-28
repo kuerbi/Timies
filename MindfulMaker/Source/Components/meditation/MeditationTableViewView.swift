@@ -7,7 +7,7 @@
 
 import UIKit
 
-class MeditationTableViewView: MeditationTableView {
+final class MeditationTableViewView: MeditationTableView {
     var meditationDetailViewController: MeditationDetailViewController
     
     init(meditationDetailViewController: MeditationDetailViewController) {

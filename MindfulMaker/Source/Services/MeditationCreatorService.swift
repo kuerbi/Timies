@@ -10,9 +10,9 @@ import Foundation
 class MeditationCreatorService {
     var sections: [MeditationSection] = []
     
-    var meditationObject: MeditationObject
+    var meditationObject: MeditationObject?
     
-    init(meditationObject: MeditationObject) {
+    init(meditationObject: MeditationObject?) {
         self.meditationObject = meditationObject
     }
     

@@ -66,6 +66,8 @@
 		4CFD7E4F2A4C287500DC230D /* MeditationTableViewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E4E2A4C287500DC230D /* MeditationTableViewView.swift */; };
 		4CFD7E512A4C2A5B00DC230D /* MeditationTableViewEdit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E502A4C2A5B00DC230D /* MeditationTableViewEdit.swift */; };
 		4CFD7E532A4C2AFC00DC230D /* MeditationTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E522A4C2AFC00DC230D /* MeditationTableView.swift */; };
+		4CFD7E5A2A4C35DF00DC230D /* SectionItemAdd.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E582A4C35DF00DC230D /* SectionItemAdd.swift */; };
+		4CFD7E5B2A4C35DF00DC230D /* SectionItemAdd.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CFD7E592A4C35DF00DC230D /* SectionItemAdd.xib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -128,6 +130,8 @@
 		4CFD7E4E2A4C287500DC230D /* MeditationTableViewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationTableViewView.swift; sourceTree = "<group>"; };
 		4CFD7E502A4C2A5B00DC230D /* MeditationTableViewEdit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationTableViewEdit.swift; sourceTree = "<group>"; };
 		4CFD7E522A4C2AFC00DC230D /* MeditationTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationTableView.swift; sourceTree = "<group>"; };
+		4CFD7E582A4C35DF00DC230D /* SectionItemAdd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionItemAdd.swift; sourceTree = "<group>"; };
+		4CFD7E592A4C35DF00DC230D /* SectionItemAdd.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionItemAdd.xib; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -222,6 +226,8 @@
 			children = (
 				4CA1B8062A46F9EF007061A5 /* SectionItemPreviewCell.swift */,
 				4CA1B8072A46F9EF007061A5 /* SectionItemPreviewCell.xib */,
+				4CFD7E582A4C35DF00DC230D /* SectionItemAdd.swift */,
+				4CFD7E592A4C35DF00DC230D /* SectionItemAdd.xib */,
 				4CDFB54C2A3C7F88006BEDC2 /* MeditationReasonCell.swift */,
 				4CDFB54D2A3C7F88006BEDC2 /* MeditationReasonCell.xib */,
 				4CA3E21D2A3CBD8F00BE9E2F /* TimerView.swift */,
@@ -443,6 +449,7 @@
 				4CEFD0C02A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib in Resources */,
 				4C7BF7642A49836B000034BC /* ReminderCell.xib in Resources */,
 				4CDFB54F2A3C7F88006BEDC2 /* MeditationReasonCell.xib in Resources */,
+				4CFD7E5B2A4C35DF00DC230D /* SectionItemAdd.xib in Resources */,
 				4C4BBA452A4ADEC80014C6FD /* ReasonsBoxViewController.xib in Resources */,
 				4C7BF75C2A48B032000034BC /* StatsCell.xib in Resources */,
 				4C4BBA4B2A4AE4C20014C6FD /* ReasonCell.xib in Resources */,
@@ -494,6 +501,7 @@
 				4CDFB5462A3B3004006BEDC2 /* BorderedButton.swift in Sources */,
 				4CDE3AC02A4B00780041F228 /* MeditationReasonList.swift in Sources */,
 				4C991E722A37169000C0102A /* SceneDelegate.swift in Sources */,
+				4CFD7E5A2A4C35DF00DC230D /* SectionItemAdd.swift in Sources */,
 				4C7BF7672A4ACF17000034BC /* MeditationSectionTimer.swift in Sources */,
 				4CEFD0C42A40BC1000A02FB2 /* MeditationPrefinishViewController.swift in Sources */,
 				4C6BC33F2A39C3F2001F3E79 /* MeditationState.swift in Sources */,
