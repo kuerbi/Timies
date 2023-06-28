@@ -65,6 +65,7 @@
 		4CFD7E5A2A4C35DF00DC230D /* SectionItemAdd.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E582A4C35DF00DC230D /* SectionItemAdd.swift */; };
 		4CFD7E5B2A4C35DF00DC230D /* SectionItemAdd.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CFD7E592A4C35DF00DC230D /* SectionItemAdd.xib */; };
 		4CFD7E5D2A4C3B1400DC230D /* SheetEditSectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E5C2A4C3B1400DC230D /* SheetEditSectionViewController.swift */; };
+		4CFD7E5F2A4CC38000DC230D /* Layer+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E5E2A4CC38000DC230D /* Layer+Extension.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -126,6 +127,7 @@
 		4CFD7E582A4C35DF00DC230D /* SectionItemAdd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionItemAdd.swift; sourceTree = "<group>"; };
 		4CFD7E592A4C35DF00DC230D /* SectionItemAdd.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionItemAdd.xib; sourceTree = "<group>"; };
 		4CFD7E5C2A4C3B1400DC230D /* SheetEditSectionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SheetEditSectionViewController.swift; sourceTree = "<group>"; };
+		4CFD7E5E2A4CC38000DC230D /* Layer+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Layer+Extension.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -307,6 +309,7 @@
 			isa = PBXGroup;
 			children = (
 				4C6BC3442A39F985001F3E79 /* UIPickerView+Extension.swift */,
+				4CFD7E5E2A4CC38000DC230D /* Layer+Extension.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -481,6 +484,7 @@
 				4C5CEED82A3F41E300B8CD98 /* MeditationCell.swift in Sources */,
 				4CDE3ABE2A4B00490041F228 /* MeditationReason.swift in Sources */,
 				4C7BF76D2A4ACFA4000034BC /* MeditationSectionAffirmation.swift in Sources */,
+				4CFD7E5F2A4CC38000DC230D /* Layer+Extension.swift in Sources */,
 				4C991E702A37169000C0102A /* AppDelegate.swift in Sources */,
 				4CA1B80D2A477D29007061A5 /* AudioService.swift in Sources */,
 				4C7BF7692A4ACF57000034BC /* MeditationSectionSound.swift in Sources */,

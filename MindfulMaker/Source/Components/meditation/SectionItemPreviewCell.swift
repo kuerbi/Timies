@@ -46,9 +46,9 @@ class SectionItemPreviewCell: UITableViewCell {
         
         let maskLayer = CAShapeLayer()
         maskLayer.path = maskPath.cgPath
-    
+        
         layer.mask = maskLayer
-        layer.cornerRadius = cornerRadius
+        layer.masksToBounds = true
     }
     
     func cleanDesign() {

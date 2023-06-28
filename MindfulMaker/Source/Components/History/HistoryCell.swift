@@ -38,10 +38,7 @@ class HistoryCell: UITableViewCell {
         layer.borderColor = UIColor(named: "MyBlack")?.cgColor
         layer.masksToBounds = true
         
-        layer.shadowColor = UIColor.black.cgColor
-        layer.shadowOffset = CGSize(width: 0, height: 3)
-        layer.shadowOpacity = 0.2
-        layer.shadowRadius = 0
+        layer.applyDefaultShadow()
         layer.masksToBounds = false
         
         contentView.backgroundColor = .white

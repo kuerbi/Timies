@@ -217,6 +217,18 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         return 3
     }
     
+    func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
+        if indexPath.section == 2 {
+            if indexPath.row == 0 {
+                (cell as! SectionItemPreviewCell).applyDesignForFirstCell(cellSize: cell.bounds.size)
+            } else {
+                if let lastRow = meditationObject?.sectionObjects.count, indexPath.row == lastRow - 1 {
+                    (cell as! SectionItemPreviewCell).applyDesignForLastCell(cellSize: cell.bounds.size)
+                }
+            }
+        }
+    }
+    
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         if section == 0 {
             return masterHeader

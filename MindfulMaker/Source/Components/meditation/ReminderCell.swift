@@ -24,10 +24,7 @@ class ReminderCell: UITableViewCell {
         layer.isOpaque = true
         layer.shouldRasterize = false
         
-        layer.shadowColor = UIColor.black.cgColor
-        layer.shadowOffset = CGSize(width: 0, height: 3)
-        layer.shadowOpacity = 0.2
-        layer.shadowRadius = 0
+        layer.applyDefaultShadow()
         layer.masksToBounds = false
         
         contentView.backgroundColor = .white
