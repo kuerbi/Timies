@@ -56,14 +56,18 @@ class MeditationDetailViewController: UIViewController {
         
     }
     
+    private func showReasonsBox() {
+        let reasonsBoxViewController = ReasonsBoxViewController()
+        reasonsBoxViewController.show(parentController: self, animated: false) {
+            self.tableView.reloadData()
+        }
+    }
+    
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
         if isCreatingNew {
-            let reasonsBoxViewController = ReasonsBoxViewController()
-            reasonsBoxViewController.show(parentController: self, animated: false) {
-                self.tableView.reloadData()
-            }
+            showReasonsBox()
         }
     }
     
@@ -201,9 +205,10 @@ class MeditationDetailViewController: UIViewController {
     }
 }
 
+//MARK: - TableViewDelegates
 extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSource  {
     func numberOfSections(in tableView: UITableView) -> Int {
-        return 4
+        return 3
     }
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
@@ -342,14 +347,8 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 
                 return cell
             }
-            
-          
-        } else if indexPath.section == 3 {
-                let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemAdd", for: indexPath) as! SectionItemAdd
-                
-                return cell
         }
-                
+        
         return UITableViewCell(frame: CGRect.zero)
 
     }
