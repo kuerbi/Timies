@@ -39,7 +39,8 @@ final class MeditationTableViewView: MeditationTableView {
                 cell.titleLabel.textColor = UIColor(named: "MyBlack")
                 cell.valueLabel.textColor = UIColor(named: "MyBlack")
                 
-                print("MeditationTableViewView")
+
+                cell.cleanDesign()
                 
                 if let lastRow = meditationDetailViewController.meditationObject?.sectionObjects.count {
                     if indexPath.row == 0 {

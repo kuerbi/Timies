@@ -49,4 +49,10 @@ class SectionItemPreviewCell: UITableViewCell {
         layer.shadowPath = shadowMaskPath.cgPath
 
     }
+    
+    func cleanDesign() {
+        layer.shadowOpacity = 0.0
+        layer.cornerRadius = 0.0
+        layer.mask = nil
+    }
 }
