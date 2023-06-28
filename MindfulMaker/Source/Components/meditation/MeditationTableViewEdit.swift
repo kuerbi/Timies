@@ -10,15 +10,15 @@ import UIKit
 final class MeditationTableViewEdit: MeditationTableView  {
     var meditationCreatorService: MeditationCreatorService
     
-    init(meditationDetailViewController: MeditationDetailViewController, meditationCreatorService: MeditationCreatorService) {        self.meditationCreatorService = meditationCreatorService
+    init(meditationDetailViewController: MeditationDetailViewController, meditationCreatorService: MeditationCreatorService) {
+        self.meditationCreatorService = meditationCreatorService
 
         super.init(meditationDetailViewController: meditationDetailViewController)
         
         meditationDetailViewController.tableView.allowsSelection = true
         meditationDetailViewController.tableView.dragInteractionEnabled = true
         meditationDetailViewController.tableView.setEditing(true, animated: true)
-        meditationDetailViewController.tableView.setEditing(true, animated: true)
-
+        meditationDetailViewController.tableView.reloadData()
     }
     
     override func numberOfSections(in tableView: UITableView) -> Int {
@@ -39,9 +39,9 @@ final class MeditationTableViewEdit: MeditationTableView  {
     
     func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
         guard destinationIndexPath.section != 2 && destinationIndexPath.row != 0 else {
-               // Prevent moving other rows to the position of the first row
-               return
-           }
+            // Prevent moving other rows to the position of the first row
+            return
+        }
         
         if sourceIndexPath.section == 2 && destinationIndexPath.section == 2 {
             let cellToMove = meditationCreatorService.sections[sourceIndexPath.row]
@@ -103,13 +103,21 @@ final class MeditationTableViewEdit: MeditationTableView  {
             return cell
         } else if indexPath.section == 2 {
             if indexPath.row < meditationCreatorService.sections.count {
-                let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemEditPreviewCell", for: indexPath) as! SectionItemPreviewCell
+                let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
+                
+                cell.cleanDesign()
                 
                 if let section = meditationDetailViewController.meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
                     cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.description
                     cell.valueLabel.text = section.value
-                    cell.titleLabel.textColor = UIColor.tintColor
-                    cell.valueLabel.textColor = UIColor.tintColor
+                }
+                
+                if let lastRow = meditationDetailViewController.meditationObject?.sectionObjects.count {
+                    if indexPath.row == 0 {
+                        cell.applyDesignForFirstCell(cellSize: CGSize(width: tableView.frame.width, height: 48))
+                    } else if indexPath.row == lastRow - 1 {
+                        cell.applyDesignForLastCell(cellSize: CGSize(width: tableView.frame.width, height: 48))
+                    }
                 }
                 
                 return cell

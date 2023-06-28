@@ -16,6 +16,7 @@ final class MeditationTableViewView: MeditationTableView {
         meditationDetailViewController.tableView.dragDelegate = nil
         meditationDetailViewController.tableView.dropDelegate = nil
         meditationDetailViewController.tableView.setEditing(false, animated: true)
+        meditationDetailViewController.tableView.layoutIfNeeded()
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {

@@ -38,16 +38,9 @@ class SectionItemPreviewCell: UITableViewCell {
         
         let maskLayer = CAShapeLayer()
         maskLayer.path = maskPath.cgPath
-        
-        let shadowMaskPath = UIBezierPath(roundedRect: frame.offsetBy(dx: 0, dy: 3), byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
-
+    
         layer.mask = maskLayer
-        layer.shadowColor = UIColor.black.cgColor
-        layer.shadowOffset = CGSize(width: 0, height: 3)
-        layer.shadowOpacity = 0.2
-        layer.shadowRadius = 0
-        layer.shadowPath = shadowMaskPath.cgPath
-
+        layer.cornerRadius = cornerRadius
     }
     
     func cleanDesign() {
