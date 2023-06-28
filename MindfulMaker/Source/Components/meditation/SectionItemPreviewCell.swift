@@ -27,10 +27,8 @@ class SectionItemPreviewCell: UITableViewCell {
         
     }
         
-    func applyDesignForFirstCell(cellSize: CGSize) {
-        let frame = CGRect(x: 0, y: 0, width: cellSize.width, height: cellSize.height)
-
-        let maskPath = UIBezierPath(roundedRect: frame, byRoundingCorners: [.topLeft, .topRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
+    func applyDesignForFirstCell(cellBounds: CGRect) {
+        let maskPath = UIBezierPath(roundedRect: cellBounds, byRoundingCorners: [.topLeft, .topRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
         
         let maskLayer = CAShapeLayer()
         maskLayer.path = maskPath.cgPath
@@ -39,21 +37,22 @@ class SectionItemPreviewCell: UITableViewCell {
     }
     
     // TODO: Fix me
-    func applyDesignForLastCell(cellSize: CGSize) {
-        let frame = CGRect(x: 0, y: 0, width: cellSize.width, height: cellSize.height)
-                
-        let maskPath = UIBezierPath(roundedRect: frame, byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
+    func applyDesignForLastCell(cellBounds: CGRect) {
+        let bounds = CGRect(x: cellBounds.origin.x, y: cellBounds.origin.y, width: cellBounds.size.width, height: cellBounds.height + 3)
         
+        let maskPath = UIBezierPath(roundedRect: bounds, byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
+
         let maskLayer = CAShapeLayer()
         maskLayer.path = maskPath.cgPath
-                
-        layer.applyDefaultShadow()
-        layer.masksToBounds = true
-        
-        let sublayer = CALayer()
-        sublayer.mask = maskLayer
-        
-        layer.addSublayer(sublayer)
+
+        layer.masksToBounds = false
+        layer.mask = maskLayer
+
+        let shadowLayer = CAShapeLayer()
+        shadowLayer.applyDefaultShadow()
+        shadowLayer.shadowPath = maskPath.cgPath
+    
+        layer.insertSublayer(shadowLayer, at: 0)
     }
     
     func cleanDesign() {

@@ -224,10 +224,10 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
         if indexPath.section == 2 {
             if indexPath.row == 0 {
-                (cell as! SectionItemPreviewCell).applyDesignForFirstCell(cellSize: cell.bounds.size)
+                (cell as! SectionItemPreviewCell).applyDesignForFirstCell(cellBounds: cell.bounds)
             } else {
                 if let lastRow = meditationObject?.sectionObjects.count, indexPath.row == lastRow - 1 {
-                    (cell as! SectionItemPreviewCell).applyDesignForLastCell(cellSize: cell.bounds.size)
+                    (cell as! SectionItemPreviewCell).applyDesignForLastCell(cellBounds: cell.bounds)
                 }
             }
         }
