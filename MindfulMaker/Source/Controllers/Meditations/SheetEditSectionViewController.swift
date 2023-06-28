@@ -9,7 +9,7 @@ import UIKit
 
 class SheetEditSectionViewController: UIViewController, UISheetPresentationControllerDelegate, UIPickerViewDataSource, UIPickerViewDelegate {
     
-    let data = ["Option 1", "Option 2", "Option 3", "Option 4", "Option 5"]
+    let data: [Int] = [1,2,3,4,5,6,7]
 
     
     @IBOutlet weak var pickerView: UIPickerView!
@@ -26,7 +26,7 @@ class SheetEditSectionViewController: UIViewController, UISheetPresentationContr
     
     
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
-            return data[row] // Title for each row
+            return "\(data[row]) min"
         }
     
     
