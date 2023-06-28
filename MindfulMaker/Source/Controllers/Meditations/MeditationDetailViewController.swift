@@ -23,11 +23,13 @@ class MeditationDetailViewController: UIViewController {
     
     let meditation = MeditationService.main
     
-    var editMode: Bool = false {
+    override var isEditing: Bool {
         didSet {
-            turnEditMode(on: editMode)
+            turnEditMode(on: isEditing)
         }
     }
+    
+    var isCreatingNew: Bool = false
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -37,8 +39,12 @@ class MeditationDetailViewController: UIViewController {
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
         
-        titleLabel.text = meditationObject!.title
-        subtitleLabel.text = meditationObject!.subtitle
+        if let meditationObject = meditationObject {
+            titleLabel.text = meditationObject.title
+            subtitleLabel.text = meditationObject.subtitle
+        }
+        
+   
         
         setupTableView()
     }
@@ -72,7 +78,7 @@ class MeditationDetailViewController: UIViewController {
     
     
     @IBAction func editButtonPressed(_ sender: UIBarButtonItem) {
-        editMode = true
+        isEditing = true
     }
     
     private func addCancelButton() {
@@ -88,7 +94,11 @@ class MeditationDetailViewController: UIViewController {
     }
     
     @objc func cancelButtonPressed() {
-        editMode = false
+        isEditing = false
+        
+        if isCreatingNew {
+            navigationController?.popViewController(animated: true)
+        }
     }
     
     @objc func doneButtonPressed() {

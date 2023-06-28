@@ -15,8 +15,7 @@ struct K {
     
     struct Segues {
         static let goToMeditation = "GoToMeditation"
-        static let goMeditationDetail = "GoMeditationDetail"
+        static let goToMeditationDetail = "GoToMeditationDetail"
+        static let goToMeditationCreate = "GoToMeditationCreate"
     }
-    
-    static let lockcompletePackage = "com.apple.springboard.lockcomplete"
 }

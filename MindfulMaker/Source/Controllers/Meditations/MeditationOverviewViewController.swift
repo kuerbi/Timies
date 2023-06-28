@@ -71,10 +71,14 @@ class MeditationOverviewViewController: UIViewController {
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         super.prepare(for: segue, sender: sender)
         
-        if (segue.identifier == K.Segues.goMeditationDetail) {
+        if (segue.identifier == K.Segues.goToMeditationDetail) {
             let vc = segue.destination as! MeditationDetailViewController
             vc.meditationObject = selectedMeditation
             meditation.initWithDataFromRealm(selectedMeditation!)
+        } else if (segue.identifier == K.Segues.goToMeditationCreate) {
+            let vc = segue.destination as! MeditationDetailViewController
+            vc.isEditing = true
+            vc.isCreatingNew = true
         }
     }
 }
@@ -106,7 +110,7 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
         if let meditationObject = meditations?[indexPath.row] {
             selectedMeditation = meditationObject
             
-            performSegue(withIdentifier: K.Segues.goMeditationDetail, sender: self)
+            performSegue(withIdentifier: K.Segues.goToMeditationDetail, sender: self)
         }
         
         
