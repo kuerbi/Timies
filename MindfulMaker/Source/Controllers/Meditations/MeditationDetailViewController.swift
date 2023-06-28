@@ -287,6 +287,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             return cell
         } else if indexPath.section == 2 {
             
+            // TODO: Refactor me!
             if isEditing {
                 
                 if indexPath.row < meditationCreatorService!.sections.count {

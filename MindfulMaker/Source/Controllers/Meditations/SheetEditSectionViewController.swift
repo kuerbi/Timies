@@ -14,6 +14,9 @@ class SheetEditSectionViewController: UIViewController, UISheetPresentationContr
     
     @IBOutlet weak var pickerView: UIPickerView!
     
+    
+    @IBOutlet weak var sectionLabel: UILabel!
+    
     var section: MeditationSectionObject?
 
     func numberOfComponents(in pickerView: UIPickerView) -> Int {
@@ -34,11 +37,9 @@ class SheetEditSectionViewController: UIViewController, UISheetPresentationContr
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        sheetPresentationController?.detents = [.medium()]
+        sheetPresentationController?.detents = [.large()]
         sheetPresentationController?.delegate = self
-        sheetPresentationController?.selectedDetentIdentifier = .medium
-        
-        print(section)
+        sheetPresentationController?.selectedDetentIdentifier = .large
         
         pickerView.delegate = self
         pickerView.dataSource = self
