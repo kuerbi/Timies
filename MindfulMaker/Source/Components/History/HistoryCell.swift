@@ -36,7 +36,6 @@ class HistoryCell: UITableViewCell {
         layer.cornerRadius = 16.0
         layer.borderWidth = 0.0
         layer.borderColor = UIColor(named: "MyBlack")?.cgColor
-        layer.masksToBounds = true
         
         layer.applyDefaultShadow()
         layer.masksToBounds = false

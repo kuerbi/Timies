@@ -13,7 +13,7 @@ class SectionItemPreviewCell: UITableViewCell {
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var valueLabel: UILabel!
     
-    private var cornerRadius = 16.0
+    private let cornerRadius = 16.0
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -36,23 +36,17 @@ class SectionItemPreviewCell: UITableViewCell {
         layer.mask = maskLayer
     }
     
-    // TODO: Fix me
     func applyDesignForLastCell(cellBounds: CGRect) {
-        let bounds = CGRect(x: cellBounds.origin.x, y: cellBounds.origin.y, width: cellBounds.size.width, height: cellBounds.height + 3)
+        layer.applyDefaultShadow()
+        layer.masksToBounds = false
+        layer.cornerRadius = 16.0
         
         let maskPath = UIBezierPath(roundedRect: bounds, byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
-
+        
         let maskLayer = CAShapeLayer()
         maskLayer.path = maskPath.cgPath
-
-        layer.masksToBounds = false
-        layer.mask = maskLayer
-
-        let shadowLayer = CAShapeLayer()
-        shadowLayer.applyDefaultShadow()
-        shadowLayer.shadowPath = maskPath.cgPath
-    
-        layer.insertSublayer(shadowLayer, at: 0)
+        
+        contentView.layer.mask = maskLayer
     }
     
     func cleanDesign() {
