@@ -42,16 +42,12 @@ class SectionItemPreviewCell: UITableViewCell {
     }
     
     func applyDesignForLastCell(cellBounds: CGRect) {
-        layer.applyDefaultShadow()
-        layer.masksToBounds = false
-        layer.cornerRadius = 16.0
-        
-        let maskPath = UIBezierPath(roundedRect: bounds, byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
+        let maskPath = UIBezierPath(roundedRect: cellBounds, byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
         
         let maskLayer = CAShapeLayer()
         maskLayer.path = maskPath.cgPath
-        
-        contentView.layer.mask = maskLayer
+
+        layer.mask = maskLayer
     }
     
     func cleanDesign() {
