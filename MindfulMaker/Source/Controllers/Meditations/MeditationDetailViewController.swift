@@ -48,8 +48,6 @@ class MeditationDetailViewController: UIViewController {
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
         startMeditationButton.isHidden = isEditing
         
-
-
         setupTableView()
         
         if let meditationObject = meditationObject {
@@ -108,6 +106,7 @@ class MeditationDetailViewController: UIViewController {
     @IBAction func editButtonPressed(_ sender: UIBarButtonItem) {
         isEditing = true
         tableView.setEditing(isEditing, animated: true)
+        startMeditationButton.isHidden = true
     }
     
     private func addCancelButton() {
@@ -126,16 +125,18 @@ class MeditationDetailViewController: UIViewController {
     func finishEditing() {
         isEditing = false
         
+        startMeditationButton.isHidden = false
+
         tableView.setEditing(isEditing, animated: true)
-        
-        if isCreatingNew {
-            navigationController?.popViewController(animated: true)
-        }
     }
   
     @objc func cancelButtonPressed() {
         // TODO: Show a dialog that the user will lose the data
         finishEditing()
+        
+        if isCreatingNew {
+            navigationController?.popViewController(animated: true)
+        }
     }
     
     @objc func doneButtonPressed() {
@@ -147,6 +148,7 @@ class MeditationDetailViewController: UIViewController {
         if editModeOn {
             addCancelButton()
             addDoneButton()
+           
         } else {
             navigationItem.leftBarButtonItem = nil
             navigationItem.rightBarButtonItem = editButton
