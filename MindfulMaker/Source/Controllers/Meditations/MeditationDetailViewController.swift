@@ -299,15 +299,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                         cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.description
                         cell.valueLabel.text = section.value
                     }
-                    
-                    if let lastRow = meditationObject?.sectionObjects.count {
-                        if indexPath.row == 0 {
-                            cell.applyDesignForFirstCell(cellSize: CGSize(width: tableView.frame.width, height: 48))
-                        } else if indexPath.row == lastRow - 1 {
-                            cell.applyDesignForLastCell(cellSize: CGSize(width: tableView.frame.width, height: 48))
-                        }
-                    }
-                    
+                  
                     return cell
                 }
                 
@@ -321,14 +313,6 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     cell.valueLabel.textColor = UIColor(named: "MyBlack")
                     
                     cell.cleanDesign()
-                    
-                    if let lastRow = meditationObject?.sectionObjects.count {
-                        if indexPath.row == 0 {
-                            cell.applyDesignForFirstCell(cellSize: CGSize(width: tableView.frame.width, height: 48))
-                        } else if indexPath.row == lastRow - 1 {
-                            cell.applyDesignForLastCell(cellSize: CGSize(width: tableView.frame.width, height: 48))
-                        }
-                    }
                 }
                 
                 return cell
