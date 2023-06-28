@@ -70,7 +70,7 @@ final class MeditationTableViewEdit: MeditationTableView  {
         }
         
         if section == 2 {
-            return meditationCreatorService.sections.count + 1
+            return meditationCreatorService.sections.count
         }
         
         return 1

@@ -15,8 +15,6 @@ class MeditationTableView: NSObject, UITableViewDelegate, UITableViewDataSource 
         
     }
     
-  
-
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return 0
     }
@@ -34,7 +32,7 @@ class MeditationTableView: NSObject, UITableViewDelegate, UITableViewDataSource 
             return meditationDetailViewController.sectionsHeader
         }
         
-        let view = UIView(frame: CGRect(x: 0, y: 0, width: tableView.frame.width, height: 16))
+        let view = UIView(frame: CGRect(x: 0, y: 0, width: tableView.frame.width, height: 0))
                 
         return view
     }
