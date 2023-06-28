@@ -20,9 +20,7 @@ final class MeditationTableViewEdit: MeditationTableView {
     }
             
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        if indexPath.row ==  meditationCreatorService.sections.count {
-            meditationDetailViewController.performSegue(withIdentifier: K.Segues.openSectionEdit, sender: meditationDetailViewController)
-        }
+        meditationDetailViewController.performSegue(withIdentifier: K.Segues.openSectionEdit, sender: meditationDetailViewController)
     }
     
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -47,10 +45,13 @@ final class MeditationTableViewEdit: MeditationTableView {
                 if let section = meditationDetailViewController.meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
                     cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.description
                     cell.valueLabel.text = section.value
+                    cell.titleLabel.textColor = UIColor.tintColor
+                    cell.valueLabel.textColor = UIColor.tintColor
                     
                     if let lastRow = meditationDetailViewController.meditationObject?.sectionObjects.count {
                         if indexPath.row == 0 {
                             cell.applyDesignForFirstCell(cellSize: CGSize(width: tableView.frame.width, height: 48))
+                            
                         } else if indexPath.row == lastRow - 1 {
                             cell.applyDesignForLastCell(cellSize: CGSize(width: tableView.frame.width, height: 48))
                         }

@@ -33,6 +33,8 @@ final class MeditationTableViewView: MeditationTableView {
             if let section = meditationDetailViewController.meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
                 cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.description
                 cell.valueLabel.text = section.value
+                cell.titleLabel.textColor = UIColor(named: "MyBlack")
+                cell.valueLabel.textColor = UIColor(named: "MyBlack")
                 
                 if let lastRow = meditationDetailViewController.meditationObject?.sectionObjects.count {
                     if indexPath.row == 0 {
