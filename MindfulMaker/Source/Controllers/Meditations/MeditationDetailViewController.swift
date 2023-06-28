@@ -282,7 +282,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         if indexPath.section == 1 {
             let cell = tableView.dequeueReusableCell(withIdentifier: "ReminderCell", for: indexPath) as! ReminderCell
             
-            cell.editButton.isHidden = false
+            cell.editButton.isHidden = !isEditing
             
             return cell
         } else if indexPath.section == 2 {
