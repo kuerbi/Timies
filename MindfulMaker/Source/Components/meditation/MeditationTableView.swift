@@ -37,7 +37,6 @@ class MeditationTableView: NSObject, UITableViewDelegate, UITableViewDataSource 
     
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
         if section == 3 {
-            print("????")
             return 16
         }
         

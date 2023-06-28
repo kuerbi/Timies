@@ -39,6 +39,8 @@ final class MeditationTableViewView: MeditationTableView {
                 cell.titleLabel.textColor = UIColor(named: "MyBlack")
                 cell.valueLabel.textColor = UIColor(named: "MyBlack")
                 
+                print("MeditationTableViewView")
+                
                 if let lastRow = meditationDetailViewController.meditationObject?.sectionObjects.count {
                     if indexPath.row == 0 {
                         cell.applyDesignForFirstCell(cellSize: CGSize(width: tableView.frame.width, height: 48))

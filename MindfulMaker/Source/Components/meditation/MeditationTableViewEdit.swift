@@ -62,7 +62,7 @@ final class MeditationTableViewEdit: MeditationTableView {
             return cell
         } else if indexPath.section == 2 {
             if indexPath.row < meditationCreatorService.sections.count {
-                let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
+                let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemEditPreviewCell", for: indexPath) as! SectionItemPreviewCell
                 
                 if let section = meditationDetailViewController.meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
                     cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.description
@@ -70,14 +70,8 @@ final class MeditationTableViewEdit: MeditationTableView {
                     cell.titleLabel.textColor = UIColor.tintColor
                     cell.valueLabel.textColor = UIColor.tintColor
                     
-                    if let lastRow = meditationDetailViewController.meditationObject?.sectionObjects.count {
-                        if indexPath.row == 0 {
-                            cell.applyDesignForFirstCell(cellSize: CGSize(width: tableView.frame.width, height: 48))
-                            
-                        } else if indexPath.row == lastRow - 1 {
-                            cell.applyDesignForLastCell(cellSize: CGSize(width: tableView.frame.width, height: 48))
-                        }
-                    }
+                    print("MeditationTableViewView EDIT")
+
                 }
                 
                 return cell

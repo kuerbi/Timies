@@ -65,6 +65,7 @@ class MeditationDetailViewController: UIViewController {
     
     func setupTableView() {
         tableView.register(UINib(nibName: "SectionItemPreviewCell", bundle: nil), forCellReuseIdentifier: "SectionItemPreviewCell")
+        tableView.register(UINib(nibName: "SectionItemPreviewCell", bundle: nil), forCellReuseIdentifier: "SectionItemEditPreviewCell")
         tableView.register(UINib(nibName: "StatsCell", bundle: nil), forCellReuseIdentifier: "StatsCell")
         tableView.register(UINib(nibName: "ReminderCell", bundle: nil), forCellReuseIdentifier: "ReminderCell")
         tableView.register(UINib(nibName: "SectionItemAdd", bundle: nil), forCellReuseIdentifier: "SectionItemAdd")
@@ -143,10 +144,12 @@ class MeditationDetailViewController: UIViewController {
             addCancelButton()
             addDoneButton()
             tableView.contentInset.bottom = 0
+            tableView.reloadData()
         } else {
             navigationItem.leftBarButtonItem = nil
             navigationItem.rightBarButtonItem = editButton
             tableView.contentInset.bottom = startMeditationButton.frame.height
+            tableView.reloadData()
         }
         
         setupTableViewDelegates()
