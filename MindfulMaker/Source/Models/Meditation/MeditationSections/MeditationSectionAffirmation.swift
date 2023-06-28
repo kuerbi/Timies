@@ -8,7 +8,7 @@
 import Foundation
 
 class MeditationSectionAffirmation: MeditationSectionAudio {
-    let description: String = "Affirmation"
+    let description: String = "Play Affirmation"
     
     var value: String {
         return path

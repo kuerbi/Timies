@@ -8,7 +8,7 @@
 import Foundation
 
 class MeditationSectionTimer: MeditationSection {
-    var description: String = "Timer"
+    var description: String = "Show Timer"
     
     var value: String {
         return Utils.toMinuteOrSecondsString(duration)
