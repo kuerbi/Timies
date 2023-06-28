@@ -71,8 +71,8 @@ class MeditationDetailViewController: UIViewController {
         tableView.register(UINib(nibName: "ReminderCell", bundle: nil), forCellReuseIdentifier: "ReminderCell")
         tableView.register(UINib(nibName: "SectionItemAdd", bundle: nil), forCellReuseIdentifier: "SectionItemAdd")
         tableView.backgroundColor = .clear
-        tableView.layer.masksToBounds = false
         tableView.allowsSelectionDuringEditing = true
+        tableView.contentInset.bottom = startMeditationButton.frame.height
         tableView.delegate = self
         tableView.dataSource = self
     }
@@ -135,11 +135,9 @@ class MeditationDetailViewController: UIViewController {
         if editModeOn {
             addCancelButton()
             addDoneButton()
-            tableView.contentInset.bottom = 0
         } else {
             navigationItem.leftBarButtonItem = nil
             navigationItem.rightBarButtonItem = editButton
-            tableView.contentInset.bottom = startMeditationButton.frame.height
         }
         
         startMeditationButton.isHidden = editModeOn
