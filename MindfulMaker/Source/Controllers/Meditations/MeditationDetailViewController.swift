@@ -46,7 +46,10 @@ class MeditationDetailViewController: UIViewController {
         masterHeader = sectionHeaderMaster()
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
+        startMeditationButton.isHidden = isEditing
         
+
+
         setupTableView()
         
         if let meditationObject = meditationObject {
@@ -72,10 +75,12 @@ class MeditationDetailViewController: UIViewController {
     }
     
     func setupTableView() {
-        tableView.register(UINib(nibName: "SectionItemPreviewCell", bundle: nil), forCellReuseIdentifier: "SectionItemPreviewCell")
+        tableView.register(UINib(nibName: "SectionItemPreviewCell", bundle: nil), forCellReuseIdentifier: SectionItemPreviewCell.identifier)
         tableView.register(UINib(nibName: "StatsCell", bundle: nil), forCellReuseIdentifier: "StatsCell")
         tableView.register(UINib(nibName: "ReminderCell", bundle: nil), forCellReuseIdentifier: "ReminderCell")
         tableView.register(UINib(nibName: "SectionItemAdd", bundle: nil), forCellReuseIdentifier: "SectionItemAdd")
+        tableView.setEditing(isEditing, animated: true)
+        tableView.reloadData()
         tableView.backgroundColor = .clear
         tableView.allowsSelectionDuringEditing = true
         tableView.contentInset.bottom = startMeditationButton.frame.height
@@ -102,6 +107,7 @@ class MeditationDetailViewController: UIViewController {
     
     @IBAction func editButtonPressed(_ sender: UIBarButtonItem) {
         isEditing = true
+        tableView.setEditing(isEditing, animated: true)
     }
     
     private func addCancelButton() {
@@ -119,6 +125,8 @@ class MeditationDetailViewController: UIViewController {
     
     func finishEditing() {
         isEditing = false
+        
+        tableView.setEditing(isEditing, animated: true)
         
         if isCreatingNew {
             navigationController?.popViewController(animated: true)
@@ -143,10 +151,6 @@ class MeditationDetailViewController: UIViewController {
             navigationItem.leftBarButtonItem = nil
             navigationItem.rightBarButtonItem = editButton
         }
-        
-        startMeditationButton.isHidden = editModeOn
-        tableView.setEditing(editModeOn, animated: true)
-        tableView.reloadData()
     }
     
     func updateValues(meditationReason: MeditationReason?) {
@@ -316,37 +320,17 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             
             return cell
         } else if indexPath.section == 2 {
+            let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
             
-            // TODO: Refactor me!
-            if isEditing {
-                
-                if indexPath.row < meditationCreatorService!.sections.count {
-                    let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
-                    
-                    cell.cleanDesign()
-                    
-                    if let section = meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
-                        cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.description
-                        cell.valueLabel.text = section.value
-                    }
-                  
-                    return cell
-                }
-                
-            } else {
-                let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
-                
+            if indexPath.row < meditationCreatorService!.sections.count {
                 if let section = meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
-                    cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.description
-                    cell.valueLabel.text = section.value
-                    cell.titleLabel.textColor = UIColor(named: "MyBlack")
-                    cell.valueLabel.textColor = UIColor(named: "MyBlack")
-                    
-                    cell.cleanDesign()
+                   cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.description
+                   cell.valueLabel.text = section.value
                 }
-                
-                return cell
-            }
+              }
+            
+            return cell
+
         }
         
         return UITableViewCell(frame: CGRect.zero)

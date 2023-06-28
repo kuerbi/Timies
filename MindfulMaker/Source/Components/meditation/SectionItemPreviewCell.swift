@@ -8,6 +8,8 @@
 import UIKit
 
 class SectionItemPreviewCell: UITableViewCell {
+    static let identifier = "SectionItemPreviewCell"
+    
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var valueLabel: UILabel!
     
@@ -17,8 +19,14 @@ class SectionItemPreviewCell: UITableViewCell {
         super.awakeFromNib()
         // Initialization code
         layer.masksToBounds = false
+        backgroundColor = .white
     }
     
+    override func setEditing(_ editing: Bool, animated: Bool) {
+        super.setEditing(editing, animated: animated)
+        
+    }
+        
     func applyDesignForFirstCell(cellSize: CGSize) {
         let frame = CGRect(x: 0, y: 0, width: cellSize.width, height: cellSize.height)
 
