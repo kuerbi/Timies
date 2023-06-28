@@ -17,6 +17,8 @@ final class MeditationTableViewEdit: MeditationTableView  {
         meditationDetailViewController.tableView.allowsSelection = true
         meditationDetailViewController.tableView.dragInteractionEnabled = true
         meditationDetailViewController.tableView.setEditing(true, animated: true)
+        meditationDetailViewController.tableView.setEditing(true, animated: true)
+
     }
     
     override func numberOfSections(in tableView: UITableView) -> Int {
@@ -50,9 +52,8 @@ final class MeditationTableViewEdit: MeditationTableView  {
     }
     
     func tableView(_ tableView: UITableView, targetIndexPathForMoveFromRowAt sourceIndexPath: IndexPath, toProposedIndexPath proposedDestinationIndexPath: IndexPath) -> IndexPath {
-        // Check if the proposed destination is the first row
-        if proposedDestinationIndexPath.row == 0 {
-            // If so, return the source index path to prevent moving other rows to the first position
+    
+        if proposedDestinationIndexPath.row == 0 || proposedDestinationIndexPath.section != 2 {
             return sourceIndexPath
         }
         
