@@ -13,6 +13,7 @@ class SheetEditSectionViewController: UIViewController, UISheetPresentationContr
 
     
     @IBOutlet weak var pickerView: UIPickerView!
+    
 
     func numberOfComponents(in pickerView: UIPickerView) -> Int {
         return 1
@@ -40,7 +41,16 @@ class SheetEditSectionViewController: UIViewController, UISheetPresentationContr
         pickerView.dataSource = self
     }
     
-
+    
+    @IBAction func saveButtonPressed(_ sender: UIButton) {
+        dismiss(animated: true)
+        print("TODO SAVE SECTION")
+    }
+    
+    @IBAction func cancelButtonPressed(_ sender: UIButton) {
+        dismiss(animated: true)
+    }
+    
     /*
     // MARK: - Navigation
 
