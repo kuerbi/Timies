@@ -27,7 +27,7 @@ class MeditationOverviewViewController: UIViewController {
                         
         tableView.delegate = self
         tableView.dataSource = self
-        tableView.register(UINib(nibName: "MeditationCell", bundle: nil), forCellReuseIdentifier: "MeditationCell")
+        tableView.register(UINib(nibName: "MeditationCell", bundle: nil), forCellReuseIdentifier: MeditationCell.identifier)
         tableView.backgroundColor = UIColor.clear
       
         // tableView.contentInset.bottom = createMeditationButton.frame.height + 24.0

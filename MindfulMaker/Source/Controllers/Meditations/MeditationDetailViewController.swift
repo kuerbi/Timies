@@ -74,9 +74,9 @@ class MeditationDetailViewController: UIViewController {
     
     func setupTableView() {
         tableView.register(UINib(nibName: "SectionItemPreviewCell", bundle: nil), forCellReuseIdentifier: SectionItemPreviewCell.identifier)
-        tableView.register(UINib(nibName: "StatsCell", bundle: nil), forCellReuseIdentifier: "StatsCell")
-        tableView.register(UINib(nibName: "ReminderCell", bundle: nil), forCellReuseIdentifier: "ReminderCell")
-        tableView.register(UINib(nibName: "SectionItemAdd", bundle: nil), forCellReuseIdentifier: "SectionItemAdd")
+        tableView.register(UINib(nibName: "StatsCell", bundle: nil), forCellReuseIdentifier: StatsCell.identifier)
+        tableView.register(UINib(nibName: "ReminderCell", bundle: nil), forCellReuseIdentifier: ReminderCell.identifier)
+        tableView.register(UINib(nibName: "SectionItemAdd", bundle: nil), forCellReuseIdentifier: SectionItemAdd.identifier)
         tableView.setEditing(isEditing, animated: true)
         tableView.reloadData()
         tableView.backgroundColor = .clear

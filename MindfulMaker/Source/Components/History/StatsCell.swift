@@ -8,6 +8,7 @@
 import UIKit
 
 class StatsCell: UITableViewCell {
+    static let identifier = "StatsCell"
 
     override func awakeFromNib() {
         super.awakeFromNib()

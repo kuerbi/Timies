@@ -8,6 +8,8 @@
 import UIKit
 
 class ReasonCell: UITableViewCell {
+    static let identifier = "ReasonCell"
+    
     @IBOutlet weak var circleImageView: UIImageView!
     @IBOutlet weak var descriptionLabel: UILabel!
     @IBOutlet weak var titleLabel: UILabel!

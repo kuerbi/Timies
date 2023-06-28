@@ -8,7 +8,8 @@
 import UIKit
 
 class MeditationReasonCell: UITableViewCell {
-
+    static let identifier = "MeditationReasonCell"
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code

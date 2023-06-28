@@ -8,6 +8,8 @@
 import UIKit
 
 class HistoryCell: UITableViewCell {
+    static let identifier = "HistoryCell"
+    
     @IBOutlet weak var moodImage: UIImageView!
     @IBOutlet weak var dateLabel: UILabel!
     @IBOutlet weak var durationLabel: UILabel!
