@@ -23,6 +23,8 @@ class MeditationDetailViewController: UIViewController {
     
     let meditation = MeditationService.main
     
+    var meditationTableView: MeditationTableView?
+    
     var isCreatingNew: Bool = false
     
     override func viewDidLoad() {
@@ -33,14 +35,14 @@ class MeditationDetailViewController: UIViewController {
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
         
+        turnEditMode(on: isEditing)
+        
         setupTableView()
         
         if let meditationObject = meditationObject {
             titleLabel.text = meditationObject.title
             subtitleLabel.text = meditationObject.subtitle
         }
-        
-        turnEditMode(on: isEditing)
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -55,14 +57,23 @@ class MeditationDetailViewController: UIViewController {
     }
     
     func setupTableView() {
-        tableView.delegate = self
-        tableView.dataSource = self
         tableView.register(UINib(nibName: "SectionItemPreviewCell", bundle: nil), forCellReuseIdentifier: "SectionItemPreviewCell")
         tableView.register(UINib(nibName: "StatsCell", bundle: nil), forCellReuseIdentifier: "StatsCell")
         tableView.register(UINib(nibName: "ReminderCell", bundle: nil), forCellReuseIdentifier: "ReminderCell")
         tableView.backgroundColor = .clear
         tableView.layer.masksToBounds = false
         tableView.contentInset.bottom = startMeditationButton.frame.height
+    }
+    
+    func setupTableViewDelegates() {
+        if isEditing {
+            meditationTableView = MeditationTableViewEdit(meditationDetailViewController: self)
+        } else {
+            meditationTableView = MeditationTableViewView(meditationDetailViewController: self)
+        }
+        
+        tableView.delegate = meditationTableView
+        tableView.dataSource = meditationTableView
     }
     
     
@@ -122,6 +133,7 @@ class MeditationDetailViewController: UIViewController {
             navigationItem.rightBarButtonItem = editButton
         }
         
+        setupTableViewDelegates()
         startMeditationButton.isHidden = editModeOn
         tableView.reloadData()
     }
