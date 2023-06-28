@@ -10,8 +10,8 @@ import UIKit
 final class MeditationTableViewEdit: MeditationTableView {
     var meditationCreatorService: MeditationCreatorService
     
-    override init(meditationDetailViewController: MeditationDetailViewController) {
-        self.meditationCreatorService = MeditationCreatorService(meditationObject: meditationDetailViewController.meditationObject)
+    init(meditationDetailViewController: MeditationDetailViewController, meditationCreatorService: MeditationCreatorService) {
+        self.meditationCreatorService = meditationCreatorService
 
         super.init(meditationDetailViewController: meditationDetailViewController)
         

@@ -10,6 +10,7 @@ import Foundation
 class MeditationCreatorService {
     var sections: [MeditationSection] = []
     
+    // if this is nil we will create a new Meditation
     var meditationObject: MeditationObject?
     
     init(meditationObject: MeditationObject?) {
@@ -20,5 +21,9 @@ class MeditationCreatorService {
     
     func reset() {
         reason = nil
+    }
+    
+    func addSection(section: MeditationSection) {
+        sections.append(section)
     }
 }
