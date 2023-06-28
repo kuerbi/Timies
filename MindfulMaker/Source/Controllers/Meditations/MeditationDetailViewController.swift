@@ -32,7 +32,7 @@ class MeditationDetailViewController: UIViewController {
         
         titleLabel.text = meditationObject!.title
         subtitleLabel.text = meditationObject!.subtitle
-                
+        
         setupTableView()
     }
     
@@ -83,7 +83,7 @@ class MeditationDetailViewController: UIViewController {
         return containerView
     }
     
-    func headerSection() -> UIView {
+    func sectionHeaderMaster() -> UIView {
         meditationHeader.removeFromSuperview()
 
         let meditationHeader = meditationHeader!
@@ -107,7 +107,7 @@ class MeditationDetailViewController: UIViewController {
 extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         if section == 0 {
-            return headerSection()
+            return sectionHeaderMaster()
         } else if section == 1 {
             return reminderHeader
         } else {
@@ -157,7 +157,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             
             return cell
         }
-        print("fool")
+
         return UITableViewCell()
     }
     
