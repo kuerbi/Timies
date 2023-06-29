@@ -21,7 +21,7 @@ class MeditationPrefinishViewController: UIViewController {
     @IBOutlet weak var pointsLabel: UILabel!
     @IBOutlet weak var cancelButton: SpecialButton!
     
-    var mood: Moods = .unknown
+    var mood: Mood = .unknown
     
     let titleWords = ["Wonderful",
                       "Marvelous",
@@ -108,7 +108,7 @@ class MeditationPrefinishViewController: UIViewController {
         
         let lastMood = UserDefaults.standard.integer(forKey: K.UserDefaults.mood)
      
-        mood = Moods(rawValue: lastMood)!
+        mood = Mood(rawValue: lastMood)!
         updateMood()
     }
     

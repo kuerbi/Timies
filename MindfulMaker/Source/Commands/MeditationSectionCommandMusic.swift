@@ -7,25 +7,19 @@
 
 import Foundation
 
-class MeditationSectionMusic: MeditationSectionAudio {
-    let description: String = "Play Music"
-    
-    var value: String {
-        return path
-    }
-    
-    let type: SectionType = .music
-    
-    var path: String
-    
+class MeditationSectionCommandMusic: MeditationSectionCommandAudio {
+    var section: MeditationSection
     var audioService: AudioService?
     
-    init(path: String) {
-        self.path = path
+    init(section: MeditationSection) {
+        self.section = section
     }
-    
+
     func execute(_ meditationService: MeditationService, completionHandler: @escaping ()->Void) {
-        audioService?.loadAudio(path: path, playerType: .music)
+       // if let path = section.path {
+        audioService?.loadAudio(path: section.path, playerType: .music)
+       // }
+        
         audioService?.setCorrectVolumeForAll()
         audioService?.playAudio(playerType: .music)
         completionHandler()

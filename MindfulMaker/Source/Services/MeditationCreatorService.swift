@@ -11,48 +11,35 @@ import RealmSwift
 class MeditationCreatorService {
     var sections: [MeditationSection] = []
     private var sectionsCopy: [MeditationSection] = []
-    
-    let realm: Realm
-    
+        
     // if this is nil we will create a new Meditation
-    var meditationObject: MeditationObject?
+    var meditation: Meditation?
+    
+    let repository = MeditationRepositoryImpl()
     
     var reason: MeditationReason?
     
-
-    init(meditationObject: MeditationObject?) {
-        self.meditationObject = meditationObject
+    init(meditation: Meditation?) {
+        self.meditation = meditation
         
         // convert to sections
         sections = []
-        
-        // Init Realm
-        do {
-            realm = try Realm()
-        } catch {
-            fatalError("Failed to initialize Realm: \(error)")
-        }
-        
-        convertMeditationObjectSectionsToSections()
+    
+        convertMeditationToSections()
     }
     
-    func convertMeditationObjectSectionsToSections() {
-        sections = []
-        
-        if let meditationObject = meditationObject {
-            meditationObject.sectionObjects.forEach { sectionObject in
-                sections.append(sectionObject.toMeditationSection())
-            }
-        }
-
+    func convertMeditationToSections() {
+        guard let meditation else { return }
+                
+        sections = repository.getAllSections(meditation: meditation)
     }
     
     func makeCopyOfSections() {
         sectionsCopy = []
         
-        if let meditationObject = meditationObject {
-            meditationObject.sectionObjects.forEach { sectionObject in
-              sectionsCopy.append(sectionObject.toMeditationSection())
+        if let meditation = meditation {
+            meditation.sections.forEach { section in
+                sectionsCopy.append(section)
             }
         }
     }
@@ -66,18 +53,19 @@ class MeditationCreatorService {
     }
     
     func saveMeditation() {
-        do {
-            try realm.write {
-                // Delete old list
-                if let sectionObjects = meditationObject?.sectionObjects {
-                    realm.delete(sectionObjects)
-                }
-            }
-        } catch {
-            
-        }
-        
-        convertMeditationObjectSectionsToSections()
+        // TODO
+//        do {
+//            try realm.write {
+//                // Delete old list
+//                if let sectionObjects = meditationObject?.sectionObjects {
+//                    realm.delete(sectionObjects)
+//                }
+//            }
+//        } catch {
+//
+//        }
+//
+        convertMeditationToSections()
     }
 //    
 //    func addSection(section: MeditationSectionObject) {

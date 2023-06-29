@@ -13,17 +13,7 @@ final class MeditationObject: Object {
     @objc dynamic var title = ""
     @objc dynamic var subtitle = ""
     
-    func duration() -> Int {
-        var duration = 0
-        
-        sectionObjects.forEach { section in
-            duration += section.duration
-        }
-        
-        return duration
-    }
-    
-    let sectionObjects = List<MeditationSectionObject>()
+    var sectionObjects = List<MeditationSectionObject>()
     
     override static func primaryKey() -> String? {
         return "id"

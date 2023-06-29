@@ -66,7 +66,9 @@ class AudioService {
         }
     }
     
-    func loadAudio(path: String, playerType: AudioPlayerType, isLocal: Bool = true) {
+    func loadAudio(path: String?, playerType: AudioPlayerType, isLocal: Bool = true) {
+        guard let path = path else { return }
+        
         do {
             if let audioData = NSDataAsset(name: path)?.data {
                 var audioPlayer: AVAudioPlayer?

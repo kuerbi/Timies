@@ -22,11 +22,11 @@ class MeditationDetailViewController: UIViewController {
     var sectionsHeader: UIView!
     var masterHeader: UIView!
     
-    var meditationObject: MeditationObject?
+    var meditation: Meditation?
     
     var meditationCreatorService: MeditationCreatorService?
     
-    let meditation = MeditationService.main
+    let meditationService = MeditationService.main
         
     var selectedSection: MeditationSection?
     
@@ -43,7 +43,7 @@ class MeditationDetailViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        meditationCreatorService = MeditationCreatorService(meditationObject: meditationObject)
+        meditationCreatorService = MeditationCreatorService(meditation: meditation)
         
         reminderHeader = sectionHeader("Reminder")
         sectionsHeader = sectionHeader("Sections")
@@ -54,9 +54,9 @@ class MeditationDetailViewController: UIViewController {
         
         setupTableView()
         
-        if let meditationObject = meditationObject {
-            titleLabel.text = meditationObject.title
-            subtitleLabel.text = meditationObject.subtitle
+        if let meditation = meditation {
+            titleLabel.text = meditation.title
+            subtitleLabel.text = meditation.subtitle
         }
         
     }
@@ -99,7 +99,7 @@ class MeditationDetailViewController: UIViewController {
         
         tabBarController?.tabBar.isHidden = false
         
-        meditation.playFirstMusic()
+        meditationService.playFirstMusic()
     }
     
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {    
@@ -345,8 +345,8 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             
             if indexPath.row < meditationCreatorService!.sections.count {
                 if let section = meditationCreatorService?.sections[indexPath.row] {
-                   cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.description
-                    cell.valueLabel.text = section.value
+                   cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.title
+                   cell.valueLabel.text = section.value
                 }
               }
             

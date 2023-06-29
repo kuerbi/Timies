@@ -17,11 +17,11 @@ class MeditationCell: UITableViewCell {
     
     var longPressedAction: ((MeditationCell) -> Void)? = nil
 
-    private var _meditationObject: MeditationObject?
+    private var _meditation: Meditation?
     
-    var meditationObject: MeditationObject? {
+    var meditation: Meditation? {
         get {
-            return _meditationObject
+            return _meditation
         }
     }
 
@@ -71,11 +71,11 @@ class MeditationCell: UITableViewCell {
         contentView.layer.cornerRadius = 16.0
     }
     
-    func setMeditationObject(_ meditationObject: MeditationObject) {
-        self._meditationObject = meditationObject
+    func setMeditation(_ meditation: Meditation) {
+        self._meditation = meditation
 
-        titleLabel.text = meditationObject.title
-        subtitleLabel.text = meditationObject.subtitle
-        durationLabel.text = Utils.toMinuteOrSecondsString(meditationObject.duration())
+        titleLabel.text = meditation.title
+        subtitleLabel.text = meditation.subtitle
+        durationLabel.text = Utils.toMinuteOrSecondsString(meditation.totalDuration)
     }
 }

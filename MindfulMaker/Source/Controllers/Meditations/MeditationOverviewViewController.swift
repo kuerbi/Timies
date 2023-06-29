@@ -12,18 +12,20 @@ class MeditationOverviewViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var createMeditationButton: UIButton!
     
-    var meditation = MeditationService.main
+    let repository = MeditationRepositoryImpl()
+
+    var meditationService = MeditationService.main
     
-    var meditations: Results<MeditationObject>?
+    var meditations: [Meditation] = []
     
-    var selectedMeditation: MeditationObject?
+    var selectedMeditation: Meditation?
     
     let realm = try! Realm()
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        loadMeditations()
+        meditations = repository.getMeditations()
                         
         tableView.delegate = self
         tableView.dataSource = self
@@ -47,9 +49,9 @@ class MeditationOverviewViewController: UIViewController {
         navigationItem.hidesBackButton = true
         
         // No Sound
-        meditation.stopMusic()
+        meditationService.stopMusic()
         
-        if let tabBarController = self.tabBarController, meditation.state == .finished {
+        if let tabBarController = self.tabBarController, meditationService.state == .finished {
             tabBarController.selectedIndex = 2
         }
     }
@@ -58,15 +60,9 @@ class MeditationOverviewViewController: UIViewController {
         print("GOTO MEDITATION")
     }
     
-    func loadMeditations() {
-        meditations = realm.objects(MeditationObject.self)
-    }
-    
     func longPressedOnCell(cell: MeditationCell) {
-        if let meditationObject = cell.meditationObject {
-            meditation.initWithDataFromRealm(meditationObject)
-            performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
-        }
+        meditationService.loadMeditationFrom(selectedMeditation: selectedMeditation)
+        performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
     }
     
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
@@ -74,8 +70,9 @@ class MeditationOverviewViewController: UIViewController {
         
         if (segue.identifier == K.Segues.goToMeditationDetail) {
             let vc = segue.destination as! MeditationDetailViewController
-            vc.meditationObject = selectedMeditation
-            meditation.initWithDataFromRealm(selectedMeditation!)
+            vc.meditation = selectedMeditation
+                        
+            meditationService.loadMeditationFrom(selectedMeditation: selectedMeditation)
         } else if (segue.identifier == K.Segues.goToMeditationCreate) {
             let vc = segue.destination as! MeditationDetailViewController
             vc.isEditing = true
@@ -87,7 +84,7 @@ class MeditationOverviewViewController: UIViewController {
 //MARK: - TableView
 extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return meditations?.count ?? 0
+        return meditations.count
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
@@ -97,23 +94,14 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "MeditationCell", for: indexPath) as! MeditationCell
         
-        if let m = meditations?[indexPath.row] {
-            cell.setMeditationObject(m)
-            cell.longPressedAction = longPressedOnCell
-        }
+        cell.setMeditation(meditations[indexPath.row])
+        cell.longPressedAction = longPressedOnCell
         
         return cell
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        // Handle cell selection
-        
-        if let meditationObject = meditations?[indexPath.row] {
-            selectedMeditation = meditationObject
-            
-            performSegue(withIdentifier: K.Segues.goToMeditationDetail, sender: self)
-        }
-        
-        
+        selectedMeditation = meditations[indexPath.row]
+        performSegue(withIdentifier: K.Segues.goToMeditationDetail, sender: self)
     }
 }

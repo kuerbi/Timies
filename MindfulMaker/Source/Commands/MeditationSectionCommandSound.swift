@@ -1,5 +1,5 @@
 //
-//  MeditationSectionAffirmation.swift
+//  MeditationSectionSound.swift
 //  MindfulMaker
 //
 //  Created by Michael Golenia on 27.06.23.
@@ -7,24 +7,18 @@
 
 import Foundation
 
-class MeditationSectionAffirmation: MeditationSectionAudio {
-    let description: String = "Play Affirmation"
-    
-    var value: String {
-        return path
-    }
-    
-    let type: SectionType = .affirmation
-    
-    var path: String
-    
+class MeditationSectionCommandSound: MeditationSectionCommandAudio {
+    var section: MeditationSection
     var audioService: AudioService?
     
-    init(path: String) {
-        self.path = path
+    init(section: MeditationSection) {
+        self.section = section
     }
     
     func execute(_ meditationService: MeditationService, completionHandler: @escaping ()->Void) {
+        audioService?.loadAudio(path: section.path, playerType: .sound)
+        audioService?.setCorrectVolumeForAll()
+        audioService?.playAudio(playerType: .sound)
         completionHandler()
     }
     

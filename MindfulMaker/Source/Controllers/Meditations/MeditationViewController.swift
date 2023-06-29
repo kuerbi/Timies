@@ -188,8 +188,8 @@ class MeditationViewController: UIViewController {
         
         lightOn = !lightOn
                 
-        if meditation.currentSection is MeditationSectionTimer {
-            let currentSection = meditation.currentSection as! MeditationSectionTimer
+        if meditation.currentSection.command is MeditationSectionCommandTimer {
+            let currentSection = meditation.currentSection.command as! MeditationSectionCommandTimer
             
             meditation(meditation, timeLeftInSeconds: currentSection.timeLeftInSeconds)
         }

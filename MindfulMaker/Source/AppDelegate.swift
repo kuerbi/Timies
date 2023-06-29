@@ -51,11 +51,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         sectionPrepare.type = .timer
         sectionPrepare.duration = 3
         
-        let sectionMusic = MeditationSectionObject()
-        sectionMusic.type = .timer
-        sectionMusic.path = "rain"
-        sectionMusic.source = .local
-        sectionMusic.duration = 0
+//        let sectionMusic = MeditationSectionObject()
+//        sectionMusic.type = .music
+//        sectionMusic.path = "rain"
+//        sectionMusic.source = .local
+//        sectionMusic.duration = 0
         
         let sectionSound = MeditationSectionObject()
         sectionSound.type = .sound
@@ -79,7 +79,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                     
                     meditation.sectionObjects.append(sectionPrepare)
                     meditation.sectionObjects.append(sectionSound)
-                    meditation.sectionObjects.append(sectionMusic)
+//                    meditation.sectionObjects.append(sectionMusic)
                     meditation.sectionObjects.append(sectionDuration)
                     meditation.sectionObjects.append(sectionSound)
                     meditation.sectionObjects.append(sectionDuration)

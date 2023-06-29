@@ -7,25 +7,14 @@
 
 import Foundation
 
-class MeditationSectionTimer: MeditationSection {
-    var description: String = "Show Timer"
-    
-    var value: String {
-        return Utils.toMinuteOrSecondsString(duration)
-    }
-    
-    let type: SectionType = .timer
-    
-    var duration: Seconds = 0
-    
+class MeditationSectionCommandTimer: MeditationSectionCommand {
+    var section: MeditationSection
     var timer: Timer?
-    
     var currentSeconds = 0
-    
     var timeLeftInSeconds = 0
     
-    init(duration: Seconds) {
-        self.duration = duration
+    init(section: MeditationSection) {
+        self.section = section
     }
     
     func execute(_ meditationService: MeditationService, completionHandler: @escaping ()->Void) {
@@ -44,12 +33,12 @@ class MeditationSectionTimer: MeditationSection {
 
                     completionHandler()
                 } else {
-                    self.timeLeftInSeconds = self.duration - self.currentSeconds
+                    self.timeLeftInSeconds = self.section.duration - self.currentSeconds
                 
                     meditationService.delegate?.meditation(meditationService, timeLeftInSeconds: self.timeLeftInSeconds)
                     
                     if meditationService.state == .runs {
-                        if self.currentSeconds < self.duration {
+                        if self.currentSeconds < self.section.duration {
                             if !meditationService.hasSkippedCurrentSection {
                                 self.currentSeconds += 1
                             }
