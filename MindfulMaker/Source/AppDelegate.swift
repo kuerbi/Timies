@@ -16,7 +16,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         //MARK: - Authorization
         NotificationManager().requestAuthorization()
         UNUserNotificationCenter.current().delegate = self
-        
+                
         #if DEBUG
         let defaultPath = Realm.Configuration.defaultConfiguration.fileURL?.path
         try! FileManager.default.removeItem(atPath: defaultPath!)

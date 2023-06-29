@@ -155,10 +155,31 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <color key="separatorColor" red="0.55686277149999996" green="0.1607843041" blue="0.14509806040000001" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                             </tableView>
+                            <button opaque="NO" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="owd-cj-MEX">
+                                <rect key="frame" x="32" y="583" width="32" height="32"/>
+                                <color key="backgroundColor" name="Background"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="32" id="5f6-Ra-a4Q"/>
+                                    <constraint firstAttribute="height" constant="32" id="IXs-WT-1Ta"/>
+                                </constraints>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" title="Button">
+                                    <imageReference key="image" image="pause.circle" catalog="system" symbolScale="default"/>
+                                    <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="17" scale="default"/>
+                                </state>
+                                <buttonConfiguration key="configuration" style="plain">
+                                    <imageReference key="image" image="pause.circle" catalog="system" symbolScale="large"/>
+                                    <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="32"/>
+                                    <directionalEdgeInsets key="contentInsets" top="0.0" leading="0.0" bottom="0.0" trailing="0.0"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="previewPauseButtonPressed:" destination="BEJ-HY-tYW" eventType="touchUpInside" id="NvB-LW-fex"/>
+                                </connections>
+                            </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OHD-FH-gHt" userLabel="Start Meditation Button">
                                 <rect key="frame" x="112.5" y="567" width="150" height="64"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="64" id="epY-ZS-IzQ"/>
+                                    <constraint firstAttribute="height" constant="64" id="epY-ZS-IzQ"/>
                                     <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="150" id="pAD-F0-SQV"/>
                                 </constraints>
                                 <state key="normal" title="Button"/>
@@ -197,10 +218,12 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                             <constraint firstItem="PxO-jh-OT7" firstAttribute="trailing" secondItem="Q2P-E7-Nv9" secondAttribute="trailing" constant="16" id="H5l-aB-H6a"/>
                             <constraint firstItem="FQG-0J-hvJ" firstAttribute="leading" secondItem="PxO-jh-OT7" secondAttribute="leading" constant="16" id="JHL-FQ-FYG"/>
                             <constraint firstItem="FQG-0J-hvJ" firstAttribute="top" secondItem="PxO-jh-OT7" secondAttribute="top" id="Lth-ZU-rY5"/>
+                            <constraint firstItem="owd-cj-MEX" firstAttribute="centerY" secondItem="OHD-FH-gHt" secondAttribute="centerY" id="P0O-ii-2nH"/>
                             <constraint firstItem="OHD-FH-gHt" firstAttribute="centerX" secondItem="ByA-tu-jdq" secondAttribute="centerX" id="PMD-Z3-h7l"/>
                             <constraint firstItem="PxO-jh-OT7" firstAttribute="bottom" secondItem="OHD-FH-gHt" secondAttribute="bottom" constant="16" id="Xcm-kc-to0"/>
                             <constraint firstItem="Q2P-E7-Nv9" firstAttribute="leading" secondItem="PxO-jh-OT7" secondAttribute="leading" constant="16" id="bnq-hF-xpU"/>
                             <constraint firstItem="Q2P-E7-Nv9" firstAttribute="centerX" secondItem="ByA-tu-jdq" secondAttribute="centerX" id="iS9-cM-n5K"/>
+                            <constraint firstItem="owd-cj-MEX" firstAttribute="leading" secondItem="PxO-jh-OT7" secondAttribute="leading" constant="32" id="pfj-sy-18D"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="C3z-sT-sHO">
@@ -213,6 +236,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                     <connections>
                         <outlet property="editButton" destination="rE3-OI-wn0" id="TRC-tW-4A1"/>
                         <outlet property="meditationHeader" destination="Q2P-E7-Nv9" id="Yy1-nv-IHg"/>
+                        <outlet property="previewPauseButton" destination="owd-cj-MEX" id="YZk-hf-5eB"/>
                         <outlet property="startMeditationButton" destination="OHD-FH-gHt" id="dT9-lP-Wm1"/>
                         <outlet property="subtitleLabel" destination="iKO-mZ-Vj0" id="c8E-Ip-atx"/>
                         <outlet property="tableView" destination="FQG-0J-hvJ" id="kyw-GR-8dQ"/>
@@ -694,7 +718,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="qaZ-P1-2AT"/>
+        <segue reference="v4i-gN-TKf"/>
         <segue reference="Ti2-h7-4aY"/>
         <segue reference="LI7-LZ-7PA"/>
     </inferredMetricsTieBreakers>
@@ -707,6 +731,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
         <image name="mood-okay" width="48" height="48"/>
         <image name="mood-very_happy" width="48" height="48"/>
         <image name="multiply.circle" catalog="system" width="128" height="123"/>
+        <image name="pause.circle" catalog="system" width="128" height="123"/>
         <image name="photo" catalog="system" width="128" height="93"/>
         <image name="plus" catalog="system" width="128" height="113"/>
         <image name="umbrella" catalog="system" width="124" height="128"/>

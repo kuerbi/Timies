@@ -16,6 +16,9 @@ class MeditationDetailViewController: UIViewController {
     
     @IBOutlet var meditationHeader: UIStackView!
     
+    
+    @IBOutlet weak var previewPauseButton: UIButton!
+    
     weak var reminderCell: ReminderCell?
     
     var reminderHeader: UIView!
@@ -34,6 +37,8 @@ class MeditationDetailViewController: UIViewController {
     
     let sectionListSection = 2
     
+    var isPreviewMusicPaused: Bool = false
+    
     override var isEditing: Bool {
         didSet {
             turnEditMode(on: isEditing)
@@ -42,6 +47,8 @@ class MeditationDetailViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        previewPauseButton.imageView?.contentMode = .scaleAspectFill
 
         meditationCreatorService = MeditationCreatorService(meditation: meditation)
         
@@ -99,7 +106,31 @@ class MeditationDetailViewController: UIViewController {
         
         tabBarController?.tabBar.isHidden = false
         
-        meditationService.playFirstMusic()
+        isPreviewMusicPaused = UserDefaults.standard.bool(forKey: K.UserDefaults.previewMusicPaused)
+        
+        if !isPreviewMusicPaused {
+            meditationService.playPreviewMusic()
+        }
+        
+        previewPauseButton.setImage(UIImage(systemName: isPreviewMusicPaused ? "play.circle": "pause.circle"), for: .normal)
+    }
+    
+    
+    @IBAction func previewPauseButtonPressed(_ sender: UIButton) {
+        let userDefaults = UserDefaults.standard
+            
+        userDefaults.setValue(!isPreviewMusicPaused, forKey: K.UserDefaults.previewMusicPaused)
+        
+        isPreviewMusicPaused = !isPreviewMusicPaused
+        
+        sender.setImage(UIImage(systemName: isPreviewMusicPaused ? "play.circle": "pause.circle"), for: .normal)
+        
+        if isPreviewMusicPaused {
+            meditationService.stopPreviewMusic()
+        } else {
+            meditationService.playPreviewMusic()
+        }
+        
     }
     
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {    

@@ -11,6 +11,7 @@ struct K {
     struct UserDefaults {
         static let displayStatus = "isDisplayStatusLocked"
         static let mood = "UserMood"
+        static let previewMusicPaused = "PreviewMusicPaused"
     }
     
     struct Segues {

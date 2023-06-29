@@ -17,6 +17,7 @@ enum AudioPlayerType: Int {
     
     // music is playing endless
     case music
+    case previewMusic
 }
 
 class AudioService {
@@ -24,6 +25,7 @@ class AudioService {
     
     private var soundAudioPlayer: AVAudioPlayer?
     private var musicAudioPlayer: AVAudioPlayer?
+    private var previewMusicAudioPlayer: AVAudioPlayer?
     private var affirmationAudioPlayer: AVAudioPlayer?
     private var guideAudioPlayer: AVAudioPlayer?
     private var allHasStopped = false
@@ -63,6 +65,8 @@ class AudioService {
                 affirmationAudioPlayer = audioPlayer
             case .guide:
                 guideAudioPlayer = audioPlayer
+            case .previewMusic:
+                previewMusicAudioPlayer = audioPlayer
         }
     }
     
@@ -76,7 +80,7 @@ class AudioService {
                 audioPlayer = try AVAudioPlayer(data: audioData)
                 audioPlayer?.prepareToPlay()
                 
-                if playerType == .music {
+                if playerType == .music || playerType == .previewMusic {
                     audioPlayer?.numberOfLoops = -1
                 }
                 
@@ -99,6 +103,8 @@ class AudioService {
                 affirmationAudioPlayer?.play()
             case .guide:
                 guideAudioPlayer?.play()
+            case .previewMusic:
+                previewMusicAudioPlayer?.play()
         }
     }
     
@@ -112,6 +118,8 @@ class AudioService {
                 affirmationAudioPlayer?.setVolume(volume, fadeDuration: fadeDuration)
             case .guide:
                 guideAudioPlayer?.setVolume(volume, fadeDuration: fadeDuration)
+            case .previewMusic:
+                previewMusicAudioPlayer?.setVolume(volume, fadeDuration: fadeDuration)
         }
     }
     
@@ -125,6 +133,8 @@ class AudioService {
                 affirmationAudioPlayer?.stop()
             case .guide:
                 guideAudioPlayer?.stop()
+            case .previewMusic:
+                previewMusicAudioPlayer?.stop()
         }
     }
     
@@ -138,6 +148,8 @@ class AudioService {
                 affirmationAudioPlayer?.pause()
             case .guide:
                 guideAudioPlayer?.pause()
+            case .previewMusic:
+                previewMusicAudioPlayer?.pause()
         }
     }
     

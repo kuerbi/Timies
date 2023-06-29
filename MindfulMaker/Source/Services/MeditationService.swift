@@ -220,13 +220,13 @@ class MeditationService: NSObject {
         changeState(.finished)
     }
     
-    func playFirstMusic() {
+    func playPreviewMusic() {
         for section in sections {
             if (section.type == .music) {
                 DispatchQueue.global(qos: .userInteractive).async { [unowned self] in
-                    audioService.loadAudio(path: section.path, playerType: .music)
-                    audioService.setVolume(0.25, playerType: .music, fadeDuration: 0.0)
-                    audioService.playAudio(playerType: .music)
+                    audioService.loadAudio(path: section.path, playerType: .previewMusic)
+                    audioService.setVolume(0.25, playerType: .previewMusic, fadeDuration: 0.0)
+                    audioService.playAudio(playerType: .previewMusic)
                 }
 
                 break
@@ -236,6 +236,10 @@ class MeditationService: NSObject {
     
     func stopMusic() {
         audioService.stopAudio(playerType: .music)
+    }
+    
+    func stopPreviewMusic() {
+        audioService.stopAudio(playerType: .previewMusic)
     }
     
     func prefinish() {
