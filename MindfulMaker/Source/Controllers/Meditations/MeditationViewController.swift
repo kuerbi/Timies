@@ -20,7 +20,7 @@ class MeditationViewController: UIViewController {
     @IBOutlet weak var sectionLabel: UILabel!
     
     // Meditation
-    var meditation = MeditationService.main
+    var meditationService = MeditationService.main
     
     // Notification Manager
     var notificationManager = NotificationManager()
@@ -74,11 +74,11 @@ class MeditationViewController: UIViewController {
         timerView.color = UIColor(named: "MyBlack")!
         
         // Set Labels
-        titleLabel.text = meditation.title
-        subtitleLabel.text = meditation.subtitle
+        titleLabel.text = meditationService.title
+        subtitleLabel.text = meditationService.subtitle
         
-        meditation.delegate = self
-        meditation.start()
+        meditationService.delegate = self
+        meditationService.start()
         
         finishButton.touchesEndedFinished = finishTouchesEndedFinished
         
@@ -112,19 +112,19 @@ class MeditationViewController: UIViewController {
         UIScreen.main.wantsSoftwareDimming = true
         UIScreen.main.brightness = lastBrightness
         
-        if meditation.isActive && !meditation.isInterrupted {
-            meditation.pause()
+        if meditationService.isActive && !meditationService.isInterrupted {
+            meditationService.pause()
         }
     }
     
     @objc func appDidBecomeActive() {
-        if meditation.isActive && !meditation.isInterrupted {
-            meditation.resume()
+        if meditationService.isActive && !meditationService.isInterrupted {
+            meditationService.resume()
         }
     }
     
     @objc func appDidEnterBackground() {
-        if meditation.isActive && meditation.state == .pause && !meditation.isInterrupted {
+        if meditationService.isActive && meditationService.state == .pause && !meditationService.isInterrupted {
             notificationManager.showPauseNotification()
         }
     }
@@ -159,8 +159,8 @@ class MeditationViewController: UIViewController {
     }
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
-        if meditation.currentSectionNumber == 0 {
-            meditation.cancel()
+        if meditationService.currentSectionNumber == 0 {
+            meditationService.cancel()
         } else {
             disruptMeditationAlert.show()
             disruptMeditationAlert.isFinishMeditation = false
@@ -168,7 +168,7 @@ class MeditationViewController: UIViewController {
     }
     
     @IBAction func skipButtonPressed(_ sender: UIButton) {
-        meditation.skipSection()
+        meditationService.skipSection()
     }
     
     @IBAction func finishButtonPressed(_ sender: BorderedButton) {
@@ -180,7 +180,7 @@ class MeditationViewController: UIViewController {
     
     func finishTouchesEndedFinished() {
         hasFinishTouchesEndedFinished = true
-        meditation.prefinish()
+        meditationService.prefinish()
     }
     
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
@@ -188,24 +188,24 @@ class MeditationViewController: UIViewController {
         
         lightOn = !lightOn
                 
-        if meditation.currentSection.command is MeditationSectionCommandTimer {
-            let currentSection = meditation.currentSection.command as! MeditationSectionCommandTimer
+        if meditationService.currentSection.command is MeditationSectionCommandTimer {
+            let currentSection = meditationService.currentSection.command as! MeditationSectionCommandTimer
             
-            meditation(meditation, timeLeftInSeconds: currentSection.timeLeftInSeconds)
+            meditationService(meditationService, timeLeftInSeconds: currentSection.timeLeftInSeconds)
         }
         
     }
 }
 
-extension MeditationViewController: MeditationDelegate {
-    func meditation(_ meditation: MeditationService, timeLeftInSeconds: Int) {
+extension MeditationViewController: MeditationServiceDelegate {
+    func meditationService(_ meditation: MeditationService, timeLeftInSeconds: Int) {
         if lightOn {
             // The first section is always the prepare section
             timerView.text = meditation.currentSectionNumber == 0 ? "\(timeLeftInSeconds)" : Utils.secondsToClockFormat(timeLeftInSeconds)
         }
     }
     
-    func meditation(_ meditation: MeditationService, sectionChanged: MeditationSection) {
+    func meditationService(_ meditation: MeditationService, sectionChanged: MeditationSection) {
         finishButton.isEnabled = meditation.currentSectionNumber > 0
         skipButton.isEnabled = meditation.currentDurationSectionNumber != meditation.lastDurationSectionNumber()
         
@@ -216,7 +216,7 @@ extension MeditationViewController: MeditationDelegate {
         }
     }
     
-    func meditation(_ meditation: MeditationService, oldState: MeditationState, newState: MeditationState) {
+    func meditationService(_ meditation: MeditationService, oldState: MeditationState, newState: MeditationState) {
         if newState == .prefinished {
             UIScreen.main.brightness = lastBrightness
             performSegue(withIdentifier: "GoToFinishMeditation", sender: self)

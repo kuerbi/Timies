@@ -12,7 +12,7 @@ import RealmSwift
 class MeditationService: NSObject {
     static var main = MeditationService()
 
-    var delegate: MeditationDelegate?
+    var delegate: MeditationServiceDelegate?
     
     private let repository = MeditationRepositoryImpl()
 
@@ -87,7 +87,7 @@ class MeditationService: NSObject {
         let lastState = _state
         _state = meditationState
     
-        delegate?.meditation(self, oldState: lastState, newState: _state)
+        delegate?.meditationService(self, oldState: lastState, newState: _state)
     }
     
     private var cachedLastDurationSectionNumber: Int?
@@ -157,7 +157,7 @@ class MeditationService: NSObject {
         
         changeState(.started)
         
-        self.delegate?.meditation(self, sectionChanged: currentSection)
+        self.delegate?.meditationService(self, sectionChanged: currentSection)
         
         resume()
     }
@@ -262,7 +262,7 @@ class MeditationService: NSObject {
                 self._currentDurationSectionNumber += 1
             }
             
-            self.delegate?.meditation(self, sectionChanged: self.currentSection)
+            self.delegate?.meditationService(self, sectionChanged: self.currentSection)
         }
     }
             

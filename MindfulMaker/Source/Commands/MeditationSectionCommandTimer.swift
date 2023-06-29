@@ -35,7 +35,7 @@ class MeditationSectionCommandTimer: MeditationSectionCommand {
                 } else {
                     self.timeLeftInSeconds = self.section.duration - self.currentSeconds
                 
-                    meditationService.delegate?.meditation(meditationService, timeLeftInSeconds: self.timeLeftInSeconds)
+                    meditationService.delegate?.meditationService(meditationService, timeLeftInSeconds: self.timeLeftInSeconds)
                     
                     if meditationService.state == .runs {
                         if self.currentSeconds < self.section.duration {
