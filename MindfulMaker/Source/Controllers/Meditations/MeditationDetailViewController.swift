@@ -18,9 +18,9 @@ class MeditationDetailViewController: UIViewController {
     
     weak var reminderCell: ReminderCell?
     
-    var reminderHeader: UIView?
-    var sectionsHeader: UIView?
-    var masterHeader: UIView?
+    var reminderHeader: UIView!
+    var sectionsHeader: UIView!
+    var masterHeader: UIView!
     
     var meditationObject: MeditationObject?
     
@@ -242,13 +242,9 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             return masterHeader
         } else if section == 1 {
             return reminderHeader
-        } else if section == sectionListSection {
+        } else {
             return sectionsHeader
         }
-        
-        let view = UIView(frame: CGRect(x: 0, y: 0, width: tableView.frame.width, height: 0))
-                
-        return view
     }
     
     func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
