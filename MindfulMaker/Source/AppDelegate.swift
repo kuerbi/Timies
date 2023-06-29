@@ -51,17 +51,29 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         sectionPrepare.type = .timer
         sectionPrepare.duration = 3
         
-//        let sectionMusic = MeditationSectionObject()
-//        sectionMusic.type = .music
-//        sectionMusic.path = "rain"
-//        sectionMusic.source = .local
-//        sectionMusic.duration = 0
+        let sectionMusic = MeditationSectionObject()
+        sectionMusic.type = .music
+        sectionMusic.path = "rain"
+        sectionMusic.source = .local
+        sectionMusic.duration = 0
         
         let sectionSound = MeditationSectionObject()
         sectionSound.type = .sound
         sectionSound.path = "boen-300g"
         sectionSound.source = .local
         sectionSound.duration = 0
+        
+        let sectionSound2 = MeditationSectionObject()
+        sectionSound2.type = .sound
+        sectionSound2.path = "boen-500g"
+        sectionSound2.source = .local
+        sectionSound2.duration = 0
+        
+        let sectionSound3 = MeditationSectionObject()
+        sectionSound3.type = .sound
+        sectionSound3.path = "boen-700g"
+        sectionSound3.source = .local
+        sectionSound3.duration = 0
         
         let sectionDuration = MeditationSectionObject()
         sectionDuration.type = .timer
@@ -73,22 +85,22 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 for _ in 1...50 {
                     let meditation = MeditationObject()
                     meditation.title = "Mindfullness"
-                    meditation.subtitle = "Silent"
+                    meditation.subtitle = "Rain"
                     
                     realm.add(meditation)
                     
                     meditation.sectionObjects.append(sectionPrepare)
                     meditation.sectionObjects.append(sectionSound)
-//                    meditation.sectionObjects.append(sectionMusic)
+                    meditation.sectionObjects.append(sectionMusic)
+                    meditation.sectionObjects.append(sectionDuration)
+                    meditation.sectionObjects.append(sectionSound3)
                     meditation.sectionObjects.append(sectionDuration)
                     meditation.sectionObjects.append(sectionSound)
                     meditation.sectionObjects.append(sectionDuration)
-                    meditation.sectionObjects.append(sectionSound)
+                    meditation.sectionObjects.append(sectionSound2)
                     meditation.sectionObjects.append(sectionDuration)
-                    meditation.sectionObjects.append(sectionSound)
-                    meditation.sectionObjects.append(sectionDuration)
-                    meditation.sectionObjects.append(sectionSound)
-                    meditation.sectionObjects.append(sectionSound)
+                    meditation.sectionObjects.append(sectionSound2)
+                    meditation.sectionObjects.append(sectionSound3)
                 }
                 
                 meditationB.sectionObjects.append(sectionPrepare)
