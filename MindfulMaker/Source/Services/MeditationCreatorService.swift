@@ -31,6 +31,8 @@ class MeditationCreatorService {
     }
     
     func makeCopyOfSections() {
+        sectionsCopy = []
+        
         if let meditationObject = meditationObject {
             meditationObject.sectionObjects.forEach { sectionObject in
               sectionsCopy.append(sectionObject.toMeditationSection())
@@ -44,6 +46,10 @@ class MeditationCreatorService {
     
     func reset() {
         reason = nil
+    }
+    
+    func saveMeditation() {
+        print("SAVE")
     }
 //    
 //    func addSection(section: MeditationSectionObject) {
