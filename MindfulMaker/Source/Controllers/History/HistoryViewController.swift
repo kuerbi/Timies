@@ -114,7 +114,10 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
         if indexPath.section == 0 {
             let cell = tableView.dequeueReusableCell(withIdentifier: "StatsCell", for: indexPath) as! StatsCell
             
-            
+            cell.lastMeditatedLabel.text = repository.getLastMeditated()
+            cell.sessionLabel.text = repository.getNumbersOfSessions()
+            cell.totalMeditationTimeLabel.text = repository.getTotalMeditationTime()
+
             return cell
         } else {
             let cell = tableView.dequeueReusableCell(withIdentifier: "HistoryCell", for: indexPath) as! HistoryCell

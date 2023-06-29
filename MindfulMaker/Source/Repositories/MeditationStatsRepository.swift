@@ -9,5 +9,5 @@
 protocol MeditationStatsRepository {
     func getLastMeditated() -> String
     func getNumbersOfSessions() -> String
-    func getTotalMeditatointime() -> String
+    func getTotalMeditationTime() -> String
 }

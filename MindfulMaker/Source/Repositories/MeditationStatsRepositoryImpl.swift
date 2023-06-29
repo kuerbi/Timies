@@ -17,7 +17,7 @@ class MeditationStatsRepositoryImpl: RealmRepository, MeditationStatsRepository 
         return "2"
     }
     
-    func getTotalMeditatointime() -> String {
+    func getTotalMeditationTime() -> String {
         return "20 Minutes"
     }
     
