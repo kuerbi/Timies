@@ -173,4 +173,8 @@ class AudioService {
         setVolume(1.0, playerType: .music)
         setVolume(1.0, playerType: .sound)
     }
+    
+    func endMeditation() {
+        setVolume(0.0, playerType: .music, fadeDuration: 5)
+    }
 }

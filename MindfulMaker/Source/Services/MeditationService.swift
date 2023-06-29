@@ -184,12 +184,7 @@ class MeditationService: NSObject {
     }
     
     private func endMeditation() {
-        audioService.setVolumeForAll(0)
-
-        Timer.scheduledTimer(withTimeInterval: 2, repeats: false) { timer in
-            self.audioService.stopAll()
-            self.audioService.deleteAll()
-        }
+        audioService.endMeditation()
         
         for section in sections {
             section.command.clean()
