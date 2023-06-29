@@ -52,6 +52,9 @@ class MeditationCreatorService {
         guard let meditation else { return }
         
         repository.replaceSections(meditation: meditation, sections: sections)
+        
+        // reload meditation
+        MeditationService.main.loadMeditationFrom(selectedMeditation: meditation)
     }
 //    
 //    func addSection(section: MeditationSectionObject) {

@@ -281,7 +281,6 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
         guard destinationIndexPath.section == 2 else {  return  }
         
-    
         if sourceIndexPath.section == sectionListSection && destinationIndexPath.section == sectionListSection {
             let cellToMove = meditationCreatorService!.sections[sourceIndexPath.row]
             meditationCreatorService!.sections.remove(at: sourceIndexPath.row)
