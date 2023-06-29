@@ -9,6 +9,7 @@ import Foundation
 
 class MeditationCreatorService {
     var sections: [MeditationSection] = []
+    private var sectionsCopy: [MeditationSection] = []
     
     // if this is nil we will create a new Meditation
     var meditationObject: MeditationObject?
@@ -29,6 +30,17 @@ class MeditationCreatorService {
         }
     }
     
+    func makeCopyOfSections() {
+        if let meditationObject = meditationObject {
+            meditationObject.sectionObjects.forEach { sectionObject in
+              sectionsCopy.append(sectionObject.toMeditationSection())
+            }
+        }
+    }
+    
+    func resetSectionsToPreviousState() {
+        sections = sectionsCopy
+    }
     
     func reset() {
         reason = nil

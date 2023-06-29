@@ -111,6 +111,7 @@ class MeditationDetailViewController: UIViewController {
         isEditing = true
         tableView.setEditing(isEditing, animated: true)
         startMeditationButton.isHidden = true
+        meditationCreatorService!.makeCopyOfSections()
     }
     
     private func addCancelButton() {
@@ -137,6 +138,9 @@ class MeditationDetailViewController: UIViewController {
     @objc func cancelButtonPressed() {
         // TODO: Show a dialog that the user will lose the data
         finishEditing()
+        
+        meditationCreatorService!.resetSectionsToPreviousState()
+        tableView.reloadData()
         
         if isCreatingNew {
             navigationController?.popViewController(animated: true)
