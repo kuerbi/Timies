@@ -14,7 +14,7 @@ struct MeditationSection {
     let type: SectionType
     let duration: Seconds
     let source: Source
-    let path: String?
+    let path: String
     
     var command: MeditationSectionCommand!
     
@@ -22,11 +22,11 @@ struct MeditationSection {
         return self.init(type: .timer, duration: 0, source: .local, path: "")
     }
     
-    init(type: SectionType, duration: Seconds, source: Source, path: String?) {
+    init(type: SectionType, duration: Seconds, source: Source, path: String) {
         self.init(id: UUID().uuidString, type: type, duration: duration, source: source, path: path)
     }
 
-    init(id: String = UUID().uuidString, type: SectionType, duration: Seconds, source: Source, path: String?) {        
+    init(id: String = UUID().uuidString, type: SectionType, duration: Seconds, source: Source, path: String) {
         self.id = id
         self.type = type
         self.duration = duration
@@ -52,13 +52,13 @@ struct MeditationSection {
         case .timer:
             return Utils.toMinuteOrSecondsString(duration)
         case .sound:
-            return path!
+            return path
         case .music:
-            return path!
+            return path
         case .picture:
-            return path!
+            return path
         case .affirmation:
-            return path!
+            return path
         case .guide:
             return Utils.toMinuteOrSecondsString(duration)
         }
@@ -66,19 +66,18 @@ struct MeditationSection {
     
     var title: String {
         switch type {
-            
-        case .timer:
-            return "Timer"
-        case .sound:
-            return "Play Sound"
-        case .music:
-            return "Play Music"
-        case .picture:
-            return "Show Picture"
-        case .affirmation:
-            return "Play Affirmation"
-        case .guide:
-            return "Play Guide"
+            case .timer:
+                return "Timer"
+            case .sound:
+                return "Play Sound"
+            case .music:
+                return "Play Music"
+            case .picture:
+                return "Show Picture"
+            case .affirmation:
+                return "Play Affirmation"
+            case .guide:
+                return "Play Guide"
         }
     }
 }

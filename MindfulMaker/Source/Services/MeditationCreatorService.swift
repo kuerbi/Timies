@@ -25,10 +25,6 @@ class MeditationCreatorService {
         // convert to sections
         sections = []
     
-        convertMeditationToSections()
-    }
-    
-    func convertMeditationToSections() {
         guard let meditation else { return }
                 
         sections = repository.getAllSections(meditation: meditation)
@@ -53,19 +49,9 @@ class MeditationCreatorService {
     }
     
     func saveMeditation() {
-        // TODO
-//        do {
-//            try realm.write {
-//                // Delete old list
-//                if let sectionObjects = meditationObject?.sectionObjects {
-//                    realm.delete(sectionObjects)
-//                }
-//            }
-//        } catch {
-//
-//        }
-//
-        convertMeditationToSections()
+        guard let meditation else { return }
+        
+        repository.replaceSections(meditation: meditation, sections: sections)
     }
 //    
 //    func addSection(section: MeditationSectionObject) {

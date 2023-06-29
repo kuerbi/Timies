@@ -19,9 +19,7 @@ class MeditationOverviewViewController: UIViewController {
     var meditations: [Meditation] = []
     
     var selectedMeditation: Meditation?
-    
-    let realm = try! Realm()
-    
+        
     override func viewDidLoad() {
         super.viewDidLoad()
         

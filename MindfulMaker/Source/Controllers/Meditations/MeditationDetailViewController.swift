@@ -279,10 +279,8 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     }
     
     func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
-        guard destinationIndexPath.section != 2 && destinationIndexPath.row != 0 else {
-            // Prevent moving other rows to the position of the first row
-            return
-        }
+        guard destinationIndexPath.section == 2 else {  return  }
+        
     
         if sourceIndexPath.section == sectionListSection && destinationIndexPath.section == sectionListSection {
             let cellToMove = meditationCreatorService!.sections[sourceIndexPath.row]
@@ -297,7 +295,6 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             return sourceIndexPath
         }
         
-        // Allow moving to the proposed destination index path for other rows
         return proposedDestinationIndexPath
     }
     

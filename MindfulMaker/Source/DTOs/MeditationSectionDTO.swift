@@ -11,7 +11,7 @@ struct MeditationSectionDTO {
     let id: String
     let type: SectionType
     let duration: Seconds
-    let path: String?
+    let path: String
     let source: Source
     
     static func fromDomain(_ meditationSection: MeditationSection) -> MeditationSectionDTO {
