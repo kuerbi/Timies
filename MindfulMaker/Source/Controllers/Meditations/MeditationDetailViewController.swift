@@ -32,6 +32,8 @@ class MeditationDetailViewController: UIViewController {
     
     var isCreatingNew: Bool = false
     
+    let sectionListSection = 2
+    
     override var isEditing: Bool {
         didSet {
             turnEditMode(on: isEditing)
@@ -240,7 +242,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             return masterHeader
         } else if section == 1 {
             return reminderHeader
-        } else if section == 2 {
+        } else if section == sectionListSection {
             return sectionsHeader
         }
         
@@ -262,7 +264,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     }
     
     func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
-        return indexPath.section == 2
+        return indexPath.section == sectionListSection
     }
     
     func tableView(_ tableView: UITableView, editingStyleForRowAt indexPath: IndexPath) -> UITableViewCell.EditingStyle {
@@ -279,7 +281,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             return
         }
     
-        if sourceIndexPath.section == 2 && destinationIndexPath.section == 2 {
+        if sourceIndexPath.section == sectionListSection && destinationIndexPath.section == sectionListSection {
             let cellToMove = meditationCreatorService!.sections[sourceIndexPath.row]
             meditationCreatorService!.sections.remove(at: sourceIndexPath.row)
             meditationCreatorService!.sections.insert(cellToMove, at: destinationIndexPath.row)
@@ -288,7 +290,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     
     func tableView(_ tableView: UITableView, targetIndexPathForMoveFromRowAt sourceIndexPath: IndexPath, toProposedIndexPath proposedDestinationIndexPath: IndexPath) -> IndexPath {
     
-        if proposedDestinationIndexPath.row == 0 || proposedDestinationIndexPath.section != 2 {
+        if proposedDestinationIndexPath.row == 0 || proposedDestinationIndexPath.section != sectionListSection {
             return sourceIndexPath
         }
         
@@ -297,12 +299,12 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     }
     
     func tableView(_ tableView: UITableView, canMoveRowAt indexPath: IndexPath) -> Bool {
-        return indexPath.section == 2 && indexPath.row != 0
+        return indexPath.section == sectionListSection && indexPath.row != 0
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if isEditing {
-            if indexPath.section == 2 {
+            if indexPath.section == sectionListSection {
                 if indexPath.row < meditationCreatorService!.sections.count {
                     selectedSection = meditationCreatorService!.sections[indexPath.row]
                 } else {
@@ -323,7 +325,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             return 1
         }
         
-        if section == 2 {
+        if section == sectionListSection {
             return meditationCreatorService!.sections.count
         }
         
@@ -335,7 +337,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             reminderCell = tableView.dequeueReusableCell(withIdentifier: "ReminderCell", for: indexPath) as? ReminderCell
             
             return reminderCell!
-        } else if indexPath.section == 2 {
+        } else if indexPath.section == sectionListSection {
             let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
             
             if indexPath.row < meditationCreatorService!.sections.count {
