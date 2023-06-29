@@ -53,7 +53,7 @@ class MeditationCreatorService {
         
         repository.replaceSections(meditation: meditation, sections: sections)
         
-        // reload meditation
+        // reload meditation TODO: This is maybe not the best solution
         MeditationService.main.loadMeditationFrom(selectedMeditation: meditation)
     }
 //    
