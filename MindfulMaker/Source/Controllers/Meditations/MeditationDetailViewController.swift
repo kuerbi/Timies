@@ -28,7 +28,7 @@ class MeditationDetailViewController: UIViewController {
     
     let meditation = MeditationService.main
         
-    var selectedSection: MeditationSectionObject?
+    var selectedSection: MeditationSection?
     
     var isCreatingNew: Bool = false
     
@@ -341,9 +341,9 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
             
             if indexPath.row < meditationCreatorService!.sections.count {
-                if let section = meditationObject?.sectionObjects[indexPath.row].toMeditationSection() {
+                if let section = meditationCreatorService?.sections[indexPath.row] {
                    cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.description
-                   cell.valueLabel.text = section.value
+                    cell.valueLabel.text = section.value
                 }
               }
             

@@ -8,10 +8,12 @@
 import Foundation
 
 class MeditationCreatorService {
-    var sections: [MeditationSectionObject] = []
+    var sections: [MeditationSection] = []
     
     // if this is nil we will create a new Meditation
     var meditationObject: MeditationObject?
+    
+    var reason: MeditationReason?
     
     init(meditationObject: MeditationObject?) {
         self.meditationObject = meditationObject
@@ -22,17 +24,11 @@ class MeditationCreatorService {
         
         if let meditationObject = meditationObject {
             meditationObject.sectionObjects.forEach { sectionObject in
-                sections.append(sectionObject)
-                
-                print(sectionObject)
+                sections.append(sectionObject.toMeditationSection())
             }
         }
-        
-        print("COUNT: \(sections.count)")
-        print("LSKDJF \(meditationObject?.sectionObjects.count)")
     }
     
-    var reason: MeditationReason?
     
     func reset() {
         reason = nil

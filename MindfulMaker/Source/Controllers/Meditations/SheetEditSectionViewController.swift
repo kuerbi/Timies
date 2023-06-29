@@ -17,7 +17,7 @@ class SheetEditSectionViewController: UIViewController, UISheetPresentationContr
     
     @IBOutlet weak var sectionLabel: UILabel!
     
-    var section: MeditationSectionObject?
+    var section: MeditationSection?
 
     func numberOfComponents(in pickerView: UIPickerView) -> Int {
         return 1
