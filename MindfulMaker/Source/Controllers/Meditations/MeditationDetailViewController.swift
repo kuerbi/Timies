@@ -150,6 +150,7 @@ class MeditationDetailViewController: UIViewController {
     @objc func doneButtonPressed() {
         // TODO: Save Meditation
         meditationCreatorService?.saveMeditation()
+        tableView.reloadData()
         
         finishEditing()
     }

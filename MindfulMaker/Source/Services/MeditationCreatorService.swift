@@ -6,21 +6,37 @@
 //
 
 import Foundation
+import RealmSwift
 
 class MeditationCreatorService {
     var sections: [MeditationSection] = []
     private var sectionsCopy: [MeditationSection] = []
+    
+    let realm: Realm
     
     // if this is nil we will create a new Meditation
     var meditationObject: MeditationObject?
     
     var reason: MeditationReason?
     
+
     init(meditationObject: MeditationObject?) {
         self.meditationObject = meditationObject
         
         // convert to sections
+        sections = []
         
+        // Init Realm
+        do {
+            realm = try Realm()
+        } catch {
+            fatalError("Failed to initialize Realm: \(error)")
+        }
+        
+        convertMeditationObjectSectionsToSections()
+    }
+    
+    func convertMeditationObjectSectionsToSections() {
         sections = []
         
         if let meditationObject = meditationObject {
@@ -28,6 +44,7 @@ class MeditationCreatorService {
                 sections.append(sectionObject.toMeditationSection())
             }
         }
+
     }
     
     func makeCopyOfSections() {
@@ -49,7 +66,18 @@ class MeditationCreatorService {
     }
     
     func saveMeditation() {
-        print("SAVE")
+        do {
+            try realm.write {
+                // Delete old list
+                if let sectionObjects = meditationObject?.sectionObjects {
+                    realm.delete(sectionObjects)
+                }
+            }
+        } catch {
+            
+        }
+        
+        convertMeditationObjectSectionsToSections()
     }
 //    
 //    func addSection(section: MeditationSectionObject) {
