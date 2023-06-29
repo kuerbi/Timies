@@ -105,6 +105,11 @@
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <color key="backgroundColor" name="MyWhite"/>
+            <connections>
+                <outlet property="lastMeditatedLabel" destination="Usw-F4-dCD" id="tG3-5f-zzC"/>
+                <outlet property="sessionLabel" destination="j12-4i-RoK" id="Jih-5D-GrL"/>
+                <outlet property="totalMeditationTimeLabel" destination="NS5-Ur-alc" id="4Op-n7-B8M"/>
+            </connections>
             <point key="canvasLocation" x="-85.496183206106863" y="49.295774647887328"/>
         </tableViewCell>
     </objects>

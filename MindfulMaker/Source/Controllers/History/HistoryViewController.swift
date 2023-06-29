@@ -19,6 +19,8 @@ class HistoryViewController: UIViewController {
     
     let realm = try! Realm()
     
+    let repository = MeditationStatsRepositoryImpl()
+    
     let meditation = MeditationService.main
     
     override func viewDidLoad() {
@@ -48,6 +50,7 @@ class HistoryViewController: UIViewController {
     }
     
     func loadMeditationSessions() {
+        // TODO: Use Repository
         meditationSessions = realm.objects(MeditationSessionObject.self).sorted(byKeyPath: "startDate", ascending: false)
         
     }
@@ -110,6 +113,8 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
         
         if indexPath.section == 0 {
             let cell = tableView.dequeueReusableCell(withIdentifier: "StatsCell", for: indexPath) as! StatsCell
+            
+            
             return cell
         } else {
             let cell = tableView.dequeueReusableCell(withIdentifier: "HistoryCell", for: indexPath) as! HistoryCell
