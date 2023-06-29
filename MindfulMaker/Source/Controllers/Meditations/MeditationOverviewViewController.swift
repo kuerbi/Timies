@@ -54,10 +54,6 @@ class MeditationOverviewViewController: UIViewController {
         }
     }
     
-    @IBAction func createMeditationButtonPressed(_ sender: UIButton) {
-        print("GOTO MEDITATION")
-    }
-    
     func longPressedOnCell(cell: MeditationCell) {
         meditationService.loadMeditationFrom(selectedMeditation: selectedMeditation)
         performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)

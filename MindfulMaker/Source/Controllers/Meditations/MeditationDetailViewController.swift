@@ -217,7 +217,7 @@ class MeditationDetailViewController: UIViewController {
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         super.prepare(for: segue, sender: sender)
         
-        if (segue.identifier == K.Segues.openSectionEdit) {
+        if (segue.identifier == K.Segues.goToMeditationEdit) {
             let vc = segue.destination as! SheetEditSectionViewController
             vc.section = selectedSection
         }
@@ -311,7 +311,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     selectedSection = nil
                 }
                 
-                performSegue(withIdentifier: K.Segues.openSectionEdit, sender: self)
+                performSegue(withIdentifier: K.Segues.goToMeditationEdit, sender: self)
             }
         }
     }

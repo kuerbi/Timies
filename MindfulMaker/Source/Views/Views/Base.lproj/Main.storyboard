@@ -115,8 +115,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                     <imageReference key="image" image="plus" catalog="system" variableValue="1"/>
                                 </buttonConfiguration>
                                 <connections>
-                                    <action selector="createMeditationButtonPressed:" destination="87p-vR-WoU" eventType="touchUpInside" id="2Vg-n5-Zzf"/>
-                                    <segue destination="BEJ-HY-tYW" kind="show" identifier="GoToMeditationCreate" id="ShL-EU-ZRz"/>
+                                    <segue destination="BEJ-HY-tYW" kind="show" identifier="GoToMeditationEdit" id="Ti2-h7-4aY"/>
                                 </connections>
                             </button>
                         </subviews>
@@ -133,7 +132,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                     </view>
                     <navigationItem key="navigationItem" title="Meditations" largeTitleDisplayMode="always" id="6RH-AK-xD8"/>
                     <connections>
-                        <outlet property="createMeditationButton" destination="qSL-jH-egp" id="Hwp-fN-XSU"/>
+                        <outlet property="createMeditationButton" destination="qSL-jH-egp" id="g8L-Is-XI1"/>
                         <outlet property="tableView" destination="4r8-Uq-ulh" id="0MW-bf-Q3j"/>
                         <segue destination="Nvx-3O-cOz" kind="show" identifier="GoToMeditation" id="qaZ-P1-2AT"/>
                         <segue destination="BEJ-HY-tYW" kind="show" identifier="GoToMeditationDetail" id="6te-8q-cCS"/>
@@ -695,8 +694,8 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="v4i-gN-TKf"/>
-        <segue reference="ShL-EU-ZRz"/>
+        <segue reference="qaZ-P1-2AT"/>
+        <segue reference="Ti2-h7-4aY"/>
         <segue reference="LI7-LZ-7PA"/>
     </inferredMetricsTieBreakers>
     <color key="tintColor" red="0.34509803919999998" green="0.33725490200000002" blue="0.83921568629999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
