@@ -218,7 +218,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         <outlet property="tableView" destination="FQG-0J-hvJ" id="kyw-GR-8dQ"/>
                         <outlet property="titleLabel" destination="fbk-CD-bfz" id="fG1-Yv-Cch"/>
                         <segue destination="Nvx-3O-cOz" kind="show" identifier="GoToMeditation" animates="NO" id="v4i-gN-TKf"/>
-                        <segue destination="IXq-L9-Kra" kind="showDetail" identifier="OpenSectionEdit" id="6UN-ld-wmc"/>
+                        <segue destination="IXq-L9-Kra" kind="showDetail" identifier="GoToMeditationEdit" id="6UN-ld-wmc"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="QVD-w4-WLa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
