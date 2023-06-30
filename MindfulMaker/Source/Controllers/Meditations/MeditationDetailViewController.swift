@@ -343,6 +343,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                
                 sheetController.section = selectedSection
                 sheetController.sectionNumber = indexPath.row
+                sheetController.numSections = meditationCreatorService!.sections.count
                 
                 sheetController.showSheet(animated: true) { section in
                     print(section)

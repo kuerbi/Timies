@@ -17,6 +17,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
 
     var section: MeditationSection?
     var sectionNumber = 0
+    var numSections = 0
     
     var completion: ((_ section: MeditationSection?) -> Void)?
     
@@ -35,7 +36,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         sheetPresentationController?.delegate = self
         sheetPresentationController?.selectedDetentIdentifier = .medium
         
-        sectionLabel.text = "\(sectionNumber) Section"
+        sectionLabel.text = "Section \(sectionNumber + 1) / \(numSections)"
         
         pickerView.delegate = self
         pickerView.dataSource = self
