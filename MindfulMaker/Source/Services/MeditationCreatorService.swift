@@ -31,6 +31,10 @@ class MeditationCreatorService {
         
         repository.replace(meditation: meditation)
     }
+    
+    func createMeditation() {
+        print("TODO: CREATE MEDITATION")
+    }
 
     func addSection(section: MeditationSection) {
         guard meditation.isNotEmpty() else {

@@ -209,8 +209,11 @@ class MeditationDetailViewController: UIViewController {
     }
     
     @objc func doneButtonPressed() {
-        meditationCreatorService.updateMeditation()
-        
+        if isCreatingNew {
+            meditationCreatorService.createMeditation()
+        } else {
+            meditationCreatorService.updateMeditation()
+        }
         finishEditing()
     }
     
