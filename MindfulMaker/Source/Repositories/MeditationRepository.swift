@@ -10,5 +10,5 @@ protocol MeditationRepository {
     func getAllSectionsFrom(meditation: Meditation) -> [MeditationSection]
     func replace(meditation: Meditation)
     func create(meditation: Meditation)
-
+    func deleteSectionFrom(meditation: Meditation, section: MeditationSection)
 }

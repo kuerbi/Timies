@@ -10,6 +10,7 @@ import UIKit
 class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentationControllerDelegate, UIPickerViewDataSource, UIPickerViewDelegate {
     @IBOutlet weak var sectionLabel: UILabel!
     @IBOutlet weak var pickerView: UIPickerView!
+    @IBOutlet weak var deleteSectionButton: UIButton!
     
     let data: [Int] = [1,2,3,4,5,6,7]
 
@@ -40,6 +41,12 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         pickerView.delegate = self
         pickerView.dataSource = self
     }
+    
+    
+    @IBAction func deleteSectionButtonPressed(_ sender: UIButton) {
+        print("DELETE")
+    }
+    
         
     func showSheet(animated: Bool, section: MeditationSection?, completion: @escaping (_ section: MeditationSection?)->Void) {
         self.completion = completion

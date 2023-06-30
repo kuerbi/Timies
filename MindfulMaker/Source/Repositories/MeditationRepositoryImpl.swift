@@ -89,4 +89,17 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
             
         }
     }
+    
+    func deleteSectionFrom(meditation: Meditation, section: MeditationSection) {
+        do {
+            try! realm.write {
+                let object = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditation.id)
+                if let sectionObject = realm.object(ofType: MeditationSectionObject.self, forPrimaryKey: section.id) {
+                    realm.delete(sectionObject)
+                } else {
+                    print("Ups i have nothing deleted")
+                }
+            }
+        }
+    }
 }
