@@ -56,6 +56,7 @@ class MeditationDetailViewController: UIViewController {
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
         startMeditationButton.isHidden = isEditing
+        previewPauseButton.isHidden = isEditing
         
         setupTableView()
         
@@ -123,12 +124,15 @@ class MeditationDetailViewController: UIViewController {
         
         sender.setImage(UIImage(systemName: isPreviewMusicPaused ? "play.circle": "pause.circle"), for: .normal)
         
+        playOrPausePreviewMusic()
+    }
+    
+    private func playOrPausePreviewMusic() {
         if isPreviewMusicPaused {
             meditationService.stopPreviewMusic()
         } else {
             meditationService.playPreviewMusic()
         }
-        
     }
     
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {    
@@ -140,7 +144,10 @@ class MeditationDetailViewController: UIViewController {
         isEditing = true
         tableView.setEditing(isEditing, animated: true)
         startMeditationButton.isHidden = true
+        previewPauseButton.isHidden = true
+        
         meditationCreatorService!.makeCopyOfSections()
+        meditationService.stopPreviewMusic()
     }
     
     private func addCancelButton() {
@@ -160,6 +167,9 @@ class MeditationDetailViewController: UIViewController {
         isEditing = false
         
         startMeditationButton.isHidden = false
+        previewPauseButton.isHidden = false
+        
+        playOrPausePreviewMusic()
 
         tableView.setEditing(isEditing, animated: true)
     }
