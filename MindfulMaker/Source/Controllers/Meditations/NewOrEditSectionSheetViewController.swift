@@ -32,24 +32,16 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        sheetPresentationController?.detents = [.medium()]
+        sheetPresentationController?.detents = [.large()]
         sheetPresentationController?.delegate = self
-        sheetPresentationController?.selectedDetentIdentifier = .medium
+        sheetPresentationController?.selectedDetentIdentifier = .large
         
         sectionLabel.text = "Section \(sectionNumber + 1) / \(numSections)"
         
         pickerView.delegate = self
         pickerView.dataSource = self
     }
-    
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
         
-        let desiredHeight: CGFloat = 500
-        
-        preferredContentSize = CGSize(width: preferredContentSize.width, height: desiredHeight)
-    }
-    
     func showSheet(animated: Bool, completion: @escaping (_ section: MeditationSection?)->Void) {
         self.completion = completion
         
