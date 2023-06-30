@@ -156,7 +156,7 @@ class MeditationDetailViewController: UIViewController {
             print("JOOO \(section)")
             
             if section != nil {
-                self.meditationCreatorService?.addSection(section: section!)
+                self.meditationCreatorService?.addSection(section: MeditationSection.timer(duration: 30000))
                 self.tableView.reloadData()
             }
         }
