@@ -150,8 +150,13 @@ class MeditationDetailViewController: UIViewController {
     @IBAction func addSectionButtonPressed(_ sender: UIButton) {
         let n = meditationCreatorService?.sections.count ?? 0
         
-        openEditSheetWith(section: nil, sectionNumber: n, isNewSection: true) { section, isNewSection in
-            print(isNewSection)
+        openEditSheetWith(section: nil, sectionNumber: n) { section  in
+            print("JOOO \(section)")
+            
+            if section != nil {
+                self.meditationCreatorService?.addSection(section: section!)
+                self.tableView.reloadData()
+            }
         }
     }
     
@@ -271,14 +276,14 @@ class MeditationDetailViewController: UIViewController {
         return headerView
     }
     
-    private func openEditSheetWith(section: MeditationSection?, sectionNumber: Int, isNewSection: Bool, completion: @escaping (_ section: MeditationSection?, _ newSection: Bool)->Void) {
+    private func openEditSheetWith(section: MeditationSection?, sectionNumber: Int, completion: @escaping (_ section: MeditationSection?)->Void) {
         let sheetController = NewOrEditSectionSheetViewController()
        
         sheetController.section = section
         sheetController.sectionNumber = sectionNumber
         sheetController.numSections = meditationCreatorService!.sections.count
         
-        sheetController.showSheet(animated: true, isNewSection: isNewSection, completion: completion)
+        sheetController.showSheet(animated: true, section: section, completion: completion)
     }
 }
 
@@ -368,8 +373,8 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     selectedSection = nil
                 }
                 
-                openEditSheetWith(section: selectedSection, sectionNumber: indexPath.row, isNewSection: false) { section, isNewSection in
-                    print(isNewSection)
+                openEditSheetWith(section: selectedSection, sectionNumber: indexPath.row) { section in
+                    print(section)
                 }
             }
         }
