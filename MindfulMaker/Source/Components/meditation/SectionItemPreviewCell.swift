@@ -17,15 +17,27 @@ class SectionItemPreviewCell: UITableViewCell {
     
     var isLastCell: Bool = false
     
+    var defaultTextColor: UIColor?
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
         layer.masksToBounds = false
         backgroundColor = .white
+        
+        defaultTextColor = titleLabel.textColor
     }
     
     override func setEditing(_ editing: Bool, animated: Bool) {
         super.setEditing(editing, animated: animated)
+        
+        if editing {
+            titleLabel.textColor = UIColor.tintColor
+            valueLabel.textColor = UIColor.tintColor
+        } else {
+            titleLabel.textColor = defaultTextColor
+            valueLabel.textColor = defaultTextColor
+        }
         
         if isLastCell {
             // applyDesignForLastCell(cellBounds: bounds)
