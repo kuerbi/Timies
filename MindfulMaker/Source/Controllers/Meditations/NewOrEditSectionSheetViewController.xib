@@ -22,7 +22,7 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8M9-0a-xEr">
-                    <rect key="frame" x="16" y="75" width="76.666666666666671" height="35"/>
+                    <rect key="frame" x="8" y="67" width="76.666666666666671" height="35"/>
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" title="Cancel"/>
                     <connections>
@@ -30,7 +30,7 @@
                     </connections>
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5iw-xh-G7q">
-                    <rect key="frame" x="316" y="75" width="61" height="35"/>
+                    <rect key="frame" x="324" y="67" width="61" height="35"/>
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" title="Save"/>
                     <connections>
@@ -41,7 +41,7 @@
                     <rect key="frame" x="36.666666666666657" y="586" width="320" height="216"/>
                 </pickerView>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Section 1" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jUS-5x-9Qk">
-                    <rect key="frame" x="161.66666666666666" y="82.333333333333329" width="70" height="20.666666666666671"/>
+                    <rect key="frame" x="161.66666666666666" y="74.333333333333329" width="70" height="20.666666666666671"/>
                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                     <nil key="textColor"/>
                     <nil key="highlightedColor"/>
@@ -52,10 +52,10 @@
             <constraints>
                 <constraint firstItem="jUS-5x-9Qk" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="1AT-0g-n3x"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Cea-1d-eax" secondAttribute="bottom" constant="16" id="Agz-25-91D"/>
-                <constraint firstItem="5iw-xh-G7q" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="16" id="CVT-XK-zHT"/>
-                <constraint firstItem="8M9-0a-xEr" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="MQ4-ur-Lcq"/>
-                <constraint firstItem="8M9-0a-xEr" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="16" id="WIN-cD-IH5"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="5iw-xh-G7q" secondAttribute="trailing" constant="16" id="YPM-h7-l9z"/>
+                <constraint firstItem="5iw-xh-G7q" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="8" id="CVT-XK-zHT"/>
+                <constraint firstItem="8M9-0a-xEr" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="8" id="MQ4-ur-Lcq"/>
+                <constraint firstItem="8M9-0a-xEr" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="8" id="WIN-cD-IH5"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="5iw-xh-G7q" secondAttribute="trailing" constant="8" id="YPM-h7-l9z"/>
                 <constraint firstItem="Cea-1d-eax" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="f8p-6U-65X"/>
                 <constraint firstItem="jUS-5x-9Qk" firstAttribute="centerY" secondItem="5iw-xh-G7q" secondAttribute="centerY" id="hWt-iW-OvK"/>
             </constraints>
