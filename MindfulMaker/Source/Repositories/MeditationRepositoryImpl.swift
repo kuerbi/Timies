@@ -99,6 +99,10 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                 } else {
                     print("Ups i have nothing deleted")
                 }
+          
+                meditation.sections.removeAll { s in
+                    return s.id == section.id
+                }
             }
         }
     }

@@ -22,9 +22,11 @@ class MeditationCreatorService {
     private init() { }
     
     func delete(section: MeditationSection) {
+        print(meditation.sections.count)
+        
         repository.deleteSectionFrom(meditation: meditation, section: section)
         
-        print("SECTION DELETED")
+        print(meditation.sections.count)
     }
     
     func makeCopyOfMeditation() {
