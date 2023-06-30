@@ -16,18 +16,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         //MARK: - Authorization
         NotificationManager().requestAuthorization()
         UNUserNotificationCenter.current().delegate = self
-//                
-//        #if DEBUG
-//        let defaultPath = Realm.Configuration.defaultConfiguration.fileURL?.path
-//        try! FileManager.default.removeItem(atPath: defaultPath!)
-//        #endif
-//    
-        do {
-            _ = try Realm()
-            // fillTestData()
-        } catch {
-            print("Error initializing new realm, \(error)")
-        }
+                
+        #if DEBUG
+        let defaultPath = Realm.Configuration.defaultConfiguration.fileURL?.path
+        try! FileManager.default.removeItem(atPath: defaultPath!)
+        #endif
+        fillTestData()
         
         return true
     }
@@ -82,29 +76,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         do {
             try realm.write {
                 
-                for _ in 1...25 {
-                    let meditation = MeditationObject()
-                    meditation.title = "Mindfullness"
-                    meditation.subtitle = "Rain"
-                    
-                    realm.add(meditation)
-                    
-                    meditation.sectionObjects.append(sectionPrepare)
-                    
-                    for _ in 1...2 {
-                        meditation.sectionObjects.append(sectionDuration)
-                        meditation.sectionObjects.append(sectionSound)
-                    }
-                   
-    
-                }
-                
                 meditationB.sectionObjects.append(sectionPrepare)
                 meditationB.sectionObjects.append(sectionSound)
                 meditationB.sectionObjects.append(sectionDuration)
 
-
-                
                 realm.add(meditationB)
             }
         } catch {
