@@ -163,7 +163,7 @@ class MeditationDetailViewController: UIViewController {
         previewPauseButton.isHidden = true
         addSectionButton.isHidden = false
         
-        meditationCreatorService.makeCopyOfSections()
+        meditationCreatorService.makeCopyOfMeditation()
         meditationService.stopPreviewMusic()
     }
     
@@ -197,7 +197,7 @@ class MeditationDetailViewController: UIViewController {
     @objc func cancelButtonPressed() {
         // TODO: Show a dialog that the user will lose the data
         
-        meditationCreatorService.resetSectionsToPreviousState()
+        meditationCreatorService.resetMeditation()
         
         if isCreatingNew {
             navigationController?.popViewController(animated: true)

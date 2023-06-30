@@ -24,6 +24,10 @@ class Meditation: NSCopying {
         return Meditation(id: "0", title: "", subtitle: "", sections: [])
     }
     
+    func isNotEmpty() -> Bool {
+        return id != "0"
+    }
+    
     func copy(with zone: NSZone? = nil) -> Any {
         return Meditation(
             id: self.id,

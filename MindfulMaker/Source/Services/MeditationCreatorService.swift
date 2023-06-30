@@ -12,29 +12,28 @@ class MeditationCreatorService {
     private var sectionsCopy: [MeditationSection] = []
         
     var meditation: Meditation = Meditation.empty()
+    var copyOfMeditation: Meditation = Meditation.empty()
+    
     let repository = MeditationRepositoryImpl()
     
-    func makeCopyOfSections() {
-        sectionsCopy = meditation.sections
+    func makeCopyOfMeditation() {
+        copyOfMeditation = meditation.copy() as! Meditation
     }
     
-    func resetSectionsToPreviousState() {
-        meditation.sections = sectionsCopy
+    func resetMeditation() {
+        meditation = copyOfMeditation
     }
     
     func saveMeditation() {
-        guard meditation.id != "0" else {
+        guard meditation.isNotEmpty() else {
             fatalError("Meditation must not be empty")
         }
         
         repository.replaceSections(meditation: meditation, sections: meditation.sections)
-        
-        // reload meditation TODO: This is maybe not the best solution
-        MeditationService.main.meditation = meditation
     }
 
     func addSection(section: MeditationSection) {
-        guard meditation.id != "0" else {
+        guard meditation.isNotEmpty() else {
             fatalError("Meditation must not be empty")
         }
         
