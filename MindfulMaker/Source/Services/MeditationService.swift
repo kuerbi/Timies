@@ -104,7 +104,7 @@ class MeditationService: NSObject {
                 }
             }
             
-            cachedLastDurationSectionNumber = c - 2
+            cachedLastDurationSectionNumber = c - 1
             
             return cachedLastDurationSectionNumber!
         }
@@ -122,10 +122,6 @@ class MeditationService: NSObject {
         } else {
             self.sections = []
         }
-        
-        
-        // TODO: FIX THIS:
-        self.sections.append(MeditationSection.empty())
     }
     
         
@@ -193,7 +189,6 @@ class MeditationService: NSObject {
         }
         
         _isActive = false
-        _currentSectionNumber = 0
     }
     
     
@@ -254,9 +249,9 @@ class MeditationService: NSObject {
     private func hasNextSection() -> Bool {
         return self.currentSectionNumber < self.sections.count - 1
     }
-        
+    
     func nextSection()  {
-        if hasNextSection() {            
+        if hasNextSection() {
             self._currentSectionNumber += 1
             
             if self.currentSection.type == .timer {
@@ -283,12 +278,14 @@ class MeditationService: NSObject {
             executeSections()
         }
         
+        var audioCommand = (self.currentSection.command as? MeditationSectionCommandAudio)
+        audioCommand?.audioService = self.audioService
+                
         if !hasNextSection() || !isActive {
-            prefinish()
+            currentSection.command.execute(self) {
+                self.prefinish()
+            }
         } else {
-            var audioCommand = (self.currentSection.command as? MeditationSectionCommandAudio)
-            audioCommand?.audioService = self.audioService
-            
             currentSection.command.execute(self) {
                 self.nextSection()
                 self.executeSections()
@@ -297,6 +294,7 @@ class MeditationService: NSObject {
     }
     
     private func startSections() {
+        _currentSectionNumber = 0
         executeSections()
     }
 }
