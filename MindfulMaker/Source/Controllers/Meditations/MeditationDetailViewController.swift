@@ -202,6 +202,10 @@ class MeditationDetailViewController: UIViewController {
         playOrPausePreviewMusic()
 
         tableView.setEditing(isEditing, animated: true)
+        
+        // When we finished a new editing the meditation is not new anymore
+        isCreatingNew = false
+        
         reloadData()
     }
   
