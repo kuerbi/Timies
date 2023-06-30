@@ -10,8 +10,12 @@ import RealmSwift
 
 class HistoryViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
-        
+    
+    let repository = MeditationSessionRepositoryImpl()
+    
     var sessions: [MeditationSession] = []
+    var stats: MeditationStats = MeditationStats.empty()
+    
     let dateFormatter = DateFormatter()
     
     var statsHeader: UIView?
@@ -22,9 +26,9 @@ class HistoryViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        let repository = MeditationSessionRepositoryImpl()
 
         sessions = repository.loadAllSessions()
+        stats = repository.loadStats()
 
         setupTableView()
         
@@ -110,11 +114,9 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
         if indexPath.section == 0 {
             let cell = tableView.dequeueReusableCell(withIdentifier: "StatsCell", for: indexPath) as! StatsCell
             
-            // TODO: Create MeditationStats Domain and use it here
-            
-//            cell.lastMeditatedLabel.text = repository.getLastMeditated()
-//            cell.sessionLabel.text = repository.getNumbersOfSessions()
-//            cell.totalMeditationTimeLabel.text = repository.getTotalMeditationTime()
+            cell.lastMeditatedLabel.text = stats.lastMeditatedValue
+            cell.sessionLabel.text = stats.sessionValue
+            cell.totalMeditationTimeLabel.text = stats.totalMeditationTimeValue
 
             return cell
         } else {

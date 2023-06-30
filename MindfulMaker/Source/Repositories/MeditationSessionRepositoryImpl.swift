@@ -8,6 +8,24 @@
 import RealmSwift
 
 class MeditationSessionRepositoryImpl: RealmRepository, MeditationSessionRepository {
+    func loadStats() -> MeditationStats {
+        let objects = realm.objects(MeditationSessionObject.self).sorted(byKeyPath: "startDate")
+   
+        if objects.count == 0 {
+            return MeditationStats.empty()
+        } else {
+            let lastMeditated = objects.first!.startDate
+            let sessions = objects.count
+            let totalMeditationTime = objects.reduce(0) { $0 + $1.duration }
+            
+            return MeditationStats(
+                lastMeditated: lastMeditated,
+                sessions: sessions,
+                totalMeditationTime: totalMeditationTime
+            )
+        }
+    }
+    
     func loadAllSessions() -> [MeditationSession] {
         let objects = realm.objects(MeditationSessionObject.self)
         

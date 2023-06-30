@@ -8,6 +8,7 @@
 import Foundation
 
 protocol MeditationSessionRepository {
+    func loadStats() -> MeditationStats
     func loadAllSessions() -> [MeditationSession]
     func save(meditationSession: MeditationSession)
 }
