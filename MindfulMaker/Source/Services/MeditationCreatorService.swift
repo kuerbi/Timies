@@ -10,6 +10,7 @@ import RealmSwift
 
 class MeditationCreatorService {
     var sections: [MeditationSection] = []
+    
     private var sectionsCopy: [MeditationSection] = []
         
     // if this is nil we will create a new Meditation
@@ -22,22 +23,17 @@ class MeditationCreatorService {
     init(meditation: Meditation?) {
         self.meditation = meditation
         
-        // convert to sections
-        sections = []
-    
         guard let meditation else { return }
         
-        sections = repository.getAllSectionsFrom(meditation: meditation)
+        sections = meditation.sections
+        
+        // TODO: Use the following method when we do BIG-REFACTOR M
+        //repository.getAllSectionsFrom(meditation: meditation)
     }
     
     func makeCopyOfSections() {
-        sectionsCopy = []
-        
-        if let meditation = meditation {
-            meditation.sections.forEach { section in
-                sectionsCopy.append(section)
-            }
-        }
+        guard let meditation else { return }
+        sectionsCopy = meditation.sections
     }
     
     func resetSectionsToPreviousState() {

@@ -82,39 +82,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         do {
             try realm.write {
                 
-                for _ in 1...50 {
+                for _ in 1...25 {
                     let meditation = MeditationObject()
                     meditation.title = "Mindfullness"
                     meditation.subtitle = "Rain"
                     
                     realm.add(meditation)
                     
-                    for _ in 1...10 {
-                        meditation.sectionObjects.append(sectionPrepare)
-                        meditation.sectionObjects.append(sectionDuration)
-                        meditation.sectionObjects.append(sectionSound)
-                        meditation.sectionObjects.append(sectionDuration)
-                        meditation.sectionObjects.append(sectionSound2)
-                        meditation.sectionObjects.append(sectionDuration)
-                        meditation.sectionObjects.append(sectionSound2)
-                        meditation.sectionObjects.append(sectionSound3)
-                        meditation.sectionObjects.append(sectionPrepare)
-                        meditation.sectionObjects.append(sectionSound)
-                        meditation.sectionObjects.append(sectionMusic)
-                        meditation.sectionObjects.append(sectionDuration)
-                        meditation.sectionObjects.append(sectionSound3)
-                        meditation.sectionObjects.append(sectionDuration)
-                        meditation.sectionObjects.append(sectionSound)
-                        meditation.sectionObjects.append(sectionDuration)
-                        meditation.sectionObjects.append(sectionSound2)
-                        meditation.sectionObjects.append(sectionDuration)
-                        meditation.sectionObjects.append(sectionSound2)
-                        meditation.sectionObjects.append(sectionSound3)
-                        meditation.sectionObjects.append(sectionPrepare)
-                        meditation.sectionObjects.append(sectionSound)
-                        meditation.sectionObjects.append(sectionMusic)
-                        meditation.sectionObjects.append(sectionDuration)
-                        meditation.sectionObjects.append(sectionSound3)
+                    meditation.sectionObjects.append(sectionPrepare)
+                    
+                    for _ in 1...25 {
                         meditation.sectionObjects.append(sectionDuration)
                         meditation.sectionObjects.append(sectionSound)
                     }
