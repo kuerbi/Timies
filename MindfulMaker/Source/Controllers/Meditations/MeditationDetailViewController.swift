@@ -51,10 +51,7 @@ class MeditationDetailViewController: UIViewController {
         super.viewDidLoad()
                 
         meditationCreatorService = MeditationCreatorService(meditation: meditation)
-        
-        print("HAHAHA")
-        print(meditation.sections.count)
-        
+                
         reminderHeader = sectionHeader("Reminder")
         sectionsHeader = sectionHeader("Sections")
         masterHeader = sectionHeaderMaster()
