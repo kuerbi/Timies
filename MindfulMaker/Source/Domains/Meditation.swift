@@ -20,6 +20,10 @@ class Meditation: NSCopying {
         self.sections = sections
     }
     
+    static func empty() -> Meditation {
+        return Meditation(id: "0", title: "", subtitle: "", sections: [])
+    }
+    
     func copy(with zone: NSZone? = nil) -> Any {
         return Meditation(
             id: self.id,

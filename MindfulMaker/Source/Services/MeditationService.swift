@@ -23,13 +23,12 @@ class MeditationService: NSObject {
     var hasSkippedCurrentSection = false
     var _totalDuration: Int = 0
     
-    private var sections: [MeditationSection] = [] {
+    var meditation: Meditation = Meditation.empty() {
         didSet {
             cachedLastDurationSectionNumber = nil
         }
     }
     
-    var meditation: Meditation?
     private var startDate: Date?
     private var endDate: Date?
     
@@ -56,7 +55,7 @@ class MeditationService: NSObject {
     }
     
     var currentSection: MeditationSection {
-        return sections[currentSectionNumber]
+        return meditation.sections[currentSectionNumber]
     }
     
     var isActive: Bool {
@@ -90,6 +89,8 @@ class MeditationService: NSObject {
     private var cachedLastDurationSectionNumber: Int?
     
     func lastDurationSectionNumber() -> Int {
+        let sections = meditation.sections
+        
         if let cachedLastDurationSectionNumber = cachedLastDurationSectionNumber {
             return cachedLastDurationSectionNumber
         } else {
@@ -108,22 +109,9 @@ class MeditationService: NSObject {
     }
     
     func loadFrom(meditation: Meditation?) {
-        self.meditation = meditation
-                
-        if let selectedMeditation = meditation {
-            // self.sections = repository.getAllSectionsFrom(meditation: selectedMeditation)
-            self.sections = selectedMeditation.sections
-        } else {
-            self.sections = []
+        if let meditation = meditation {
+            self.meditation = meditation
         }
-    }
-    
-        
-    func setSections(_ sections: [MeditationSection]) {
-        self.sections = sections
-        
-        // we need to add a last section so that the previous section gets executed
-        // self.sections.append(MeditationSectionTimer(duration: 0))
     }
     
     func interrupted() {
@@ -178,7 +166,7 @@ class MeditationService: NSObject {
     private func endMeditation() {
         audioService.endMeditation()
         
-        for section in sections {
+        for section in meditation.sections {
             section.command.clean()
         }
         
@@ -191,7 +179,7 @@ class MeditationService: NSObject {
         let sessionRepository = MeditationSessionRepositoryImpl()
         
         let session = MeditationSession(
-            meditation: self.meditation!,
+            meditation: self.meditation,
             startDate:
             startDate!,
             duration: totalDuration,
@@ -207,7 +195,7 @@ class MeditationService: NSObject {
     }
     
     func playPreviewMusic() {
-        for section in sections {
+        for section in meditation.sections {
             if (section.type == .music) {
                 DispatchQueue.global(qos: .userInteractive).async { [unowned self] in
                     audioService.loadAudio(path: section.path, playerType: .previewMusic)
@@ -241,7 +229,7 @@ class MeditationService: NSObject {
     }
     
     private func hasNextSection() -> Bool {
-        return self.currentSectionNumber < self.sections.count - 1
+        return self.currentSectionNumber < meditation.sections.count - 1
     }
     
     func nextSection()  {
@@ -288,7 +276,6 @@ class MeditationService: NSObject {
     }
     
     private func startSections() {
-        _currentSectionNumber = 0
         executeSections()
     }
 }
