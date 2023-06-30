@@ -26,8 +26,8 @@ class MeditationCreatorService {
         sections = []
     
         guard let meditation else { return }
-                
-        sections = repository.getAllSections(meditation: meditation)
+        
+        sections = repository.getAllSectionsFrom(meditation: meditation)
     }
     
     func makeCopyOfSections() {

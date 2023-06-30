@@ -8,7 +8,7 @@
 import RealmSwift
 
 class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
-    func getAllSections(meditation: Meditation) -> [MeditationSection] {
+    func getAllSectionsFrom(meditation: Meditation) -> [MeditationSection] {
         var meditationSections: [MeditationSection] = []
         
         let object = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditation.id)
