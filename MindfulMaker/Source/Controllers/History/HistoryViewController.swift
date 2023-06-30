@@ -26,10 +26,6 @@ class HistoryViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-
-        sessions = repository.loadAllSessions()
-        stats = repository.loadStats()
-
         setupTableView()
         
         dateFormatter.dateFormat = "yyyy-MM-dd"
@@ -49,6 +45,10 @@ class HistoryViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        
+        sessions = repository.loadAllSessions()
+        stats = repository.loadStats()
+        
         tableView.reloadData()
         
         // so that we don't go back to history again

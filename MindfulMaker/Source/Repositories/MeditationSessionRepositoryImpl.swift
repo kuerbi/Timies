@@ -28,7 +28,7 @@ class MeditationSessionRepositoryImpl: RealmRepository, MeditationSessionReposit
     
     func loadAllSessions() -> [MeditationSession] {
         let objects = realm.objects(MeditationSessionObject.self)
-        
+
         return objects.map { object in
             return MeditationSessionDTO.fromObject(object).toDomain()
         }
