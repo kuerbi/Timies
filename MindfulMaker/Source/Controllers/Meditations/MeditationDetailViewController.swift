@@ -30,7 +30,7 @@ class MeditationDetailViewController: UIViewController {
     
     var meditation: Meditation = Meditation.empty()
     
-    var meditationCreatorService: MeditationCreatorService?
+    var meditationCreatorService: MeditationCreatorService = MeditationCreatorService()
     
     let meditationService = MeditationService.main
         
@@ -49,9 +49,9 @@ class MeditationDetailViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-                
-        meditationCreatorService = MeditationCreatorService(meditation: meditation.copy() as? Meditation)
         
+        meditationCreatorService.meditation = meditation
+            
         reminderHeader = sectionHeader("Reminder")
         sectionsHeader = sectionHeader("Sections")
         masterHeader = sectionHeaderMaster()
@@ -144,11 +144,11 @@ class MeditationDetailViewController: UIViewController {
     
     
     @IBAction func addSectionButtonPressed(_ sender: UIButton) {
-        let n = meditationCreatorService?.sections.count ?? 0
+        let n = meditationCreatorService.meditation.sections.count
         
         openEditSheetWith(section: nil, sectionNumber: n) { section  in
             if section != nil {
-                self.meditationCreatorService?.addSection(section: MeditationSection.timer(duration: 30))
+                self.meditationCreatorService.addSection(section: MeditationSection.timer(duration: 30))
                 self.tableView.reloadData()
             }
         }
@@ -163,7 +163,7 @@ class MeditationDetailViewController: UIViewController {
         previewPauseButton.isHidden = true
         addSectionButton.isHidden = false
         
-        meditationCreatorService!.makeCopyOfSections()
+        meditationCreatorService.makeCopyOfSections()
         meditationService.stopPreviewMusic()
     }
     
@@ -197,7 +197,7 @@ class MeditationDetailViewController: UIViewController {
     @objc func cancelButtonPressed() {
         // TODO: Show a dialog that the user will lose the data
         
-        meditationCreatorService!.resetSectionsToPreviousState()
+        meditationCreatorService.resetSectionsToPreviousState()
         
         if isCreatingNew {
             navigationController?.popViewController(animated: true)
@@ -207,7 +207,7 @@ class MeditationDetailViewController: UIViewController {
     }
     
     @objc func doneButtonPressed() {
-        meditationCreatorService?.saveMeditation()
+        meditationCreatorService.saveMeditation()
         
         finishEditing()
     }
@@ -275,7 +275,7 @@ class MeditationDetailViewController: UIViewController {
        
         sheetController.section = section
         sheetController.sectionNumber = sectionNumber
-        sheetController.numSections = meditationCreatorService!.sections.count
+        sheetController.numSections = meditationCreatorService.meditation.sections.count
         
         sheetController.showSheet(animated: true, section: section, completion: completion)
     }
@@ -325,9 +325,9 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         guard destinationIndexPath.section == 2 else {  return  }
         
         if sourceIndexPath.section == sectionListSection && destinationIndexPath.section == sectionListSection {
-            let cellToMove = meditationCreatorService!.sections[sourceIndexPath.row]
-            meditationCreatorService!.sections.remove(at: sourceIndexPath.row)
-            meditationCreatorService!.sections.insert(cellToMove, at: destinationIndexPath.row)
+            let cellToMove = meditationCreatorService.meditation.sections[sourceIndexPath.row]
+            meditationCreatorService.meditation.sections.remove(at: sourceIndexPath.row)
+            meditationCreatorService.meditation.sections.insert(cellToMove, at: destinationIndexPath.row)
         }
     }
     
@@ -346,9 +346,11 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if isEditing {
+            let meditation = meditationCreatorService.meditation
+            
             if indexPath.section == sectionListSection {
-                if indexPath.row < meditationCreatorService!.sections.count {
-                    selectedSection = meditationCreatorService!.sections[indexPath.row]
+                if indexPath.row < meditation.sections.count {
+                    selectedSection = meditation.sections[indexPath.row]
                 } else {
                     selectedSection = nil
                 }
@@ -370,7 +372,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         }
         
         if section == sectionListSection {
-            return meditationCreatorService!.sections.count
+            return meditationCreatorService.meditation.sections.count
         }
         
         return 1
@@ -388,19 +390,21 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.section == 1 {
-            reminderCell = tableView.dequeueReusableCell(withIdentifier: "ReminderCell", for: indexPath) as! ReminderCell
+            reminderCell = tableView.dequeueReusableCell(withIdentifier: "ReminderCell", for: indexPath) as? ReminderCell
             
             // TODO: Fill with data
             
             return reminderCell!
         } else if indexPath.section == sectionListSection {
+            let sections = meditationCreatorService.meditation.sections
+            
             let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
                         
-            if indexPath.row < meditationCreatorService!.sections.count {
-                if let section = meditationCreatorService?.sections[indexPath.row] {
-                   cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.title
-                   cell.valueLabel.text = section.value
-                }
+            if indexPath.row < sections.count {
+                let section = sections[indexPath.row]
+                
+                cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.title
+                cell.valueLabel.text = section.value
               }
             
             return cell

@@ -9,51 +9,35 @@ import Foundation
 import RealmSwift
 
 class MeditationCreatorService {
-    var sections: [MeditationSection] = []
-    
     private var sectionsCopy: [MeditationSection] = []
         
-    // if this is nil we will create a new Meditation
-    var meditation: Meditation?
-    
+    var meditation: Meditation = Meditation.empty()
     let repository = MeditationRepositoryImpl()
     
-    var reason: MeditationReason?
-    
-    init(meditation: Meditation?) {
-        self.meditation = meditation
-        
-        guard let meditation else { return }
-        
-        sections = meditation.sections
-        
-        // TODO: Use the following method when we do BIG-REFACTOR M
-        //repository.getAllSectionsFrom(meditation: meditation)
-    }
-    
     func makeCopyOfSections() {
-        guard let meditation else { return }
         sectionsCopy = meditation.sections
     }
     
     func resetSectionsToPreviousState() {
-        sections = sectionsCopy
-    }
-    
-    func reset() {
-        reason = nil
+        meditation.sections = sectionsCopy
     }
     
     func saveMeditation() {
-        guard let meditation else { return }
+        guard meditation.id != "0" else {
+            fatalError("Meditation must not be empty")
+        }
         
-        repository.replaceSections(meditation: meditation, sections: sections)
+        repository.replaceSections(meditation: meditation, sections: meditation.sections)
         
         // reload meditation TODO: This is maybe not the best solution
         MeditationService.main.meditation = meditation
     }
 
     func addSection(section: MeditationSection) {
-        sections.append(section)
+        guard meditation.id != "0" else {
+            fatalError("Meditation must not be empty")
+        }
+        
+        meditation.sections.append(section)
     }
 }
