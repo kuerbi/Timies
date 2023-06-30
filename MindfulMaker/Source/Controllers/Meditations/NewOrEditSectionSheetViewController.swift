@@ -42,6 +42,14 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         pickerView.dataSource = self
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        let desiredHeight: CGFloat = 500
+        
+        preferredContentSize = CGSize(width: preferredContentSize.width, height: desiredHeight)
+    }
+    
     func showSheet(animated: Bool, completion: @escaping (_ section: MeditationSection?)->Void) {
         self.completion = completion
         

@@ -38,7 +38,7 @@
                     </connections>
                 </button>
                 <pickerView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cea-1d-eax">
-                    <rect key="frame" x="36.666666666666657" y="318" width="320" height="216"/>
+                    <rect key="frame" x="36.666666666666657" y="586" width="320" height="216"/>
                 </pickerView>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Section 1" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jUS-5x-9Qk">
                     <rect key="frame" x="161.66666666666666" y="82.333333333333329" width="70" height="20.666666666666671"/>
@@ -51,8 +51,8 @@
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
                 <constraint firstItem="jUS-5x-9Qk" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="1AT-0g-n3x"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="Cea-1d-eax" secondAttribute="bottom" constant="16" id="Agz-25-91D"/>
                 <constraint firstItem="5iw-xh-G7q" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="16" id="CVT-XK-zHT"/>
-                <constraint firstItem="Cea-1d-eax" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" id="Cmg-9Z-YEd"/>
                 <constraint firstItem="8M9-0a-xEr" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="MQ4-ur-Lcq"/>
                 <constraint firstItem="8M9-0a-xEr" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="16" id="WIN-cD-IH5"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="5iw-xh-G7q" secondAttribute="trailing" constant="16" id="YPM-h7-l9z"/>
