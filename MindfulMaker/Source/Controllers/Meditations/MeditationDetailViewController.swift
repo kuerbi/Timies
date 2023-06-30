@@ -50,7 +50,7 @@ class MeditationDetailViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+                
         meditationCreatorService = MeditationCreatorService(meditation: meditation)
         
         reminderHeader = sectionHeader("Reminder")

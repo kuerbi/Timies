@@ -40,6 +40,9 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
      
         let object = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditation.id)
 
+        print("lkajsdfasdf")
+        print(sections.count)
+        
         do {
             try realm.write {
                 object?.sectionObjects.removeAll()
