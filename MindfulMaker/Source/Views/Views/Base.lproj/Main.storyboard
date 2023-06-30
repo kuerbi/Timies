@@ -191,6 +191,22 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                     <action selector="startMeditationButtonPressed:" destination="BEJ-HY-tYW" eventType="touchUpInside" id="sIs-iL-AhC"/>
                                 </connections>
                             </button>
+                            <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tPs-5F-LRs" userLabel="Add Section Button">
+                                <rect key="frame" x="112.5" y="567" width="150" height="64"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="64" id="WFq-0Y-m4T"/>
+                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="150" id="nqN-O2-0lC"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" image="plus.circle" catalog="system" title="Section" imagePadding="4" cornerStyle="capsule">
+                                    <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="addSectionButtonPressed:" destination="BEJ-HY-tYW" eventType="touchUpInside" id="tHG-6f-VDx"/>
+                                    <action selector="createMeditationButtonPressed:" destination="87p-vR-WoU" eventType="touchUpInside" id="0mf-qe-hlU"/>
+                                    <action selector="startMeditationButtonPressed:" destination="BEJ-HY-tYW" eventType="touchUpInside" id="ig2-QL-bFH"/>
+                                </connections>
+                            </button>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="Q2P-E7-Nv9" userLabel="MeditationHeader">
                                 <rect key="frame" x="16" y="16" width="343" height="74.5"/>
                                 <subviews>
@@ -217,9 +233,11 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                             <constraint firstItem="PxO-jh-OT7" firstAttribute="trailing" secondItem="FQG-0J-hvJ" secondAttribute="trailing" constant="16" id="DHO-nf-sgu"/>
                             <constraint firstItem="PxO-jh-OT7" firstAttribute="trailing" secondItem="Q2P-E7-Nv9" secondAttribute="trailing" constant="16" id="H5l-aB-H6a"/>
                             <constraint firstItem="FQG-0J-hvJ" firstAttribute="leading" secondItem="PxO-jh-OT7" secondAttribute="leading" constant="16" id="JHL-FQ-FYG"/>
+                            <constraint firstItem="tPs-5F-LRs" firstAttribute="centerX" secondItem="OHD-FH-gHt" secondAttribute="centerX" id="Kpj-bw-wJj"/>
                             <constraint firstItem="FQG-0J-hvJ" firstAttribute="top" secondItem="PxO-jh-OT7" secondAttribute="top" id="Lth-ZU-rY5"/>
                             <constraint firstItem="owd-cj-MEX" firstAttribute="centerY" secondItem="OHD-FH-gHt" secondAttribute="centerY" id="P0O-ii-2nH"/>
                             <constraint firstItem="OHD-FH-gHt" firstAttribute="centerX" secondItem="ByA-tu-jdq" secondAttribute="centerX" id="PMD-Z3-h7l"/>
+                            <constraint firstItem="tPs-5F-LRs" firstAttribute="centerY" secondItem="OHD-FH-gHt" secondAttribute="centerY" id="Vgf-go-GDf"/>
                             <constraint firstItem="PxO-jh-OT7" firstAttribute="bottom" secondItem="OHD-FH-gHt" secondAttribute="bottom" constant="16" id="Xcm-kc-to0"/>
                             <constraint firstItem="Q2P-E7-Nv9" firstAttribute="leading" secondItem="PxO-jh-OT7" secondAttribute="leading" constant="16" id="bnq-hF-xpU"/>
                             <constraint firstItem="Q2P-E7-Nv9" firstAttribute="centerX" secondItem="ByA-tu-jdq" secondAttribute="centerX" id="iS9-cM-n5K"/>
@@ -234,6 +252,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         </barButtonItem>
                     </navigationItem>
                     <connections>
+                        <outlet property="addSectionButton" destination="tPs-5F-LRs" id="08Y-Ki-ILZ"/>
                         <outlet property="editButton" destination="rE3-OI-wn0" id="TRC-tW-4A1"/>
                         <outlet property="meditationHeader" destination="Q2P-E7-Nv9" id="Yy1-nv-IHg"/>
                         <outlet property="previewPauseButton" destination="owd-cj-MEX" id="YZk-hf-5eB"/>
@@ -677,6 +696,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
         <image name="pause.circle" catalog="system" width="128" height="123"/>
         <image name="photo" catalog="system" width="128" height="93"/>
         <image name="plus" catalog="system" width="128" height="113"/>
+        <image name="plus.circle" catalog="system" width="128" height="123"/>
         <image name="umbrella" catalog="system" width="124" height="128"/>
         <namedColor name="Background">
             <color red="0.94499999284744263" green="0.97600001096725464" blue="0.95300000905990601" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>

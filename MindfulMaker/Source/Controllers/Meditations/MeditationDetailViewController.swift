@@ -9,6 +9,7 @@ import UIKit
 
 class MeditationDetailViewController: UIViewController {
     @IBOutlet weak var startMeditationButton: UIButton!
+    @IBOutlet weak var addSectionButton: UIButton!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
     @IBOutlet weak var tableView: UITableView!
@@ -57,8 +58,10 @@ class MeditationDetailViewController: UIViewController {
         masterHeader = sectionHeaderMaster()
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
+        addSectionButton.tintColor = UIColor(named: "MyGreen")
         startMeditationButton.isHidden = isEditing
         previewPauseButton.isHidden = isEditing
+        addSectionButton.isHidden = !isEditing
         
         setupTableView()
         
@@ -144,11 +147,18 @@ class MeditationDetailViewController: UIViewController {
     }
     
     
+    @IBAction func addSectionButtonPressed(_ sender: UIButton) {
+        print("JO")
+    }
+    
+    
     @IBAction func editButtonPressed(_ sender: UIBarButtonItem) {
         isEditing = true
         tableView.setEditing(isEditing, animated: true)
+        
         startMeditationButton.isHidden = true
         previewPauseButton.isHidden = true
+        addSectionButton.isHidden = false
         
         meditationCreatorService!.makeCopyOfSections()
         meditationService.stopPreviewMusic()
@@ -172,6 +182,7 @@ class MeditationDetailViewController: UIViewController {
         
         startMeditationButton.isHidden = false
         previewPauseButton.isHidden = false
+        addSectionButton.isHidden = true
         
         playOrPausePreviewMusic()
 
