@@ -143,7 +143,7 @@ class MeditationDetailViewController: UIViewController {
     }
     
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {
-        meditationService.loadMeditationFrom(selectedMeditation: meditation)
+        meditationService.loadFrom(meditation: meditation)
         
         performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
     }
@@ -153,10 +153,8 @@ class MeditationDetailViewController: UIViewController {
         let n = meditationCreatorService?.sections.count ?? 0
         
         openEditSheetWith(section: nil, sectionNumber: n) { section  in
-            print("JOOO \(section)")
-            
             if section != nil {
-                self.meditationCreatorService?.addSection(section: MeditationSection.timer(duration: 30000))
+                self.meditationCreatorService?.addSection(section: MeditationSection.timer(duration: 30))
                 self.tableView.reloadData()
             }
         }

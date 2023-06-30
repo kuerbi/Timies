@@ -110,13 +110,13 @@ class MeditationService: NSObject {
         }
     }
     
-    func loadMeditationFrom(selectedMeditation: Meditation?) {
-        self.meditation = selectedMeditation
+    func loadFrom(meditation: Meditation?) {
+        self.meditation = meditation
         
         title = meditation?.title ?? ""
         subtitle = meditation?.subtitle ?? ""
         
-        if let selectedMeditation = selectedMeditation {
+        if let selectedMeditation = meditation {
             // self.sections = repository.getAllSectionsFrom(meditation: selectedMeditation)
             self.sections = selectedMeditation.sections
         } else {
