@@ -18,6 +18,18 @@ struct MeditationSection {
     
     var command: MeditationSectionCommand!
     
+    static func timer(duration: Int) -> MeditationSection {
+        return MeditationSection(type: .timer, duration: duration, source: .local, path: "")
+    }
+    
+    static func music(path: String, source: Source, duration: Int = 0) -> MeditationSection {
+        return MeditationSection(type: .music, duration: duration, source: source, path: path)
+    }
+    
+    static func sound(path: String, source: Source, duration: Int = 0) -> MeditationSection {
+        return MeditationSection(type: .sound, duration: duration, source: source, path: path)
+    }
+    
     func isEqual(other: MeditationSection) -> Bool {
         return (
             id == other.id &&
