@@ -8,7 +8,6 @@
 import UIKit
 
 class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentationControllerDelegate, UIPickerViewDataSource, UIPickerViewDelegate {
-    
     @IBOutlet weak var sectionLabel: UILabel!
     @IBOutlet weak var pickerView: UIPickerView!
     
@@ -71,6 +70,10 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     @IBAction func saveButtonPressed(_ sender: UIButton) {
         dismiss(animated: true)
+        
+        // TEST
+        section = MeditationSection(type: .timer, duration: 100, source: .local, path: "")
+        
         completion!(section)
     }
     
