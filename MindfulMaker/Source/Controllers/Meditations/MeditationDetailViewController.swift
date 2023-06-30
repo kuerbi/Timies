@@ -50,6 +50,10 @@ class MeditationDetailViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        if isCreatingNew {
+            meditation = Meditation(title: "No Title", subtitle: "No Subtitle", sections: [])
+        }
+        
         meditationCreatorService.meditation = meditation
             
         reminderHeader = sectionHeader("Reminder")
@@ -83,6 +87,7 @@ class MeditationDetailViewController: UIViewController {
         super.viewDidAppear(animated)
         
         if isCreatingNew {
+            isEditing = true
             showReasonsBox()
         }
     }

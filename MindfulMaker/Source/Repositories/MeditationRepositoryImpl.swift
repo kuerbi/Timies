@@ -46,7 +46,7 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                 object?.sectionObjects.removeAll()
                 
                 object?.title = meditation.title
-                object?.subtitle = "FOOL"
+                object?.subtitle = "Fool \(Int.random(in: 0...100))"
                 
                 meditation.sections.forEach { section in
                     let meditationSectionObject = MeditationSectionObject()
@@ -64,5 +64,29 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
             
         }
     }
-
+    
+    func create(meditation: Meditation) {
+        do {
+            try realm.write {
+                let object = MeditationObject()
+                object.id = meditation.id
+                object.title = meditation.title
+                object.subtitle = meditation.subtitle
+                
+                for section in meditation.sections {
+                    let sectionObject = MeditationSectionObject()
+                    
+                    sectionObject.duration = section.duration
+                    sectionObject.path = section.path
+                    sectionObject.type = section.type
+        
+                    object.sectionObjects.append(sectionObject)
+                }
+                
+                realm.add(object)
+            }
+        } catch {
+            
+        }
+    }
 }

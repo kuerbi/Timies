@@ -17,11 +17,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         NotificationManager().requestAuthorization()
         UNUserNotificationCenter.current().delegate = self
                 
-//         #if DEBUG
-//        let defaultPath = Realm.Configuration.defaultConfiguration.fileURL?.path
-//        try! FileManager.default.removeItem(atPath: defaultPath!)
-//        #endif
-        // fillTestData()
+         #if DEBUG
+        let defaultPath = Realm.Configuration.defaultConfiguration.fileURL?.path
+        try! FileManager.default.removeItem(atPath: defaultPath!)
+        #endif
+         fillTestData()
         
         return true
     }

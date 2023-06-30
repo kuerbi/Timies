@@ -72,10 +72,7 @@ class ReasonsBoxViewController: UIViewController {
     }
     
     @IBAction func okayButtonPressed(_ sender: UIButton) {
-        if let completion = self.completion {
-            completion()
-        }
-        
+        completion!()
         dismiss(animated: true)
     }
 }

@@ -13,7 +13,7 @@ class Meditation: NSCopying {
     var subtitle: String
     var sections: [MeditationSection]
     
-    init(id: String, title: String, subtitle: String, sections: [MeditationSection]) {
+    init(id: String = UUID().uuidString, title: String, subtitle: String, sections: [MeditationSection]) {
         self.id = id
         self.title = title
         self.subtitle = subtitle

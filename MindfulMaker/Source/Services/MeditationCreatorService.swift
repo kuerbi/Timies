@@ -33,7 +33,7 @@ class MeditationCreatorService {
     }
     
     func createMeditation() {
-        print("TODO: CREATE MEDITATION")
+        repository.create(meditation: meditation)
     }
 
     func addSection(section: MeditationSection) {

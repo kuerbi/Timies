@@ -9,4 +9,6 @@ protocol MeditationRepository {
     func getMeditations() -> [Meditation]
     func getAllSectionsFrom(meditation: Meditation) -> [MeditationSection]
     func replace(meditation: Meditation)
+    func create(meditation: Meditation)
+
 }
