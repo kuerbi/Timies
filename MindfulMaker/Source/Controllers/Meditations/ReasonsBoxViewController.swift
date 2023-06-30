@@ -88,8 +88,8 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.beginUpdates()
-                
-        parentController?.updateValues(meditationReason: meditationReasonList[indexPath.row])
+                    
+        parentController?.titleLabel.text = meditationReasonList[indexPath.row].title
         
         okayButton.isEnabled = true
         

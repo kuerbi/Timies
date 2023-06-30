@@ -230,10 +230,6 @@ class MeditationDetailViewController: UIViewController {
         reminderCell?.editButton.isHidden = !editModeOn
     }
     
-    func updateValues(meditationReason: MeditationReason?) {
-        titleLabel.text = meditationReason?.title
-    }
-    
     func sectionHeader(_ text: String) -> UIView {
         let label = UILabel()
         
