@@ -18,6 +18,16 @@ struct MeditationSection {
     
     var command: MeditationSectionCommand!
     
+    func isEqual(other: MeditationSection) -> Bool {
+        return (
+            id == other.id &&
+            type == other.type &&
+            duration == other.duration &&
+            source == other.source &&
+            path == other.path
+        )
+    }
+    
     static func empty() -> MeditationSection {
         return self.init(type: .timer, duration: 0, source: .local, path: "")
     }

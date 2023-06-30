@@ -22,4 +22,17 @@ struct Meditation {
         
         return duration
     }
+    
+    func hasChanges(other: Meditation) -> Bool {
+        if title != other.title { return true }
+        if subtitle != other.subtitle { return true }
+
+        for i in 0..<sections.count {
+            if !sections[i].isEqual(other: other.sections[i]) {
+                return true
+            }
+        }
+        
+        return false
+    }
 }

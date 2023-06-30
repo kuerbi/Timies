@@ -51,6 +51,7 @@ class MeditationCreatorService {
     func saveMeditation() {
         guard let meditation else { return }
         
+        
         repository.replaceSections(meditation: meditation, sections: sections)
         
         // reload meditation TODO: This is maybe not the best solution
