@@ -37,12 +37,14 @@ class MeditationDetailViewController: UIViewController {
     var selectedSection: MeditationSection?
     
     var isCreatingNew: Bool = false
-    
-    
     var isPreviewMusicPaused: Bool = false
         
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        if isEditing {
+            turnEditMode(on: true)
+        }
         
         if isCreatingNew {
             meditation = Meditation(title: "No Title", subtitle: "No Subtitle", sections: [])
@@ -182,6 +184,12 @@ class MeditationDetailViewController: UIViewController {
         navigationItem.rightBarButtonItem = doneButton
     }
     
+    private func addEditButton() {
+        let editButton = UIBarButtonItem(title: "Edit", style: .plain, target: self, action: #selector(editButtonPressed))
+        
+        navigationItem.rightBarButtonItem = editButton
+    }
+    
     
     func finishEditing() {
         isEditing = false
@@ -226,9 +234,7 @@ class MeditationDetailViewController: UIViewController {
             addDoneButton()
         } else {
             navigationItem.leftBarButtonItem = nil
-            navigationItem.rightBarButtonItem = editButton
-            
-            print(editButton)
+            addEditButton()
         }
         
         reminderCell?.editButton.isHidden = !editModeOn
