@@ -108,18 +108,16 @@ class MeditationService: NSObject {
         }
     }
     
-    func loadFrom(meditation: Meditation?) {
-        if let meditation = meditation {
-            self.meditation = meditation
-        }
-    }
-    
     func interrupted() {
         pause()
         isInterrupted = true
     }
     
     func start() {
+        guard meditation.id != "0" else {
+            fatalError("Please set meditation first")
+        }
+        
         // Stop Audio
         audioService.stopAll()
         audioService.deleteAll()

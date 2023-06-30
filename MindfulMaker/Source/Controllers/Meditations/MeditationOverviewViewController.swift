@@ -18,7 +18,7 @@ class MeditationOverviewViewController: UIViewController {
     
     var meditations: [Meditation] = []
     
-    var selectedMeditation: Meditation?
+    var selectedMeditation: Meditation = Meditation.empty()
         
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -46,7 +46,6 @@ class MeditationOverviewViewController: UIViewController {
         // It is here so that we always update the data
         meditations = repository.getMeditations()
 
-        
         // No Sound
         meditationService.stopPreviewMusic()
         
@@ -57,7 +56,7 @@ class MeditationOverviewViewController: UIViewController {
     
     func longPressedOnCell(cell: MeditationCell) {
         // TODO??
-        meditationService.loadFrom(meditation: selectedMeditation)
+        meditationService.meditation = selectedMeditation
         performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
     }
     

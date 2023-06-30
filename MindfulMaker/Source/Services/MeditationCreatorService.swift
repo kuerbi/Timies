@@ -50,7 +50,7 @@ class MeditationCreatorService {
         repository.replaceSections(meditation: meditation, sections: sections)
         
         // reload meditation TODO: This is maybe not the best solution
-        MeditationService.main.loadFrom(meditation: meditation)
+        MeditationService.main.meditation = meditation
     }
 
     func addSection(section: MeditationSection) {

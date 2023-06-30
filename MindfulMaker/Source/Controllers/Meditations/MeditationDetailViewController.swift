@@ -28,7 +28,7 @@ class MeditationDetailViewController: UIViewController {
     var sectionsHeader: UIView!
     var masterHeader: UIView!
     
-    var meditation: Meditation?
+    var meditation: Meditation = Meditation.empty()
     
     var meditationCreatorService: MeditationCreatorService?
     
@@ -52,7 +52,8 @@ class MeditationDetailViewController: UIViewController {
                 
         meditationCreatorService = MeditationCreatorService(meditation: meditation)
         
-        print(meditation?.sections.count)
+        print("HAHAHA")
+        print(meditation.sections.count)
         
         reminderHeader = sectionHeader("Reminder")
         sectionsHeader = sectionHeader("Sections")
@@ -66,11 +67,8 @@ class MeditationDetailViewController: UIViewController {
         
         setupTableView()
         
-        if let meditation = meditation {
-            titleLabel.text = meditation.title
-            subtitleLabel.text = meditation.subtitle
-        }
-        
+        titleLabel.text = meditation.title
+        subtitleLabel.text = meditation.subtitle
     }
     
     private func showReasonsBox() {
@@ -142,7 +140,7 @@ class MeditationDetailViewController: UIViewController {
     }
     
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {
-        meditationService.loadFrom(meditation: meditation)
+        MeditationService.main.meditation = meditation
         
         performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
     }
