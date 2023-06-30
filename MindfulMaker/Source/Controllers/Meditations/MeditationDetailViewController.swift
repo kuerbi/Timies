@@ -48,8 +48,6 @@ class MeditationDetailViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        previewPauseButton.imageView?.contentMode = .scaleAspectFill
-
         meditationCreatorService = MeditationCreatorService(meditation: meditation)
         
         reminderHeader = sectionHeader("Reminder")
