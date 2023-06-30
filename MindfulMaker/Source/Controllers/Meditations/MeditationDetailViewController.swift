@@ -172,24 +172,24 @@ class MeditationDetailViewController: UIViewController {
         playOrPausePreviewMusic()
 
         tableView.setEditing(isEditing, animated: true)
+        tableView.reloadData()
+
     }
   
     @objc func cancelButtonPressed() {
         // TODO: Show a dialog that the user will lose the data
-        finishEditing()
         
         meditationCreatorService!.resetSectionsToPreviousState()
-        tableView.reloadData()
         
         if isCreatingNew {
             navigationController?.popViewController(animated: true)
         }
+        
+        finishEditing()
     }
     
     @objc func doneButtonPressed() {
-        // TODO: Save Meditation
         meditationCreatorService?.saveMeditation()
-        tableView.reloadData()
         
         finishEditing()
     }
