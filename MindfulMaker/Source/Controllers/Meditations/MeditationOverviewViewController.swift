@@ -22,9 +22,7 @@ class MeditationOverviewViewController: UIViewController {
         
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        meditations = repository.getMeditations()
-                        
+                            
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(UINib(nibName: "MeditationCell", bundle: nil), forCellReuseIdentifier: MeditationCell.identifier)
@@ -44,6 +42,10 @@ class MeditationOverviewViewController: UIViewController {
         navigationController?.navigationBar.isHidden = false
         tabBarController?.tabBar.isHidden = false
         navigationItem.hidesBackButton = true
+
+        // It is here so that we always update the data
+        meditations = repository.getMeditations()
+
         
         // No Sound
         meditationService.stopPreviewMusic()
