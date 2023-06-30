@@ -80,11 +80,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                     meditationB.title = "Release Fear"
                     meditationB.subtitle = "Nature"
                     
-                    for _ in 1...30 {
+               
                         meditationB.sectionObjects.append(sectionPrepare)
                         meditationB.sectionObjects.append(sectionSound)
                         meditationB.sectionObjects.append(sectionDuration)
-                    }
+                    
            
 
                     realm.add(meditationB)

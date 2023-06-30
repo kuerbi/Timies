@@ -46,7 +46,7 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                 object?.sectionObjects.removeAll()
                 
                 object?.title = meditation.title
-                object?.subtitle = "Fool \(Int.random(in: 0...100))"
+                object?.subtitle = meditation.subtitle
                 
                 meditation.sections.forEach { section in
                     let meditationSectionObject = MeditationSectionObject()

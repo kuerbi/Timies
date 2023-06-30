@@ -30,7 +30,7 @@ class MeditationDetailViewController: UIViewController {
     
     var meditation: Meditation = Meditation.empty()
     
-    var meditationCreatorService: MeditationCreatorService = MeditationCreatorService()
+    var meditationCreatorService: MeditationCreatorService = MeditationCreatorService.main
     
     let meditationService = MeditationService.main
         
