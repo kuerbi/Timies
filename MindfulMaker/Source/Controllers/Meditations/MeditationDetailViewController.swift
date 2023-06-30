@@ -13,11 +13,14 @@ class MeditationDetailViewController: UIViewController {
     @IBOutlet weak var subtitleLabel: UILabel!
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var editButton: UIBarButtonItem!
+    @IBOutlet weak var previewPauseButton: UIButton!
     
     @IBOutlet var meditationHeader: UIStackView!
     
     
-    @IBOutlet weak var previewPauseButton: UIButton!
+    let sectionMasterHeader = 0
+    let sectionReminder = 1
+    let sectionListSection = 2
     
     weak var reminderCell: ReminderCell?
     
@@ -35,7 +38,6 @@ class MeditationDetailViewController: UIViewController {
     
     var isCreatingNew: Bool = false
     
-    let sectionListSection = 2
     
     var isPreviewMusicPaused: Bool = false
     
@@ -370,16 +372,26 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         return 1
     }
     
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        if indexPath.section == sectionMasterHeader {
+            return 0
+        } else if indexPath.section == sectionReminder {
+            return 111
+        } else {
+            return 53
+        }
+    }
+
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.section == 1 {
-            reminderCell = tableView.dequeueReusableCell(withIdentifier: "ReminderCell", for: indexPath) as? ReminderCell
+            reminderCell = tableView.dequeueReusableCell(withIdentifier: "ReminderCell", for: indexPath) as! ReminderCell
             
             // TODO: Fill with data
             
             return reminderCell!
         } else if indexPath.section == sectionListSection {
             let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
-            
+                        
             if indexPath.row < meditationCreatorService!.sections.count {
                 if let section = meditationCreatorService?.sections[indexPath.row] {
                    cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.title
