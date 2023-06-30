@@ -7,11 +7,27 @@
 
 import Foundation
 
-struct Meditation {
+class Meditation: NSCopying {
     let id: String
-    let title: String
-    let subtitle: String
-    let sections: [MeditationSection]
+    var title: String
+    var subtitle: String
+    var sections: [MeditationSection]
+    
+    init(id: String, title: String, subtitle: String, sections: [MeditationSection]) {
+        self.id = id
+        self.title = title
+        self.subtitle = subtitle
+        self.sections = sections
+    }
+    
+    func copy(with zone: NSZone? = nil) -> Any {
+        return Meditation(
+            id: self.id,
+            title: self.title,
+            subtitle: self.subtitle,
+            sections: self.sections
+        )
+    }
     
     var totalDuration: Int {
         var duration = 0
