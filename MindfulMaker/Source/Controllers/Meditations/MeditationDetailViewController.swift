@@ -148,7 +148,9 @@ class MeditationDetailViewController: UIViewController {
     
     
     @IBAction func addSectionButtonPressed(_ sender: UIButton) {
-        print("JO")
+        let n = meditationCreatorService?.sections.count ?? 0
+        
+        openEditSheetWith(section: nil, sectionNumber: n)
     }
     
     
@@ -266,6 +268,18 @@ class MeditationDetailViewController: UIViewController {
    
         return headerView
     }
+    
+    private func openEditSheetWith(section: MeditationSection?, sectionNumber: Int) {
+        let sheetController = NewOrEditSectionSheetViewController()
+       
+        sheetController.section = section
+        sheetController.sectionNumber = sectionNumber
+        sheetController.numSections = meditationCreatorService!.sections.count
+        
+        sheetController.showSheet(animated: true) { section in
+            print(section)
+        }
+    }
 }
 
 //MARK: - TableViewDelegates
@@ -354,15 +368,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     selectedSection = nil
                 }
                 
-                let sheetController = NewOrEditSectionSheetViewController()
-               
-                sheetController.section = selectedSection
-                sheetController.sectionNumber = indexPath.row
-                sheetController.numSections = meditationCreatorService!.sections.count
-                
-                sheetController.showSheet(animated: true) { section in
-                    print(section)
-                }
+                openEditSheetWith(section: selectedSection, sectionNumber: indexPath.row)
             }
         }
     }

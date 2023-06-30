@@ -202,9 +202,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                     <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
                                 </buttonConfiguration>
                                 <connections>
-                                    <action selector="addSectionButtonPressed:" destination="BEJ-HY-tYW" eventType="touchUpInside" id="tHG-6f-VDx"/>
-                                    <action selector="createMeditationButtonPressed:" destination="87p-vR-WoU" eventType="touchUpInside" id="0mf-qe-hlU"/>
-                                    <action selector="startMeditationButtonPressed:" destination="BEJ-HY-tYW" eventType="touchUpInside" id="ig2-QL-bFH"/>
+                                    <action selector="addSectionButtonPressed:" destination="BEJ-HY-tYW" eventType="touchUpInside" id="V7x-3I-irg"/>
                                 </connections>
                             </button>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="Q2P-E7-Nv9" userLabel="MeditationHeader">
