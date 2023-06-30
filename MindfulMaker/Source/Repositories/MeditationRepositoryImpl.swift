@@ -9,6 +9,8 @@ import RealmSwift
 
 class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
     func getAllSectionsFrom(meditation: Meditation) -> [MeditationSection] {
+        // This implementation is not really necessary now because there is already every section in meditation object
+        
         var meditationSections: [MeditationSection] = []
         
         let object = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditation.id)
@@ -20,6 +22,7 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
         return meditationSections
     }
     
+    // TODO: Improve performence! This is not good. We load everything means not only the meditation but also every section in it. But that's okay for first because the app still loads fast even with 1000 Session where each session has 47 Sections. Even intense user would have maybe 50 Sessions? So I ignore this for now. I know a lot of code is not necessary and could be updated like getAllSectionsFrom becuase we have already the sections in meditation Object. but i leave it for now
     func getMeditations() -> [Meditation] {
         let results: Results<MeditationObject> = realm.objects(MeditationObject.self)
         
