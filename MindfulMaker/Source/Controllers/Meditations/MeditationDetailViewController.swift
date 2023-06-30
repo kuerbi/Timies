@@ -63,15 +63,19 @@ class MeditationDetailViewController: UIViewController {
         addSectionButton.isHidden = !isEditing
         
         setupTableView()
-        
+        reloadData()
+    }
+    
+    private func reloadData() {
         titleLabel.text = meditation.title
         subtitleLabel.text = meditation.subtitle
+        tableView.reloadData()
     }
     
     private func showReasonsBox() {
         let reasonsBoxViewController = ReasonsBoxViewController()
         reasonsBoxViewController.show(parentController: self, animated: false) {
-            self.tableView.reloadData()
+            self.reloadData()
         }
     }
     
@@ -89,7 +93,6 @@ class MeditationDetailViewController: UIViewController {
         tableView.register(UINib(nibName: "ReminderCell", bundle: nil), forCellReuseIdentifier: ReminderCell.identifier)
         tableView.register(UINib(nibName: "SectionItemAdd", bundle: nil), forCellReuseIdentifier: SectionItemAdd.identifier)
         tableView.setEditing(isEditing, animated: true)
-        tableView.reloadData()
         tableView.backgroundColor = .clear
         tableView.allowsSelectionDuringEditing = true
         tableView.contentInset.bottom = startMeditationButton.frame.height
@@ -149,7 +152,7 @@ class MeditationDetailViewController: UIViewController {
         openEditSheetWith(section: nil, sectionNumber: n) { section  in
             if section != nil {
                 self.meditationCreatorService.addSection(section: MeditationSection.timer(duration: 30))
-                self.tableView.reloadData()
+                self.reloadData()
             }
         }
     }
@@ -190,8 +193,7 @@ class MeditationDetailViewController: UIViewController {
         playOrPausePreviewMusic()
 
         tableView.setEditing(isEditing, animated: true)
-        tableView.reloadData()
-
+        reloadData()
     }
   
     @objc func cancelButtonPressed() {

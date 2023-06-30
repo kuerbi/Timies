@@ -46,7 +46,7 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                 object?.sectionObjects.removeAll()
                 
                 object?.title = meditation.title
-                object?.subtitle = meditation.subtitle
+                object?.subtitle = "FOOL"
                 
                 meditation.sections.forEach { section in
                     let meditationSectionObject = MeditationSectionObject()
