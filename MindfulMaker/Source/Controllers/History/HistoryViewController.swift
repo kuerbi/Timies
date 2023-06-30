@@ -10,35 +10,37 @@ import RealmSwift
 
 class HistoryViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
-    
-    var meditationSessions: Results<MeditationSessionObject>?
+        
+    var sessions: [MeditationSession] = []
     let dateFormatter = DateFormatter()
     
     var statsHeader: UIView?
     var historyHeader: UIView?
-    
-    let realm = try! Realm()
-    
-    let repository = MeditationStatsRepositoryImpl()
-    
+            
     let meditation = MeditationService.main
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        loadMeditationSessions()
+        let repository = MeditationSessionRepositoryImpl()
 
+        sessions = repository.loadAllSessions()
+
+        setupTableView()
+        
+        dateFormatter.dateFormat = "yyyy-MM-dd"
+        
+        statsHeader = UIView()
+        historyHeader = sectionHeader("History")
+    }
+    
+    private func setupTableView() {
         tableView.backgroundColor = UIColor.clear
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(UINib(nibName: "HistoryCell", bundle: nil), forCellReuseIdentifier: HistoryCell.identifier)
         tableView.register(UINib(nibName: "StatsCell", bundle: nil), forCellReuseIdentifier: StatsCell.identifier)
         tableView.separatorColor = .none
-        
-        dateFormatter.dateFormat = "yyyy-MM-dd"
-        
-        statsHeader = UIView()
-        historyHeader = sectionHeader("History")
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -47,12 +49,6 @@ class HistoryViewController: UIViewController {
         
         // so that we don't go back to history again
         meditation.changeState(.none)
-    }
-    
-    func loadMeditationSessions() {
-        // TODO: Use Repository
-        meditationSessions = realm.objects(MeditationSessionObject.self).sorted(byKeyPath: "startDate", ascending: false)
-        
     }
     
     // TODO: Duplicate Code also in MeditationDetailViewController
@@ -83,7 +79,7 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
         if section == 0 {
             return 1
         } else {
-            return meditationSessions?.count ?? 0
+            return sessions.count
         }
         
     }
@@ -114,35 +110,37 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
         if indexPath.section == 0 {
             let cell = tableView.dequeueReusableCell(withIdentifier: "StatsCell", for: indexPath) as! StatsCell
             
-            cell.lastMeditatedLabel.text = repository.getLastMeditated()
-            cell.sessionLabel.text = repository.getNumbersOfSessions()
-            cell.totalMeditationTimeLabel.text = repository.getTotalMeditationTime()
+            // TODO: Create MeditationStats Domain and use it here
+            
+//            cell.lastMeditatedLabel.text = repository.getLastMeditated()
+//            cell.sessionLabel.text = repository.getNumbersOfSessions()
+//            cell.totalMeditationTimeLabel.text = repository.getTotalMeditationTime()
 
             return cell
         } else {
             let cell = tableView.dequeueReusableCell(withIdentifier: "HistoryCell", for: indexPath) as! HistoryCell
+            let session = sessions[indexPath.row]
             
-            if let meditationSession = meditationSessions?[indexPath.row] {
-                cell.dateLabel.text = dateFormatter.string(from: meditationSession.startDate)
-                cell.durationLabel.text = Utils.toMinuteOrSecondsString(meditationSession.duration)
+            cell.dateLabel.text = dateFormatter.string(from: session.startDate)
+            cell.durationLabel.text = Utils.toMinuteOrSecondsString(session.duration)
+            
+            switch session.mood {
+                case .unknown:
+                    cell.moodImage.image = nil
+    
+                case .okay:
+                    cell.moodImage.image = UIImage(named: "mood-okay")
                 
-                switch meditationSession.mood {
-                    case .unknown:
-                        cell.moodImage.image = nil
-        
-                    case .okay:
-                        cell.moodImage.image = UIImage(named: "mood-okay")
-                    
-                    case .good:
-                        cell.moodImage.image = UIImage(named: "mood-good")
+                case .good:
+                    cell.moodImage.image = UIImage(named: "mood-good")
 
-                    case .happy:
-                        cell.moodImage.image = UIImage(named: "mood-happy")
+                case .happy:
+                    cell.moodImage.image = UIImage(named: "mood-happy")
 
-                    case .veryhappy:
-                        cell.moodImage.image = UIImage(named: "mood-very_happy")
-                }
+                case .veryhappy:
+                    cell.moodImage.image = UIImage(named: "mood-very_happy")
             }
+           
             
             return cell
         }

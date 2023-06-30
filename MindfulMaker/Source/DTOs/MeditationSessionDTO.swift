@@ -26,6 +26,17 @@ struct MeditationSessionDTO {
         )
     }
     
+    static func fromObject(_ meditationSession: MeditationSessionObject) -> MeditationSessionDTO {
+        return MeditationSessionDTO(
+            id: meditationSession.id,
+            meditation: MeditationDTO.fromObject(meditationSession.meditation!),
+            startDate: meditationSession.startDate,
+            duration: meditationSession.duration,
+            mood: meditationSession.mood,
+            endDate: meditationSession.endDate
+        )
+    }
+    
     func toDomain() -> MeditationSession {
         return MeditationSession(
             id: id,

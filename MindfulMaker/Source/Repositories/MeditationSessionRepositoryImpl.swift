@@ -8,6 +8,14 @@
 import RealmSwift
 
 class MeditationSessionRepositoryImpl: RealmRepository, MeditationSessionRepository {
+    func loadAllSessions() -> [MeditationSession] {
+        let objects = realm.objects(MeditationSessionObject.self)
+        
+        return objects.map { object in
+            return MeditationSessionDTO.fromObject(object).toDomain()
+        }
+    }
+    
     func save(meditationSession: MeditationSession) {
         let meditationSessionObject = MeditationSessionObject()
         
