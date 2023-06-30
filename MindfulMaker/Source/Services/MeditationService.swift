@@ -29,17 +29,14 @@ class MeditationService: NSObject {
         }
     }
     
-    private var meditation: Meditation?
+    var meditation: Meditation?
     private var startDate: Date?
     private var endDate: Date?
     
     var audioService: AudioService = AudioService()
     
     var isInterrupted: Bool = false
-    
-    var title: String = "Mindfullness"
-    var subtitle: String = "Silent"
-    
+        
     var totalDuration: Int {
         get {
             _totalDuration
@@ -112,10 +109,7 @@ class MeditationService: NSObject {
     
     func loadFrom(meditation: Meditation?) {
         self.meditation = meditation
-        
-        title = meditation?.title ?? ""
-        subtitle = meditation?.subtitle ?? ""
-        
+                
         if let selectedMeditation = meditation {
             // self.sections = repository.getAllSectionsFrom(meditation: selectedMeditation)
             self.sections = selectedMeditation.sections

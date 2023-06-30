@@ -74,8 +74,8 @@ class MeditationViewController: UIViewController {
         timerView.color = UIColor(named: "MyBlack")!
         
         // Set Labels
-        titleLabel.text = meditationService.title
-        subtitleLabel.text = meditationService.subtitle
+        titleLabel.text = meditationService.meditation?.title
+        subtitleLabel.text = meditationService.meditation?.subtitle
         
         meditationService.delegate = self
         meditationService.start()
