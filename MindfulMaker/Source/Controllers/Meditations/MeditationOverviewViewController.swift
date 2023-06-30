@@ -45,7 +45,10 @@ class MeditationOverviewViewController: UIViewController {
 
         // It is here so that we always update the data
         meditations = repository.getMeditations()
-
+        
+        // TODO: It would be better if we only reload the table when something had changed
+        tableView.reloadData()
+        
         // No Sound
         meditationService.stopPreviewMusic()
         

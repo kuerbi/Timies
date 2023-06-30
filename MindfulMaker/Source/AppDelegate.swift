@@ -17,11 +17,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         NotificationManager().requestAuthorization()
         UNUserNotificationCenter.current().delegate = self
                 
-         #if DEBUG
-        let defaultPath = Realm.Configuration.defaultConfiguration.fileURL?.path
-        try! FileManager.default.removeItem(atPath: defaultPath!)
-        #endif
-        fillTestData()
+//         #if DEBUG
+//        let defaultPath = Realm.Configuration.defaultConfiguration.fileURL?.path
+//        try! FileManager.default.removeItem(atPath: defaultPath!)
+//        #endif
+        // fillTestData()
         
         return true
     }
@@ -75,12 +75,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         do {
             try realm.write {
-                
-                meditationB.sectionObjects.append(sectionPrepare)
-                meditationB.sectionObjects.append(sectionSound)
-                meditationB.sectionObjects.append(sectionDuration)
+                for i in 1...4 {
+                    let meditationB = MeditationObject()
+                    meditationB.title = "Release Fear"
+                    meditationB.subtitle = "Nature"
+                    
+                    meditationB.sectionObjects.append(sectionPrepare)
+                    meditationB.sectionObjects.append(sectionSound)
+                    meditationB.sectionObjects.append(sectionDuration)
 
-                realm.add(meditationB)
+                    realm.add(meditationB)
+                }
+              
             }
         } catch {
             

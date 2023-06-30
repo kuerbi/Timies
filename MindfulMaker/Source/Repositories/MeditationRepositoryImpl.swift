@@ -31,7 +31,7 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
         results.forEach { meditationObject in
             meditations.append(MeditationDTO.fromObject(meditationObject).toDomain())
         }
-        
+                
         return meditations
     }
     
