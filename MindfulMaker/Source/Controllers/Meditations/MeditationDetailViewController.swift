@@ -18,7 +18,6 @@ class MeditationDetailViewController: UIViewController {
     
     @IBOutlet var meditationHeader: UIStackView!
     
-    
     let sectionMasterHeader = 0
     let sectionReminder = 1
     let sectionListSection = 2

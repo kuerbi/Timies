@@ -37,11 +37,7 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
     
     // replaces the sections in a meditation
     func replaceSections(meditation: Meditation, sections: [MeditationSection]) {
-     
         let object = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditation.id)
-
-        print("lkajsdfasdf")
-        print(sections.count)
         
         do {
             try realm.write {
