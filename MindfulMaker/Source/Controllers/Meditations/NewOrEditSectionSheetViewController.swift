@@ -1,23 +1,32 @@
 //
-//  SheetEditSectionViewController.swift
+//  NewOrEditSectionSheetViewController.swift
 //  MindfulMaker
 //
-//  Created by Michael Golenia on 28.06.23.
+//  Created by Michael Golenia on 30.06.23.
 //
 
 import UIKit
 
-class SheetEditSectionViewController: UIViewController, UISheetPresentationControllerDelegate, UIPickerViewDataSource, UIPickerViewDelegate {
+class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentationControllerDelegate, UIPickerViewDataSource, UIPickerViewDelegate {
+    
+    @IBOutlet weak var sectionLabel: UILabel!
+    @IBOutlet weak var pickerView: UIPickerView!
     
     let data: [Int] = [1,2,3,4,5,6,7]
 
-    @IBOutlet weak var pickerView: UIPickerView!
-    @IBOutlet weak var sectionLabel: UILabel!
-    
+
     var section: MeditationSection?
     var sectionNumber = 0
     
     var completion: ((_ section: MeditationSection?) -> Void)?
+    
+    init() {
+        super.init(nibName: "NewOrEditSectionSheetViewController", bundle: Bundle(for: NewOrEditSectionSheetViewController.self))
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -62,6 +71,7 @@ class SheetEditSectionViewController: UIViewController, UISheetPresentationContr
         dismiss(animated: true)
         completion!(section)
     }
+    
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
         dismiss(animated: true)

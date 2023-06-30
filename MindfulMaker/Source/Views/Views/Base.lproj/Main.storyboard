@@ -114,9 +114,6 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 <buttonConfiguration key="configuration" style="filled" imagePlacement="leading" imagePadding="4" cornerStyle="capsule">
                                     <imageReference key="image" image="plus" catalog="system" variableValue="1"/>
                                 </buttonConfiguration>
-                                <connections>
-                                    <segue destination="BEJ-HY-tYW" kind="show" identifier="GoToMeditationEdit" id="Ti2-h7-4aY"/>
-                                </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="mxn-aK-PfM"/>
@@ -242,68 +239,11 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         <outlet property="tableView" destination="FQG-0J-hvJ" id="kyw-GR-8dQ"/>
                         <outlet property="titleLabel" destination="fbk-CD-bfz" id="fG1-Yv-Cch"/>
                         <segue destination="Nvx-3O-cOz" kind="show" identifier="GoToMeditation" animates="NO" id="v4i-gN-TKf"/>
-                        <segue destination="IXq-L9-Kra" kind="presentation" identifier="GoToMeditationEdit" modalTransitionStyle="coverVertical" id="P8t-JZ-yyC"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="QVD-w4-WLa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-2423.1999999999998" y="3074.6305418719212"/>
-        </scene>
-        <!--Sheet Edit Section View Controller-->
-        <scene sceneID="17F-un-gAV">
-            <objects>
-                <viewController storyboardIdentifier="SheetEditSection" id="IXq-L9-Kra" customClass="SheetEditSectionViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="ZL4-aF-Oni">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="647"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <pickerView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="csF-L4-M6d">
-                                <rect key="frame" x="27.5" y="215.5" width="320" height="216"/>
-                            </pickerView>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="z2S-pA-JCx">
-                                <rect key="frame" x="8" y="16" width="76.5" height="35"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Cancel"/>
-                                <connections>
-                                    <action selector="cancelButtonPressed:" destination="IXq-L9-Kra" eventType="touchUpInside" id="UMU-Ea-jLi"/>
-                                </connections>
-                            </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5fN-zD-St2">
-                                <rect key="frame" x="306" y="16" width="61" height="35"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Save"/>
-                                <connections>
-                                    <action selector="saveButtonPressed:" destination="IXq-L9-Kra" eventType="touchUpInside" id="8U9-s8-kUL"/>
-                                </connections>
-                            </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Section 1" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BtY-St-hdT">
-                                <rect key="frame" x="152.5" y="23" width="70" height="20.5"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="ayP-UA-39B"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                        <constraints>
-                            <constraint firstItem="z2S-pA-JCx" firstAttribute="leading" secondItem="ayP-UA-39B" secondAttribute="leading" constant="8" id="2Lv-WI-dcO"/>
-                            <constraint firstItem="csF-L4-M6d" firstAttribute="centerX" secondItem="ZL4-aF-Oni" secondAttribute="centerX" id="8AT-hW-Q6w"/>
-                            <constraint firstItem="ayP-UA-39B" firstAttribute="trailing" secondItem="5fN-zD-St2" secondAttribute="trailing" constant="8" id="Kha-Iy-nw5"/>
-                            <constraint firstItem="csF-L4-M6d" firstAttribute="centerY" secondItem="ZL4-aF-Oni" secondAttribute="centerY" id="XDG-ft-o5d"/>
-                            <constraint firstItem="z2S-pA-JCx" firstAttribute="top" secondItem="ayP-UA-39B" secondAttribute="top" constant="16" id="huz-9F-r7B"/>
-                            <constraint firstItem="BtY-St-hdT" firstAttribute="centerX" secondItem="ZL4-aF-Oni" secondAttribute="centerX" id="sSI-lG-mQp"/>
-                            <constraint firstItem="5fN-zD-St2" firstAttribute="top" secondItem="ayP-UA-39B" secondAttribute="top" constant="16" id="wZ7-C3-t3r"/>
-                            <constraint firstItem="BtY-St-hdT" firstAttribute="baseline" secondItem="5fN-zD-St2" secondAttribute="firstBaseline" id="zsZ-gj-of0"/>
-                        </constraints>
-                    </view>
-                    <connections>
-                        <outlet property="pickerView" destination="csF-L4-M6d" id="s7M-Xw-Sxy"/>
-                        <outlet property="sectionLabel" destination="BtY-St-hdT" id="ZAf-0t-TvF"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="hcO-TI-AlF" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="-1599.2" y="3073.313343328336"/>
         </scene>
         <!--Prepare Meditation-->
         <scene sceneID="hZG-10-7aA">
@@ -719,7 +659,6 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
     </scenes>
     <inferredMetricsTieBreakers>
         <segue reference="v4i-gN-TKf"/>
-        <segue reference="Ti2-h7-4aY"/>
         <segue reference="LI7-LZ-7PA"/>
     </inferredMetricsTieBreakers>
     <color key="tintColor" red="0.34509803919999998" green="0.33725490200000002" blue="0.83921568629999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

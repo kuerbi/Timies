@@ -39,8 +39,6 @@ class MeditationDetailViewController: UIViewController {
     
     var isPreviewMusicPaused: Bool = false
     
-    var selectedSectionNumber: Int = 0
-    
     override var isEditing: Bool {
         didSet {
             turnEditMode(on: isEditing)
@@ -243,17 +241,6 @@ class MeditationDetailViewController: UIViewController {
    
         return headerView
     }
-        
-  
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        super.prepare(for: segue, sender: sender)
-        
-        if (segue.identifier == K.Segues.goToMeditationEdit) {
-            let vc = segue.destination as! SheetEditSectionViewController
-            vc.section = selectedSection
-            vc.sectionNumber = selectedSectionNumber
-        }
-    }
 }
 
 //MARK: - TableViewDelegates
@@ -342,9 +329,14 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     selectedSection = nil
                 }
                 
-                selectedSectionNumber = indexPath.row
+                let sheetController = NewOrEditSectionSheetViewController()
+               
+                sheetController.section = selectedSection
+                sheetController.sectionNumber = indexPath.row
                 
-                performSegue(withIdentifier: K.Segues.goToMeditationEdit, sender: self)
+                sheetController.showSheet(animated: true) { section in
+                    print(section)
+                }
             }
         }
     }

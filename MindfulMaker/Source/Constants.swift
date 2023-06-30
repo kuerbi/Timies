@@ -18,6 +18,5 @@ struct K {
         static let goToMeditation = "GoToMeditation"
         static let goToMeditationDetail = "GoToMeditationDetail"
         static let goToMeditationCreate = "GoToMeditationCreate"
-        static let goToMeditationEdit = "GoToMeditationEdit"
     }
 }
