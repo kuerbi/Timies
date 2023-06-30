@@ -11,13 +11,37 @@ class SheetEditSectionViewController: UIViewController, UISheetPresentationContr
     
     let data: [Int] = [1,2,3,4,5,6,7]
 
-    
     @IBOutlet weak var pickerView: UIPickerView!
-    
-    
     @IBOutlet weak var sectionLabel: UILabel!
     
     var section: MeditationSection?
+    var sectionNumber = 0
+    
+    var completion: ((_ section: MeditationSection?) -> Void)?
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        sheetPresentationController?.detents = [.medium()]
+        sheetPresentationController?.delegate = self
+        sheetPresentationController?.selectedDetentIdentifier = .medium
+        
+        sectionLabel.text = "\(sectionNumber) Section"
+        
+        pickerView.delegate = self
+        pickerView.dataSource = self
+    }
+    
+    func showSheet(animated: Bool, completion: @escaping (_ section: MeditationSection?)->Void) {
+        self.completion = completion
+        
+        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+           let window = windowScene.windows.first,
+           let rootViewController = window.rootViewController {
+           rootViewController.present(self, animated: animated, completion: nil)
+        }
+    }
+    
 
     func numberOfComponents(in pickerView: UIPickerView) -> Int {
         return 1
@@ -30,40 +54,17 @@ class SheetEditSectionViewController: UIViewController, UISheetPresentationContr
     
     
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
-            return "\(data[row]) min"
-        }
-    
-    
-    override func viewDidLoad() {
-        super.viewDidLoad()
-
-        sheetPresentationController?.detents = [.large()]
-        sheetPresentationController?.delegate = self
-        sheetPresentationController?.selectedDetentIdentifier = .large
-        
-        pickerView.delegate = self
-        pickerView.dataSource = self
+        return "\(data[row]) min"
     }
     
     
     @IBAction func saveButtonPressed(_ sender: UIButton) {
         dismiss(animated: true)
-        
-        
+        completion!(section)
     }
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
         dismiss(animated: true)
+        completion!(nil)
     }
-    
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
-    }
-    */
-
 }
