@@ -256,11 +256,13 @@ class MeditationDetailViewController: UIViewController {
     }
     
     func sectionHeaderMaster() -> UIView {
+        let bounds = meditationHeader.bounds
+
         meditationHeader.removeFromSuperview()
 
         let meditationHeader = meditationHeader!
-                
-        let headerView = UIView(frame: CGRect(x: 0, y: 0, width: view.bounds.width, height: 100))
+        
+        let headerView = UIView(frame: bounds)
         
         meditationHeader.translatesAutoresizingMaskIntoConstraints = false
 
