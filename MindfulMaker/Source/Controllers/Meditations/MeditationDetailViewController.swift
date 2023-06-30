@@ -150,7 +150,9 @@ class MeditationDetailViewController: UIViewController {
     @IBAction func addSectionButtonPressed(_ sender: UIButton) {
         let n = meditationCreatorService?.sections.count ?? 0
         
-        openEditSheetWith(section: nil, sectionNumber: n)
+        openEditSheetWith(section: nil, sectionNumber: n, isNewSection: true) { section, isNewSection in
+            print(isNewSection)
+        }
     }
     
     
@@ -269,16 +271,14 @@ class MeditationDetailViewController: UIViewController {
         return headerView
     }
     
-    private func openEditSheetWith(section: MeditationSection?, sectionNumber: Int) {
+    private func openEditSheetWith(section: MeditationSection?, sectionNumber: Int, isNewSection: Bool, completion: @escaping (_ section: MeditationSection?, _ newSection: Bool)->Void) {
         let sheetController = NewOrEditSectionSheetViewController()
        
         sheetController.section = section
         sheetController.sectionNumber = sectionNumber
         sheetController.numSections = meditationCreatorService!.sections.count
         
-        sheetController.showSheet(animated: true) { section in
-            print(section)
-        }
+        sheetController.showSheet(animated: true, isNewSection: isNewSection, completion: completion)
     }
 }
 
@@ -368,7 +368,9 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     selectedSection = nil
                 }
                 
-                openEditSheetWith(section: selectedSection, sectionNumber: indexPath.row)
+                openEditSheetWith(section: selectedSection, sectionNumber: indexPath.row, isNewSection: false) { section, isNewSection in
+                    print(isNewSection)
+                }
             }
         }
     }

@@ -53,8 +53,8 @@ class MeditationCreatorService {
         // reload meditation TODO: This is maybe not the best solution
         MeditationService.main.loadMeditationFrom(selectedMeditation: meditation)
     }
-//    
-//    func addSection(section: MeditationSectionObject) {
-//        sections.append(section)
-//    }
+
+    func addSection(section: MeditationSection) {
+        sections.append(section)
+    }
 }

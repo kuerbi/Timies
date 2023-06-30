@@ -19,7 +19,9 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     var sectionNumber = 0
     var numSections = 0
     
-    var completion: ((_ section: MeditationSection?) -> Void)?
+    private var isNewSection: Bool = false
+    
+    var completion: ((_ section: MeditationSection?, _ newSection: Bool) -> Void)?
     
     init() {
         super.init(nibName: "NewOrEditSectionSheetViewController", bundle: Bundle(for: NewOrEditSectionSheetViewController.self))
@@ -42,8 +44,9 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         pickerView.dataSource = self
     }
         
-    func showSheet(animated: Bool, completion: @escaping (_ section: MeditationSection?)->Void) {
+    func showSheet(animated: Bool, isNewSection: Bool, completion: @escaping (_ section: MeditationSection?, _ newSection: Bool)->Void) {
         self.completion = completion
+        self.isNewSection = isNewSection
         
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
            let window = windowScene.windows.first,
@@ -70,12 +73,12 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     @IBAction func saveButtonPressed(_ sender: UIButton) {
         dismiss(animated: true)
-        completion!(section)
+        completion!(section, self.isNewSection)
     }
     
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
         dismiss(animated: true)
-        completion!(nil)
+        completion!(nil, self.isNewSection)
     }
 }

@@ -91,7 +91,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                     
                     meditation.sectionObjects.append(sectionPrepare)
                     
-                    for _ in 1...25 {
+                    for _ in 1...2 {
                         meditation.sectionObjects.append(sectionDuration)
                         meditation.sectionObjects.append(sectionSound)
                     }
