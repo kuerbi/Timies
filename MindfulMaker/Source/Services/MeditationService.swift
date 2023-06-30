@@ -117,10 +117,12 @@ class MeditationService: NSObject {
         subtitle = meditation?.subtitle ?? ""
         
         if let selectedMeditation = selectedMeditation {
-            self.sections = repository.getAllSectionsFrom(meditation: selectedMeditation)
+            // self.sections = repository.getAllSectionsFrom(meditation: selectedMeditation)
+            self.sections = selectedMeditation.sections
         } else {
             self.sections = []
         }
+        
         
         // TODO: FIX THIS:
         self.sections.append(MeditationSection.empty())

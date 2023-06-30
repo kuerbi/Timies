@@ -135,7 +135,9 @@ class MeditationDetailViewController: UIViewController {
         }
     }
     
-    @IBAction func startMeditationButtonPressed(_ sender: UIButton) {    
+    @IBAction func startMeditationButtonPressed(_ sender: UIButton) {
+        meditationService.loadMeditationFrom(selectedMeditation: meditation)
+        
         performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
     }
     

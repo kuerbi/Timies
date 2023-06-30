@@ -55,7 +55,7 @@ class MeditationOverviewViewController: UIViewController {
     
     func longPressedOnCell(cell: MeditationCell) {
         // TODO??
-        // meditationService.loadMeditationFrom(selectedMeditation: selectedMeditation)
+        meditationService.loadMeditationFrom(selectedMeditation: selectedMeditation)
         performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
     }
     
