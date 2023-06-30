@@ -40,13 +40,7 @@ class MeditationDetailViewController: UIViewController {
     
     
     var isPreviewMusicPaused: Bool = false
-    
-    override var isEditing: Bool {
-        didSet {
-            turnEditMode(on: isEditing)
-        }
-    }
-    
+        
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -87,7 +81,6 @@ class MeditationDetailViewController: UIViewController {
         super.viewDidAppear(animated)
         
         if isCreatingNew {
-            isEditing = true
             showReasonsBox()
         }
     }
@@ -165,6 +158,8 @@ class MeditationDetailViewController: UIViewController {
     
     @IBAction func editButtonPressed(_ sender: UIBarButtonItem) {
         isEditing = true
+        turnEditMode(on: isEditing)
+        
         tableView.setEditing(isEditing, animated: true)
         
         startMeditationButton.isHidden = true
@@ -190,6 +185,7 @@ class MeditationDetailViewController: UIViewController {
     
     func finishEditing() {
         isEditing = false
+        turnEditMode(on: isEditing)
         
         startMeditationButton.isHidden = false
         previewPauseButton.isHidden = false
@@ -223,13 +219,16 @@ class MeditationDetailViewController: UIViewController {
     }
     
     func turnEditMode(on editModeOn: Bool) {
+        print("TURN \(editModeOn)")
+        
         if editModeOn {
             addCancelButton()
             addDoneButton()
-            
         } else {
             navigationItem.leftBarButtonItem = nil
             navigationItem.rightBarButtonItem = editButton
+            
+            print(editButton)
         }
         
         reminderCell?.editButton.isHidden = !editModeOn
