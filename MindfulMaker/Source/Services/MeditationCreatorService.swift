@@ -24,12 +24,12 @@ class MeditationCreatorService {
         meditation = copyOfMeditation
     }
     
-    func saveMeditation() {
+    func updateMeditation() {
         guard meditation.isNotEmpty() else {
             fatalError("Meditation must not be empty")
         }
         
-        repository.replaceSections(meditation: meditation, sections: meditation.sections)
+        repository.replace(meditation: meditation)
     }
 
     func addSection(section: MeditationSection) {

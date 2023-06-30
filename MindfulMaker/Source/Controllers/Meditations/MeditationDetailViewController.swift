@@ -207,7 +207,7 @@ class MeditationDetailViewController: UIViewController {
     }
     
     @objc func doneButtonPressed() {
-        meditationCreatorService.saveMeditation()
+        meditationCreatorService.updateMeditation()
         
         finishEditing()
     }

@@ -8,5 +8,5 @@
 protocol MeditationRepository {
     func getMeditations() -> [Meditation]
     func getAllSectionsFrom(meditation: Meditation) -> [MeditationSection]
-    func replaceSections(meditation: Meditation, sections: [MeditationSection])
+    func replace(meditation: Meditation)
 }

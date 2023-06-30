@@ -36,14 +36,19 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
     }
     
     // replaces the sections in a meditation
-    func replaceSections(meditation: Meditation, sections: [MeditationSection]) {
+    func replace(meditation: Meditation) {
         let object = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditation.id)
+        
+        guard object != nil else { return }
         
         do {
             try realm.write {
                 object?.sectionObjects.removeAll()
                 
-                sections.forEach { section in
+                object?.title = meditation.title
+                object?.subtitle = meditation.subtitle
+                
+                meditation.sections.forEach { section in
                     let meditationSectionObject = MeditationSectionObject()
         
                     meditationSectionObject.type = section.type
