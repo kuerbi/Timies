@@ -26,7 +26,7 @@ struct MeditationStats {
                 if daysDifference == 0 {
                     return "Today"
                 } else if daysDifference == 1 {
-                    return "1 day ago"
+                    return "Yesterday"
                 } else if daysDifference > 1 && daysDifference <= 14 {
                     return "\(daysDifference) days ago"
                 } else {
