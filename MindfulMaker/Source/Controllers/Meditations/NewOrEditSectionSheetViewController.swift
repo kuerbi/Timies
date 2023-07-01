@@ -26,6 +26,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     @IBOutlet weak var tableViewHeightContraint: NSLayoutConstraint!
     
+    
     @IBOutlet weak var tableView: UITableView!
     
     let data: [Int] = [1,2,3,4,5,6,7]
@@ -165,17 +166,21 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     private func hideTableView() {
         UIView.animate(withDuration: 0.5) {
-            var frame = self.tableView.frame
-            frame.origin.y = 0
-            frame.size.height = -self.tableViewHeight
-            self.tableView.frame = frame
-                        
-            Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { timer in
-                self.tableView.isHidden = true
-            }
-            
-           // self.view.layoutIfNeeded()
+            self.tableView.isHidden = true
+            self.tableView.layoutIfNeeded()
         }
+        
+        // Not workign as expected:
+//
+//            var frame = self.tableView.frame
+//            frame.size.height = 0
+//            self.tableView.frame = frame
+//            self.view.layoutIfNeeded()
+//
+//            Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { timer in
+//                self.tableView.isHidden = true
+//            }
+//        }
     }
     
     private func showTableView() {
@@ -186,10 +191,8 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
             var frame = self.tableView.frame
             frame.size.height = self.tableViewHeight
             self.tableView.frame = frame
-            
-          //  self.view.layoutIfNeeded()
+            self.view.layoutIfNeeded()
         }
-    
     }
     
     private func toggleTableView() {
@@ -231,6 +234,8 @@ extension NewOrEditSectionSheetViewController: UITableViewDataSource {
         content.textProperties.color = UIColor.tintColor
                 
         cell.contentConfiguration = content
+        
+        cell.selectionStyle = .blue
         
         
         return cell
