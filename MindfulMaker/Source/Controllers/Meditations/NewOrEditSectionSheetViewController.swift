@@ -12,12 +12,18 @@ enum MeditationAction {
     case new
 }
 
+private class SheetPresentationController: UIPresentationController {
+    override var shouldRemovePresentersView: Bool {
+        return true
+    }
+}
 
 class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentationControllerDelegate, UIPickerViewDataSource, UIPickerViewDelegate {
     @IBOutlet weak var sectionLabel: UILabel!
     @IBOutlet weak var pickerView: UIPickerView!
     @IBOutlet weak var commandButton: BorderedButton!
     @IBOutlet weak var deleteSectionButton: BorderedButton!
+    @IBOutlet weak var tableViewHeightContraint: NSLayoutConstraint!
     
     @IBOutlet weak var tableView: UITableView!
     
@@ -29,6 +35,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     var sectionNumber = 0
     var numSections = 0
     var action: MeditationAction!
+    var tableViewHeight: CGFloat = 0
         
     var completion: ((_ section: MeditationSection?) -> Void)?
     
@@ -48,33 +55,48 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        sheetPresentationController?.detents = [.medium()]
-        sheetPresentationController?.delegate = self
-        sheetPresentationController?.selectedDetentIdentifier = .medium
         
         sectionLabel.text = "Section \(sectionNumber + 1) / \(numSections)"
         
         pickerView.delegate = self
         pickerView.dataSource = self
         
+        setupSheetPresentationController()
         setupTableView()
                         
         if action == .new {
             deleteSectionButton.isHidden = true
         }
+        
+        tableViewHeight = setupTableViewHeight()
     }
     
     override func viewDidLayoutSubviews() {
-          super.viewDidLayoutSubviews()
+        super.viewDidLayoutSubviews()
+        tableViewHeight = setupTableViewHeight()
+    }
+    
+    
+    private func setupTableViewHeight() -> CGFloat {
+        var totalHeight: CGFloat = 0
+        
+        for indexPath in tableView.indexPathsForVisibleRows ?? [] {
+            totalHeight += tableView.rectForRow(at: indexPath).height
+        }
 
-          var totalHeight: CGFloat = 0
-          for indexPath in tableView.indexPathsForVisibleRows ?? [] {
-              totalHeight += tableView.rectForRow(at: indexPath).height
-          }
-
-          tableView.frame.size.height = totalHeight
-      }
+        tableView.frame.size.height = totalHeight
+        
+        print(totalHeight)
+        
+        return totalHeight
+    }
+    
+    private func setupSheetPresentationController() {
+        sheetPresentationController?.detents = [.medium()]
+        sheetPresentationController?.delegate = self
+        sheetPresentationController?.selectedDetentIdentifier = .medium
+        sheetPresentationController?.presentingViewController.isModalInPresentation = true
+    }
     
     private func setupTableView() {
         tableView.delegate = self
@@ -143,15 +165,36 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     }
     
     private func hideTableView() {
-        tableView.isHidden = true
+        UIView.animate(withDuration: 0.5) {
+            var frame = self.tableView.frame
+            frame.size.height = -self.tableViewHeight
+            self.tableView.frame = frame
+                        
+            Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { timer in
+                self.tableView.isHidden = true
+            }
+            self.view.layoutIfNeeded()
+        }
+        
+        self.tableView.frame.size.height = 10
     }
     
     private func showTableView() {
-        tableView.isHidden = false
+        self.tableView.isHidden = false
+        self.tableView.frame.size.height = 0
+        
+        UIView.animate(withDuration: 0.5) {
+            var frame = self.tableView.frame
+            frame.size.height = self.tableViewHeight
+            self.tableView.frame = frame
+            
+            self.view.layoutIfNeeded()
+        }
+    
     }
     
     private func toggleTableView() {
-        tableView.isHidden = !tableView.isHidden
+        tableView.isHidden ? showTableView() : hideTableView()
     }
     
     private func changeSectionCommand(_ section: MeditationSection) {
@@ -187,9 +230,7 @@ extension NewOrEditSectionSheetViewController: UITableViewDataSource {
         
         content.text = section.title
         content.textProperties.color = UIColor.tintColor
-        
-        print(cell.bounds)
-        
+                
         cell.contentConfiguration = content
         
         
