@@ -30,6 +30,12 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         
     var completion: ((_ section: MeditationSection?) -> Void)?
     
+    let sections: [MeditationSection] = [
+        MeditationSection.timer(duration: 0),
+        MeditationSection.sound(path: "", source: .local),
+        MeditationSection.music(path: "", source: .local)
+    ]
+        
     init() {
         super.init(nibName: "NewOrEditSectionSheetViewController", bundle: Bundle(for: NewOrEditSectionSheetViewController.self))
     }
@@ -125,22 +131,27 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
 }
 
 extension NewOrEditSectionSheetViewController: UITableViewDelegate {
-    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        
+    }
 }
 
 extension NewOrEditSectionSheetViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 5
+        return sections.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let section = sections[indexPath.row]
         let cell = UITableViewCell(style: .default, reuseIdentifier: "test")
         
         var content = cell.defaultContentConfiguration()
         
-        content.text = "Hallo"
+        content.text = section.title
+        content.textProperties.color = UIColor.tintColor
         
         cell.contentConfiguration = content
+        
         
         return cell
     }
