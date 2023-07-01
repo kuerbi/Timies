@@ -9,16 +9,22 @@ import UIKit
 
 class SectionItemAdd: UITableViewCell {
     static let identifier = "SectionItemAdd"
-
+    
+    @IBOutlet weak var addSectionButton: UIButton!
+    
+    var pressedActionButton: (() -> Void)?
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
+        
+        addSectionButton.tintColor = UIColor(named: "MyGreen")
     }
 
-    override func setSelected(_ selected: Bool, animated: Bool) {
-        super.setSelected(selected, animated: animated)
-
-        // Configure the view for the selected state
+    @IBAction func sectionButtonPressed(_ sender: UIButton) {
+        if let pressedActionButton = pressedActionButton {
+            pressedActionButton()
+        }
     }
     
 }

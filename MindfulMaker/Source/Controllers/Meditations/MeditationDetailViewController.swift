@@ -241,6 +241,7 @@ class MeditationDetailViewController: UIViewController {
         }
         
         reminderCell?.editButton.isHidden = !editing
+        tableView.reloadData()
     }
     
     func sectionHeader(_ text: String) -> UIView {
@@ -325,6 +326,18 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         }
     }
     
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        let sections = meditationCreatorService.meditation.sections
+        
+        if indexPath.section == sectionMasterHeader {
+            return 0
+        } else if indexPath.section == sectionReminder {
+            return 111
+        } else {
+            return 53 + (isEditing && indexPath.row == sections.count ? 20 : 0)
+        }
+    }
+    
     func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
         return indexPath.section == sectionListSection
     }
@@ -340,11 +353,19 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
         guard destinationIndexPath.section == 2 else {  return  }
         
-        if sourceIndexPath.section == sectionListSection && destinationIndexPath.section == sectionListSection {
-            let cellToMove = meditationCreatorService.meditation.sections[sourceIndexPath.row]
-            meditationCreatorService.meditation.sections.remove(at: sourceIndexPath.row)
-            meditationCreatorService.meditation.sections.insert(cellToMove, at: destinationIndexPath.row)
+        let sections = meditationCreatorService.meditation.sections
+        
+        if sourceIndexPath.row == sections.count {
+            tableView.reloadData()
+        } else {
+            if sourceIndexPath.section == sectionListSection && destinationIndexPath.section == sectionListSection {
+                let cellToMove = meditationCreatorService.meditation.sections[sourceIndexPath.row]
+                meditationCreatorService.meditation.sections.remove(at: sourceIndexPath.row)
+                meditationCreatorService.meditation.sections.insert(cellToMove, at: destinationIndexPath.row)
+            }
         }
+        
+    
     }
     
     func tableView(_ tableView: UITableView, targetIndexPathForMoveFromRowAt sourceIndexPath: IndexPath, toProposedIndexPath proposedDestinationIndexPath: IndexPath) -> IndexPath {
@@ -393,16 +414,6 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         
         return 1
     }
-    
-    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        if indexPath.section == sectionMasterHeader {
-            return 0
-        } else if indexPath.section == sectionReminder {
-            return 111
-        } else {
-            return 53
-        }
-    }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.section == 1 {
@@ -414,18 +425,33 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         } else if indexPath.section == sectionListSection {
             let sections = meditationCreatorService.meditation.sections
             
-            print(indexPath.row)
-            
-            let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
-                        
             if indexPath.row < sections.count {
-                let section = sections[indexPath.row]
+                let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
+                            
+                if indexPath.row < sections.count {
+                    let section = sections[indexPath.row]
+                    
+                    cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.title
+                    cell.valueLabel.text = section.value
+                  }
                 
-                cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.title
-                cell.valueLabel.text = section.value
-              }
+                return cell
+            } else {
+                let cell = tableView.dequeueReusableCell(withIdentifier: SectionItemAdd.identifier, for: indexPath) as! SectionItemAdd
+                cell.pressedActionButton = {
+                    let n = self.meditationCreatorService.meditation.sections.count
+                    
+                    self.openEditSheetWith(section: nil, sectionNumber: n) { section  in
+                        if section != nil {
+                            self.meditationCreatorService.addSection(section: MeditationSection.timer(duration: 30))
+                            self.reloadData()
+                        }
+                    }
+                }
+                return cell
+            }
             
-            return cell
+          
 
         }
         
