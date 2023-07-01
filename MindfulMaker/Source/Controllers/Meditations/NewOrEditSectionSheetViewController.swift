@@ -19,6 +19,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     @IBOutlet weak var commandButton: BorderedButton!
     @IBOutlet weak var deleteSectionButton: BorderedButton!
     
+    @IBOutlet weak var tableView: UITableView!
     
     let data: [Int] = [1,2,3,4,5,6,7]
 
@@ -48,10 +49,20 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         
         pickerView.delegate = self
         pickerView.dataSource = self
-                
+        
+        setupTableView()
+                        
         if action == .new {
             deleteSectionButton.isHidden = true
         }
+    }
+    
+    private func setupTableView() {
+        tableView.delegate = self
+        tableView.dataSource = self
+        tableView.layer.borderWidth = 2.0
+        tableView.layer.borderColor = UIColor.tintColor.cgColor
+        tableView.layer.cornerRadius = 12
     }
     
     
@@ -113,20 +124,24 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     }
 }
 
-class CustomSheetPresentationController: UIPresentationController {
-    private var customDetents: [UISheetPresentationController.Detent]
+extension NewOrEditSectionSheetViewController: UITableViewDelegate {
+    
+}
 
-    init(presentedViewController: UIViewController, presenting presentingViewController: UIViewController?, customDetents: [UISheetPresentationController.Detent]) {
-        self.customDetents = customDetents
-        super.init(presentedViewController: presentedViewController, presenting: presentingViewController)
+extension NewOrEditSectionSheetViewController: UITableViewDataSource {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return 5
     }
-
-    override var frameOfPresentedViewInContainerView: CGRect {
-        // Customize the presented view's frame here based on your detents
-        let yOffset = containerView!.bounds.height - 300
-        return CGRect(x: 0, y: yOffset, width: containerView!.bounds.width, height: 300)
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = UITableViewCell(style: .default, reuseIdentifier: "test")
+        
+        var content = cell.defaultContentConfiguration()
+        
+        content.text = "Hallo"
+        
+        cell.contentConfiguration = content
+        
+        return cell
     }
-
-    // Track the currently selected detent index (you can set the default value)
-    var selectedDetentIndex: Int = 0
 }
