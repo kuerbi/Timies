@@ -49,11 +49,11 @@ class MeditationCreatorService {
         repository.create(meditation: meditation)
     }
 
-    func addSection(section: MeditationSection) {
+    func insertSectionAt(_ section: MeditationSection, at: Int) {
         guard meditation.isNotEmpty() else {
             fatalError("Meditation must not be empty")
         }
         
-        meditation.sections.append(section)
+        meditation.sections.insert(section, at: at)
     }
 }

@@ -340,8 +340,15 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         
         if sourceIndexPath.row == sections.count {
             if sourceIndexPath.row != destinationIndexPath.row {
+                // Insert new Section between elements
                 openEditSheetWith(section: nil, sectionNumber: destinationIndexPath.row) { section in
-                    print(section)
+                    if section != nil {
+                        // For testing
+                        let newSection = MeditationSection.timer(duration: 15)
+                        
+                        self.meditationCreatorService.insertSectionAt(newSection, at: destinationIndexPath.row)
+                        self.reloadData()
+                    }
                 }
             }
            
@@ -379,10 +386,6 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     selectedSection = meditation.sections[indexPath.row]
                 } else {
                     selectedSection = nil
-                }
-                
-                openEditSheetWith(section: selectedSection, sectionNumber: indexPath.row) { section in
-                    print(section)
                 }
             }
         }
@@ -432,7 +435,10 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     
                     self.openEditSheetWith(section: nil, sectionNumber: n) { section  in
                         if section != nil {
-                            self.meditationCreatorService.addSection(section: MeditationSection.timer(duration: 30))
+                            // For testing
+                            let newSection = MeditationSection.timer(duration: 30)
+                            
+                            self.meditationCreatorService.insertSectionAt(newSection, at: n)
                             self.reloadData()
                         }
                     }
