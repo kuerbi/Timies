@@ -89,7 +89,7 @@ struct MeditationSection {
     var title: String {
         switch type {
             case .timer:
-                return "Timer"
+                return "Start Timer"
             case .sound:
                 return "Play Sound"
             case .music:

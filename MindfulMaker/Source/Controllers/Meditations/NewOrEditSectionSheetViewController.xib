@@ -74,10 +74,9 @@
                     <color key="backgroundColor" systemColor="systemBlueColor"/>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="iKc-4f-aVd" userLabel="TableViewContainer">
-                    <rect key="frame" x="76.666666666666686" y="153" width="240" height="132"/>
+                    <rect key="frame" x="106.66666666666669" y="148" width="180" height="132"/>
                     <color key="backgroundColor" systemColor="systemBrownColor"/>
                     <constraints>
-                        <constraint firstAttribute="width" constant="240" id="6K0-Oe-JWY"/>
                         <constraint firstAttribute="height" constant="132" id="u1T-Vx-fbm"/>
                     </constraints>
                 </view>
@@ -102,8 +101,9 @@
                 <constraint firstItem="8M9-0a-xEr" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="8" id="MQ4-ur-Lcq"/>
                 <constraint firstItem="8M9-0a-xEr" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="8" id="WIN-cD-IH5"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="5iw-xh-G7q" secondAttribute="trailing" constant="8" id="YPM-h7-l9z"/>
+                <constraint firstItem="iKc-4f-aVd" firstAttribute="width" secondItem="lux-kt-fbE" secondAttribute="width" id="Ze3-jH-xVb"/>
                 <constraint firstItem="Vlo-MU-QWl" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="Zzz-tN-E9k"/>
-                <constraint firstItem="iKc-4f-aVd" firstAttribute="top" secondItem="lux-kt-fbE" secondAttribute="bottom" constant="8" id="eqh-BU-RyU"/>
+                <constraint firstItem="iKc-4f-aVd" firstAttribute="top" secondItem="lux-kt-fbE" secondAttribute="bottom" constant="3" id="eqh-BU-RyU"/>
                 <constraint firstItem="jUS-5x-9Qk" firstAttribute="centerY" secondItem="5iw-xh-G7q" secondAttribute="centerY" id="hWt-iW-OvK"/>
                 <constraint firstItem="iKc-4f-aVd" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="kvb-ru-Sln"/>
                 <constraint firstItem="lux-kt-fbE" firstAttribute="top" secondItem="jUS-5x-9Qk" secondAttribute="bottom" constant="8" id="ndz-8A-ypf"/>
