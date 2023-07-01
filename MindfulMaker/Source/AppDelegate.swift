@@ -19,7 +19,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                 
          #if DEBUG
         let defaultPath = Realm.Configuration.defaultConfiguration.fileURL?.path
-        try! FileManager.default.removeItem(atPath: defaultPath!)
+        do {
+            try FileManager.default.removeItem(atPath: defaultPath!)
+        } catch {
+            
+        }
         #endif
          fillTestData()
         
