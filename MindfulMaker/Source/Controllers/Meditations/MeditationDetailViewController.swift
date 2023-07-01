@@ -43,9 +43,9 @@ class MeditationDetailViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
                 
-        if meditation.sections.count == 0 {
-            startMeditationButton.isEnabled = false
-        }
+        
+        startMeditationButton.isEnabled = meditation.sections.count != 0
+        
         
         if isCreatingNew {
             meditation = Meditation(title: "No Title", subtitle: "No Subtitle", sections: [])
@@ -58,11 +58,8 @@ class MeditationDetailViewController: UIViewController {
         masterHeader = sectionHeaderMaster()
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
-        startMeditationButton.isHidden = isEditing
-        previewPauseButton.isHidden = isEditing
-        
+ 
         setupTableView()
-        reloadData()
     }
     
     private func reloadData() {
@@ -92,13 +89,13 @@ class MeditationDetailViewController: UIViewController {
         tableView.register(UINib(nibName: "ReminderCell", bundle: nil), forCellReuseIdentifier: ReminderCell.identifier)
         tableView.register(UINib(nibName: "SectionItemAdd", bundle: nil), forCellReuseIdentifier: SectionItemAdd.identifier)
         
-        tableView.setEditing(isEditing, animated: true)
+       // tableView.setEditing(isEditing, animated: true)
         tableView.backgroundColor = .clear
         tableView.allowsSelectionDuringEditing = true
         tableView.contentInset.bottom = startMeditationButton.frame.height
         tableView.delegate = self
         tableView.dataSource = self
-        
+       
         sectionItemAdd = tableView.dequeueReusableCell(withIdentifier: SectionItemAdd.identifier) as? SectionItemAdd
         sectionItemAdd.isHidden = true
     }
@@ -151,12 +148,7 @@ class MeditationDetailViewController: UIViewController {
     
     @IBAction func editButtonPressed(_ sender: UIBarButtonItem) {
         setEditing(true)
-        
-        tableView.setEditing(isEditing, animated: true)
-        
-        startMeditationButton.isHidden = true
-        previewPauseButton.isHidden = true
-        
+                
         meditationCreatorService.makeCopyOfMeditation()
         meditationService.stopPreviewMusic()
     }
@@ -205,25 +197,29 @@ class MeditationDetailViewController: UIViewController {
     override func setEditing(_ editing: Bool, animated: Bool = true) {
         super.setEditing(editing, animated: animated)
         
+        tableView.setEditing(editing, animated: true)
+        
         if editing {
             addCancelButton()
             addDoneButton()
-            sectionItemAdd.isHidden = false
+            
+            sectionItemAdd.showWithAnimation()
+            startMeditationButton.hideWithAnimation()
+            previewPauseButton.hideWithAnimation()
         } else {
             navigationItem.leftBarButtonItem = nil
             addEditButton()
-            startMeditationButton.isHidden = false
-            previewPauseButton.isHidden = false
-            sectionItemAdd.isHidden = true
+            sectionItemAdd.hideWithAnimation()
+            startMeditationButton.showWithAnimation()
+            previewPauseButton.showWithAnimation()
+            
             playOrPausePreviewMusic()
-            tableView.setEditing(isEditing, animated: true)
             
             // When we finished a new editing the meditation is not new anymore
             isCreatingNew = false
-            
-            startMeditationButton.isEnabled = meditation.sections.count > 0
         }
         
+        startMeditationButton.isEnabled = meditation.sections.count > 0
         reminderCell?.editButton.isHidden = !editing
     }
     
