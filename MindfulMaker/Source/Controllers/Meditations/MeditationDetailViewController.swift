@@ -341,7 +341,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         guard destinationIndexPath.section == 2 else {  return  }
         
         let sections = meditationCreatorService.meditation.sections
-        
+                    
         if sourceIndexPath.row == sections.count {
             if sourceIndexPath.row != destinationIndexPath.row {
                 // Insert new Section between elements
@@ -370,7 +370,9 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     
     func tableView(_ tableView: UITableView, targetIndexPathForMoveFromRowAt sourceIndexPath: IndexPath, toProposedIndexPath proposedDestinationIndexPath: IndexPath) -> IndexPath {
     
-        if proposedDestinationIndexPath.row == 0 || proposedDestinationIndexPath.section != sectionListSection {
+        let sections = meditationCreatorService.meditation.sections
+        
+        if proposedDestinationIndexPath.row == 0 || proposedDestinationIndexPath.row == sections.count || proposedDestinationIndexPath.section != sectionListSection {
             return sourceIndexPath
         }
         

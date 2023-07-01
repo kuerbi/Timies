@@ -9,6 +9,9 @@ import UIKit
 
 class SectionItemPreviewCell: UITableViewCell {
     static let identifier = "SectionItemPreviewCell"
+
+    static let controlClassName = "UITableViewCellReorderControl"
+
     
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var valueLabel: UILabel!
@@ -42,8 +45,20 @@ class SectionItemPreviewCell: UITableViewCell {
         if isLastCell {
             // applyDesignForLastCell(cellBounds: bounds)
         }
-    }
         
+      //  if isEditing { setReorderImageColor(.tintColor) }
+    }
+    
+    // For making the sort icon blue
+//    func setReorderImageColor(_ color: UIColor) {
+//        for view in subviews where view.classForCoder.description() == Self.controlClassName {
+//            if let imageView = view.subviews
+//                .first(where: { $0.isKind(of: UIImageView.self) }) as? UIImageView {
+//                imageView.image = imageView.image?.withTintColor(color)
+//            }
+//        }
+//    }
+//        
 //    func applyDesignForFirstCell(cellBounds: CGRect) {
 //        let maskPath = UIBezierPath(roundedRect: cellBounds, byRoundingCorners: [.topLeft, .topRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
 //
