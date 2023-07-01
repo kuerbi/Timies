@@ -152,8 +152,6 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     }
     
     private func hideTableView() {
-        containerView.isHidden = false
-
         UIView.animate(withDuration: animationDuration) {
             self.tableView.alpha = 0.0
             self.tableView.layoutIfNeeded()
@@ -167,7 +165,6 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     private func showTableView() {
         tableView.isHidden = false
         tableView.frame.size.height = 0
-        containerView.isHidden = true
         
         UIView.animate(withDuration: animationDuration) {
             var frame = self.tableView.frame
