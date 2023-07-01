@@ -34,9 +34,9 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        sheetPresentationController?.detents = [.large()]
+        sheetPresentationController?.detents = [.medium()]
         sheetPresentationController?.delegate = self
-        sheetPresentationController?.selectedDetentIdentifier = .large
+        sheetPresentationController?.selectedDetentIdentifier = .medium
         
         sectionLabel.text = "Section \(sectionNumber + 1) / \(numSections)"
         
@@ -101,4 +101,22 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         // TODO: RETURN THE SAME SECTION
         completion!(nil)
     }
+}
+
+class CustomSheetPresentationController: UIPresentationController {
+    private var customDetents: [UISheetPresentationController.Detent]
+
+    init(presentedViewController: UIViewController, presenting presentingViewController: UIViewController?, customDetents: [UISheetPresentationController.Detent]) {
+        self.customDetents = customDetents
+        super.init(presentedViewController: presentedViewController, presenting: presentingViewController)
+    }
+
+    override var frameOfPresentedViewInContainerView: CGRect {
+        // Customize the presented view's frame here based on your detents
+        let yOffset = containerView!.bounds.height - 300
+        return CGRect(x: 0, y: yOffset, width: containerView!.bounds.width, height: 300)
+    }
+
+    // Track the currently selected detent index (you can set the default value)
+    var selectedDetentIndex: Int = 0
 }

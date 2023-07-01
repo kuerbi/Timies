@@ -4,6 +4,7 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21678"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -39,8 +40,19 @@
                         <action selector="saveButtonPressed:" destination="-1" eventType="touchUpInside" id="2Eu-QP-xjG"/>
                     </connections>
                 </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lux-kt-fbE" userLabel="Command Button" customClass="BorderedButton" customModule="MindfulMaker" customModuleProvider="target">
+                    <rect key="frame" x="147.66666666666666" y="103" width="98" height="35"/>
+                    <state key="normal" title="Button"/>
+                    <buttonConfiguration key="configuration" style="plain" image="ellipsis.circle" catalog="system" title="Timer" imagePadding="4"/>
+                    <connections>
+                        <action selector="commandButtonPressed:" destination="-1" eventType="touchUpInside" id="dQU-Xo-zRV"/>
+                    </connections>
+                </button>
                 <pickerView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cea-1d-eax">
-                    <rect key="frame" x="36.666666666666657" y="570" width="320" height="216"/>
+                    <rect key="frame" x="36.666666666666657" y="521" width="320" height="215"/>
+                    <constraints>
+                        <constraint firstAttribute="height" relation="lessThanOrEqual" constant="215" id="91e-rS-FER"/>
+                    </constraints>
                 </pickerView>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Section 1" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jUS-5x-9Qk">
                     <rect key="frame" x="161.66666666666666" y="74.333333333333329" width="70" height="20.666666666666671"/>
@@ -48,20 +60,16 @@
                     <nil key="textColor"/>
                     <nil key="highlightedColor"/>
                 </label>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="q0o-G8-n43">
-                    <rect key="frame" x="129" y="767" width="135.33333333333337" height="35"/>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="q0o-G8-n43" customClass="BorderedButton" customModule="MindfulMaker" customModuleProvider="target">
+                    <rect key="frame" x="32" y="744" width="329" height="42"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="42" id="N35-xk-s6N"/>
+                    </constraints>
+                    <color key="tintColor" name="Destructive"/>
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" title="Delete Section"/>
                     <connections>
                         <action selector="deleteSectionButtonPressed:" destination="-1" eventType="touchUpInside" id="Frm-4C-aCl"/>
-                    </connections>
-                </button>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lux-kt-fbE" customClass="BorderedButton" customModule="MindfulMaker" customModuleProvider="target">
-                    <rect key="frame" x="147.66666666666666" y="103" width="98" height="35"/>
-                    <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" image="ellipsis.circle" catalog="system" title="Timer" imagePadding="4"/>
-                    <connections>
-                        <action selector="commandButtonPressed:" destination="-1" eventType="touchUpInside" id="dQU-Xo-zRV"/>
                     </connections>
                 </button>
             </subviews>
@@ -70,14 +78,16 @@
             <constraints>
                 <constraint firstItem="jUS-5x-9Qk" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="1AT-0g-n3x"/>
                 <constraint firstItem="q0o-G8-n43" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="4e7-eu-sDU"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="q0o-G8-n43" secondAttribute="bottom" constant="16" id="9TM-M3-5yb"/>
-                <constraint firstItem="q0o-G8-n43" firstAttribute="bottom" secondItem="Cea-1d-eax" secondAttribute="bottom" constant="16" id="Agz-25-91D"/>
+                <constraint firstItem="Cea-1d-eax" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="8Cf-2R-6w1"/>
+                <constraint firstItem="q0o-G8-n43" firstAttribute="top" secondItem="Cea-1d-eax" secondAttribute="bottom" constant="8" id="COK-Zq-FAE"/>
                 <constraint firstItem="5iw-xh-G7q" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="8" id="CVT-XK-zHT"/>
+                <constraint firstItem="q0o-G8-n43" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="32" id="DYn-SU-5c1"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="q0o-G8-n43" secondAttribute="bottom" priority="900" constant="32" id="Dxh-Wu-OPb"/>
                 <constraint firstItem="8M9-0a-xEr" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="8" id="MQ4-ur-Lcq"/>
                 <constraint firstItem="8M9-0a-xEr" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="8" id="WIN-cD-IH5"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="5iw-xh-G7q" secondAttribute="trailing" constant="8" id="YPM-h7-l9z"/>
-                <constraint firstItem="Cea-1d-eax" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="f8p-6U-65X"/>
                 <constraint firstItem="jUS-5x-9Qk" firstAttribute="centerY" secondItem="5iw-xh-G7q" secondAttribute="centerY" id="hWt-iW-OvK"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="q0o-G8-n43" secondAttribute="trailing" constant="32" id="hw2-sZ-AdK"/>
                 <constraint firstItem="lux-kt-fbE" firstAttribute="top" secondItem="jUS-5x-9Qk" secondAttribute="bottom" constant="8" id="ndz-8A-ypf"/>
                 <constraint firstItem="lux-kt-fbE" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="z2m-fK-JqI"/>
             </constraints>
@@ -86,6 +96,9 @@
     </objects>
     <resources>
         <image name="ellipsis.circle" catalog="system" width="128" height="123"/>
+        <namedColor name="Destructive">
+            <color red="1" green="0.0" blue="0.53700000047683716" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
