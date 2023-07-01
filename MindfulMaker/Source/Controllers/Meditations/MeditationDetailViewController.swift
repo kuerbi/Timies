@@ -220,12 +220,15 @@ class MeditationDetailViewController: UIViewController {
             sectionItemAdd.showWithAnimation()
             startMeditationButton.hideWithAnimation()
             previewPauseButton.hideWithAnimation()
+            reminderCell?.editButton.showWithAnimation()
         } else {
             navigationItem.leftBarButtonItem = nil
             addEditButton()
             sectionItemAdd.hideWithAnimation()
             startMeditationButton.showWithAnimation()
             previewPauseButton.showWithAnimation()
+            reminderCell?.editButton.hideWithAnimation()
+
             
             playOrPausePreviewMusic()
             
@@ -234,7 +237,7 @@ class MeditationDetailViewController: UIViewController {
         }
         
         startMeditationButton.isEnabled = meditation.sections.count > 0
-        reminderCell?.editButton.isHidden = !editing
+ 
     }
     
     func sectionHeader(_ text: String) -> UIView {
