@@ -163,7 +163,9 @@ class MeditationDetailViewController: UIViewController {
     
     
     @IBAction func editButtonPressed(_ sender: UIBarButtonItem) {
-        let indexPath = IndexPath(row: meditation.sections.count, section: sectionListSection)
+        let lastSection = tableView.numberOfSections - 1
+        let lastRow = tableView.numberOfRows(inSection: lastSection) - 1
+        let indexPath = IndexPath(row: lastRow, section: lastSection)
         
         tableView.scrollToRow(at: indexPath, at: .bottom, animated: true)
         
