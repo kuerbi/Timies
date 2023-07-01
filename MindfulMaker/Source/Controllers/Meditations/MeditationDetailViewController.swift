@@ -311,7 +311,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         } else if indexPath.section == sectionReminder {
             return 111
         } else {
-            return 53 + (isEditing && indexPath.row == sections.count ? 20 : 0)
+            return 53 + (indexPath.row == sections.count ? 20 : 0)
         }
     }
     
@@ -411,7 +411,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         }
         
         if section == sectionListSection {
-            return meditationCreatorService.meditation.sections.count + (isEditing ? 1 : 0)
+            return meditationCreatorService.meditation.sections.count + 1
         }
         
         return 1
