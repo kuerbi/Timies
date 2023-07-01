@@ -15,15 +15,12 @@
         <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="90" id="KGk-i7-Jjw" customClass="SectionItemAdd" customModule="MindfulMaker" customModuleProvider="target">
             <rect key="frame" x="0.0" y="0.0" width="320" height="90"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" ambiguous="YES" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
                 <rect key="frame" x="0.0" y="0.0" width="320" height="90"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="auP-yh-rkc">
-                        <rect key="frame" x="16" y="12" width="288" height="64"/>
-                        <constraints>
-                            <constraint firstAttribute="height" constant="64" id="cdd-Nv-VUs"/>
-                        </constraints>
+                        <rect key="frame" x="16" y="12" width="288" height="66"/>
                         <color key="tintColor" name="AccentColor"/>
                         <state key="normal" title="Button"/>
                         <buttonConfiguration key="configuration" style="filled" title="Section" imagePadding="4" cornerStyle="capsule">
@@ -36,11 +33,11 @@
                     </button>
                 </subviews>
                 <constraints>
-                    <constraint firstAttribute="bottom" secondItem="auP-yh-rkc" secondAttribute="bottom" constant="12" id="0D6-cr-bsr"/>
+                    <constraint firstItem="auP-yh-rkc" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="ERd-zu-OSj"/>
+                    <constraint firstAttribute="bottom" secondItem="auP-yh-rkc" secondAttribute="bottom" constant="12" id="Gad-wf-Mj5"/>
                     <constraint firstItem="auP-yh-rkc" firstAttribute="centerX" secondItem="H2p-sc-9uM" secondAttribute="centerX" id="P4j-QW-KF2"/>
                     <constraint firstItem="auP-yh-rkc" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="16" id="UQe-3g-xiY"/>
                     <constraint firstItem="auP-yh-rkc" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="12" id="Zef-FN-gnr"/>
-                    <constraint firstAttribute="trailing" secondItem="auP-yh-rkc" secondAttribute="trailing" constant="16" id="gPr-Kg-GxU"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>

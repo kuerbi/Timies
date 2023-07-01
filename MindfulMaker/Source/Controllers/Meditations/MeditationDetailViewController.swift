@@ -334,13 +334,14 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         let sections = meditationCreatorService.meditation.sections
-        
+                
         if indexPath.section == sectionMasterHeader {
             return 0
         } else if indexPath.section == sectionReminder {
             return 111
         } else {
-            return indexPath.row == sections.count ? sectionItemAdd.frame.size.height : 53
+            // TODO: Maybe should fix hardcoded values
+            return indexPath.row == sections.count ? 88 : 53
         }
     }
     
