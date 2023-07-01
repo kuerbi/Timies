@@ -82,7 +82,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     
     @IBAction func commandButtonPressed(_ sender: BorderedButton) {
-        showTableView()
+        toggleTableView()
     }
     
         
@@ -135,6 +135,10 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     private func showTableView() {
         tableView.isHidden = false
+    }
+    
+    private func toggleTableView() {
+        tableView.isHidden = !tableView.isHidden
     }
 }
 
