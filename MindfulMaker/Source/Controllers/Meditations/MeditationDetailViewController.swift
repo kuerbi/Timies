@@ -41,6 +41,12 @@ class MeditationDetailViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        print(meditation.sections.count)
+        
+        if meditation.sections.count == 0 {
+            startMeditationButton.isEnabled = false
+        }
+        
         if isEditing {
             setEditing(true)
         }
@@ -188,6 +194,8 @@ class MeditationDetailViewController: UIViewController {
         // When we finished a new editing the meditation is not new anymore
         isCreatingNew = false
         
+        
+        startMeditationButton.isEnabled = meditation.sections.count > 0
         reloadData()
     }
   
