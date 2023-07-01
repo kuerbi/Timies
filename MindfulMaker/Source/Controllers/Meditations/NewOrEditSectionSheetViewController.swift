@@ -23,6 +23,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     @IBOutlet weak var pickerView: UIPickerView!
     @IBOutlet weak var commandButton: BorderedButton!
     @IBOutlet weak var deleteSectionButton: BorderedButton!
+    
     @IBOutlet weak var tableViewHeightContraint: NSLayoutConstraint!
     
     @IBOutlet weak var tableView: UITableView!
@@ -85,9 +86,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         }
 
         tableView.frame.size.height = totalHeight
-        
-        print(totalHeight)
-        
+                
         return totalHeight
     }
     
@@ -167,16 +166,16 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     private func hideTableView() {
         UIView.animate(withDuration: 0.5) {
             var frame = self.tableView.frame
+            frame.origin.y = 0
             frame.size.height = -self.tableViewHeight
             self.tableView.frame = frame
                         
             Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { timer in
                 self.tableView.isHidden = true
             }
-            self.view.layoutIfNeeded()
+            
+           // self.view.layoutIfNeeded()
         }
-        
-        self.tableView.frame.size.height = 10
     }
     
     private func showTableView() {
@@ -188,7 +187,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
             frame.size.height = self.tableViewHeight
             self.tableView.frame = frame
             
-            self.view.layoutIfNeeded()
+          //  self.view.layoutIfNeeded()
         }
     
     }
