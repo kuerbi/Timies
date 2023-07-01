@@ -98,6 +98,20 @@ class MeditationDetailViewController: UIViewController {
        
         sectionItemAdd = tableView.dequeueReusableCell(withIdentifier: SectionItemAdd.identifier) as? SectionItemAdd
         sectionItemAdd.isHidden = true
+        sectionItemAdd.pressedActionButton = {
+            let n = self.meditationCreatorService.meditation.sections.count
+            
+            // Create a new Section
+            self.openEditSheetWith(section: nil, sectionNumber: n, action: .new) { section  in
+                if section != nil {
+                    // For testing
+                    let newSection = MeditationSection.timer(duration: 30)
+                    
+                    self.meditationCreatorService.insertSectionAt(newSection, at: n)
+                    self.reloadData()
+                }
+            }
+        }
     }
 
     
@@ -442,21 +456,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 
                 return cell
             } else {
-                print("foo")
-                sectionItemAdd.pressedActionButton = {
-                    let n = self.meditationCreatorService.meditation.sections.count
-                    
-                    // Create a new Section
-                    self.openEditSheetWith(section: nil, sectionNumber: n, action: .new) { section  in
-                        if section != nil {
-                            // For testing
-                            let newSection = MeditationSection.timer(duration: 30)
-                            
-                            self.meditationCreatorService.insertSectionAt(newSection, at: n)
-                            self.reloadData()
-                        }
-                    }
-                }
+                
                 return sectionItemAdd
             }
             
