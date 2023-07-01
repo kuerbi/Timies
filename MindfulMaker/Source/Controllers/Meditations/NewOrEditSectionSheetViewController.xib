@@ -13,6 +13,7 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="NewOrEditSectionSheetViewController" customModule="MindfulMaker" customModuleProvider="target">
             <connections>
                 <outlet property="commandButton" destination="lux-kt-fbE" id="52S-Jh-GBa"/>
+                <outlet property="containerView" destination="Vlo-MU-QWl" id="pka-aE-LFl"/>
                 <outlet property="deleteSectionButton" destination="q0o-G8-n43" id="eKy-U7-dFI"/>
                 <outlet property="sectionLabel" destination="jUS-5x-9Qk" id="gXT-l9-BFL"/>
                 <outlet property="tableView" destination="PTA-XK-bjF" id="tE5-W6-r7c"/>
@@ -73,27 +74,36 @@
                     <nil key="textColor"/>
                     <nil key="highlightedColor"/>
                 </label>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Vlo-MU-QWl" userLabel="Container">
+                    <rect key="frame" x="16" y="154" width="361" height="574"/>
+                    <color key="backgroundColor" systemColor="systemBlueColor"/>
+                </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
                 <constraint firstItem="jUS-5x-9Qk" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="1AT-0g-n3x"/>
+                <constraint firstItem="Vlo-MU-QWl" firstAttribute="top" secondItem="lux-kt-fbE" secondAttribute="bottom" constant="16" id="3Mw-RW-gTS"/>
                 <constraint firstItem="q0o-G8-n43" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="4e7-eu-sDU"/>
                 <constraint firstItem="PTA-XK-bjF" firstAttribute="top" secondItem="lux-kt-fbE" secondAttribute="bottom" constant="16" id="5Fh-O0-b6j"/>
                 <constraint firstItem="PTA-XK-bjF" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="6Y5-CF-vnn"/>
+                <constraint firstItem="q0o-G8-n43" firstAttribute="top" secondItem="Vlo-MU-QWl" secondAttribute="bottom" constant="16" id="Bdd-oB-80n"/>
                 <constraint firstItem="5iw-xh-G7q" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="8" id="CVT-XK-zHT"/>
+                <constraint firstItem="Vlo-MU-QWl" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="CtH-wY-0k7"/>
                 <constraint firstItem="q0o-G8-n43" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="32" id="DYn-SU-5c1"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="q0o-G8-n43" secondAttribute="bottom" priority="900" constant="32" id="Dxh-Wu-OPb"/>
                 <constraint firstItem="8M9-0a-xEr" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="8" id="MQ4-ur-Lcq"/>
                 <constraint firstItem="8M9-0a-xEr" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="8" id="WIN-cD-IH5"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="5iw-xh-G7q" secondAttribute="trailing" constant="8" id="YPM-h7-l9z"/>
+                <constraint firstItem="Vlo-MU-QWl" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="Zzz-tN-E9k"/>
                 <constraint firstItem="jUS-5x-9Qk" firstAttribute="centerY" secondItem="5iw-xh-G7q" secondAttribute="centerY" id="hWt-iW-OvK"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="q0o-G8-n43" secondAttribute="trailing" constant="32" id="hw2-sZ-AdK"/>
                 <constraint firstItem="lux-kt-fbE" firstAttribute="top" secondItem="jUS-5x-9Qk" secondAttribute="bottom" constant="8" id="ndz-8A-ypf"/>
                 <constraint firstItem="PTA-XK-bjF" firstAttribute="height" secondItem="i5M-Pr-FkT" secondAttribute="height" multiplier="0.5" id="yFT-Hu-xWN"/>
                 <constraint firstItem="lux-kt-fbE" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="z2m-fK-JqI"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Vlo-MU-QWl" secondAttribute="trailing" constant="16" id="zsu-yX-dvN"/>
             </constraints>
-            <point key="canvasLocation" x="-25" y="0.0"/>
+            <point key="canvasLocation" x="-25.190839694656489" y="0.0"/>
         </view>
     </objects>
     <resources>
@@ -103,6 +113,9 @@
         </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBlueColor">
+            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>
