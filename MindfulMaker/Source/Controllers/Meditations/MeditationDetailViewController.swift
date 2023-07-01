@@ -175,24 +175,6 @@ class MeditationDetailViewController: UIViewController {
     }
     
     
-    func finishEditing() {
-        setEditing(false)
-        
-        startMeditationButton.isHidden = false
-        previewPauseButton.isHidden = false
-        
-        playOrPausePreviewMusic()
-
-        tableView.setEditing(isEditing, animated: true)
-        
-        // When we finished a new editing the meditation is not new anymore
-        isCreatingNew = false
-        
-        
-        startMeditationButton.isEnabled = meditation.sections.count > 0
-        reloadData()
-    }
-  
     @objc func cancelButtonPressed() {
         // TODO: Show a dialog that the user will lose the data
         
@@ -202,7 +184,7 @@ class MeditationDetailViewController: UIViewController {
             navigationController?.popViewController(animated: true)
         }
         
-        finishEditing()
+        setEditing(false)
     }
     
     @objc func doneButtonPressed() {
@@ -211,7 +193,8 @@ class MeditationDetailViewController: UIViewController {
         } else {
             meditationCreatorService.updateMeditation()
         }
-        finishEditing()
+        
+        setEditing(false)
     }
     
     override func setEditing(_ editing: Bool, animated: Bool = true) {
@@ -223,13 +206,18 @@ class MeditationDetailViewController: UIViewController {
         } else {
             navigationItem.leftBarButtonItem = nil
             addEditButton()
+            startMeditationButton.isHidden = false
+            previewPauseButton.isHidden = false
+            playOrPausePreviewMusic()
+            tableView.setEditing(isEditing, animated: true)
+            
+            // When we finished a new editing the meditation is not new anymore
+            isCreatingNew = false
+            
+            startMeditationButton.isEnabled = meditation.sections.count > 0
         }
         
         reminderCell?.editButton.isHidden = !editing
-        
-        if tableView != nil {
-            tableView.reloadData()
-        }
     }
     
     func sectionHeader(_ text: String) -> UIView {
