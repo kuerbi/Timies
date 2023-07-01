@@ -196,7 +196,7 @@ extension NewOrEditSectionSheetViewController: UITableViewDelegate {
         
         changeSectionCommand(newSection!)
         
-       // hideTableView()
+        hideTableView()
     }
 }
 
