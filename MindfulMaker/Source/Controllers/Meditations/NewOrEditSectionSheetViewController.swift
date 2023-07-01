@@ -24,6 +24,8 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     let data: [Int] = [1,2,3,4,5,6,7]
 
     var section: MeditationSection?
+    var selectedSection: MeditationSection?
+    
     var sectionNumber = 0
     var numSections = 0
     var action: MeditationAction!
@@ -140,10 +142,19 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     private func toggleTableView() {
         tableView.isHidden = !tableView.isHidden
     }
+    
+    private func changeSectionCommand(_ section: MeditationSection) {
+        commandButton.setText(section.title)
+    }
 }
 
 extension NewOrEditSectionSheetViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        
+        selectedSection = sections[indexPath.row]
+        
+        changeSectionCommand(selectedSection!)
+        
         hideTableView()
     }
 }
