@@ -42,7 +42,7 @@ class MeditationDetailViewController: UIViewController {
         
     override func viewDidLoad() {
         super.viewDidLoad()
-                
+        
         setupTableView()
         
         startMeditationButton.isEnabled = meditation.sections.count != 0
@@ -160,6 +160,10 @@ class MeditationDetailViewController: UIViewController {
     
     
     @IBAction func editButtonPressed(_ sender: UIBarButtonItem) {
+        let indexPath = IndexPath(row: meditation.sections.count, section: sectionListSection)
+        
+        tableView.scrollToRow(at: indexPath, at: .bottom, animated: true)
+        
         setEditing(true)
                 
         meditationCreatorService.makeCopyOfMeditation()
