@@ -35,6 +35,8 @@ class MeditationDetailViewController: UIViewController {
         
     var selectedSection: MeditationSection?
     
+    var sectionItemAdd: SectionItemAdd!
+    
     var isCreatingNew: Bool = false
     var isPreviewMusicPaused: Bool = false
         
@@ -96,6 +98,9 @@ class MeditationDetailViewController: UIViewController {
         tableView.contentInset.bottom = startMeditationButton.frame.height
         tableView.delegate = self
         tableView.dataSource = self
+        
+        sectionItemAdd = tableView.dequeueReusableCell(withIdentifier: SectionItemAdd.identifier) as? SectionItemAdd
+        sectionItemAdd.isHidden = true
     }
 
     
@@ -203,11 +208,13 @@ class MeditationDetailViewController: UIViewController {
         if editing {
             addCancelButton()
             addDoneButton()
+            sectionItemAdd.isHidden = false
         } else {
             navigationItem.leftBarButtonItem = nil
             addEditButton()
             startMeditationButton.isHidden = false
             previewPauseButton.isHidden = false
+            sectionItemAdd.isHidden = true
             playOrPausePreviewMusic()
             tableView.setEditing(isEditing, animated: true)
             
@@ -428,7 +435,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             let sections = meditationCreatorService.meditation.sections
             
             if indexPath.row < sections.count {
-                let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
+                let cell = tableView.dequeueReusableCell(withIdentifier: SectionItemPreviewCell.identifier, for: indexPath) as! SectionItemPreviewCell
                             
                 if indexPath.row < sections.count {
                     let section = sections[indexPath.row]
@@ -439,8 +446,8 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 
                 return cell
             } else {
-                let cell = tableView.dequeueReusableCell(withIdentifier: SectionItemAdd.identifier, for: indexPath) as! SectionItemAdd
-                cell.pressedActionButton = {
+                print("foo")
+                sectionItemAdd.pressedActionButton = {
                     let n = self.meditationCreatorService.meditation.sections.count
                     
                     // Create a new Section
@@ -454,7 +461,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                         }
                     }
                 }
-                return cell
+                return sectionItemAdd
             }
             
           
