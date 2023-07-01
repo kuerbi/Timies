@@ -28,6 +28,8 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     @IBOutlet weak var tableView: UITableView!
     
+    let animationDuration = 0.25
+    
     var section: MeditationSection?
     var selectedSection: MeditationSection?
     
@@ -143,31 +145,24 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     }
     
     private func hideTableView() {
-        UIView.animate(withDuration: 0.5) {
-            self.tableView.isHidden = true
+        UIView.animate(withDuration: animationDuration) {
+            self.tableView.alpha = 0.0
             self.tableView.layoutIfNeeded()
+            
+            Timer.scheduledTimer(withTimeInterval: self.animationDuration, repeats: false) { timer in
+                self.tableView.isHidden = true
+            }
         }
-        
-        // Not workign as expected:
-//
-//            var frame = self.tableView.frame
-//            frame.size.height = 0
-//            self.tableView.frame = frame
-//            self.view.layoutIfNeeded()
-//
-//            Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { timer in
-//                self.tableView.isHidden = true
-//            }
-//        }
     }
     
     private func showTableView() {
         self.tableView.isHidden = false
         self.tableView.frame.size.height = 0
         
-        UIView.animate(withDuration: 0.5) {
+        UIView.animate(withDuration: animationDuration) {
             var frame = self.tableView.frame
             frame.size.height = self.tableViewHeight
+            self.tableView.alpha = 1.0
             self.tableView.frame = frame
             self.view.layoutIfNeeded()
         }
