@@ -10,7 +10,6 @@ import UIKit
 class SectionItemAdd: UITableViewCell {
     static let identifier = "SectionItemAdd"
 
-    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code

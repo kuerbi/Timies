@@ -4,6 +4,7 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21678"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -11,32 +12,36 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
-        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" id="KGk-i7-Jjw" customClass="SectionItemAdd" customModule="MindfulMaker" customModuleProvider="target">
-            <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="53" id="KGk-i7-Jjw" customClass="SectionItemAdd" customModule="MindfulMaker" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="53"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
             <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
-                <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+                <rect key="frame" x="0.0" y="0.0" width="320" height="53"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="+" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Nsb-6y-8zN">
-                        <rect key="frame" x="154.66666666666666" y="16" width="11" height="12"/>
-                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                        <nil key="textColor"/>
-                        <nil key="highlightedColor"/>
-                    </label>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="auP-yh-rkc">
+                        <rect key="frame" x="16" y="8" width="288" height="37"/>
+                        <state key="normal" title="Button"/>
+                        <buttonConfiguration key="configuration" style="filled" title="Section" imagePadding="4">
+                            <imageReference key="image" image="plus" catalog="system" symbolScale="small"/>
+                        </buttonConfiguration>
+                    </button>
                 </subviews>
                 <color key="backgroundColor" name="MyWhite"/>
                 <constraints>
-                    <constraint firstItem="Nsb-6y-8zN" firstAttribute="centerX" secondItem="H2p-sc-9uM" secondAttribute="centerX" id="4PS-i6-CLS"/>
-                    <constraint firstItem="Nsb-6y-8zN" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="16" id="gOi-V6-jm3"/>
-                    <constraint firstAttribute="bottom" secondItem="Nsb-6y-8zN" secondAttribute="bottom" constant="16" id="ke9-zr-EaJ"/>
+                    <constraint firstAttribute="bottom" secondItem="auP-yh-rkc" secondAttribute="bottom" constant="8" id="0D6-cr-bsr"/>
+                    <constraint firstItem="auP-yh-rkc" firstAttribute="centerX" secondItem="H2p-sc-9uM" secondAttribute="centerX" id="P4j-QW-KF2"/>
+                    <constraint firstItem="auP-yh-rkc" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="16" id="UQe-3g-xiY"/>
+                    <constraint firstItem="auP-yh-rkc" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="8" id="Zef-FN-gnr"/>
+                    <constraint firstAttribute="trailing" secondItem="auP-yh-rkc" secondAttribute="trailing" constant="16" id="gPr-Kg-GxU"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
-            <point key="canvasLocation" x="-173" y="0.0"/>
+            <point key="canvasLocation" x="-174.04580152671755" y="3.1690140845070425"/>
         </tableViewCell>
     </objects>
     <resources>
+        <image name="plus" catalog="system" width="128" height="113"/>
         <namedColor name="MyWhite">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>

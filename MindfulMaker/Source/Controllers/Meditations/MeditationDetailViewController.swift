@@ -43,7 +43,7 @@ class MeditationDetailViewController: UIViewController {
         super.viewDidLoad()
         
         if isEditing {
-            turnEditMode(on: true)
+            setEditing(true)
         }
         
         if isCreatingNew {
@@ -92,6 +92,7 @@ class MeditationDetailViewController: UIViewController {
         tableView.register(UINib(nibName: "StatsCell", bundle: nil), forCellReuseIdentifier: StatsCell.identifier)
         tableView.register(UINib(nibName: "ReminderCell", bundle: nil), forCellReuseIdentifier: ReminderCell.identifier)
         tableView.register(UINib(nibName: "SectionItemAdd", bundle: nil), forCellReuseIdentifier: SectionItemAdd.identifier)
+        
         tableView.setEditing(isEditing, animated: true)
         tableView.backgroundColor = .clear
         tableView.allowsSelectionDuringEditing = true
@@ -159,8 +160,7 @@ class MeditationDetailViewController: UIViewController {
     
     
     @IBAction func editButtonPressed(_ sender: UIBarButtonItem) {
-        isEditing = true
-        turnEditMode(on: isEditing)
+        setEditing(true)
         
         tableView.setEditing(isEditing, animated: true)
         
@@ -192,8 +192,7 @@ class MeditationDetailViewController: UIViewController {
     
     
     func finishEditing() {
-        isEditing = false
-        turnEditMode(on: isEditing)
+        setEditing(false)
         
         startMeditationButton.isHidden = false
         previewPauseButton.isHidden = false
@@ -230,10 +229,10 @@ class MeditationDetailViewController: UIViewController {
         finishEditing()
     }
     
-    func turnEditMode(on editModeOn: Bool) {
-        print("TURN \(editModeOn)")
+    override func setEditing(_ editing: Bool, animated: Bool = true) {
+        super.setEditing(editing, animated: animated)
         
-        if editModeOn {
+        if editing {
             addCancelButton()
             addDoneButton()
         } else {
@@ -241,7 +240,7 @@ class MeditationDetailViewController: UIViewController {
             addEditButton()
         }
         
-        reminderCell?.editButton.isHidden = !editModeOn
+        reminderCell?.editButton.isHidden = !editing
     }
     
     func sectionHeader(_ text: String) -> UIView {
@@ -389,7 +388,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         }
         
         if section == sectionListSection {
-            return meditationCreatorService.meditation.sections.count
+            return meditationCreatorService.meditation.sections.count + (isEditing ? 1 : 0)
         }
         
         return 1
@@ -414,6 +413,8 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             return reminderCell!
         } else if indexPath.section == sectionListSection {
             let sections = meditationCreatorService.meditation.sections
+            
+            print(indexPath.row)
             
             let cell = tableView.dequeueReusableCell(withIdentifier: "SectionItemPreviewCell", for: indexPath) as! SectionItemPreviewCell
                         
