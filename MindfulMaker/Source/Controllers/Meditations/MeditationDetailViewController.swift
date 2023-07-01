@@ -59,8 +59,6 @@ class MeditationDetailViewController: UIViewController {
         masterHeader = sectionHeaderMaster()
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
- 
-   
     }
     
     private func reloadData() {
@@ -85,10 +83,10 @@ class MeditationDetailViewController: UIViewController {
     }
     
     func setupTableView() {
-        tableView.register(UINib(nibName: "SectionItemPreviewCell", bundle: nil), forCellReuseIdentifier: SectionItemPreviewCell.identifier)
-        tableView.register(UINib(nibName: "StatsCell", bundle: nil), forCellReuseIdentifier: StatsCell.identifier)
-        tableView.register(UINib(nibName: "ReminderCell", bundle: nil), forCellReuseIdentifier: ReminderCell.identifier)
-        tableView.register(UINib(nibName: "SectionItemAdd", bundle: nil), forCellReuseIdentifier: SectionItemAdd.identifier)
+        tableView.register(UINib(nibName: SectionItemPreviewCell.identifier, bundle: nil), forCellReuseIdentifier: SectionItemPreviewCell.identifier)
+        tableView.register(UINib(nibName: StatsCell.identifier, bundle: nil), forCellReuseIdentifier: StatsCell.identifier)
+        tableView.register(UINib(nibName: ReminderCell.identifier, bundle: nil), forCellReuseIdentifier: ReminderCell.identifier)
+        tableView.register(UINib(nibName: SectionItemAdd.identifier, bundle: nil), forCellReuseIdentifier: SectionItemAdd.identifier)
         
        // tableView.setEditing(isEditing, animated: true)
         tableView.backgroundColor = .clear
@@ -460,12 +458,8 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 
                 return cell
             } else {
-                
                 return sectionItemAdd
             }
-            
-          
-
         }
         
         return UITableViewCell(frame: CGRect.zero)
