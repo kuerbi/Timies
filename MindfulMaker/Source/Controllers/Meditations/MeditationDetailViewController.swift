@@ -339,6 +339,12 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         let sections = meditationCreatorService.meditation.sections
         
         if sourceIndexPath.row == sections.count {
+            if sourceIndexPath.row != destinationIndexPath.row {
+                openEditSheetWith(section: nil, sectionNumber: destinationIndexPath.row) { section in
+                    print(section)
+                }
+            }
+           
             tableView.reloadData()
         } else {
             if sourceIndexPath.section == sectionListSection && destinationIndexPath.section == sectionListSection {
