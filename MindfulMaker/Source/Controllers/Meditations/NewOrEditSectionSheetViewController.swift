@@ -63,7 +63,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
                 
         setupTableView()
         
-        sectionLabel.text = "Section \(sectionNumber + 1) / \(numSections)"
+        sectionLabel.text = "Section \(sectionNumber + 1) / \(numSections + (action == .new ? 1 : 0))"
         
         commandButton.imageView?.transform = CGAffineTransform(rotationAngle: .pi / 2)
         
