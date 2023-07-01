@@ -27,7 +27,7 @@ class MeditationSessionRepositoryImpl: RealmRepository, MeditationSessionReposit
     }
     
     func loadAllSessions() -> [MeditationSession] {
-        let objects = realm.objects(MeditationSessionObject.self)
+        let objects = realm.objects(MeditationSessionObject.self).sorted(byKeyPath: "startDate", ascending: false)
 
         return objects.map { object in
             return MeditationSessionDTO.fromObject(object).toDomain()
