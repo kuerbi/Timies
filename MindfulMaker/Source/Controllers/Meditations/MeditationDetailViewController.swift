@@ -12,7 +12,6 @@ class MeditationDetailViewController: UIViewController {
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
     @IBOutlet weak var tableView: UITableView!
-    @IBOutlet weak var editButton: UIBarButtonItem!
     @IBOutlet weak var previewPauseButton: UIButton!
     
     @IBOutlet var meditationHeader: UIStackView!
@@ -46,6 +45,8 @@ class MeditationDetailViewController: UIViewController {
         setupTableView()
         
         startMeditationButton.isEnabled = meditation.sections.count != 0
+        
+        addEditButton()
         
         if isCreatingNew {
             isEditing = true

@@ -226,15 +226,8 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                             <constraint firstItem="owd-cj-MEX" firstAttribute="leading" secondItem="PxO-jh-OT7" secondAttribute="leading" constant="32" id="pfj-sy-18D"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="C3z-sT-sHO">
-                        <barButtonItem key="rightBarButtonItem" systemItem="edit" id="rE3-OI-wn0">
-                            <connections>
-                                <action selector="editButtonPressed:" destination="BEJ-HY-tYW" id="dDV-Lr-W2c"/>
-                            </connections>
-                        </barButtonItem>
-                    </navigationItem>
+                    <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="C3z-sT-sHO"/>
                     <connections>
-                        <outlet property="editButton" destination="rE3-OI-wn0" id="TRC-tW-4A1"/>
                         <outlet property="meditationHeader" destination="Q2P-E7-Nv9" id="Yy1-nv-IHg"/>
                         <outlet property="previewPauseButton" destination="owd-cj-MEX" id="YZk-hf-5eB"/>
                         <outlet property="startMeditationButton" destination="OHD-FH-gHt" id="dT9-lP-Wm1"/>
