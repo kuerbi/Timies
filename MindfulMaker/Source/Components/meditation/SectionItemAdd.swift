@@ -18,6 +18,8 @@ class SectionItemAdd: UITableViewCell {
         super.awakeFromNib()
         // Initialization code
         
+        backgroundColor = .clear
+        
         addSectionButton.tintColor = UIColor(named: "MyGreen")
     }
 

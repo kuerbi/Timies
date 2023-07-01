@@ -224,7 +224,10 @@ class MeditationDetailViewController: UIViewController {
         }
         
         reminderCell?.editButton.isHidden = !editing
-        tableView.reloadData()
+        
+        if tableView != nil {
+            tableView.reloadData()
+        }
     }
     
     func sectionHeader(_ text: String) -> UIView {
