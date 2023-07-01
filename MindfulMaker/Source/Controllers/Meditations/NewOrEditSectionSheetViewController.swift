@@ -58,8 +58,9 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     @IBAction func deleteSectionButtonPressed(_ sender: UIButton) {
         if let section = section {
             MeditationCreatorService.main.delete(section: section)
+            completion!(nil)
+            dismiss(animated: true)
         }
-    
     }
     
     

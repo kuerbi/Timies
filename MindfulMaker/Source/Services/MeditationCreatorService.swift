@@ -24,7 +24,11 @@ class MeditationCreatorService {
     func delete(section: MeditationSection) {
         print(meditation.sections.count)
         
-        repository.deleteSectionFrom(meditation: meditation, section: section)
+        meditation.sections.removeAll { s in
+            s.id == section.id
+        }
+        
+       // repository.deleteSectionFrom(meditation: meditation, section: section)
         
         print(meditation.sections.count)
     }

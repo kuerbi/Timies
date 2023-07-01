@@ -389,6 +389,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 if indexPath.row < meditation.sections.count {
                     selectedSection = meditation.sections[indexPath.row]
                     
+                    // Edit a Section
                     openEditSheetWith(section: selectedSection, sectionNumber: indexPath.row, action: .edit) { section in
                         if section != nil {
                             // For testing
@@ -397,8 +398,9 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                             print("HAS EDIT SECTION")
                             
                            // self.meditationCreatorService.insertSectionAt(newSection, at: destinationIndexPath.row)
-                            self.reloadData()
                         }
+                        
+                        self.reloadData()
                     }
                 } else {
                     selectedSection = nil
@@ -449,6 +451,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 cell.pressedActionButton = {
                     let n = self.meditationCreatorService.meditation.sections.count
                     
+                    // Create a new Section
                     self.openEditSheetWith(section: nil, sectionNumber: n, action: .new) { section  in
                         if section != nil {
                             // For testing
