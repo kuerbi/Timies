@@ -64,7 +64,10 @@ class MeditationDetailViewController: UIViewController {
     private func reloadData() {
         titleLabel.text = meditation.title
         subtitleLabel.text = meditation.subtitle
-        tableView.reloadData()
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+            self.tableView.reloadData()
+        }
     }
     
     private func showReasonsBox() {
@@ -199,6 +202,7 @@ class MeditationDetailViewController: UIViewController {
         }
         
         setEditing(false)
+        reloadData()
     }
     
     @objc func doneButtonPressed() {
