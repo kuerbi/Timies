@@ -11,6 +11,8 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     @IBOutlet weak var sectionLabel: UILabel!
     @IBOutlet weak var pickerView: UIPickerView!
     @IBOutlet weak var deleteSectionButton: UIButton!
+    @IBOutlet weak var commandButton: BorderedButton!
+    
     
     let data: [Int] = [1,2,3,4,5,6,7]
 
@@ -49,6 +51,11 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         }
         
         print(section)
+    }
+    
+    
+    @IBAction func commandButtonPressed(_ sender: BorderedButton) {
+        print("JO")
     }
     
         
