@@ -30,8 +30,11 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     let animationDuration = 0.25
     
+    // the passed in section
     var section: MeditationSection?
-    var selectedSection: MeditationSection?
+    
+    // the new section
+    var newSection: MeditationSection?
     
     var sectionNumber = 0
     var numSections = 0
@@ -132,9 +135,9 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         dismiss(animated: true)
         
         // TEST
-        section = MeditationSection(type: .timer, duration: 100, source: .local, path: "")
+        newSection = MeditationSection(type: .timer, duration: 100, source: .local, path: "")
         
-        completion!(section)
+        completion!(newSection)
     }
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
@@ -174,15 +177,17 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     private func changeSectionCommand(_ section: MeditationSection) {
         commandButton.setText(section.title)
+        
+        
     }
 }
 
 extension NewOrEditSectionSheetViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         
-        selectedSection = sections[indexPath.row]
+        newSection = sections[indexPath.row]
         
-        changeSectionCommand(selectedSection!)
+        changeSectionCommand(newSection!)
         
         hideTableView()
     }
