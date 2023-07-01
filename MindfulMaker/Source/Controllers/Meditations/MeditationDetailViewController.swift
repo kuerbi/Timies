@@ -9,7 +9,6 @@ import UIKit
 
 class MeditationDetailViewController: UIViewController {
     @IBOutlet weak var startMeditationButton: UIButton!
-    @IBOutlet weak var addSectionButton: UIButton!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
     @IBOutlet weak var tableView: UITableView!
@@ -57,10 +56,8 @@ class MeditationDetailViewController: UIViewController {
         masterHeader = sectionHeaderMaster()
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
-        addSectionButton.tintColor = UIColor(named: "MyGreen")
         startMeditationButton.isHidden = isEditing
         previewPauseButton.isHidden = isEditing
-        addSectionButton.isHidden = !isEditing
         
         setupTableView()
         reloadData()
@@ -147,18 +144,6 @@ class MeditationDetailViewController: UIViewController {
     }
     
     
-    @IBAction func addSectionButtonPressed(_ sender: UIButton) {
-        let n = meditationCreatorService.meditation.sections.count
-        
-        openEditSheetWith(section: nil, sectionNumber: n) { section  in
-            if section != nil {
-                self.meditationCreatorService.addSection(section: MeditationSection.timer(duration: 30))
-                self.reloadData()
-            }
-        }
-    }
-    
-    
     @IBAction func editButtonPressed(_ sender: UIBarButtonItem) {
         setEditing(true)
         
@@ -166,7 +151,6 @@ class MeditationDetailViewController: UIViewController {
         
         startMeditationButton.isHidden = true
         previewPauseButton.isHidden = true
-        addSectionButton.isHidden = false
         
         meditationCreatorService.makeCopyOfMeditation()
         meditationService.stopPreviewMusic()
@@ -196,7 +180,6 @@ class MeditationDetailViewController: UIViewController {
         
         startMeditationButton.isHidden = false
         previewPauseButton.isHidden = false
-        addSectionButton.isHidden = true
         
         playOrPausePreviewMusic()
 
