@@ -82,7 +82,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     
     @IBAction func commandButtonPressed(_ sender: BorderedButton) {
-        print("JO")
+        showTableView()
     }
     
         
@@ -128,11 +128,19 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         // TODO: RETURN THE SAME SECTION
         completion!(nil)
     }
+    
+    private func hideTableView() {
+        tableView.isHidden = true
+    }
+    
+    private func showTableView() {
+        tableView.isHidden = false
+    }
 }
 
 extension NewOrEditSectionSheetViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        
+        hideTableView()
     }
 }
 
