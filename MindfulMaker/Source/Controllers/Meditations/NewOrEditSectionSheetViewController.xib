@@ -14,7 +14,6 @@
             <connections>
                 <outlet property="commandButton" destination="lux-kt-fbE" id="52S-Jh-GBa"/>
                 <outlet property="deleteSectionButton" destination="q0o-G8-n43" id="eKy-U7-dFI"/>
-                <outlet property="pickerView" destination="Cea-1d-eax" id="Qbx-7Z-v5l"/>
                 <outlet property="sectionLabel" destination="jUS-5x-9Qk" id="gXT-l9-BFL"/>
                 <outlet property="tableView" destination="PTA-XK-bjF" id="tE5-W6-r7c"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
@@ -61,12 +60,6 @@
                         <action selector="deleteSectionButtonPressed:" destination="-1" eventType="touchUpInside" id="Frm-4C-aCl"/>
                     </connections>
                 </button>
-                <pickerView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cea-1d-eax">
-                    <rect key="frame" x="36.666666666666657" y="521" width="320" height="215"/>
-                    <constraints>
-                        <constraint firstAttribute="height" relation="lessThanOrEqual" priority="900" constant="215" id="91e-rS-FER"/>
-                    </constraints>
-                </pickerView>
                 <tableView clipsSubviews="YES" contentMode="scaleToFill" bounces="NO" bouncesZoom="NO" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="PTA-XK-bjF">
                     <rect key="frame" x="76.666666666666686" y="154" width="240" height="426"/>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -88,8 +81,6 @@
                 <constraint firstItem="q0o-G8-n43" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="4e7-eu-sDU"/>
                 <constraint firstItem="PTA-XK-bjF" firstAttribute="top" secondItem="lux-kt-fbE" secondAttribute="bottom" constant="16" id="5Fh-O0-b6j"/>
                 <constraint firstItem="PTA-XK-bjF" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="6Y5-CF-vnn"/>
-                <constraint firstItem="Cea-1d-eax" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="8Cf-2R-6w1"/>
-                <constraint firstItem="q0o-G8-n43" firstAttribute="top" secondItem="Cea-1d-eax" secondAttribute="bottom" priority="900" constant="8" id="COK-Zq-FAE"/>
                 <constraint firstItem="5iw-xh-G7q" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="8" id="CVT-XK-zHT"/>
                 <constraint firstItem="q0o-G8-n43" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="32" id="DYn-SU-5c1"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="q0o-G8-n43" secondAttribute="bottom" priority="900" constant="32" id="Dxh-Wu-OPb"/>

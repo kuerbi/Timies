@@ -18,9 +18,8 @@ private class SheetPresentationController: UIPresentationController {
     }
 }
 
-class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentationControllerDelegate, UIPickerViewDataSource, UIPickerViewDelegate {
+class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentationControllerDelegate {
     @IBOutlet weak var sectionLabel: UILabel!
-    @IBOutlet weak var pickerView: UIPickerView!
     @IBOutlet weak var commandButton: BorderedButton!
     @IBOutlet weak var deleteSectionButton: BorderedButton!
     
@@ -29,8 +28,6 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     @IBOutlet weak var tableView: UITableView!
     
-    let data: [Int] = [1,2,3,4,5,6,7]
-
     var section: MeditationSection?
     var selectedSection: MeditationSection?
     
@@ -59,9 +56,6 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         super.viewDidLoad()
         
         sectionLabel.text = "Section \(sectionNumber + 1) / \(numSections)"
-        
-        pickerView.delegate = self
-        pickerView.dataSource = self
         
         setupSheetPresentationController()
         setupTableView()
@@ -131,22 +125,6 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
            rootViewController.present(self, animated: animated, completion: nil)
         }
     }
-    
-
-    func numberOfComponents(in pickerView: UIPickerView) -> Int {
-        return 1
-    }
-    
-    
-    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
-        return data.count
-    }
-    
-    
-    func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
-        return "\(data[row]) min"
-    }
-    
     
     @IBAction func saveButtonPressed(_ sender: UIButton) {
         dismiss(animated: true)
