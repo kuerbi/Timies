@@ -390,6 +390,18 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 } else {
                     selectedSection = nil
                 }
+                
+                openEditSheetWith(section: meditation.sections[indexPath.row], sectionNumber: indexPath.row) { section in
+                    if section != nil {
+                        // For testing
+                        let newSection = MeditationSection.timer(duration: 15)
+                        
+                        print("HAS EDIT SECTION")
+                        
+                       // self.meditationCreatorService.insertSectionAt(newSection, at: destinationIndexPath.row)
+                        self.reloadData()
+                    }
+                }
             }
         }
     }
