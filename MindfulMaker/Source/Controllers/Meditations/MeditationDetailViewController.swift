@@ -43,11 +43,12 @@ class MeditationDetailViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
                 
+        setupTableView()
         
         startMeditationButton.isEnabled = meditation.sections.count != 0
         
-        
         if isCreatingNew {
+            isEditing = true
             meditation = Meditation(title: "No Title", subtitle: "No Subtitle", sections: [])
         }
         
@@ -59,7 +60,7 @@ class MeditationDetailViewController: UIViewController {
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
  
-        setupTableView()
+   
     }
     
     private func reloadData() {

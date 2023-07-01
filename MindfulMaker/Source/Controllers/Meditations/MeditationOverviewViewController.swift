@@ -72,7 +72,6 @@ class MeditationOverviewViewController: UIViewController {
             }
         else if (segue.identifier == K.Segues.goToMeditationCreate) {
             let vc = segue.destination as! MeditationDetailViewController
-            vc.isEditing = true
             vc.isCreatingNew = true
         }
     }
