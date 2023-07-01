@@ -334,7 +334,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         } else if indexPath.section == sectionReminder {
             return 111
         } else {
-            return 53 + (indexPath.row == sections.count ? 20 : 0)
+            return indexPath.row == sections.count ? sectionItemAdd.frame.size.height : 53
         }
     }
     

@@ -184,7 +184,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 </constraints>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="Start" cornerStyle="capsule">
-                                    <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
+                                    <fontDescription key="titleFontDescription" type="system" pointSize="22"/>
                                 </buttonConfiguration>
                                 <connections>
                                     <action selector="createMeditationButtonPressed:" destination="87p-vR-WoU" eventType="touchUpInside" id="uYh-ch-xnL"/>
