@@ -13,7 +13,7 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="NewOrEditSectionSheetViewController" customModule="MindfulMaker" customModuleProvider="target">
             <connections>
                 <outlet property="commandButton" destination="lux-kt-fbE" id="52S-Jh-GBa"/>
-                <outlet property="deleteSectionButton" destination="lux-kt-fbE" id="h9u-we-xYj"/>
+                <outlet property="deleteSectionButton" destination="q0o-G8-n43" id="eKy-U7-dFI"/>
                 <outlet property="pickerView" destination="Cea-1d-eax" id="Qbx-7Z-v5l"/>
                 <outlet property="sectionLabel" destination="jUS-5x-9Qk" id="gXT-l9-BFL"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>

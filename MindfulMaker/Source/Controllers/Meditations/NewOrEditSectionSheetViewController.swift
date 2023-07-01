@@ -7,19 +7,25 @@
 
 import UIKit
 
+enum MeditationAction {
+    case edit
+    case new
+}
+
+
 class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentationControllerDelegate, UIPickerViewDataSource, UIPickerViewDelegate {
     @IBOutlet weak var sectionLabel: UILabel!
     @IBOutlet weak var pickerView: UIPickerView!
-    @IBOutlet weak var deleteSectionButton: UIButton!
     @IBOutlet weak var commandButton: BorderedButton!
+    @IBOutlet weak var deleteSectionButton: BorderedButton!
     
     
     let data: [Int] = [1,2,3,4,5,6,7]
 
-
     var section: MeditationSection?
     var sectionNumber = 0
     var numSections = 0
+    var action: MeditationAction!
         
     var completion: ((_ section: MeditationSection?) -> Void)?
     
@@ -42,6 +48,10 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         
         pickerView.delegate = self
         pickerView.dataSource = self
+                
+        if action == .new {
+            deleteSectionButton.isHidden = true
+        }
     }
     
     
@@ -49,8 +59,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         if let section = section {
             MeditationCreatorService.main.delete(section: section)
         }
-        
-        print(section)
+    
     }
     
     

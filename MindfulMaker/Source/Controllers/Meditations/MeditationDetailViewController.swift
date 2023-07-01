@@ -273,9 +273,10 @@ class MeditationDetailViewController: UIViewController {
         return headerView
     }
     
-    private func openEditSheetWith(section: MeditationSection?, sectionNumber: Int, completion: @escaping (_ section: MeditationSection?)->Void) {
+    private func openEditSheetWith(section: MeditationSection?, sectionNumber: Int, action: MeditationAction, completion: @escaping (_ section: MeditationSection?)->Void) {
         let sheetController = NewOrEditSectionSheetViewController()
        
+        sheetController.action = action
         sheetController.section = section
         sheetController.sectionNumber = sectionNumber
         sheetController.numSections = meditationCreatorService.meditation.sections.count
@@ -344,7 +345,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         if sourceIndexPath.row == sections.count {
             if sourceIndexPath.row != destinationIndexPath.row {
                 // Insert new Section between elements
-                openEditSheetWith(section: nil, sectionNumber: destinationIndexPath.row) { section in
+                openEditSheetWith(section: nil, sectionNumber: destinationIndexPath.row, action: .new) { section in
                     if section != nil {
                         // For testing
                         let newSection = MeditationSection.timer(duration: 15)
@@ -387,20 +388,20 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             if indexPath.section == sectionListSection {
                 if indexPath.row < meditation.sections.count {
                     selectedSection = meditation.sections[indexPath.row]
+                    
+                    openEditSheetWith(section: selectedSection, sectionNumber: indexPath.row, action: .edit) { section in
+                        if section != nil {
+                            // For testing
+                            let newSection = MeditationSection.timer(duration: 15)
+                            
+                            print("HAS EDIT SECTION")
+                            
+                           // self.meditationCreatorService.insertSectionAt(newSection, at: destinationIndexPath.row)
+                            self.reloadData()
+                        }
+                    }
                 } else {
                     selectedSection = nil
-                }
-                
-                openEditSheetWith(section: meditation.sections[indexPath.row], sectionNumber: indexPath.row) { section in
-                    if section != nil {
-                        // For testing
-                        let newSection = MeditationSection.timer(duration: 15)
-                        
-                        print("HAS EDIT SECTION")
-                        
-                       // self.meditationCreatorService.insertSectionAt(newSection, at: destinationIndexPath.row)
-                        self.reloadData()
-                    }
                 }
             }
         }
@@ -448,7 +449,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 cell.pressedActionButton = {
                     let n = self.meditationCreatorService.meditation.sections.count
                     
-                    self.openEditSheetWith(section: nil, sectionNumber: n) { section  in
+                    self.openEditSheetWith(section: nil, sectionNumber: n, action: .new) { section  in
                         if section != nil {
                             // For testing
                             let newSection = MeditationSection.timer(duration: 30)
