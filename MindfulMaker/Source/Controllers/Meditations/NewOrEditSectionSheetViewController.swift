@@ -65,6 +65,17 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         }
     }
     
+    override func viewDidLayoutSubviews() {
+          super.viewDidLayoutSubviews()
+
+          var totalHeight: CGFloat = 0
+          for indexPath in tableView.indexPathsForVisibleRows ?? [] {
+              totalHeight += tableView.rectForRow(at: indexPath).height
+          }
+
+          tableView.frame.size.height = totalHeight
+      }
+    
     private func setupTableView() {
         tableView.delegate = self
         tableView.dataSource = self
@@ -164,6 +175,10 @@ extension NewOrEditSectionSheetViewController: UITableViewDataSource {
         return sections.count
     }
     
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return 44
+    }
+
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let section = sections[indexPath.row]
         let cell = UITableViewCell(style: .default, reuseIdentifier: "test")
@@ -172,6 +187,8 @@ extension NewOrEditSectionSheetViewController: UITableViewDataSource {
         
         content.text = section.title
         content.textProperties.color = UIColor.tintColor
+        
+        print(cell.bounds)
         
         cell.contentConfiguration = content
         
