@@ -58,7 +58,7 @@
                     </connections>
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="q0o-G8-n43" customClass="BorderedButton" customModule="MindfulMaker" customModuleProvider="target">
-                    <rect key="frame" x="32" y="744" width="329" height="42"/>
+                    <rect key="frame" x="16" y="744" width="361" height="42"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="42" id="N35-xk-s6N"/>
                     </constraints>
@@ -97,15 +97,14 @@
                 <constraint firstItem="q0o-G8-n43" firstAttribute="top" secondItem="Vlo-MU-QWl" secondAttribute="bottom" constant="16" id="Bdd-oB-80n"/>
                 <constraint firstItem="5iw-xh-G7q" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="8" id="CVT-XK-zHT"/>
                 <constraint firstItem="Vlo-MU-QWl" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="CtH-wY-0k7"/>
-                <constraint firstItem="q0o-G8-n43" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="32" id="DYn-SU-5c1"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="q0o-G8-n43" secondAttribute="bottom" priority="900" constant="32" id="Dxh-Wu-OPb"/>
+                <constraint firstItem="q0o-G8-n43" firstAttribute="width" secondItem="Vlo-MU-QWl" secondAttribute="width" id="HuL-tZ-ks6"/>
                 <constraint firstItem="8M9-0a-xEr" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="8" id="MQ4-ur-Lcq"/>
                 <constraint firstItem="8M9-0a-xEr" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="8" id="WIN-cD-IH5"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="5iw-xh-G7q" secondAttribute="trailing" constant="8" id="YPM-h7-l9z"/>
                 <constraint firstItem="Vlo-MU-QWl" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="Zzz-tN-E9k"/>
                 <constraint firstItem="iKc-4f-aVd" firstAttribute="top" secondItem="lux-kt-fbE" secondAttribute="bottom" constant="8" id="eqh-BU-RyU"/>
                 <constraint firstItem="jUS-5x-9Qk" firstAttribute="centerY" secondItem="5iw-xh-G7q" secondAttribute="centerY" id="hWt-iW-OvK"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="q0o-G8-n43" secondAttribute="trailing" constant="32" id="hw2-sZ-AdK"/>
                 <constraint firstItem="iKc-4f-aVd" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="kvb-ru-Sln"/>
                 <constraint firstItem="lux-kt-fbE" firstAttribute="top" secondItem="jUS-5x-9Qk" secondAttribute="bottom" constant="8" id="ndz-8A-ypf"/>
                 <constraint firstItem="lux-kt-fbE" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="z2m-fK-JqI"/>
