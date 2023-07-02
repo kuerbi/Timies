@@ -50,17 +50,6 @@ struct MeditationSection: Equatable {
         )
     }
     
-    // TODO: Remove becuase we have ==
-    func isEqual(other: MeditationSection) -> Bool {
-        return (
-            id == other.id &&
-            type == other.type &&
-            duration == other.duration &&
-            source == other.source &&
-            path == other.path
-        )
-    }
-    
     init(type: SectionType, duration: Seconds, source: Source, path: String) {
         self.init(id: UUID().uuidString, type: type, duration: duration, source: source, path: path)
     }
