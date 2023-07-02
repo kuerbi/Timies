@@ -56,7 +56,7 @@ final class MeditationTest: XCTestCase {
     
     func test_totalDuration_withArray() {
         var arr: [Int] = []
-        var numElements = Int.random(in: 2...10)
+        let numElements = Int.random(in: 2...10)
         
         for _ in 1...numElements {
             arr.append(Int.random(in: 1...100))

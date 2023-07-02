@@ -26,10 +26,12 @@ class Meditation: NSCopying, Equatable {
         return Meditation(id: "", title: "", subtitle: "", sections: [])
     }
     
+    // @tested
     func isNotEmpty() -> Bool {
         return id != ""
     }
     
+    // @tested
     func copy(with zone: NSZone? = nil) -> Any {
         return Meditation(
             id: self.id,
@@ -39,6 +41,7 @@ class Meditation: NSCopying, Equatable {
         )
     }
     
+    // @tested
     var totalDuration: Int {
         var duration = 0
         
@@ -49,24 +52,12 @@ class Meditation: NSCopying, Equatable {
         return duration
     }
     
+    // @tested
     public static func == (lhs: MindfulMaker.Meditation, rhs: MindfulMaker.Meditation) -> Bool {
         lhs.id == rhs.id &&
         lhs.sections == rhs.sections &&
         lhs.title == rhs.title &&
         lhs.subtitle == rhs.subtitle &&
         lhs.totalDuration == rhs.totalDuration
-    }
-    
-    func hasChanges(other: Meditation) -> Bool {
-        if title != other.title { return true }
-        if subtitle != other.subtitle { return true }
-
-        for i in 0..<sections.count {
-            if !sections[i].isEqual(other: other.sections[i]) {
-                return true
-            }
-        }
-        
-        return false
     }
 }
