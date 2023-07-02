@@ -129,8 +129,19 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                             <constraint firstItem="4r8-Uq-ulh" firstAttribute="top" secondItem="Dlz-Ot-n6D" secondAttribute="top" id="jFy-TW-WXI"/>
                             <constraint firstItem="mxn-aK-PfM" firstAttribute="trailing" secondItem="4r8-Uq-ulh" secondAttribute="trailing" constant="16" id="kBR-eK-wYg"/>
                         </constraints>
+                        <variation key="default">
+                            <mask key="subviews">
+                                <exclude reference="qSL-jH-egp"/>
+                            </mask>
+                        </variation>
                     </view>
-                    <navigationItem key="navigationItem" title="Meditations" largeTitleDisplayMode="always" id="6RH-AK-xD8"/>
+                    <navigationItem key="navigationItem" title="Meditations" largeTitleDisplayMode="always" id="6RH-AK-xD8">
+                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="x6H-fL-47t">
+                            <connections>
+                                <segue destination="BEJ-HY-tYW" kind="show" identifier="GoToMeditationCreate" id="Lwu-CO-ZR3"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
                     <connections>
                         <outlet property="createMeditationButton" destination="qSL-jH-egp" id="g8L-Is-XI1"/>
                         <outlet property="tableView" destination="4r8-Uq-ulh" id="0MW-bf-Q3j"/>
@@ -654,8 +665,8 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="v4i-gN-TKf"/>
-        <segue reference="htL-7h-txy"/>
+        <segue reference="qaZ-P1-2AT"/>
+        <segue reference="Lwu-CO-ZR3"/>
         <segue reference="LI7-LZ-7PA"/>
     </inferredMetricsTieBreakers>
     <color key="tintColor" red="0.34509803919999998" green="0.33725490200000002" blue="0.83921568629999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
