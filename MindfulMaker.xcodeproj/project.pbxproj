@@ -8,6 +8,14 @@
 
 /* Begin PBXBuildFile section */
 		4C22798F2A51371E0014FCE6 /* MeditationSectionCommandPause.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C22798E2A51371E0014FCE6 /* MeditationSectionCommandPause.swift */; };
+		4C2279DE2A5170550014FCE6 /* MeditationTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2279DD2A5170550014FCE6 /* MeditationTest.swift */; };
+		4C2279E02A5171600014FCE6 /* Realm in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279DF2A5171600014FCE6 /* Realm */; };
+		4C2279E22A5171600014FCE6 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279E12A5171600014FCE6 /* RealmSwift */; };
+		4C2279E42A5175500014FCE6 /* Meditation+Fixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2279E32A5175500014FCE6 /* Meditation+Fixtures.swift */; };
+		4C2279E82A5176F70014FCE6 /* Fixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2279E72A5176F70014FCE6 /* Fixtures.swift */; };
+		4C2279EB2A5177FD0014FCE6 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279EA2A5177FD0014FCE6 /* LoremSwiftum */; settings = {ATTRIBUTES = (Weak, ); }; };
+		4C2279ED2A51780B0014FCE6 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279EC2A51780B0014FCE6 /* LoremSwiftum */; };
+		4C2279EF2A5178600014FCE6 /* MeditationSection+Fixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2279EE2A5178600014FCE6 /* MeditationSection+Fixtures.swift */; };
 		4C4BBA442A4ADEC80014C6FD /* ReasonsBoxViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */; };
 		4C4BBA452A4ADEC80014C6FD /* ReasonsBoxViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C4BBA432A4ADEC80014C6FD /* ReasonsBoxViewController.xib */; };
 		4C4BBA4A2A4AE4C20014C6FD /* ReasonCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4BBA482A4AE4C20014C6FD /* ReasonCell.swift */; };
@@ -88,8 +96,23 @@
 		4CFFC03A2A508C9100872DE7 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFFC0392A508C9100872DE7 /* UIView+Extension.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		4C2279D42A516C760014FCE6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4C991E642A37169000C0102A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4C991E6B2A37169000C0102A;
+			remoteInfo = MindfulMaker;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		4C22798E2A51371E0014FCE6 /* MeditationSectionCommandPause.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionCommandPause.swift; sourceTree = "<group>"; };
+		4C2279D02A516C750014FCE6 /* MindfulMakerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MindfulMakerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4C2279DD2A5170550014FCE6 /* MeditationTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationTest.swift; sourceTree = "<group>"; };
+		4C2279E32A5175500014FCE6 /* Meditation+Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Meditation+Fixtures.swift"; sourceTree = "<group>"; };
+		4C2279E72A5176F70014FCE6 /* Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fixtures.swift; sourceTree = "<group>"; };
+		4C2279EE2A5178600014FCE6 /* MeditationSection+Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeditationSection+Fixtures.swift"; sourceTree = "<group>"; };
 		4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReasonsBoxViewController.swift; sourceTree = "<group>"; };
 		4C4BBA432A4ADEC80014C6FD /* ReasonsBoxViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ReasonsBoxViewController.xib; sourceTree = "<group>"; };
 		4C4BBA482A4AE4C20014C6FD /* ReasonCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReasonCell.swift; sourceTree = "<group>"; };
@@ -171,12 +194,23 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		4C2279CD2A516C750014FCE6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4C2279E22A5171600014FCE6 /* RealmSwift in Frameworks */,
+				4C2279E02A5171600014FCE6 /* Realm in Frameworks */,
+				4C2279ED2A51780B0014FCE6 /* LoremSwiftum in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		4C991E692A37169000C0102A /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				4CEFD0DF2A42ED5D00A02FB2 /* AVFoundation.framework in Frameworks */,
 				4CEFD0D02A41C54C00A02FB2 /* RealmSwift in Frameworks */,
+				4C2279EB2A5177FD0014FCE6 /* LoremSwiftum in Frameworks */,
 				4CEFD0CE2A41C54C00A02FB2 /* Realm in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -184,6 +218,41 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		4C2279D12A516C750014FCE6 /* MindfulMakerTests */ = {
+			isa = PBXGroup;
+			children = (
+				4C2279E52A5176BC0014FCE6 /* common */,
+				4C2279DC2A51703A0014FCE6 /* Domains */,
+				4C2279D92A516DBE0014FCE6 /* Repositories */,
+			);
+			path = MindfulMakerTests;
+			sourceTree = "<group>";
+		};
+		4C2279D92A516DBE0014FCE6 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		4C2279DC2A51703A0014FCE6 /* Domains */ = {
+			isa = PBXGroup;
+			children = (
+				4C2279DD2A5170550014FCE6 /* MeditationTest.swift */,
+				4C2279E32A5175500014FCE6 /* Meditation+Fixtures.swift */,
+				4C2279EE2A5178600014FCE6 /* MeditationSection+Fixtures.swift */,
+			);
+			path = Domains;
+			sourceTree = "<group>";
+		};
+		4C2279E52A5176BC0014FCE6 /* common */ = {
+			isa = PBXGroup;
+			children = (
+				4C2279E72A5176F70014FCE6 /* Fixtures.swift */,
+			);
+			path = common;
+			sourceTree = "<group>";
+		};
 		4C2E954D2A48339400D20878 /* Meditations */ = {
 			isa = PBXGroup;
 			children = (
@@ -311,6 +380,7 @@
 			isa = PBXGroup;
 			children = (
 				4C991E6E2A37169000C0102A /* MindfulMaker */,
+				4C2279D12A516C750014FCE6 /* MindfulMakerTests */,
 				4C991E6D2A37169000C0102A /* Products */,
 				4CEFD0DD2A42ED5C00A02FB2 /* Frameworks */,
 			);
@@ -320,6 +390,7 @@
 			isa = PBXGroup;
 			children = (
 				4C991E6C2A37169000C0102A /* MindfulMaker.app */,
+				4C2279D02A516C750014FCE6 /* MindfulMakerTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -464,6 +535,29 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		4C2279CF2A516C750014FCE6 /* MindfulMakerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4C2279D62A516C760014FCE6 /* Build configuration list for PBXNativeTarget "MindfulMakerTests" */;
+			buildPhases = (
+				4C2279CC2A516C750014FCE6 /* Sources */,
+				4C2279CD2A516C750014FCE6 /* Frameworks */,
+				4C2279CE2A516C750014FCE6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4C2279D52A516C760014FCE6 /* PBXTargetDependency */,
+			);
+			name = MindfulMakerTests;
+			packageProductDependencies = (
+				4C2279DF2A5171600014FCE6 /* Realm */,
+				4C2279E12A5171600014FCE6 /* RealmSwift */,
+				4C2279EC2A51780B0014FCE6 /* LoremSwiftum */,
+			);
+			productName = MindfulMakerTests;
+			productReference = 4C2279D02A516C750014FCE6 /* MindfulMakerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		4C991E6B2A37169000C0102A /* MindfulMaker */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 4C991E802A37169300C0102A /* Build configuration list for PBXNativeTarget "MindfulMaker" */;
@@ -480,6 +574,7 @@
 			packageProductDependencies = (
 				4CEFD0CD2A41C54C00A02FB2 /* Realm */,
 				4CEFD0CF2A41C54C00A02FB2 /* RealmSwift */,
+				4C2279EA2A5177FD0014FCE6 /* LoremSwiftum */,
 			);
 			productName = MindfulMaker;
 			productReference = 4C991E6C2A37169000C0102A /* MindfulMaker.app */;
@@ -495,6 +590,10 @@
 				LastSwiftUpdateCheck = 1430;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					4C2279CF2A516C750014FCE6 = {
+						CreatedOnToolsVersion = 14.3;
+						TestTargetID = 4C991E6B2A37169000C0102A;
+					};
 					4C991E6B2A37169000C0102A = {
 						CreatedOnToolsVersion = 14.3;
 					};
@@ -511,17 +610,26 @@
 			mainGroup = 4C991E632A37169000C0102A;
 			packageReferences = (
 				4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */,
+				4C2279E92A5177FD0014FCE6 /* XCRemoteSwiftPackageReference "LoremSwiftum" */,
 			);
 			productRefGroup = 4C991E6D2A37169000C0102A /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				4C991E6B2A37169000C0102A /* MindfulMaker */,
+				4C2279CF2A516C750014FCE6 /* MindfulMakerTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		4C2279CE2A516C750014FCE6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		4C991E6A2A37169000C0102A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -547,6 +655,17 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		4C2279CC2A516C750014FCE6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4C2279DE2A5170550014FCE6 /* MeditationTest.swift in Sources */,
+				4C2279E42A5175500014FCE6 /* Meditation+Fixtures.swift in Sources */,
+				4C2279EF2A5178600014FCE6 /* MeditationSection+Fixtures.swift in Sources */,
+				4C2279E82A5176F70014FCE6 /* Fixtures.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		4C991E682A37169000C0102A /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -617,6 +736,14 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		4C2279D52A516C760014FCE6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4C991E6B2A37169000C0102A /* MindfulMaker */;
+			targetProxy = 4C2279D42A516C760014FCE6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin PBXVariantGroup section */
 		4C8FAE082A39C2BF000FBFE0 /* LaunchScreen.storyboard */ = {
 			isa = PBXVariantGroup;
@@ -637,6 +764,44 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		4C2279D72A516C760014FCE6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LJCV4NW7P4;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.michaelgolenia.MindfulMakerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MindfulMaker.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MindfulMaker";
+			};
+			name = Debug;
+		};
+		4C2279D82A516C760014FCE6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = LJCV4NW7P4;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.michaelgolenia.MindfulMakerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MindfulMaker.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MindfulMaker";
+			};
+			name = Release;
+		};
 		4C991E7E2A37169300C0102A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -820,6 +985,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		4C2279D62A516C760014FCE6 /* Build configuration list for PBXNativeTarget "MindfulMakerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4C2279D72A516C760014FCE6 /* Debug */,
+				4C2279D82A516C760014FCE6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		4C991E672A37169000C0102A /* Build configuration list for PBXProject "MindfulMaker" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -841,6 +1015,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		4C2279E92A5177FD0014FCE6 /* XCRemoteSwiftPackageReference "LoremSwiftum" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/lukaskubanek/LoremSwiftum.git";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
 		4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/realm/realm-swift.git";
@@ -852,6 +1034,26 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		4C2279DF2A5171600014FCE6 /* Realm */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */;
+			productName = Realm;
+		};
+		4C2279E12A5171600014FCE6 /* RealmSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */;
+			productName = RealmSwift;
+		};
+		4C2279EA2A5177FD0014FCE6 /* LoremSwiftum */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4C2279E92A5177FD0014FCE6 /* XCRemoteSwiftPackageReference "LoremSwiftum" */;
+			productName = LoremSwiftum;
+		};
+		4C2279EC2A51780B0014FCE6 /* LoremSwiftum */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4C2279E92A5177FD0014FCE6 /* XCRemoteSwiftPackageReference "LoremSwiftum" */;
+			productName = LoremSwiftum;
+		};
 		4CEFD0CD2A41C54C00A02FB2 /* Realm */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */;
