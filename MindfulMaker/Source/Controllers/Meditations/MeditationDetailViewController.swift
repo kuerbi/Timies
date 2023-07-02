@@ -77,8 +77,9 @@ class MeditationDetailViewController: UIViewController {
     
     private func showReasonsBox() {
         let reasonsBoxViewController = ReasonsBoxViewController()
+        // TODO: Show callback should return a MeditationReason Domain Object with infos about the reason
         reasonsBoxViewController.show(parentController: self, animated: false) {
-            self.reloadData()
+            self.updateInfoBox()
         }
     }
     
