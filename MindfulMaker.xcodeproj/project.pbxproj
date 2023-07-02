@@ -11,7 +11,6 @@
 		4C2279DE2A5170550014FCE6 /* MeditationTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2279DD2A5170550014FCE6 /* MeditationTest.swift */; };
 		4C2279E02A5171600014FCE6 /* Realm in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279DF2A5171600014FCE6 /* Realm */; };
 		4C2279E22A5171600014FCE6 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279E12A5171600014FCE6 /* RealmSwift */; };
-		4C2279E42A5175500014FCE6 /* Meditation+Fixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2279E32A5175500014FCE6 /* Meditation+Fixtures.swift */; };
 		4C2279E82A5176F70014FCE6 /* Fixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2279E72A5176F70014FCE6 /* Fixtures.swift */; };
 		4C2279EB2A5177FD0014FCE6 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279EA2A5177FD0014FCE6 /* LoremSwiftum */; settings = {ATTRIBUTES = (Weak, ); }; };
 		4C2279ED2A51780B0014FCE6 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279EC2A51780B0014FCE6 /* LoremSwiftum */; };
@@ -110,7 +109,6 @@
 		4C22798E2A51371E0014FCE6 /* MeditationSectionCommandPause.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionCommandPause.swift; sourceTree = "<group>"; };
 		4C2279D02A516C750014FCE6 /* MindfulMakerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MindfulMakerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C2279DD2A5170550014FCE6 /* MeditationTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationTest.swift; sourceTree = "<group>"; };
-		4C2279E32A5175500014FCE6 /* Meditation+Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Meditation+Fixtures.swift"; sourceTree = "<group>"; };
 		4C2279E72A5176F70014FCE6 /* Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fixtures.swift; sourceTree = "<group>"; };
 		4C2279EE2A5178600014FCE6 /* MeditationSection+Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MeditationSection+Fixtures.swift"; sourceTree = "<group>"; };
 		4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReasonsBoxViewController.swift; sourceTree = "<group>"; };
@@ -239,7 +237,6 @@
 			isa = PBXGroup;
 			children = (
 				4C2279DD2A5170550014FCE6 /* MeditationTest.swift */,
-				4C2279E32A5175500014FCE6 /* Meditation+Fixtures.swift */,
 				4C2279EE2A5178600014FCE6 /* MeditationSection+Fixtures.swift */,
 			);
 			path = Domains;
@@ -660,7 +657,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				4C2279DE2A5170550014FCE6 /* MeditationTest.swift in Sources */,
-				4C2279E42A5175500014FCE6 /* Meditation+Fixtures.swift in Sources */,
 				4C2279EF2A5178600014FCE6 /* MeditationSection+Fixtures.swift in Sources */,
 				4C2279E82A5176F70014FCE6 /* Fixtures.swift in Sources */,
 			);

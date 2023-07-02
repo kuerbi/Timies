@@ -23,7 +23,7 @@ class Meditation: NSCopying {
     
     // @tested
     static func empty() -> Meditation {
-        return Meditation(id: "0", title: "", subtitle: "", sections: [])
+        return Meditation(id: "", title: "", subtitle: "", sections: [])
     }
     
     func isNotEmpty() -> Bool {
