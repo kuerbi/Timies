@@ -10,6 +10,7 @@ import RealmSwift
 
 @objc enum SectionType: Int, RealmEnum {
   case timer
+  case pause
   case sound
   case music
   case picture

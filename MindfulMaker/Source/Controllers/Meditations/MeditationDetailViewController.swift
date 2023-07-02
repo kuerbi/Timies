@@ -465,7 +465,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 if indexPath.row < sections.count {
                     let section = sections[indexPath.row]
                     
-                    cell.titleLabel.text = indexPath.row == 0 ? "Prepare" : section.title
+                    cell.titleLabel.text = section.title
                     cell.valueLabel.text = section.value
                   }
                 

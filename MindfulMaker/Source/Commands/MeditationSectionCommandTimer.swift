@@ -43,8 +43,8 @@ class MeditationSectionCommandTimer: MeditationSectionCommand {
                                 self.currentSeconds += 1
                             }
                             
-                            // Don't count the prepare time as meditation duration
-                            if meditationService.currentSectionNumber != 0 {
+                            // Don't count total duration if it is pause timer
+                            if self.section.type != .pause {
                                 if !meditationService.hasSkippedCurrentSection {
                                     meditationService._totalDuration += 1
                                 }

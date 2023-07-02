@@ -57,6 +57,8 @@ struct MeditationSection {
         self.command = nil
         
         switch type {
+            case .pause:
+                command = MeditationSectionCommandPause(section: self)
             case .timer:
                 command = MeditationSectionCommandTimer(section: self)
             case .sound:
@@ -71,23 +73,27 @@ struct MeditationSection {
     
     var value: String {
         switch type {
-        case .timer:
-            return Utils.toMinuteOrSecondsString(duration)
-        case .sound:
-            return path
-        case .music:
-            return path
-        case .picture:
-            return path
-        case .affirmation:
-            return path
-        case .guide:
-            return Utils.toMinuteOrSecondsString(duration)
+            case .pause:
+                return Utils.toMinuteOrSecondsString(duration)
+            case .timer:
+                return Utils.toMinuteOrSecondsString(duration)
+            case .sound:
+                return path
+            case .music:
+                return path
+            case .picture:
+                return path
+            case .affirmation:
+                return path
+            case .guide:
+                return Utils.toMinuteOrSecondsString(duration)
         }
     }
     
     var title: String {
         switch type {
+            case .pause:
+                return "Start Pause"
             case .timer:
                 return "Start Timer"
             case .sound:

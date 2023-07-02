@@ -97,7 +97,7 @@ class MeditationService: NSObject {
             var c = 0
             
             for section in sections {
-                if (section.type == .timer) {
+                if (section.type == .timer || section.type == .pause) {
                     c += 1
                 }
             }
@@ -232,13 +232,13 @@ class MeditationService: NSObject {
     
     func nextSection()  {
         if hasNextSection() {
-            self._currentSectionNumber += 1
+            _currentSectionNumber += 1
             
-            if self.currentSection.type == .timer {
-                self._currentDurationSectionNumber += 1
+            if currentSection.type == .timer || currentSection.type == .pause {
+                _currentDurationSectionNumber += 1
             }
             
-            self.delegate?.meditationService(self, sectionChanged: self.currentSection)
+            delegate?.meditationService(self, sectionChanged: self.currentSection)
         }
     }
             
