@@ -381,9 +381,10 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             tableView.reloadData()
         } else {
             if sourceIndexPath.section == sectionListSection && destinationIndexPath.section == sectionListSection {
-                let cellToMove = meditationCreatorService.meditation.sections[sourceIndexPath.row]
+                let sourceSection = meditationCreatorService.meditation.sections[sourceIndexPath.row]
+                
                 meditationCreatorService.meditation.sections.remove(at: sourceIndexPath.row)
-                meditationCreatorService.meditation.sections.insert(cellToMove, at: destinationIndexPath.row)
+                meditationCreatorService.meditation.sections.insert(sourceSection, at: destinationIndexPath.row)
             }
         }
         
@@ -465,7 +466,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 if indexPath.row < sections.count {
                     let section = sections[indexPath.row]
                     
-                    cell.titleLabel.text = (indexPath.row == 0 && section.type == .pause) ? "Prepare" : section.title
+                    cell.titleLabel.text = section.title
                     cell.valueLabel.text = section.value
                   }
                 
