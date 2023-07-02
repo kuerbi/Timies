@@ -209,11 +209,8 @@ extension MeditationViewController: MeditationServiceDelegate {
         finishButton.isEnabled = meditation.currentSectionNumber > 0
         skipButton.isEnabled = meditation.currentDurationSectionNumber != meditation.lastDurationSectionNumber()
         
-        // First Section is always the prepare Section
-        if (meditation.currentDurationSectionNumber > 0) {
-            sectionLabel.text = "Section \(meditation.currentDurationSectionNumber) / \(meditation.lastDurationSectionNumber())"
-            instructionLabel.text = "Meditate"
-        }
+        sectionLabel.text = "Section \(meditation.currentDurationSectionNumber + 1) / \(meditation.lastDurationSectionNumber() + 1)"
+        instructionLabel.text = sectionChanged.instruction
     }
     
     func meditationService(_ meditation: MeditationService, oldState: MeditationState, newState: MeditationState) {

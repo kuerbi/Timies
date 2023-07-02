@@ -108,4 +108,23 @@ struct MeditationSection {
                 return "Play Guide"
         }
     }
+    
+    var instruction: String {
+        switch type {
+            case .pause:
+                return "Pause"
+            case .timer:
+                return "Timer"
+            case .sound:
+                return "Sound plays"
+            case .music:
+                return "Music plays"
+            case .picture:
+                return "Picture"
+            case .affirmation:
+                return "Affirmation"
+            case .guide:
+                return "Guide"
+        }
+    }
 }
