@@ -7,7 +7,7 @@
 
 import Foundation
 
-class Meditation: NSCopying {
+class Meditation: NSCopying, Equatable {
     let id: String
     var title: String
     var subtitle: String
@@ -27,7 +27,7 @@ class Meditation: NSCopying {
     }
     
     func isNotEmpty() -> Bool {
-        return id != "0"
+        return id != ""
     }
     
     func copy(with zone: NSZone? = nil) -> Any {
@@ -47,6 +47,14 @@ class Meditation: NSCopying {
         }
         
         return duration
+    }
+    
+    public static func == (lhs: MindfulMaker.Meditation, rhs: MindfulMaker.Meditation) -> Bool {
+        lhs.id == rhs.id &&
+        lhs.sections == rhs.sections &&
+        lhs.title == rhs.title &&
+        lhs.subtitle == rhs.subtitle &&
+        lhs.totalDuration == rhs.totalDuration
     }
     
     func hasChanges(other: Meditation) -> Bool {

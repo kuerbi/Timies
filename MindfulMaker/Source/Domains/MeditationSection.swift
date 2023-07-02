@@ -9,7 +9,7 @@ import Foundation
 
 typealias Seconds = Int
 
-struct MeditationSection {
+struct MeditationSection: Equatable {
     let id: String
     let type: SectionType
     let duration: Seconds
@@ -34,6 +34,19 @@ struct MeditationSection {
         return MeditationSection(type: .sound, duration: duration, source: source, path: path)
     }
     
+    public static func == (lhs: MindfulMaker.MeditationSection, rhs: MindfulMaker.MeditationSection) -> Bool {
+        return (
+            lhs.id == rhs.id &&
+            lhs.title == rhs.title &&
+            lhs.duration == rhs.duration &&
+            lhs.instruction == lhs.instruction &&
+            lhs.path == rhs.path &&
+            lhs.type == rhs.type
+            //lhs.command == rhs.command
+        )
+    }
+    
+    // TODO: Remove becuase we have ==
     func isEqual(other: MeditationSection) -> Bool {
         return (
             id == other.id &&
