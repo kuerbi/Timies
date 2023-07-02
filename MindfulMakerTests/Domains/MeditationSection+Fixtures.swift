@@ -38,6 +38,12 @@ extension MeditationSection: Equatable {
 
 extension [MeditationSection] {
     static func fixture(numElements: Int) -> [MeditationSection] {
-        return []
+        var sections: [MeditationSection] = []
+        
+        for _ in 0...numElements {
+            sections.append(MeditationSection.fixture())
+        }
+        
+        return sections
     }
 }
