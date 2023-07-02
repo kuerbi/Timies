@@ -26,7 +26,7 @@ class MeditationDetailViewController: UIViewController {
     var sectionsHeader: UIView!
     var masterHeader: UIView!
     
-    var meditation: Meditation!
+    var meditation: Meditation = Meditation.empty()
     
     var meditationCreatorService: MeditationCreatorService = MeditationCreatorService.main
     
