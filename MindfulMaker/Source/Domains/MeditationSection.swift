@@ -18,6 +18,10 @@ struct MeditationSection: Equatable {
     
     var command: MeditationSectionCommand!
     
+    static func empty() -> MeditationSection {
+        return self.init(type: .timer, duration: 0, source: .local, path: "")
+    }
+    
     static func pause(duration: Int) -> MeditationSection {
         return MeditationSection(type: .pause, duration: duration, source: .local, path: "")
     }
@@ -55,10 +59,6 @@ struct MeditationSection: Equatable {
             source == other.source &&
             path == other.path
         )
-    }
-    
-    static func empty() -> MeditationSection {
-        return self.init(type: .timer, duration: 0, source: .local, path: "")
     }
     
     init(type: SectionType, duration: Seconds, source: Source, path: String) {
