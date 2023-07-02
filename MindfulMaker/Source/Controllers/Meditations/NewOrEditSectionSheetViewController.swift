@@ -45,6 +45,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     var completion: ((_ section: MeditationSection?) -> Void)?
     
     let sections: [MeditationSection] = [
+        MeditationSection.pause(duration: 0),
         MeditationSection.timer(duration: 0),
         MeditationSection.sound(path: "", source: .local),
         MeditationSection.music(path: "", source: .local),

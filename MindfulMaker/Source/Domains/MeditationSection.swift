@@ -18,6 +18,10 @@ struct MeditationSection {
     
     var command: MeditationSectionCommand!
     
+    static func pause(duration: Int) -> MeditationSection {
+        return MeditationSection(type: .pause, duration: duration, source: .local, path: "")
+    }
+    
     static func timer(duration: Int) -> MeditationSection {
         return MeditationSection(type: .timer, duration: duration, source: .local, path: "")
     }
