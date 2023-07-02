@@ -44,7 +44,7 @@ class MeditationCreatorService {
     }
     
     func createMeditation() {
-        if meditation.sections.count > 0 {
+        if !meditation.sections.isEmpty {
             repository.create(meditation: meditation)
         }
     }
