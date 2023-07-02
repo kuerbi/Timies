@@ -394,7 +394,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     
         let sections = meditationCreatorService.meditation.sections
         
-        if proposedDestinationIndexPath.row == 0 || proposedDestinationIndexPath.row == sections.count || proposedDestinationIndexPath.section != sectionListSection {
+        if proposedDestinationIndexPath.row == sections.count || proposedDestinationIndexPath.section != sectionListSection {
             return sourceIndexPath
         }
         
@@ -402,7 +402,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     }
     
     func tableView(_ tableView: UITableView, canMoveRowAt indexPath: IndexPath) -> Bool {
-        return indexPath.section == sectionListSection && indexPath.row != 0
+        return indexPath.section == sectionListSection
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
@@ -465,7 +465,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 if indexPath.row < sections.count {
                     let section = sections[indexPath.row]
                     
-                    cell.titleLabel.text = section.title
+                    cell.titleLabel.text = (indexPath.row == 0 && section.type == .pause) ? "Prepare" : section.title
                     cell.valueLabel.text = section.value
                   }
                 
