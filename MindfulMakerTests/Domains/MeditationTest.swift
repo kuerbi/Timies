@@ -70,7 +70,9 @@ final class MeditationTest: XCTestCase {
             sections: sections
         )
         
+        // Sum of array
         let expected = arr.reduce(0) { $0 + $1 }
+        
         let result = meditation.totalDuration
         
         XCTAssertEqual(result, expected)
