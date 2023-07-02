@@ -232,11 +232,11 @@ class MeditationService: NSObject {
     
     func nextSection()  {
         if hasNextSection() {
-            _currentSectionNumber += 1
-            
             if currentSection.type == .timer || currentSection.type == .pause {
                 _currentDurationSectionNumber += 1
             }
+            
+            _currentSectionNumber += 1
             
             delegate?.meditationService(self, sectionChanged: self.currentSection)
         }
