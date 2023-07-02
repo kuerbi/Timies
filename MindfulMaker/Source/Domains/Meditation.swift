@@ -13,6 +13,7 @@ class Meditation: NSCopying {
     var subtitle: String
     var sections: [MeditationSection]
     
+    // @tested
     init(id: String = UUID().uuidString, title: String, subtitle: String, sections: [MeditationSection]) {
         self.id = id
         self.title = title
@@ -20,6 +21,7 @@ class Meditation: NSCopying {
         self.sections = sections
     }
     
+    // @tested
     static func empty() -> Meditation {
         return Meditation(id: "0", title: "", subtitle: "", sections: [])
     }
