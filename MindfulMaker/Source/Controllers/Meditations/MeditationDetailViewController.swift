@@ -26,7 +26,7 @@ class MeditationDetailViewController: UIViewController {
     var sectionsHeader: UIView!
     var masterHeader: UIView!
     
-    var meditation: Meditation = Meditation.empty()
+    var meditation: Meditation!
     
     var meditationCreatorService: MeditationCreatorService = MeditationCreatorService.main
     
@@ -38,7 +38,7 @@ class MeditationDetailViewController: UIViewController {
     
     var isCreatingNew: Bool = false
     var isPreviewMusicPaused: Bool = false
-        
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -60,12 +60,16 @@ class MeditationDetailViewController: UIViewController {
         masterHeader = sectionHeaderMaster()
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
+        
+        updateInfoBox()
+    }
+    
+    private func updateInfoBox() {
+        titleLabel.text = meditation.title
+        subtitleLabel.text = meditation.subtitle
     }
     
     private func reloadData() {
-        titleLabel.text = meditation.title
-        subtitleLabel.text = meditation.subtitle
-        
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
             self.tableView.reloadData()
         }
