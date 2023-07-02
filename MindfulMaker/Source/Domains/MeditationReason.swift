@@ -8,6 +8,7 @@
 import Foundation
 
 struct MeditationReason {
+    let id: Int
     let title: String
     let description: String
 }

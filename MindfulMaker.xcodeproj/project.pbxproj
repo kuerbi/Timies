@@ -290,7 +290,6 @@
 			children = (
 				4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */,
 				4C5747CA2A372C8E00D63C9C /* MeditationServiceDelegate.swift */,
-				4CDE3ABD2A4B00490041F228 /* MeditationReason.swift */,
 				4CDE3ABF2A4B00780041F228 /* MeditationReasonList.swift */,
 			);
 			path = Meditation;
@@ -505,6 +504,7 @@
 				4C5747C32A371D4D00D63C9C /* MeditationSection.swift */,
 				4CFD7E6B2A4D6F8E00DC230D /* MeditationSession.swift */,
 				4CF895C52A4EC2C500D25774 /* MeditationStats.swift */,
+				4CDE3ABD2A4B00490041F228 /* MeditationReason.swift */,
 			);
 			path = Domains;
 			sourceTree = "<group>";
