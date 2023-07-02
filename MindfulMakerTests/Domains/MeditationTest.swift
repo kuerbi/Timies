@@ -9,6 +9,16 @@ import XCTest
 import LoremSwiftum
 @testable import MindfulMaker
 
+extension Meditation: Equatable {
+    public static func == (lhs: MindfulMaker.Meditation, rhs: MindfulMaker.Meditation) -> Bool {
+        lhs.id == rhs.id &&
+        lhs.sections == rhs.sections &&
+        lhs.title == rhs.title &&
+        lhs.subtitle == rhs.subtitle &&
+        lhs.totalDuration == rhs.totalDuration
+    }
+}
+
 final class MeditationTest: XCTestCase {
     func testMeditationShouldInitWithCorrectValues() throws {
         let id = Lorem.word
@@ -22,5 +32,11 @@ final class MeditationTest: XCTestCase {
         XCTAssertEqual(meditation.title, title)
         XCTAssertEqual(meditation.subtitle, subtitle)
         XCTAssertEqual(meditation.sections, sections)
+    }
+    
+    func testMeditationEmptyShouldReturnCorrect() throws {
+        let expect = Meditation(id: "0", title: "", subtitle: "", sections: [])
+        
+        XCTAssertEqual(expect, Meditation.empty())
     }
 }
