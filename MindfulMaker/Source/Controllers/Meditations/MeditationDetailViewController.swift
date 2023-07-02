@@ -352,7 +352,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     }
     
     func tableView(_ tableView: UITableView, editingStyleForRowAt indexPath: IndexPath) -> UITableViewCell.EditingStyle {
-        let sections = meditation.sections
+        let sections = meditationCreatorService.meditation.sections
         
         return indexPath.row < sections.count ? .delete : .none
     }
