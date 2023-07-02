@@ -55,8 +55,8 @@ class MeditationDetailViewController: UIViewController {
         
         meditationCreatorService.meditation = meditation
             
-        reminderHeader = sectionHeader("Reminder")
-        sectionsHeader = sectionHeader("Sections")
+        reminderHeader = Helpers.sectionHeader("Reminder", view: view)
+        sectionsHeader = Helpers.sectionHeader("Sections", view: view)
         masterHeader = sectionHeaderMaster()
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
@@ -249,26 +249,6 @@ class MeditationDetailViewController: UIViewController {
         
         startMeditationButton.isEnabled = meditation.sections.count > 0
  
-    }
-    
-    func sectionHeader(_ text: String) -> UIView {
-        let label = UILabel()
-        
-        label.text = text
-        label.textColor = UIColor(named: "MyBlack")!
-        label.font = UIFont.systemFont(ofSize: 24, weight: .regular)
-        
-        let containerView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 40.0))
-        containerView.addSubview(label)
-                        
-        label.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            label.topAnchor.constraint(equalTo: containerView.topAnchor),
-            label.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
-            label.trailingAnchor.constraint(equalTo: containerView.trailingAnchor),
-        ])
-                
-        return containerView
     }
     
     func sectionHeaderMaster() -> UIView {

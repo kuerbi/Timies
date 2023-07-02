@@ -15,6 +15,7 @@
 		4C2279EB2A5177FD0014FCE6 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279EA2A5177FD0014FCE6 /* LoremSwiftum */; settings = {ATTRIBUTES = (Weak, ); }; };
 		4C2279ED2A51780B0014FCE6 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279EC2A51780B0014FCE6 /* LoremSwiftum */; };
 		4C47140A2A51F97A0005428B /* MeditationSectionTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4714092A51F97A0005428B /* MeditationSectionTest.swift */; };
+		4C47140C2A5200800005428B /* Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C47140B2A5200800005428B /* Helpers.swift */; };
 		4C4BBA442A4ADEC80014C6FD /* ReasonsBoxViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */; };
 		4C4BBA452A4ADEC80014C6FD /* ReasonsBoxViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C4BBA432A4ADEC80014C6FD /* ReasonsBoxViewController.xib */; };
 		4C4BBA4A2A4AE4C20014C6FD /* ReasonCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4BBA482A4AE4C20014C6FD /* ReasonCell.swift */; };
@@ -111,6 +112,7 @@
 		4C2279DD2A5170550014FCE6 /* MeditationTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationTest.swift; sourceTree = "<group>"; };
 		4C2279E72A5176F70014FCE6 /* Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fixtures.swift; sourceTree = "<group>"; };
 		4C4714092A51F97A0005428B /* MeditationSectionTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionTest.swift; sourceTree = "<group>"; };
+		4C47140B2A5200800005428B /* Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Helpers.swift; sourceTree = "<group>"; };
 		4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReasonsBoxViewController.swift; sourceTree = "<group>"; };
 		4C4BBA432A4ADEC80014C6FD /* ReasonsBoxViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ReasonsBoxViewController.xib; sourceTree = "<group>"; };
 		4C4BBA482A4AE4C20014C6FD /* ReasonCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReasonCell.swift; sourceTree = "<group>"; };
@@ -349,6 +351,7 @@
 			children = (
 				4CDFB5452A3B3004006BEDC2 /* BorderedButton.swift */,
 				4CEFD0C12A40748D00A02FB2 /* SpecialButton.swift */,
+				4C47140B2A5200800005428B /* Helpers.swift */,
 			);
 			path = common;
 			sourceTree = "<group>";
@@ -682,6 +685,7 @@
 				4CA3E21E2A3CBD8F00BE9E2F /* TimerView.swift in Sources */,
 				4CFD7E642A4D6C1500DC230D /* MeditationRepositoryImpl.swift in Sources */,
 				4CF895C22A4E00F600D25774 /* MeditationStatsRepository.swift in Sources */,
+				4C47140C2A5200800005428B /* Helpers.swift in Sources */,
 				4C7BF75B2A48B032000034BC /* StatsCell.swift in Sources */,
 				4CF895C62A4EC2C500D25774 /* MeditationStats.swift in Sources */,
 				4CFFC03A2A508C9100872DE7 /* UIView+Extension.swift in Sources */,

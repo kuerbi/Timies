@@ -31,7 +31,7 @@ class HistoryViewController: UIViewController {
         dateFormatter.dateFormat = "yyyy-MM-dd"
         
         statsHeader = UIView()
-        historyHeader = sectionHeader("History")
+        historyHeader = Helpers.sectionHeader("History", view: view)
     }
     
     private func setupTableView() {
@@ -53,27 +53,6 @@ class HistoryViewController: UIViewController {
         
         // so that we don't go back to history again
         meditation.changeState(.none)
-    }
-    
-    // TODO: Duplicate Code also in MeditationDetailViewController
-    func sectionHeader(_ text: String) -> UIView {
-        let label = UILabel()
-        
-        label.text = text
-        label.textColor = UIColor(named: "MyBlack")!
-        label.font = UIFont.systemFont(ofSize: 24, weight: .regular)
-        
-        let containerView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 40.0))
-        containerView.addSubview(label)
-                        
-        label.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            label.topAnchor.constraint(equalTo: containerView.topAnchor),
-            label.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
-            label.trailingAnchor.constraint(equalTo: containerView.trailingAnchor),
-        ])
-        
-        return containerView
     }
 }
 
