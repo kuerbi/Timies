@@ -60,6 +60,45 @@ class MeditationDetailViewController: UIViewController {
         updateInfoBox()
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+        if isCreatingNew {
+            showReasonsBox()
+        }
+    }
+    
+    override func setEditing(_ editing: Bool, animated: Bool = true) {
+        super.setEditing(editing, animated: animated)
+        
+        tableView.setEditing(editing, animated: true)
+        
+        if editing {
+            addCancelButton()
+            addDoneButton()
+            
+            sectionItemAdd.showWithAnimation()
+            startMeditationButton.hideWithAnimation()
+            previewPauseButton.hideWithAnimation()
+            reminderCell?.editButton.showWithAnimation()
+        } else {
+            navigationItem.leftBarButtonItem = nil
+            addEditButton()
+            sectionItemAdd.hideWithAnimation()
+            startMeditationButton.showWithAnimation()
+            previewPauseButton.showWithAnimation()
+            reminderCell?.editButton.hideWithAnimation()
+
+            
+            playOrPausePreviewMusic()
+            
+            // When we finished a new editing the meditation is not new anymore
+            isCreatingNew = false
+        }
+        
+        startMeditationButton.isEnabled = meditationCreatorService.meditation.sections.count > 0
+    }
+    
     private func updateInfoBox() {
         titleLabel.text = meditationCreatorService.meditation.title
         subtitleLabel.text = meditationCreatorService.meditation.subtitle
@@ -76,14 +115,6 @@ class MeditationDetailViewController: UIViewController {
         // TODO: Show callback should return a MeditationReason Domain Object with infos about the reason
         reasonsBoxViewController.show(parentController: self, animated: false) {
             self.updateInfoBox()
-        }
-    }
-    
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        
-        if isCreatingNew {
-            showReasonsBox()
         }
     }
     
@@ -194,7 +225,6 @@ class MeditationDetailViewController: UIViewController {
         navigationItem.rightBarButtonItem = editButton
     }
     
-    
     @objc func cancelButtonPressed() {
         // TODO: Show a dialog that the user will lose the data
         
@@ -217,39 +247,7 @@ class MeditationDetailViewController: UIViewController {
         
         setEditing(false)
     }
-    
-    override func setEditing(_ editing: Bool, animated: Bool = true) {
-        super.setEditing(editing, animated: animated)
         
-        tableView.setEditing(editing, animated: true)
-        
-        if editing {
-            addCancelButton()
-            addDoneButton()
-            
-            sectionItemAdd.showWithAnimation()
-            startMeditationButton.hideWithAnimation()
-            previewPauseButton.hideWithAnimation()
-            reminderCell?.editButton.showWithAnimation()
-        } else {
-            navigationItem.leftBarButtonItem = nil
-            addEditButton()
-            sectionItemAdd.hideWithAnimation()
-            startMeditationButton.showWithAnimation()
-            previewPauseButton.showWithAnimation()
-            reminderCell?.editButton.hideWithAnimation()
-
-            
-            playOrPausePreviewMusic()
-            
-            // When we finished a new editing the meditation is not new anymore
-            isCreatingNew = false
-        }
-        
-        startMeditationButton.isEnabled = meditationCreatorService.meditation.sections.count > 0
- 
-    }
-    
     func sectionHeaderMaster() -> UIView {
         let bounds = meditationHeader.bounds
 
