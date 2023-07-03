@@ -29,6 +29,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     @IBOutlet weak var tableContainerView: UIView!
     
     var tableView: UITableView!
+    
     var sectionChangerView: SectionChangerView!
     
     var selectedIndexPath: IndexPath?
@@ -44,7 +45,6 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     var sectionNumber: Int
     var numSections: Int
     var action: MeditationAction
-    var tableViewHeight: CGFloat = 0
         
     var completion: CompletionSection!
     
@@ -102,7 +102,6 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         sectionLabel.text = "Section \(sectionNumber + 1) / \(numSections + (action == .new ? 1 : 0))"
         commandButton.imageView?.transform = CGAffineTransform(rotationAngle: .pi / 2)
 
-        
         commandButton.setText(inputSection.title)
         
         var row: Int = 0

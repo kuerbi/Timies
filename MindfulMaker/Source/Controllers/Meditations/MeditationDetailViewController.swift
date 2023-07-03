@@ -110,7 +110,7 @@ class MeditationDetailViewController: UIViewController {
             let n = self.meditationCreatorService.meditation.sections.count
             
             // Create a new Section
-            self.openEditSheetWith(section: MeditationSection.timer(duration: 0), sectionNumber: n, action: .new) { section  in
+            self.openEditSheetWith(section: MeditationSection.empty(), sectionNumber: n, action: .new) { section  in
                 if section != nil {
                     // For testing
                     let newSection = MeditationSection.timer(duration: 30)
@@ -362,7 +362,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         if sourceIndexPath.row == sections.count {
             if sourceIndexPath.row != destinationIndexPath.row {
                 // Insert new Section between elements
-                openEditSheetWith(section: MeditationSection.timer(duration: 0), sectionNumber: destinationIndexPath.row, action: .new) { section in
+                openEditSheetWith(section: MeditationSection.empty(), sectionNumber: destinationIndexPath.row, action: .new) { section in
                     if section != nil {
                         // For testing
                         let newSection = MeditationSection.timer(duration: 15)
