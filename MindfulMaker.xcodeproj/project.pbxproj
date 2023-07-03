@@ -10,6 +10,7 @@
 		4C17A3312A5317A8009B6936 /* SoundRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C17A3302A5317A8009B6936 /* SoundRepository.swift */; };
 		4C17A3352A531C73009B6936 /* MusicRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C17A3342A531C73009B6936 /* MusicRepository.swift */; };
 		4C17A3372A531C95009B6936 /* SectionChangerMusicView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C17A3362A531C95009B6936 /* SectionChangerMusicView.swift */; };
+		4C17A3392A531FD3009B6936 /* AppDelegateDevelop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C17A3382A531FD3009B6936 /* AppDelegateDevelop.swift */; };
 		4C22798F2A51371E0014FCE6 /* MeditationSectionCommandPause.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C22798E2A51371E0014FCE6 /* MeditationSectionCommandPause.swift */; };
 		4C2279DE2A5170550014FCE6 /* MeditationTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2279DD2A5170550014FCE6 /* MeditationTest.swift */; };
 		4C2279E02A5171600014FCE6 /* Realm in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279DF2A5171600014FCE6 /* Realm */; };
@@ -114,6 +115,7 @@
 		4C17A3302A5317A8009B6936 /* SoundRepository.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SoundRepository.swift; sourceTree = "<group>"; };
 		4C17A3342A531C73009B6936 /* MusicRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicRepository.swift; sourceTree = "<group>"; };
 		4C17A3362A531C95009B6936 /* SectionChangerMusicView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionChangerMusicView.swift; sourceTree = "<group>"; };
+		4C17A3382A531FD3009B6936 /* AppDelegateDevelop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegateDevelop.swift; sourceTree = "<group>"; };
 		4C22798E2A51371E0014FCE6 /* MeditationSectionCommandPause.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionCommandPause.swift; sourceTree = "<group>"; };
 		4C2279D02A516C750014FCE6 /* MindfulMakerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MindfulMakerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C2279DD2A5170550014FCE6 /* MeditationTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationTest.swift; sourceTree = "<group>"; };
@@ -439,6 +441,7 @@
 		4CE9FC052A3F9020001775D5 /* Source */ = {
 			isa = PBXGroup;
 			children = (
+				4C17A3382A531FD3009B6936 /* AppDelegateDevelop.swift */,
 				4C991E6F2A37169000C0102A /* AppDelegate.swift */,
 				4C991E712A37169000C0102A /* SceneDelegate.swift */,
 				4CEFD0CA2A4198FE00A02FB2 /* Constants.swift */,
@@ -717,6 +720,7 @@
 				4CA1B8082A46F9EF007061A5 /* SectionItemPreviewCell.swift in Sources */,
 				4C4BBA442A4ADEC80014C6FD /* ReasonsBoxViewController.swift in Sources */,
 				4C6E9EB22A45AB54005C821C /* HistoryCell.swift in Sources */,
+				4C17A3392A531FD3009B6936 /* AppDelegateDevelop.swift in Sources */,
 				4CDFB54E2A3C7F88006BEDC2 /* MeditationReasonCell.swift in Sources */,
 				4CFD7E742A4D757500DC230D /* Meditation.swift in Sources */,
 				4C6BC3452A39F985001F3E79 /* UIPickerView+Extension.swift in Sources */,
