@@ -10,7 +10,9 @@ import Foundation
 class MusicRepository {
     func getSoundNames() -> [String] {
         return [
-            "rain"
+            "silent",
+            "rain",
+            "ocean",
         ]
     }
 }
