@@ -12,12 +12,6 @@ enum MeditationAction {
     case new
 }
 
-private class SheetPresentationController: UIPresentationController {
-    override var shouldRemovePresentersView: Bool {
-        return true
-    }
-}
-
 class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentationControllerDelegate {
     static let nibName = "NewOrEditSectionSheetViewController"
     typealias CompletionSection = ((_ section: MeditationSection?) -> Void)?
@@ -169,9 +163,8 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         toggleTableView()
     }
     
-    func showSheet(animated: Bool, section: MeditationSection, completion: @escaping (_ section: MeditationSection?)->Void) {
+    func showSheet(animated: Bool, completion: @escaping (_ section: MeditationSection?)->Void) {
         self.completion = completion
-        self.inputSection = section
         
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
            let window = windowScene.windows.first,

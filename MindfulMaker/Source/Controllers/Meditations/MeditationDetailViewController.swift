@@ -284,7 +284,7 @@ class MeditationDetailViewController: UIViewController {
             numSections: meditationCreatorService.meditation.sections.count
         )
                
-        sheetController.showSheet(animated: true, section: section, completion: completion)
+        sheetController.showSheet(animated: true, completion: completion)
     }
 }
 
