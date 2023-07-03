@@ -12,8 +12,9 @@ enum MeditationAction {
     case new
 }
 
-class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentationControllerDelegate {
-    static let nibName = "NewOrEditSectionSheetViewController"
+class SectionChangerSheetViewController: UIViewController, UISheetPresentationControllerDelegate {
+    static let nibName = "SectionChangerSheetViewController"
+    
     typealias CompletionSection = ((_ section: MeditationSection?) -> Void)?
     
     @IBOutlet weak var sectionLabel: UILabel!
@@ -23,12 +24,10 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     @IBOutlet weak var tableContainerView: UIView!
     
     var tableView: UITableView!
-    
     var sectionChangerView: SectionChangerView!
-    
     var meditationCreatorService: MeditationCreatorService
-    
     var selectedIndexPath: IndexPath?
+    
     
     let animationDuration = 0.25
     
@@ -54,7 +53,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         self.outputSection = self.inputSection
         self.meditationCreatorService = meditationCreatorService
         
-        super.init(nibName: Self.nibName, bundle: Bundle(for: NewOrEditSectionSheetViewController.self))
+        super.init(nibName: Self.nibName, bundle: Bundle(for: SectionChangerSheetViewController.self))
         
         sections = [
             MeditationSection.timer(duration: inputSection.duration),
@@ -191,7 +190,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
 }
 
 //MARK: - TableView Specific Methods
-extension NewOrEditSectionSheetViewController: UITableViewDelegate, UITableViewDataSource {
+extension SectionChangerSheetViewController: UITableViewDelegate, UITableViewDataSource {
     private func hideTableView() {
         UIView.animate(withDuration: animationDuration) {
             var frame = self.tableView.frame

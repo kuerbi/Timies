@@ -74,6 +74,9 @@ class MeditationDetailViewController: UIViewController {
         tableView.setEditing(editing, animated: true)
         
         if editing {
+            meditationCreatorService.makeCopyOfMeditation()
+            meditationService.stopPreviewMusic()
+            
             addCancelButton()
             addDoneButton()
             
@@ -124,7 +127,6 @@ class MeditationDetailViewController: UIViewController {
         tableView.register(UINib(nibName: ReminderCell.identifier, bundle: nil), forCellReuseIdentifier: ReminderCell.identifier)
         tableView.register(UINib(nibName: SectionItemAdd.identifier, bundle: nil), forCellReuseIdentifier: SectionItemAdd.identifier)
         
-       // tableView.setEditing(isEditing, animated: true)
         tableView.backgroundColor = .clear
         tableView.allowsSelectionDuringEditing = true
         tableView.contentInset.bottom = startMeditationButton.frame.height
@@ -195,9 +197,6 @@ class MeditationDetailViewController: UIViewController {
     
     @objc func editButtonPressed(_ sender: UIBarButtonItem) {
         setEditing(true)
-                
-        meditationCreatorService.makeCopyOfMeditation()
-        meditationService.stopPreviewMusic()
     }
     
     private func addCancelButton() {
@@ -265,7 +264,7 @@ class MeditationDetailViewController: UIViewController {
     }
     
     private func openEditSheetWith(section: MeditationSection, sectionNumber: Int, action: MeditationAction, completion: @escaping (_ section: MeditationSection?)->Void) {
-        let sheetController = NewOrEditSectionSheetViewController(
+        let sheetController = SectionChangerSheetViewController(
             section: section,
             meditationCreatorService: meditationCreatorService,
             action: action,
