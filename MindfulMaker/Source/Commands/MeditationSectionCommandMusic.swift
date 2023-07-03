@@ -16,12 +16,16 @@ class MeditationSectionCommandMusic: MeditationSectionCommandAudio {
     }
 
     func execute(_ meditationService: MeditationService, completionHandler: @escaping ()->Void) {
-       // if let path = section.path {
-        audioService?.loadAudio(path: section.path, playerType: .music)
-       // }
+        if section.path == "silent" {
+            audioService?.stopAudio(playerType: .music)
+        } else {
+            audioService?.loadAudio(path: section.path, playerType: .music)
+       
+            audioService?.setCorrectVolumeForAll()
+            audioService?.playAudio(playerType: .music)
+        }
         
-        audioService?.setCorrectVolumeForAll()
-        audioService?.playAudio(playerType: .music)
+
         completionHandler()
     }
     
