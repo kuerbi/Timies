@@ -449,7 +449,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             
             if indexPath.row < sections.count {
                 let cell = tableView.dequeueReusableCell(withIdentifier: SectionItemPreviewCell.identifier, for: indexPath) as! SectionItemPreviewCell
-                            
+                
                 if indexPath.row < sections.count {
                     let section = sections[indexPath.row]
                     

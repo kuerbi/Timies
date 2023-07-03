@@ -200,8 +200,7 @@ class MeditationViewController: UIViewController {
 extension MeditationViewController: MeditationServiceDelegate {
     func meditationService(_ meditation: MeditationService, timeLeftInSeconds: Int) {
         if lightOn {
-            // The first section is always the prepare section
-            timerView.text = meditation.currentSectionNumber == 0 ? "\(timeLeftInSeconds)" : Utils.secondsToClockFormat(timeLeftInSeconds)
+            timerView.text = Utils.secondsToClockFormat(timeLeftInSeconds)
         }
     }
     
