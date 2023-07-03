@@ -47,6 +47,8 @@ class SectionChangerTimerView: SectionChangerView {
        
         timerPickerView.selectRow(selectedMin, inComponent: 0, animated: false)
         timerPickerView.selectRow(selectedSec, inComponent: 1, animated: false)
+        
+        changedValue(section)
     }
     
     private func generateTimerPickerView() {
