@@ -20,6 +20,7 @@ private class SheetPresentationController: UIPresentationController {
 
 class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentationControllerDelegate {
     static let nibName = "NewOrEditSectionSheetViewController"
+    typealias CompletionSection = ((_ section: MeditationSection?) -> Void)?
     
     @IBOutlet weak var sectionLabel: UILabel!
     @IBOutlet weak var commandButton: BorderedButton!
@@ -35,17 +36,17 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     let animationDuration = 0.25
     
     // the passed in section
-    var section: MeditationSection
+    var inputSection: MeditationSection
     
     // the new section
-    var newSection: MeditationSection?
+    var outputSection: MeditationSection
     
     var sectionNumber: Int
     var numSections: Int
     var action: MeditationAction
     var tableViewHeight: CGFloat = 0
         
-    var completion: ((_ section: MeditationSection?) -> Void)?
+    var completion: CompletionSection!
     
     let sections: [MeditationSection] = [
         MeditationSection.pause(duration: 0),
@@ -55,10 +56,11 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     ]
         
     init(section: MeditationSection, action: MeditationAction, sectionNumber: Int, numSections: Int) {
-        self.section = section
+        self.inputSection = section
         self.action = action
         self.sectionNumber = sectionNumber
         self.numSections = numSections
+        self.outputSection = self.inputSection
         
         super.init(nibName: Self.nibName, bundle: Bundle(for: NewOrEditSectionSheetViewController.self))
     }
@@ -72,7 +74,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         
         setupSheetPresentationController()
         setupTableView()
-        updateSectionChangerView(section)
+        updateSectionChangerView(inputSection)
         setupView()
     }
     
@@ -99,7 +101,10 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     private func setupView() {
         sectionLabel.text = "Section \(sectionNumber + 1) / \(numSections + (action == .new ? 1 : 0))"
         
+        commandButton.setText(inputSection.title)
+    
         commandButton.imageView?.transform = CGAffineTransform(rotationAngle: .pi / 2)
+        
         
         if action == .new {
             deleteSectionButton.isHidden = true
@@ -150,7 +155,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     }
         
     @IBAction func deleteSectionButtonPressed(_ sender: UIButton) {
-        MeditationCreatorService.main.delete(section: section)
+        MeditationCreatorService.main.delete(section: inputSection)
         completion!(nil)
         dismiss(animated: true)
     }
@@ -163,7 +168,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         
     func showSheet(animated: Bool, section: MeditationSection, completion: @escaping (_ section: MeditationSection?)->Void) {
         self.completion = completion
-        self.section = section
+        self.inputSection = section
         
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
            let window = windowScene.windows.first,
@@ -176,9 +181,9 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         dismiss(animated: true)
         
         // TEST
-        newSection = MeditationSection(type: .timer, duration: 100, source: .local, path: "")
+        outputSection = MeditationSection(type: .timer, duration: 100, source: .local, path: "")
         
-        completion!(newSection)
+        completion!(outputSection)
     }
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
@@ -187,14 +192,15 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         // TODO: RETURN THE SAME SECTION
         completion!(nil)
     }
-    
+}
+
+extension NewOrEditSectionSheetViewController: UITableViewDelegate, UITableViewDataSource {
     private func hideTableView() {
         UIView.animate(withDuration: animationDuration) {
             var frame = self.tableView.frame
             frame.size.height = 0
             self.tableView.alpha = 1.0
             self.tableView.frame = frame
-            
             self.tableView.alpha = 0.0
             self.tableView.layoutIfNeeded()
             
@@ -220,10 +226,8 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     private func toggleTableView() {
         tableView.isHidden ? showTableView() : hideTableView()
     }
-}
-
-extension NewOrEditSectionSheetViewController: UITableViewDelegate {
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+    
+    func selectRow(indexPath: IndexPath) {
         if let selectedIndexPath = selectedIndexPath, let previousSelectedCell = tableView.cellForRow(at: selectedIndexPath) {
           previousSelectedCell.accessoryType = .none
         }
@@ -234,15 +238,17 @@ extension NewOrEditSectionSheetViewController: UITableViewDelegate {
           selectedIndexPath = indexPath
         }
 
-        newSection = sections[indexPath.row]
+        outputSection = sections[indexPath.row]
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+       selectRow(indexPath: indexPath)
         
-        changeSectionCommand(newSection!)
+        changeSectionCommand(outputSection)
         
         hideTableView()
     }
-}
 
-extension NewOrEditSectionSheetViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return sections.count
     }
