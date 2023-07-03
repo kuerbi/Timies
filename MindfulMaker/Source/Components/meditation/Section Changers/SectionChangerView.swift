@@ -9,7 +9,7 @@ import UIKit
 
 class SectionChangerView: UIView {
     var changedValue: ((_ section: MeditationSection) -> Void)!
-    let section: MeditationSection
+    var section: MeditationSection
     
     init(section: MeditationSection) {
         self.section = section

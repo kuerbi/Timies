@@ -33,8 +33,10 @@ class SectionChangerTimerView: SectionChangerView {
         super.init(section: section)
         
         generateTimerPickerView()
-
-        backgroundColor = UIColor.white
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
     }
     
     override func layoutSubviews() {
@@ -45,10 +47,6 @@ class SectionChangerTimerView: SectionChangerView {
        
         timerPickerView.selectRow(selectedMin, inComponent: 0, animated: false)
         timerPickerView.selectRow(selectedSec, inComponent: 1, animated: false)
-    }
-    
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
     }
     
     private func generateTimerPickerView() {
@@ -79,9 +77,11 @@ extension SectionChangerTimerView: UIPickerViewDelegate {
         }
         
         if section.type == .timer {
-            changedValue(MeditationSection.timer(duration: selectedSec + selectedMin * 60))
+            section = MeditationSection.timer(duration: selectedSec + selectedMin * 60)
+            changedValue(section)
         } else if section.type == .pause {
-            changedValue(MeditationSection.pause(duration: selectedSec + selectedMin * 60))
+            section = MeditationSection.pause(duration: selectedSec + selectedMin * 60)
+            changedValue(section)
         }
      }
 }

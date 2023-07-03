@@ -48,12 +48,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         
     var completion: CompletionSection!
     
-    var sections: [MeditationSection] = [
-        MeditationSection.timer(duration: 0),
-        MeditationSection.pause(duration: 0),
-        MeditationSection.sound(path: "", source: .local),
-        MeditationSection.music(path: "", source: .local),
-    ]
+    var sections: [MeditationSection]!
     
     init(section: MeditationSection, action: MeditationAction, sectionNumber: Int, numSections: Int) {
         self.inputSection = section
@@ -63,6 +58,13 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         self.outputSection = self.inputSection
         
         super.init(nibName: Self.nibName, bundle: Bundle(for: NewOrEditSectionSheetViewController.self))
+        
+        sections = [
+            MeditationSection.timer(duration: inputSection.duration),
+            MeditationSection.pause(duration: inputSection.duration),
+            MeditationSection.sound(path: inputSection.path, source: inputSection.source),
+            MeditationSection.music(path: inputSection.path, source: inputSection.source),
+        ]
     }
     
     required init?(coder: NSCoder) {
@@ -103,6 +105,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     }
    
     private func setupView() {
+        containerView.backgroundColor = .clear
         sectionLabel.text = "Section \(sectionNumber + 1) / \(numSections + (action == .new ? 1 : 0))"
         commandButton.imageView?.transform = CGAffineTransform(rotationAngle: .pi / 2)
 
@@ -115,6 +118,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     private func sectionChangerChangedValue(_ section: MeditationSection) {
         outputSection = section
+        sections[outputSection.type.rawValue] = section
     }
     
     private func updateSectionChangerView(_ section: MeditationSection) {
