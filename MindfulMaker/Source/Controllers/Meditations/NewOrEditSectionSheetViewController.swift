@@ -48,13 +48,13 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         
     var completion: CompletionSection!
     
-    let sections: [MeditationSection] = [
+    var sections: [MeditationSection] = [
         MeditationSection.timer(duration: 0),
         MeditationSection.pause(duration: 0),
         MeditationSection.sound(path: "", source: .local),
         MeditationSection.music(path: "", source: .local),
     ]
-        
+    
     init(section: MeditationSection, action: MeditationAction, sectionNumber: Int, numSections: Int) {
         self.inputSection = section
         self.action = action
@@ -241,7 +241,7 @@ extension NewOrEditSectionSheetViewController: UITableViewDelegate, UITableViewD
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         selectRow(indexPath: indexPath)
         
-        changeSectionCommand(outputSection)
+        changeSectionCommand(sections[indexPath.row])
         
         hideTableView()
     }
