@@ -79,7 +79,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     }
     
     private func setupSheetPresentationController() {
-        sheetPresentationController?.detents = [.large(), .medium()]
+        sheetPresentationController?.detents = [.large()]
         sheetPresentationController?.delegate = self
         sheetPresentationController?.selectedDetentIdentifier = .large
         sheetPresentationController?.presentingViewController.isModalInPresentation = true

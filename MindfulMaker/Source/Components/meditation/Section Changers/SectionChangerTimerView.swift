@@ -9,10 +9,24 @@ import UIKit
 
 class SectionChangerTimerView: SectionChangerView {
     var timerPickerView: UIPickerView
+    var seconds: [Int]
+    var minutes: [Int]
+    
+    private static func generateArray() -> [Int] {
+        var a: [Int] = []
+        
+        for i in 0...59 {
+            a.append(i)
+        }
+        
+        return a
+    }
     
     override init(section: MeditationSection) {
         timerPickerView = UIPickerView()
-        
+        seconds = Self.generateArray()
+        minutes = Self.generateArray()
+
         super.init(section: section)
         
         generateTimerPickerView()
@@ -38,9 +52,9 @@ class SectionChangerTimerView: SectionChangerView {
 extension SectionChangerTimerView: UIPickerViewDelegate {
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
        if component == 0 {
-           return "A"
+           return "\(minutes[row]) min"
        } else {
-           return "B"
+           return "\(seconds[row]) sec"
        }
     }
     
@@ -64,9 +78,9 @@ extension SectionChangerTimerView: UIPickerViewDataSource {
 
    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
        if component == 0 {
-           return 10
+           return minutes.count
        } else {
-           return 4
+           return seconds.count
        }
    }
 
