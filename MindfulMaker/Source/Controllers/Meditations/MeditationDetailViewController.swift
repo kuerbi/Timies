@@ -354,8 +354,6 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     self.reloadData()
                 }
             }
-           
-            tableView.reloadData()
         } else {
             if sourceIndexPath.section == sectionListSection && destinationIndexPath.section == sectionListSection {
                 let sourceSection = meditationCreatorService.meditation.sections[sourceIndexPath.row]
