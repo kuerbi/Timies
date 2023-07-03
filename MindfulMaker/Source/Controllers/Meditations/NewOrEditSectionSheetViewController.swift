@@ -78,12 +78,6 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         setupView()
     }
     
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        
-        
-    }
-    
     private func setupSheetPresentationController() {
         sheetPresentationController?.detents = [.large(), .medium()]
         sheetPresentationController?.delegate = self
@@ -103,7 +97,6 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         tableView.layer.borderColor = UIColor.tintColor.cgColor
         tableView.layer.cornerRadius = 12
         
-
         if !inputSection.isEmpty() {
             hideTableView()
         }
@@ -114,8 +107,6 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         commandButton.imageView?.transform = CGAffineTransform(rotationAngle: .pi / 2)
 
         commandButton.setText(inputSection.title)
-        
-        var row: Int = 0
         
         if action == .new {
             deleteSectionButton.isHidden = true
@@ -203,6 +194,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     }
 }
 
+//MARK: - TableView Specific Methods
 extension NewOrEditSectionSheetViewController: UITableViewDelegate, UITableViewDataSource {
     private func hideTableView() {
         UIView.animate(withDuration: animationDuration) {
@@ -236,7 +228,6 @@ extension NewOrEditSectionSheetViewController: UITableViewDelegate, UITableViewD
         tableView.isHidden ? showTableView() : hideTableView()
     }
     
-    
     private func select(cell: UITableViewCell) {
         cell.accessoryType = .checkmark
     }
@@ -255,7 +246,7 @@ extension NewOrEditSectionSheetViewController: UITableViewDelegate, UITableViewD
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-       selectRow(indexPath: indexPath)
+        selectRow(indexPath: indexPath)
         
         changeSectionCommand(outputSection)
         
