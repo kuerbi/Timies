@@ -49,8 +49,8 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     var completion: CompletionSection!
     
     let sections: [MeditationSection] = [
-        MeditationSection.pause(duration: 0),
         MeditationSection.timer(duration: 0),
+        MeditationSection.pause(duration: 0),
         MeditationSection.sound(path: "", source: .local),
         MeditationSection.music(path: "", source: .local),
     ]
@@ -100,11 +100,29 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
    
     private func setupView() {
         sectionLabel.text = "Section \(sectionNumber + 1) / \(numSections + (action == .new ? 1 : 0))"
+        commandButton.imageView?.transform = CGAffineTransform(rotationAngle: .pi / 2)
+
         
         commandButton.setText(inputSection.title)
-    
-        commandButton.imageView?.transform = CGAffineTransform(rotationAngle: .pi / 2)
         
+        var row: Int = 0
+        
+        tableView.reloadData()
+        
+        switch inputSection.type {
+            case .timer:
+                row = 0
+            case .pause:
+                row = 1
+            case .sound:
+                row = 2
+            case .music:
+                row = 3
+            default:
+                row = 0
+        }
+        
+        selectRow(indexPath: IndexPath(row: row, section: 0))
         
         if action == .new {
             deleteSectionButton.isHidden = true
@@ -160,12 +178,10 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         dismiss(animated: true)
     }
     
-    
     @IBAction func commandButtonPressed(_ sender: BorderedButton) {
         toggleTableView()
     }
     
-        
     func showSheet(animated: Bool, section: MeditationSection, completion: @escaping (_ section: MeditationSection?)->Void) {
         self.completion = completion
         self.inputSection = section
@@ -232,7 +248,6 @@ extension NewOrEditSectionSheetViewController: UITableViewDelegate, UITableViewD
           previousSelectedCell.accessoryType = .none
         }
 
-        // Set accessoryType on the newly selected cell
         if let cell = tableView.cellForRow(at: indexPath) {
           cell.accessoryType = .checkmark
           selectedIndexPath = indexPath
@@ -269,7 +284,7 @@ extension NewOrEditSectionSheetViewController: UITableViewDelegate, UITableViewD
         cell.contentConfiguration = content
                 
         cell.selectionStyle = .blue
-        
+             
         
         return cell
     }
