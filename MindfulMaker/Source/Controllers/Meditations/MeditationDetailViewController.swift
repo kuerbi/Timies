@@ -139,7 +139,7 @@ class MeditationDetailViewController: UIViewController {
             let sectionNumber = self.meditationCreatorService.meditation.sections.count
             
             // Create a new Section
-            self.openEditSheetWith(section: MeditationSection.empty(), sectionNumber: sectionNumber, action: .new) { section  in
+            self.showSectionChangerWith(section: MeditationSection.empty(), sectionNumber: sectionNumber, action: .new) { section  in
                 if let section = section {
                     self.meditationCreatorService.insertSectionAt(section, at: sectionNumber)
                 }
@@ -263,7 +263,7 @@ class MeditationDetailViewController: UIViewController {
         return headerView
     }
     
-    private func openEditSheetWith(section: MeditationSection, sectionNumber: Int, action: MeditationAction, completion: @escaping (_ section: MeditationSection?)->Void) {
+    private func showSectionChangerWith(section: MeditationSection, sectionNumber: Int, action: MeditationAction, completion: @escaping (_ section: MeditationSection?)->Void) {
         let sheetController = SectionChangerSheetViewController(
             section: section,
             meditationCreatorService: meditationCreatorService,
@@ -271,7 +271,7 @@ class MeditationDetailViewController: UIViewController {
             sectionNumber: sectionNumber,
             numSections: meditationCreatorService.meditation.sections.count
         )
-               
+        
         sheetController.showSheet(animated: true, completion: completion)
     }
 }
@@ -347,7 +347,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         if sourceIndexPath.row == sections.count {
             if sourceIndexPath.row != destinationIndexPath.row {
                 // Insert new Section between elements
-                openEditSheetWith(section: MeditationSection.empty(), sectionNumber: destinationIndexPath.row, action: .new) { section in
+                showSectionChangerWith(section: MeditationSection.empty(), sectionNumber: destinationIndexPath.row, action: .new) { section in
                     if let section = section {
                         self.meditationCreatorService.insertSectionAt(section, at: destinationIndexPath.row)
                     }
@@ -392,7 +392,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     selectedSection = meditation.sections[indexPath.row]
                     
                     // Edit a Section
-                    openEditSheetWith(section: selectedSection!, sectionNumber: indexPath.row, action: .edit) { section in
+                    showSectionChangerWith(section: selectedSection!, sectionNumber: indexPath.row, action: .edit) { section in
                         if let section = section {
                             self.meditationCreatorService.updateSectionAt(section, at: indexPath.row)
                         }
