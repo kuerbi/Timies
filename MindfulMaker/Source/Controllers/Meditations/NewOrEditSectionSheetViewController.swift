@@ -78,6 +78,12 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         setupView()
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        
+    }
+    
     private func setupSheetPresentationController() {
         sheetPresentationController?.detents = [.large(), .medium()]
         sheetPresentationController?.delegate = self
@@ -110,23 +116,6 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         commandButton.setText(inputSection.title)
         
         var row: Int = 0
-        
-        tableView.reloadData()
-        
-        switch inputSection.type {
-            case .timer:
-                row = 0
-            case .pause:
-                row = 1
-            case .sound:
-                row = 2
-            case .music:
-                row = 3
-            default:
-                row = 0
-        }
-        
-        selectRow(indexPath: IndexPath(row: row, section: 0))
         
         if action == .new {
             deleteSectionButton.isHidden = true
@@ -247,13 +236,18 @@ extension NewOrEditSectionSheetViewController: UITableViewDelegate, UITableViewD
         tableView.isHidden ? showTableView() : hideTableView()
     }
     
-    func selectRow(indexPath: IndexPath) {
+    
+    private func select(cell: UITableViewCell) {
+        cell.accessoryType = .checkmark
+    }
+    
+    private func selectRow(indexPath: IndexPath) {
         if let selectedIndexPath = selectedIndexPath, let previousSelectedCell = tableView.cellForRow(at: selectedIndexPath) {
           previousSelectedCell.accessoryType = .none
         }
 
         if let cell = tableView.cellForRow(at: indexPath) {
-          cell.accessoryType = .checkmark
+          select(cell: cell)
           selectedIndexPath = indexPath
         }
 
@@ -291,5 +285,32 @@ extension NewOrEditSectionSheetViewController: UITableViewDelegate, UITableViewD
              
         
         return cell
+    }
+    
+    // Select
+    func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
+        if inputSection.type == .timer && indexPath.row == 0 {
+            select(cell: cell)
+            selectedIndexPath = indexPath
+            return
+        }
+        
+        if inputSection.type == .pause && indexPath.row == 1 {
+            select(cell: cell)
+            selectedIndexPath = indexPath
+            return
+        }
+        
+        if inputSection.type == .sound && indexPath.row == 2 {
+            select(cell: cell)
+            selectedIndexPath = indexPath
+            return
+        }
+        
+        if inputSection.type == .music && indexPath.row == 3 {
+            select(cell: cell)
+            selectedIndexPath = indexPath
+            return
+        }
     }
 }
