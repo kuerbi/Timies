@@ -110,7 +110,7 @@ class MeditationDetailViewController: UIViewController {
             let n = self.meditationCreatorService.meditation.sections.count
             
             // Create a new Section
-            self.openEditSheetWith(section: nil, sectionNumber: n, action: .new) { section  in
+            self.openEditSheetWith(section: MeditationSection.timer(duration: 0), sectionNumber: n, action: .new) { section  in
                 if section != nil {
                     // For testing
                     let newSection = MeditationSection.timer(duration: 30)
@@ -279,14 +279,14 @@ class MeditationDetailViewController: UIViewController {
         return headerView
     }
     
-    private func openEditSheetWith(section: MeditationSection?, sectionNumber: Int, action: MeditationAction, completion: @escaping (_ section: MeditationSection?)->Void) {
-        let sheetController = NewOrEditSectionSheetViewController()
-       
-        sheetController.action = action
-        sheetController.section = section
-        sheetController.sectionNumber = sectionNumber
-        sheetController.numSections = meditationCreatorService.meditation.sections.count
-        
+    private func openEditSheetWith(section: MeditationSection, sectionNumber: Int, action: MeditationAction, completion: @escaping (_ section: MeditationSection?)->Void) {
+        let sheetController = NewOrEditSectionSheetViewController(
+            section: section,
+            action: action,
+            sectionNumber: sectionNumber,
+            numSections: meditationCreatorService.meditation.sections.count
+        )
+               
         sheetController.showSheet(animated: true, section: section, completion: completion)
     }
 }
@@ -362,7 +362,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         if sourceIndexPath.row == sections.count {
             if sourceIndexPath.row != destinationIndexPath.row {
                 // Insert new Section between elements
-                openEditSheetWith(section: nil, sectionNumber: destinationIndexPath.row, action: .new) { section in
+                openEditSheetWith(section: MeditationSection.timer(duration: 0), sectionNumber: destinationIndexPath.row, action: .new) { section in
                     if section != nil {
                         // For testing
                         let newSection = MeditationSection.timer(duration: 15)
@@ -410,7 +410,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     selectedSection = meditation.sections[indexPath.row]
                     
                     // Edit a Section
-                    openEditSheetWith(section: selectedSection, sectionNumber: indexPath.row, action: .edit) { section in
+                    openEditSheetWith(section: selectedSection!, sectionNumber: indexPath.row, action: .edit) { section in
                         if section != nil {
                             // For testing
                             let newSection = MeditationSection.timer(duration: 15)

@@ -35,14 +35,14 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     let animationDuration = 0.25
     
     // the passed in section
-    var section: MeditationSection?
+    var section: MeditationSection
     
     // the new section
     var newSection: MeditationSection?
     
-    var sectionNumber = 0
-    var numSections = 0
-    var action: MeditationAction!
+    var sectionNumber: Int
+    var numSections: Int
+    var action: MeditationAction
     var tableViewHeight: CGFloat = 0
         
     var completion: ((_ section: MeditationSection?) -> Void)?
@@ -54,7 +54,12 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         MeditationSection.music(path: "", source: .local),
     ]
         
-    init() {
+    init(section: MeditationSection, action: MeditationAction, sectionNumber: Int, numSections: Int) {
+        self.section = section
+        self.action = action
+        self.sectionNumber = sectionNumber
+        self.numSections = numSections
+        
         super.init(nibName: Self.nibName, bundle: Bundle(for: NewOrEditSectionSheetViewController.self))
     }
     
@@ -67,7 +72,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         
         setupSheetPresentationController()
         setupTableView()
-        updateSectionChangerView(section!)
+        updateSectionChangerView(section)
         setupView()
     }
     
@@ -145,11 +150,9 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     }
         
     @IBAction func deleteSectionButtonPressed(_ sender: UIButton) {
-        if let section = section {
-            MeditationCreatorService.main.delete(section: section)
-            completion!(nil)
-            dismiss(animated: true)
-        }
+        MeditationCreatorService.main.delete(section: section)
+        completion!(nil)
+        dismiss(animated: true)
     }
     
     
@@ -158,7 +161,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     }
     
         
-    func showSheet(animated: Bool, section: MeditationSection?, completion: @escaping (_ section: MeditationSection?)->Void) {
+    func showSheet(animated: Bool, section: MeditationSection, completion: @escaping (_ section: MeditationSection?)->Void) {
         self.completion = completion
         self.section = section
         
