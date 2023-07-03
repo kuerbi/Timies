@@ -19,7 +19,16 @@ struct MeditationSection: Equatable {
     var command: MeditationSectionCommand!
     
     static func empty() -> MeditationSection {
-        return self.init(type: .timer, duration: 0, source: .local, path: "")
+        return self.init(type: .timer, duration: 0, source: .local, path: "EMPTY")
+    }
+    
+    func isEmpty() -> Bool {
+        return (
+            type == .timer &&
+            duration == 0 &&
+            source == .local &&
+            path == "EMPTY"
+        )
     }
     
     static func pause(duration: Int) -> MeditationSection {

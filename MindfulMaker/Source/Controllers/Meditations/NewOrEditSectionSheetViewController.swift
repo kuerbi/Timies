@@ -96,6 +96,11 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         tableView.layer.borderWidth = 2.0
         tableView.layer.borderColor = UIColor.tintColor.cgColor
         tableView.layer.cornerRadius = 12
+        
+
+        if !inputSection.isEmpty() {
+            hideTableView()
+        }
     }
    
     private func setupView() {
