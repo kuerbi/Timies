@@ -167,12 +167,11 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 <color key="separatorColor" red="0.55686277149999996" green="0.1607843041" blue="0.14509806040000001" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                             </tableView>
                             <button opaque="NO" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="owd-cj-MEX">
-                                <rect key="frame" x="32" y="583" width="32" height="32"/>
-                                <color key="backgroundColor" name="Background"/>
+                                <rect key="frame" x="32" y="567" width="64" height="64"/>
                                 <constraints>
-                                    <constraint firstAttribute="width" constant="32" id="5f6-Ra-a4Q"/>
-                                    <constraint firstAttribute="height" constant="32" id="IXs-WT-1Ta"/>
+                                    <constraint firstAttribute="width" secondItem="owd-cj-MEX" secondAttribute="height" multiplier="4:4" id="G2J-Ay-6aw"/>
                                 </constraints>
+                                <color key="tintColor" name="MyGreen"/>
                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                 <state key="normal" title="Button">
                                     <imageReference key="image" image="pause.circle" catalog="system" symbolScale="default"/>
@@ -180,7 +179,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 </state>
                                 <buttonConfiguration key="configuration" style="plain">
                                     <imageReference key="image" image="pause.circle" catalog="system" symbolScale="large"/>
-                                    <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="32"/>
+                                    <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="42"/>
                                     <directionalEdgeInsets key="contentInsets" top="0.0" leading="0.0" bottom="0.0" trailing="0.0"/>
                                 </buttonConfiguration>
                                 <connections>
@@ -233,6 +232,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                             <constraint firstItem="OHD-FH-gHt" firstAttribute="centerX" secondItem="ByA-tu-jdq" secondAttribute="centerX" id="PMD-Z3-h7l"/>
                             <constraint firstItem="PxO-jh-OT7" firstAttribute="bottom" secondItem="OHD-FH-gHt" secondAttribute="bottom" constant="16" id="Xcm-kc-to0"/>
                             <constraint firstItem="Q2P-E7-Nv9" firstAttribute="leading" secondItem="PxO-jh-OT7" secondAttribute="leading" constant="16" id="bnq-hF-xpU"/>
+                            <constraint firstItem="owd-cj-MEX" firstAttribute="height" secondItem="OHD-FH-gHt" secondAttribute="height" id="gxv-dJ-dVs"/>
                             <constraint firstItem="Q2P-E7-Nv9" firstAttribute="centerX" secondItem="ByA-tu-jdq" secondAttribute="centerX" id="iS9-cM-n5K"/>
                             <constraint firstItem="owd-cj-MEX" firstAttribute="leading" secondItem="PxO-jh-OT7" secondAttribute="leading" constant="32" id="pfj-sy-18D"/>
                         </constraints>
@@ -665,7 +665,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="qaZ-P1-2AT"/>
+        <segue reference="v4i-gN-TKf"/>
         <segue reference="Lwu-CO-ZR3"/>
         <segue reference="LI7-LZ-7PA"/>
     </inferredMetricsTieBreakers>
@@ -690,6 +690,9 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
         </namedColor>
         <namedColor name="MyBlack">
             <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
+        <namedColor name="MyGreen">
+            <color red="0.19599999487400055" green="0.72899997234344482" blue="0.48199999332427979" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
         <namedColor name="Positive">
             <color red="0.45899999141693115" green="0.98400002717971802" blue="0.58399999141693115" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
