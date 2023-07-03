@@ -42,14 +42,21 @@ class Utils {
             }
         } else {
             let minutes = seconds / 60
+            let r = seconds % 60
             
-            if minutes == 0 {
-                return "0 Minutes"
-            } else if minutes == 1 {
-                return "1 Minute"
+            if r == 0 {
+                if minutes == 0 {
+                    return "0 Minutes"
+                } else if minutes == 1 {
+                    return "1 Minute"
+                } else {
+                    return String(format: "%1d Minutes", minutes)
+                }
             } else {
-                return String(format: "%1d Minutes", minutes)
+                return String(format: "%1d Min %1d Sec", minutes, r)
             }
+          
+            
         }
     }
     

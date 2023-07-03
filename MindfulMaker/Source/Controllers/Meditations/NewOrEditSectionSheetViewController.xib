@@ -58,7 +58,7 @@
                     </connections>
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="q0o-G8-n43" customClass="BorderedButton" customModule="MindfulMaker" customModuleProvider="target">
-                    <rect key="frame" x="16" y="744" width="361" height="42"/>
+                    <rect key="frame" x="16" y="760" width="361" height="42"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="42" id="N35-xk-s6N"/>
                     </constraints>
@@ -70,7 +70,7 @@
                     </connections>
                 </button>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Vlo-MU-QWl" userLabel="Container">
-                    <rect key="frame" x="16" y="161" width="361" height="567"/>
+                    <rect key="frame" x="16" y="161" width="361" height="583"/>
                     <color key="backgroundColor" systemColor="systemBlueColor"/>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="iKc-4f-aVd" userLabel="TableViewContainer">
@@ -96,7 +96,7 @@
                 <constraint firstItem="q0o-G8-n43" firstAttribute="top" secondItem="Vlo-MU-QWl" secondAttribute="bottom" constant="16" id="Bdd-oB-80n"/>
                 <constraint firstItem="5iw-xh-G7q" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="8" id="CVT-XK-zHT"/>
                 <constraint firstItem="Vlo-MU-QWl" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="CtH-wY-0k7"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="q0o-G8-n43" secondAttribute="bottom" priority="900" constant="32" id="Dxh-Wu-OPb"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="q0o-G8-n43" secondAttribute="bottom" priority="900" constant="16" id="Dxh-Wu-OPb"/>
                 <constraint firstItem="q0o-G8-n43" firstAttribute="width" secondItem="Vlo-MU-QWl" secondAttribute="width" id="HuL-tZ-ks6"/>
                 <constraint firstItem="8M9-0a-xEr" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="8" id="MQ4-ur-Lcq"/>
                 <constraint firstItem="8M9-0a-xEr" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="8" id="WIN-cD-IH5"/>
