@@ -26,6 +26,8 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     var sectionChangerView: SectionChangerView!
     
+    var meditationCreatorService: MeditationCreatorService
+    
     var selectedIndexPath: IndexPath?
     
     let animationDuration = 0.25
@@ -44,12 +46,13 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     var sections: [MeditationSection]!
     
-    init(section: MeditationSection, action: MeditationAction, sectionNumber: Int, numSections: Int) {
+    init(section: MeditationSection, meditationCreatorService: MeditationCreatorService, action: MeditationAction, sectionNumber: Int, numSections: Int) {
         self.inputSection = section
         self.action = action
         self.sectionNumber = sectionNumber
         self.numSections = numSections
         self.outputSection = self.inputSection
+        self.meditationCreatorService = meditationCreatorService
         
         super.init(nibName: Self.nibName, bundle: Bundle(for: NewOrEditSectionSheetViewController.self))
         
@@ -154,7 +157,8 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     }
         
     @IBAction func deleteSectionButtonPressed(_ sender: UIButton) {
-        MeditationCreatorService.main.delete(section: inputSection)
+        meditationCreatorService.delete(section: inputSection)
+        
         completion!(nil)
         dismiss(animated: true)
     }

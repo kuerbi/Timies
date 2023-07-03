@@ -8,10 +8,7 @@
 import Foundation
 import RealmSwift
 
-class MeditationCreatorService {
-    // We have only ONE MeditationCreatorService in the application. so it's okay to use the singleton pattern here
-    static var main = MeditationCreatorService()
-    
+class MeditationCreatorService {    
     private var sectionsCopy: [MeditationSection] = []
         
     var meditation: Meditation = Meditation.empty()
@@ -19,7 +16,9 @@ class MeditationCreatorService {
     
     let repository = MeditationRepositoryImpl()
     
-    private init() { }
+    init(meditation: Meditation) {
+        self.meditation = meditation
+    }
     
     func delete(section: MeditationSection) {
         meditation.sections.removeAll { s in

@@ -25,10 +25,8 @@ class MeditationDetailViewController: UIViewController {
     var reminderHeader: UIView!
     var sectionsHeader: UIView!
     var masterHeader: UIView!
-    
-    var meditation: Meditation = Meditation.empty()
-    
-    var meditationCreatorService: MeditationCreatorService = MeditationCreatorService.main
+        
+    var meditationCreatorService: MeditationCreatorService!
     
     let meditationService = MeditationService.main
         
@@ -44,17 +42,15 @@ class MeditationDetailViewController: UIViewController {
         
         setupTableView()
         
-        startMeditationButton.isEnabled = meditation.sections.count != 0
+        startMeditationButton.isEnabled = meditationCreatorService.meditation.sections.count != 0
         
         addEditButton()
         
         if isCreatingNew {
             isEditing = true
-            meditation = Meditation(title: "No Title", subtitle: "No Subtitle", sections: [])
+            meditationCreatorService.meditation = Meditation(title: "No Title", subtitle: "No Subtitle", sections: [])
         }
         
-        meditationCreatorService.meditation = meditation
-            
         reminderHeader = Helpers.sectionHeader("Reminder", view: view)
         sectionsHeader = Helpers.sectionHeader("Sections", view: view)
         masterHeader = sectionHeaderMaster()
@@ -65,8 +61,8 @@ class MeditationDetailViewController: UIViewController {
     }
     
     private func updateInfoBox() {
-        titleLabel.text = meditation.title
-        subtitleLabel.text = meditation.subtitle
+        titleLabel.text = meditationCreatorService.meditation.title
+        subtitleLabel.text = meditationCreatorService.meditation.subtitle
     }
     
     private func reloadData() {
@@ -159,7 +155,7 @@ class MeditationDetailViewController: UIViewController {
     }
     
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {
-        MeditationService.main.meditation = meditation
+        MeditationService.main.meditation = meditationCreatorService.meditation
         
         performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
     }
@@ -249,7 +245,7 @@ class MeditationDetailViewController: UIViewController {
             isCreatingNew = false
         }
         
-        startMeditationButton.isEnabled = meditation.sections.count > 0
+        startMeditationButton.isEnabled = meditationCreatorService.meditation.sections.count > 0
  
     }
     
@@ -279,6 +275,7 @@ class MeditationDetailViewController: UIViewController {
     private func openEditSheetWith(section: MeditationSection, sectionNumber: Int, action: MeditationAction, completion: @escaping (_ section: MeditationSection?)->Void) {
         let sheetController = NewOrEditSectionSheetViewController(
             section: section,
+            meditationCreatorService: meditationCreatorService,
             action: action,
             sectionNumber: sectionNumber,
             numSections: meditationCreatorService.meditation.sections.count

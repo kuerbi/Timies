@@ -68,10 +68,11 @@ class MeditationOverviewViewController: UIViewController {
         
         if (segue.identifier == K.Segues.goToMeditationDetail) {
             let vc = segue.destination as! MeditationDetailViewController
-            vc.meditation = selectedMeditation
+            vc.meditationCreatorService = MeditationCreatorService(meditation: selectedMeditation)
             }
         else if (segue.identifier == K.Segues.goToMeditationCreate) {
             let vc = segue.destination as! MeditationDetailViewController
+            vc.meditationCreatorService = MeditationCreatorService(meditation: Meditation.empty())
             vc.isCreatingNew = true
         }
     }
