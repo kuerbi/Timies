@@ -168,7 +168,7 @@ class MeditationDetailViewController: UIViewController {
     
     @IBAction func previewPauseButtonPressed(_ sender: UIButton) {
         let userDefaults = UserDefaults.standard
-            
+        
         userDefaults.setValue(!isPreviewMusicPaused, forKey: K.UserDefaults.previewMusicPaused)
         
         isPreviewMusicPaused = !isPreviewMusicPaused
@@ -194,13 +194,6 @@ class MeditationDetailViewController: UIViewController {
     
     
     @objc func editButtonPressed(_ sender: UIBarButtonItem) {
-//        don't scroll'
-//        let lastSection = tableView.numberOfSections - 1
-//        let lastRow = tableView.numberOfRows(inSection: lastSection) - 1
-//        let indexPath = IndexPath(row: lastRow, section: lastSection)
-//
-//        tableView.scrollToRow(at: indexPath, at: .bottom, animated: true)
-        
         setEditing(true)
                 
         meditationCreatorService.makeCopyOfMeditation()
