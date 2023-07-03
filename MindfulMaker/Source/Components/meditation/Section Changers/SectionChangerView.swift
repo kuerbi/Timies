@@ -9,11 +9,11 @@ import UIKit
 
 class SectionChangerView: UIView {
     var changedValue: ((_ section: MeditationSection) -> Void)!
+    let section: MeditationSection
     
-    override init(frame: CGRect) {
-        super.init(frame: frame)
-        
-        backgroundColor = UIColor.red
+    init(section: MeditationSection) {
+        self.section = section
+        super.init(frame: CGRect.zero)
     }
     
     required init?(coder: NSCoder) {

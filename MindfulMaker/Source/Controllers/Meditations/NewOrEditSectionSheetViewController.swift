@@ -19,6 +19,8 @@ private class SheetPresentationController: UIPresentationController {
 }
 
 class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentationControllerDelegate {
+    static let nibName = "NewOrEditSectionSheetViewController"
+    
     @IBOutlet weak var sectionLabel: UILabel!
     @IBOutlet weak var commandButton: BorderedButton!
     @IBOutlet weak var deleteSectionButton: BorderedButton!
@@ -53,7 +55,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     ]
         
     init() {
-        super.init(nibName: "NewOrEditSectionSheetViewController", bundle: Bundle(for: NewOrEditSectionSheetViewController.self))
+        super.init(nibName: Self.nibName, bundle: Bundle(for: NewOrEditSectionSheetViewController.self))
     }
     
     required init?(coder: NSCoder) {
@@ -63,83 +65,12 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        updateSectionChangerView(section!)
-        
-        setupTableView()
-        
-        sectionLabel.text = "Section \(sectionNumber + 1) / \(numSections + (action == .new ? 1 : 0))"
-        
-        commandButton.imageView?.transform = CGAffineTransform(rotationAngle: .pi / 2)
-        
         setupSheetPresentationController()
-                        
-        if action == .new {
-            deleteSectionButton.isHidden = true
-        }
+        setupTableView()
+        updateSectionChangerView(section!)
+        setupView()
     }
     
-    private func setupSectionChangerView() {
-        sectionChangerView = SectionChangerView()
-        sectionChangerView.changedValue = sectionChangerChangedValue
-        sectionChangerView.translatesAutoresizingMaskIntoConstraints = false
-        containerView.addSubview(sectionChangerView)
-        
-        NSLayoutConstraint.activate([
-            sectionChangerView.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
-            sectionChangerView.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
-            sectionChangerView.topAnchor.constraint(equalTo: containerView.topAnchor),
-            sectionChangerView.bottomAnchor.constraint(equalTo: containerView.bottomAnchor),
-            sectionChangerView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
-            sectionChangerView.trailingAnchor.constraint(equalTo: containerView.trailingAnchor),
-        ])
-        
-        containerView.layoutIfNeeded()
-    }
-    
-    private func sectionChangerChangedValue(_ section: MeditationSection) {
-        print(section.type)
-        print(section.duration)
-    }
-    
-    private func updateSectionChangerView(_ section: MeditationSection) {
-        containerView.subviews.first?.removeFromSuperview()
-        
-        switch section.type {
-            case .timer:
-                sectionChangerView = SectionChangerTimerView()
-            case .pause:
-                sectionChangerView = SectionChangerTimerView()
-            case .sound:
-                sectionChangerView = SectionChangerSoundView()
-            case .music:
-                sectionChangerView = SectionChangerSoundView()
-            default:
-                sectionChangerView = SectionChangerView()
-        }
-        
-        sectionChangerView.translatesAutoresizingMaskIntoConstraints = false
-        containerView.addSubview(sectionChangerView)
-        
-        NSLayoutConstraint.activate([
-            sectionChangerView.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
-            sectionChangerView.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
-            sectionChangerView.topAnchor.constraint(equalTo: containerView.topAnchor),
-            sectionChangerView.bottomAnchor.constraint(equalTo: containerView.bottomAnchor),
-            sectionChangerView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
-            sectionChangerView.trailingAnchor.constraint(equalTo: containerView.trailingAnchor),
-        ])
-                
-        containerView.layoutIfNeeded()
-    }
-    
-    private func changeSectionCommand(_ section: MeditationSection) {
-        commandButton.setText(section.title)
-    
-        updateSectionChangerView(section)
-    }
-
-    
-
     private func setupSheetPresentationController() {
         sheetPresentationController?.detents = [.large(), .medium()]
         sheetPresentationController?.delegate = self
@@ -158,10 +89,61 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         tableView.layer.borderWidth = 2.0
         tableView.layer.borderColor = UIColor.tintColor.cgColor
         tableView.layer.cornerRadius = 12
+    }
+   
+    private func setupView() {
+        sectionLabel.text = "Section \(sectionNumber + 1) / \(numSections + (action == .new ? 1 : 0))"
         
-        // view.layoutIfNeeded()
+        commandButton.imageView?.transform = CGAffineTransform(rotationAngle: .pi / 2)
+        
+        if action == .new {
+            deleteSectionButton.isHidden = true
+        }
     }
     
+    private func sectionChangerChangedValue(_ section: MeditationSection) {
+        print(section.type)
+        print(section.duration)
+    }
+    
+    private func updateSectionChangerView(_ section: MeditationSection) {
+        containerView.subviews.first?.removeFromSuperview()
+        
+        switch section.type {
+            case .timer:
+                sectionChangerView = SectionChangerTimerView(section: section)
+            case .pause:
+                sectionChangerView = SectionChangerTimerView(section: section)
+            case .sound:
+                sectionChangerView = SectionChangerSoundView(section: section)
+            case .music:
+                sectionChangerView = SectionChangerSoundView(section: section)
+            default:
+                sectionChangerView = SectionChangerView(section: section)
+        }
+        
+        sectionChangerView.changedValue = sectionChangerChangedValue
+        
+        sectionChangerView.translatesAutoresizingMaskIntoConstraints = false
+        containerView.addSubview(sectionChangerView)
+        
+        NSLayoutConstraint.activate([
+            sectionChangerView.centerXAnchor.constraint(equalTo: containerView.centerXAnchor),
+            sectionChangerView.centerYAnchor.constraint(equalTo: containerView.centerYAnchor),
+            sectionChangerView.topAnchor.constraint(equalTo: containerView.topAnchor),
+            sectionChangerView.bottomAnchor.constraint(equalTo: containerView.bottomAnchor),
+            sectionChangerView.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),
+            sectionChangerView.trailingAnchor.constraint(equalTo: containerView.trailingAnchor),
+        ])
+                
+        containerView.layoutIfNeeded()
+    }
+    
+    private func changeSectionCommand(_ section: MeditationSection) {
+        commandButton.setText(section.title)
+        updateSectionChangerView(section)
+    }
+        
     @IBAction func deleteSectionButtonPressed(_ sender: UIButton) {
         if let section = section {
             MeditationCreatorService.main.delete(section: section)

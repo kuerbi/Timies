@@ -8,10 +8,9 @@
 import UIKit
 
 class SectionChangerSoundView: SectionChangerView {
-    override init(frame: CGRect) {
-        super.init(frame: frame)
-        
-        backgroundColor = UIColor.gray
+    override init(section: MeditationSection) {
+        super.init(section: section)
+        backgroundColor = UIColor.green
     }
     
     required init?(coder: NSCoder) {
