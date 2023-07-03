@@ -13,14 +13,22 @@ class Utils {
     /// Example: SecondsToClockFormat(60) returns "01:00"
     static func secondsToClockFormat(_ seconds: Int) -> String {
         let hours = seconds / 3600
-        let minutes = (seconds % 3600) / 60
-        let remainingSeconds = (seconds % 3600) % 60
+        let minutes = durationInMinutes(seconds)
+        let remainingSeconds = durationInSeconds(seconds)
         
         if hours == 0 {
             return String(format: "%02d:%02d", minutes, remainingSeconds)
         } else {
             return String(format: "%2d:%02d:%02d", hours, minutes, remainingSeconds)
         }
+    }
+    
+    static func durationInSeconds(_ duration: Int) -> Int {
+        return (duration % 3600) % 60
+    }
+    
+    static func durationInMinutes(_ duration: Int) -> Int {
+        return (duration % 3600) / 60
     }
     
     static func toMinuteOrSecondsString(_ seconds: Int) -> String {

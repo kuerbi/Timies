@@ -12,6 +12,9 @@ class SectionChangerTimerView: SectionChangerView {
     var seconds: [Int]
     var minutes: [Int]
     
+    var selectedMin: Int = 0
+    var selectedSec: Int = 0
+    
     private static func generateArray() -> [Int] {
         var a: [Int] = []
         
@@ -32,6 +35,16 @@ class SectionChangerTimerView: SectionChangerView {
         generateTimerPickerView()
 
         backgroundColor = UIColor.white
+    }
+    
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        
+        selectedMin = Utils.durationInMinutes(section.duration)
+        selectedSec = Utils.durationInSeconds(section.duration)
+       
+        timerPickerView.selectRow(selectedMin, inComponent: 0, animated: false)
+        timerPickerView.selectRow(selectedSec, inComponent: 1, animated: false)
     }
     
     required init?(coder: NSCoder) {
@@ -60,13 +73,16 @@ extension SectionChangerTimerView: UIPickerViewDelegate {
     
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
          if component == 0 {
-             print("Selected Option: \(row)")
+             selectedMin = row
          } else {
-             print("Selected Value: \(row)")
+             selectedSec = row
         }
         
-        // TEST
-        changedValue(MeditationSection.timer(duration: 23))
+        if section.type == .timer {
+            changedValue(MeditationSection.timer(duration: selectedSec + selectedMin * 60))
+        } else if section.type == .pause {
+            changedValue(MeditationSection.pause(duration: selectedSec + selectedMin * 60))
+        }
      }
 }
 
