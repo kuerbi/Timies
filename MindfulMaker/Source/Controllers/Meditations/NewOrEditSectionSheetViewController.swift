@@ -114,8 +114,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     }
     
     private func sectionChangerChangedValue(_ section: MeditationSection) {
-        print(section.type)
-        print(section.duration)
+        outputSection = section
     }
     
     private func updateSectionChangerView(_ section: MeditationSection) {
@@ -179,10 +178,6 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     @IBAction func saveButtonPressed(_ sender: UIButton) {
         dismiss(animated: true)
-        
-        // TEST
-        outputSection = MeditationSection(type: .timer, duration: 100, source: .local, path: "")
-        
         completion!(outputSection)
     }
     
@@ -241,8 +236,6 @@ extension NewOrEditSectionSheetViewController: UITableViewDelegate, UITableViewD
           select(cell: cell)
           selectedIndexPath = indexPath
         }
-
-        outputSection = sections[indexPath.row]
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {

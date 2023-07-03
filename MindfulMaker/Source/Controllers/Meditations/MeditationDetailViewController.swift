@@ -411,15 +411,10 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     
                     // Edit a Section
                     openEditSheetWith(section: selectedSection!, sectionNumber: indexPath.row, action: .edit) { section in
-                        if section != nil {
-                            // For testing
-                            let newSection = MeditationSection.timer(duration: 15)
-                            
-                            print("HAS EDIT SECTION")
-                            
-                           // self.meditationCreatorService.insertSectionAt(newSection, at: destinationIndexPath.row)
+                        if let section = section {
+                            self.meditationCreatorService.updateSectionAt(section, at: indexPath.row)
                         }
-                        
+                    
                         self.reloadData()
                     }
                 } else {

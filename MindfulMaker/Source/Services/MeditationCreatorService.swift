@@ -56,4 +56,12 @@ class MeditationCreatorService {
         
         meditation.sections.insert(section, at: at)
     }
+    
+    func updateSectionAt(_ section: MeditationSection, at: Int) {
+        guard meditation.isNotEmpty() else {
+            fatalError("Meditation must not be empty")
+        }
+        
+        meditation.sections[at] = section
+    }
 }
