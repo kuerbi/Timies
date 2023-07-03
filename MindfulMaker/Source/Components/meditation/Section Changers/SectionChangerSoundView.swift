@@ -56,7 +56,7 @@ extension SectionChangerSoundView: UIPickerViewDelegate {
     }
     
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
-         selectedItem = soundNames[row]
+        selectedItem = soundNames[row]
         
         section = MeditationSection.sound(path: selectedItem, source: .local)
         changedValue(section)

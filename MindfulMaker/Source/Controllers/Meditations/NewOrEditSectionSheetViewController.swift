@@ -129,7 +129,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
             case .sound:
                 sectionChangerView = SectionChangerSoundView(section: section)
             case .music:
-                sectionChangerView = SectionChangerSoundView(section: section)
+                sectionChangerView = SectionChangerMusicView(section: section)
             default:
                 sectionChangerView = SectionChangerView(section: section)
         }
