@@ -8,6 +8,8 @@
 import UIKit
 
 class SectionChangerView: UIView {
+    var changedValue: ((_ section: MeditationSection) -> Void)!
+    
     override init(frame: CGRect) {
         super.init(frame: frame)
         

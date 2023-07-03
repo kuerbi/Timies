@@ -80,6 +80,7 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
     
     private func setupSectionChangerView() {
         sectionChangerView = SectionChangerView()
+        sectionChangerView.changedValue = sectionChangerChangedValue
         sectionChangerView.translatesAutoresizingMaskIntoConstraints = false
         containerView.addSubview(sectionChangerView)
         
@@ -95,21 +96,25 @@ class NewOrEditSectionSheetViewController: UIViewController, UISheetPresentation
         containerView.layoutIfNeeded()
     }
     
+    private func sectionChangerChangedValue(_ section: MeditationSection) {
+        print(section.type)
+        print(section.duration)
+    }
+    
     private func updateSectionChangerView(_ section: MeditationSection) {
         containerView.subviews.first?.removeFromSuperview()
         
         switch section.type {
-            
-        case .timer:
-            sectionChangerView = SectionChangerTimerView()
-        case .pause:
-            sectionChangerView = SectionChangerTimerView()
-        case .sound:
-            sectionChangerView = SectionChangerSoundView()
-        case .music:
-            sectionChangerView = SectionChangerSoundView()
-        default:
-            sectionChangerView = SectionChangerView()
+            case .timer:
+                sectionChangerView = SectionChangerTimerView()
+            case .pause:
+                sectionChangerView = SectionChangerTimerView()
+            case .sound:
+                sectionChangerView = SectionChangerSoundView()
+            case .music:
+                sectionChangerView = SectionChangerSoundView()
+            default:
+                sectionChangerView = SectionChangerView()
         }
         
         sectionChangerView.translatesAutoresizingMaskIntoConstraints = false
