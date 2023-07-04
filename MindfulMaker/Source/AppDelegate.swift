@@ -25,8 +25,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             let repository = container.resolve(MeditationRepository.self)!
             
             repository.deleteAll()
-            
-            print("JOOOOOO")
         }
         
         if launchArguments.contains("3-meditations") {
