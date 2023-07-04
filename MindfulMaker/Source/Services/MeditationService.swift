@@ -9,7 +9,7 @@ import Foundation
 import AVFoundation
 import RealmSwift
 
-class MeditationService: NSObject {
+class MeditationService {
     static var main = MeditationService()
 
     var delegate: MeditationServiceDelegate?
@@ -72,7 +72,7 @@ class MeditationService: NSObject {
         }
     }
     
-    override private init() { }
+    private init() { }
     
     deinit {
         audioService.stopAll()
