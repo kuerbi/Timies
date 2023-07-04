@@ -8,10 +8,8 @@
 import Foundation
 import RealmSwift
 
-class MeditationCreatorService {    
-    private var sectionsCopy: [MeditationSection] = []
-        
-    var meditation: Meditation = Meditation.empty()
+class MeditationCreatorService {
+    var meditation: Meditation
     var copyOfMeditation: Meditation = Meditation.empty()
     
     let repository = MeditationRepositoryImpl()
