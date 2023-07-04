@@ -11,4 +11,5 @@ protocol MeditationRepository: AnyObject {
     func replace(meditation: Meditation)
     func create(meditation: Meditation)
     func deleteSectionFrom(meditation: Meditation, section: MeditationSection)
+    func deleteAll()
 }

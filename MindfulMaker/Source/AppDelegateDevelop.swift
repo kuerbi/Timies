@@ -9,16 +9,7 @@ import Foundation
 import RealmSwift
 
 class Develop {
-    static func fillTestData() {
-        #if DEBUG
-        let defaultPath = Realm.Configuration.defaultConfiguration.fileURL?.path
-        do {
-           try FileManager.default.removeItem(atPath: defaultPath!)
-        } catch {
-           
-        }
-        #endif
-        
+    static func deleteAll() {
         let realm = try! Realm()
         
         do {
@@ -28,7 +19,21 @@ class Develop {
         } catch {
             print("Error saving category \(error)")
         }
+    }
+    
+    static func fillTestData() {
+        #if DEBUG
+        let defaultPath = Realm.Configuration.defaultConfiguration.fileURL?.path
+
+        do {
+           try FileManager.default.removeItem(atPath: defaultPath!)
+        } catch {
+           
+        }
+        #endif
         
+        let realm = try! Realm()
+    
         let meditationB = MeditationObject()
         meditationB.title = "Release Fear"
         meditationB.subtitle = "Nature"

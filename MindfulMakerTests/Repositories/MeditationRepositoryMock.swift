@@ -6,6 +6,10 @@
 //
 
 class MeditationRepositoryMock: MeditationRepository {
+    func deleteAll() {
+        
+    }
+    
     func getMeditations() -> [Meditation] {
         return []
     }

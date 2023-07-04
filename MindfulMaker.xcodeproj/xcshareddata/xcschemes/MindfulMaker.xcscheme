@@ -40,6 +40,17 @@
                ReferencedContainer = "container:MindfulMaker.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "4CA33C742A547BD50095A53F"
+               BuildableName = "MindfulMakerUITests.xctest"
+               BlueprintName = "MindfulMakerUITests"
+               ReferencedContainer = "container:MindfulMaker.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

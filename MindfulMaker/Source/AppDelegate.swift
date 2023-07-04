@@ -16,7 +16,27 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         //MARK: - Authorization
         NotificationManager().requestAuthorization()
         UNUserNotificationCenter.current().delegate = self
-                
+        
+        let container = SwinjectStoryboard.defaultContainer
+        let processInfo = ProcessInfo.processInfo
+        let launchArguments = processInfo.arguments
+        
+        if launchArguments.contains("no-meditations") {
+            let repository = container.resolve(MeditationRepository.self)!
+            
+            repository.deleteAll()
+            
+            print("JOOOOOO")
+        }
+        
+        if launchArguments.contains("3-meditations") {
+            let repository = container.resolve(MeditationRepository.self)!
+            
+            repository.create(meditation: Meditation(title: "Test", subtitle: "Test", sections: []))
+            repository.create(meditation: Meditation(title: "Test", subtitle: "Test", sections: []))
+            repository.create(meditation: Meditation(title: "Test", subtitle: "Test", sections: []))
+        }
+            
         // Develop.fillTestData()
         
         return true

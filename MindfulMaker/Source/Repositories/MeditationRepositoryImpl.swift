@@ -106,4 +106,14 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
             }
         }
     }
+    
+    func deleteAll() {
+        do {
+            try! realm.write {
+                let objects = realm.objects(MeditationObject.self)
+                realm.delete(objects)
+            }
+        }
+    }
+    
 }
