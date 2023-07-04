@@ -14,8 +14,6 @@ class MeditationService {
 
     var delegate: MeditationServiceDelegate?
     
-    private let repository = MeditationRepositoryImpl()
-
     private var _isActive: Bool = false
     private var _currentSectionNumber: Int = 0
     private var _currentDurationSectionNumber: Int = 0
