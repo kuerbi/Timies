@@ -23,18 +23,13 @@ class MeditationOverviewViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
                             
-        tableView.delegate = self
-        tableView.dataSource = self
-        tableView.register(UINib(nibName: "MeditationCell", bundle: nil), forCellReuseIdentifier: MeditationCell.identifier)
-        tableView.backgroundColor = UIColor.clear
-        tableView.contentInset.bottom = createMeditationButton.frame.height + 24.0
+        setupTableView()
         
         createMeditationButton.tintColor = UIColor(named: "MyGreen")
         createMeditationButton.alpha = 0.75
         
         UITableViewCell.appearance().selectedBackgroundView = UIView()
     }
-    
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -55,6 +50,14 @@ class MeditationOverviewViewController: UIViewController {
         if let tabBarController = self.tabBarController, meditationService.state == .finished {
             tabBarController.selectedIndex = 2
         }
+    }
+    
+    private func setupTableView() {
+        tableView.delegate = self
+        tableView.dataSource = self
+        tableView.register(UINib(nibName: MeditationCell.identifier, bundle: nil), forCellReuseIdentifier: MeditationCell.identifier)
+        tableView.backgroundColor = UIColor.clear
+        tableView.contentInset.bottom = createMeditationButton.frame.height + 24.0
     }
     
     func longPressedOnCell(cell: MeditationCell) {
