@@ -6,9 +6,11 @@
 //
 
 import UIKit
-
+import SwinjectStoryboard
 
 class MeditationViewController: UIViewController {
+    static let storyboardID = "MeditationView"
+        
     // Outlets
     @IBOutlet weak var timerView: TimerView!
     @IBOutlet weak var cancelButton: UIButton!
@@ -19,11 +21,15 @@ class MeditationViewController: UIViewController {
     @IBOutlet weak var subtitleLabel: UILabel!
     @IBOutlet weak var sectionLabel: UILabel!
     
-    // Meditation
-    var meditationService = MeditationService.main
+    // Dependencies
+    var meditationService: MeditationService!
     
     // Notification Manager
     var notificationManager = NotificationManager()
+    
+    var disruptMeditationAlert: DisruptMeditationAlertViewController!
+    
+    let overlayView = UIView(frame: UIScreen.main.bounds)
     
     // Brightness
     var lastBrightness = UIScreen.main.brightness
@@ -59,10 +65,6 @@ class MeditationViewController: UIViewController {
         }
     }
         
-    // Alert
-    let disruptMeditationAlert = DisruptMeditationAlertViewController()
-    let overlayView = UIView(frame: UIScreen.main.bounds)
-
     override func viewDidLoad() {
         super.viewDidLoad()
         

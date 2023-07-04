@@ -7,11 +7,15 @@
 
 import UIKit
 import RealmSwift
+import SwinjectStoryboard
 
 class HistoryViewController: UIViewController {
+    static let storyboardID = "HistoryView"
+        
     @IBOutlet weak var tableView: UITableView!
     
-    let repository = MeditationSessionRepositoryImpl()
+    var sessionRepository: MeditationSessionRepository!
+    var meditationService: MeditationService!
     
     var sessions: [MeditationSession] = []
     var stats: MeditationStats = MeditationStats.empty()
@@ -20,8 +24,7 @@ class HistoryViewController: UIViewController {
     
     var statsHeader: UIView?
     var historyHeader: UIView?
-            
-    let meditation = MeditationService.main
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -46,13 +49,13 @@ class HistoryViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
-        sessions = repository.loadAllSessions()
-        stats = repository.loadStats()
+        sessions = sessionRepository.loadAllSessions()
+        stats = sessionRepository.loadStats()
         
         tableView.reloadData()
         
         // so that we don't go back to history again
-        meditation.changeState(.none)
+        meditationService.changeState(.none)
     }
 }
 

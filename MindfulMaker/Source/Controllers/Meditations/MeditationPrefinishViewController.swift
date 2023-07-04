@@ -8,7 +8,9 @@
 import UIKit
 
 class MeditationPrefinishViewController: UIViewController {
-    let meditation = MeditationService.main
+    static let storyboardID = "MeditationPrefinishView"
+
+    var meditationService: MeditationService!
     
     @IBOutlet weak var bigMood: UIImageView!
     
@@ -60,7 +62,7 @@ class MeditationPrefinishViewController: UIViewController {
             
         }
         
-        meditation.cancel()
+        meditationService.cancel()
     }
     
     func deselectAll() {
@@ -102,7 +104,7 @@ class MeditationPrefinishViewController: UIViewController {
         super.viewWillAppear(animated)
         
         titleLabel.text = titleWords.randomElement()
-        setPointsLabelFrom(points: meditation.totalDuration)
+        setPointsLabelFrom(points: meditationService.totalDuration)
         
         deselectAll()
         
@@ -151,6 +153,6 @@ class MeditationPrefinishViewController: UIViewController {
         
         UserDefaults.standard.set(mood.rawValue, forKey: K.UserDefaults.mood)
         
-        meditation.finish(withMood: mood)
+        meditationService.finish(withMood: mood)
     }
 }

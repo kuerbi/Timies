@@ -19,7 +19,7 @@ class MeditationSectionCommandMusic: MeditationSectionCommandAudio {
         if section.path == "silent" {
             audioService?.stopAudio(playerType: .music)
         } else {
-            audioService?.loadAudio(path: section.path, playerType: .music)
+            audioService?.loadAudio(path: section.path, playerType: .music, isLocal: section.source == .local)
        
             audioService?.setCorrectVolumeForAll()
             audioService?.playAudio(playerType: .music)

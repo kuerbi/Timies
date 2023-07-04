@@ -14,10 +14,12 @@ class SectionChangerSoundView: SectionChangerView {
     
     var selectedItem: String = ""
     
-    var repository = SoundRepository()
+    var repository: SoundRepository
     
-    override init(section: MeditationSection) {
+    init(section: MeditationSection, repository: SoundRepository) {
         pickerView = UIPickerView()
+        
+        self.repository = repository
         
         soundNames = repository.getSoundNames()
 

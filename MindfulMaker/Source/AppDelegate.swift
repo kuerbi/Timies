@@ -7,17 +7,17 @@
 
 import UIKit
 import RealmSwift
+import Swinject
+import SwinjectStoryboard
 
 @main
-class AppDelegate: UIResponder, UIApplicationDelegate {
-
-
+class AppDelegate: UIResponder, UIApplicationDelegate {  
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         //MARK: - Authorization
         NotificationManager().requestAuthorization()
         UNUserNotificationCenter.current().delegate = self
                 
-       // Develop.fillTestData()
+        // Develop.fillTestData()
         
         return true
     }

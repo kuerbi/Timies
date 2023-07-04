@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import SwinjectStoryboard
 
 enum MeditationAction {
     case edit
@@ -14,6 +15,8 @@ enum MeditationAction {
 
 class SectionChangerSheetViewController: UIViewController, UISheetPresentationControllerDelegate {
     static let nibName = "SectionChangerSheetViewController"
+    
+    let container = SwinjectStoryboard.defaultContainer
     
     typealias CompletionSection = ((_ section: MeditationSection?) -> Void)?
     
@@ -25,7 +28,7 @@ class SectionChangerSheetViewController: UIViewController, UISheetPresentationCo
     
     var tableView: UITableView!
     var sectionChangerView: SectionChangerView!
-    var meditationCreatorService: MeditationCreatorService
+    var meditationService: MeditationService
     var selectedIndexPath: IndexPath?
     
     
@@ -45,13 +48,13 @@ class SectionChangerSheetViewController: UIViewController, UISheetPresentationCo
     
     var sections: [MeditationSection]!
     
-    init(section: MeditationSection, meditationCreatorService: MeditationCreatorService, action: MeditationAction, sectionNumber: Int, numSections: Int) {
+    init(section: MeditationSection, meditationService: MeditationService, action: MeditationAction, sectionNumber: Int, numSections: Int) {
         self.inputSection = section
         self.action = action
         self.sectionNumber = sectionNumber
         self.numSections = numSections
         self.outputSection = self.inputSection
-        self.meditationCreatorService = meditationCreatorService
+        self.meditationService = meditationService
         
         super.init(nibName: Self.nibName, bundle: Bundle(for: SectionChangerSheetViewController.self))
         
@@ -126,7 +129,7 @@ class SectionChangerSheetViewController: UIViewController, UISheetPresentationCo
             case .pause:
                 sectionChangerView = SectionChangerTimerView(section: section)
             case .sound:
-                sectionChangerView = SectionChangerSoundView(section: section)
+                sectionChangerView = container.resolve(SectionChangerSoundView.self, argument: section)
             case .music:
                 sectionChangerView = SectionChangerMusicView(section: section)
             default:
@@ -156,7 +159,7 @@ class SectionChangerSheetViewController: UIViewController, UISheetPresentationCo
     }
         
     @IBAction func deleteSectionButtonPressed(_ sender: UIButton) {
-        meditationCreatorService.delete(section: inputSection)
+        meditationService.delete(section: inputSection)
         
         completion!(nil)
         dismiss(animated: true)

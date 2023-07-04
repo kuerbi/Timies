@@ -46,7 +46,7 @@ class MeditationSectionCommandTimer: MeditationSectionCommand {
                             // Don't count total duration if it is pause timer
                             if self.section.type != .pause {
                                 if !meditationService.hasSkippedCurrentSection {
-                                    meditationService._totalDuration += 1
+                                    meditationService.totalDuration += 1
                                 }
                             }
                         } else {

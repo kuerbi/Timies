@@ -6,15 +6,18 @@
 //
 
 import UIKit
+import SwinjectStoryboard
 
 class DisruptMeditationAlertViewController: UIViewController {
+    static let nibName = "DisruptMeditationAlertViewController"
+    
     @IBOutlet weak var bodyView: UIView!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var bodyLabel: UILabel!
     @IBOutlet weak var updateHistorySwitch: UISwitch!
     @IBOutlet weak var yesButton: SpecialButton!
     
-    var meditation = MeditationService.main
+    var meditationService: MeditationService!
     
     var isFinishMeditation: Bool = true {
         didSet {
@@ -36,7 +39,7 @@ class DisruptMeditationAlertViewController: UIViewController {
     }
         
     init() {
-        super.init(nibName: "DisruptMeditationAlertViewController", bundle: Bundle(for: DisruptMeditationAlertViewController.self))
+        super.init(nibName: Self.nibName, bundle: Bundle(for: DisruptMeditationAlertViewController.self))
        
         self.modalPresentationStyle = .overCurrentContext
         self.modalTransitionStyle = .crossDissolve
@@ -45,7 +48,6 @@ class DisruptMeditationAlertViewController: UIViewController {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -69,13 +71,13 @@ class DisruptMeditationAlertViewController: UIViewController {
     
     func yesTouchesEnds() {
         if isFinishMeditation {
-            meditation.prefinish()
+            meditationService.prefinish()
         } else {
-            meditation.cancel()
+            meditationService.cancel()
         }
     
         self.dismiss(animated: true, completion: nil)
-        meditation.isInterrupted = false
+        meditationService.isInterrupted = false
     }
     
     func show() {
@@ -86,7 +88,7 @@ class DisruptMeditationAlertViewController: UIViewController {
             view.alpha = 0.5
         }
         
-        meditation.interrupted()
+        meditationService.interrupted()
     }
     
         
@@ -95,13 +97,13 @@ class DisruptMeditationAlertViewController: UIViewController {
     }
     
     @IBAction func noButtonPressed(_ sender: UIButton) {
-        meditation.resume()
+        meditationService.resume()
         self.dismiss(animated: true, completion: nil)
-        meditation.isInterrupted = false
+        meditationService.isInterrupted = false
     }
     
     private func setTexts(finish: Bool) {
-        let meditationDuration = Utils.toMinuteOrSecondsString(meditation.totalDuration)
+        let meditationDuration = Utils.toMinuteOrSecondsString(meditationService.totalDuration)
         
         if finish {
             titleText = "Finish Meditation"

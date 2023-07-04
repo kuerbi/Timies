@@ -5,7 +5,7 @@
 //  Created by Michael Golenia on 29.06.23.
 //
 
-protocol MeditationRepository {
+protocol MeditationRepository: AnyObject {
     func getMeditations() -> [Meditation]
     func getAllSectionsFrom(meditation: Meditation) -> [MeditationSection]
     func replace(meditation: Meditation)

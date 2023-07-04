@@ -16,7 +16,7 @@ class MeditationSectionCommandSound: MeditationSectionCommandAudio {
     }
     
     func execute(_ meditationService: MeditationService, completionHandler: @escaping ()->Void) {
-        audioService?.loadAudio(path: section.path, playerType: .sound)
+        audioService?.loadAudio(path: section.path, playerType: .sound, isLocal: section.source == .local)
         audioService?.setCorrectVolumeForAll()
         audioService?.playAudio(playerType: .sound)
         completionHandler()

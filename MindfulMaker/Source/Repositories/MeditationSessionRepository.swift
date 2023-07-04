@@ -7,7 +7,7 @@
 
 import Foundation
 
-protocol MeditationSessionRepository {
+protocol MeditationSessionRepository: AnyObject {
     func loadStats() -> MeditationStats
     func loadAllSessions() -> [MeditationSession]
     func save(meditationSession: MeditationSession)

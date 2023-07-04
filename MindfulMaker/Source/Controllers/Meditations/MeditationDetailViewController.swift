@@ -6,8 +6,13 @@
 //
 
 import UIKit
+import SwinjectStoryboard
 
 class MeditationDetailViewController: UIViewController {
+    static let storyboardID = "MeditationDetail"
+    
+    let container = SwinjectStoryboard.defaultContainer
+    
     @IBOutlet weak var startMeditationButton: UIButton!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
@@ -26,10 +31,8 @@ class MeditationDetailViewController: UIViewController {
     var sectionsHeader: UIView!
     var masterHeader: UIView!
     
-    var meditationCreatorService: MeditationCreatorService!
+    var meditationService: MeditationService!
     
-    let meditationService = MeditationService.main
-        
     var selectedSection: MeditationSection?
     
     var sectionItemAdd: SectionItemAdd!
@@ -42,13 +45,13 @@ class MeditationDetailViewController: UIViewController {
         
         setupTableView()
         
-        startMeditationButton.isEnabled = meditationCreatorService.meditation.sections.count != 0
+        startMeditationButton.isEnabled = meditationService.meditation.sections.count != 0
         
         addEditButton()
         
         if isCreatingNew {
             isEditing = true
-            meditationCreatorService.meditation = Meditation(title: "No Title", subtitle: "No Subtitle", sections: [])
+            meditationService.meditation = Meditation(title: "No Title", subtitle: "No Subtitle", sections: [])
         }
         
         reminderHeader = Helpers.sectionHeader("Reminder", view: view)
@@ -74,7 +77,7 @@ class MeditationDetailViewController: UIViewController {
         tableView.setEditing(editing, animated: true)
         
         if editing {
-            meditationCreatorService.makeCopyOfMeditation()
+            meditationService.makeCopyOfMeditation()
             meditationService.stopPreviewMusic()
             
             addCancelButton()
@@ -99,12 +102,12 @@ class MeditationDetailViewController: UIViewController {
             isCreatingNew = false
         }
         
-        startMeditationButton.isEnabled = meditationCreatorService.meditation.sections.count > 0
+        startMeditationButton.isEnabled = meditationService.meditation.sections.count > 0
     }
     
     private func updateInfoBox() {
-        titleLabel.text = meditationCreatorService.meditation.title
-        subtitleLabel.text = meditationCreatorService.meditation.subtitle
+        titleLabel.text = meditationService.meditation.title
+        subtitleLabel.text = meditationService.meditation.subtitle
     }
     
     private func reloadData() {
@@ -136,12 +139,12 @@ class MeditationDetailViewController: UIViewController {
         sectionItemAdd = tableView.dequeueReusableCell(withIdentifier: SectionItemAdd.identifier) as? SectionItemAdd
         sectionItemAdd.isHidden = true
         sectionItemAdd.pressedActionButton = {
-            let sectionNumber = self.meditationCreatorService.meditation.sections.count
+            let sectionNumber = self.meditationService.meditation.sections.count
             
             // Create a new Section
             self.showSectionChangerWith(section: MeditationSection.empty(), sectionNumber: sectionNumber, action: .new) { section  in
                 if let section = section {
-                    self.meditationCreatorService.insertSectionAt(section, at: sectionNumber)
+                    self.meditationService.insertSectionAt(section, at: sectionNumber)
                 }
                 
                 self.reloadData()
@@ -189,7 +192,7 @@ class MeditationDetailViewController: UIViewController {
     }
     
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {
-        MeditationService.main.meditation = meditationCreatorService.meditation
+        meditationService.meditation = meditationService.meditation
         
         performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
     }
@@ -220,7 +223,7 @@ class MeditationDetailViewController: UIViewController {
     @objc func cancelButtonPressed() {
         // TODO: Show a dialog that the user will lose the data
         
-        meditationCreatorService.resetMeditation()
+        meditationService.resetMeditation()
         
         if isCreatingNew {
             navigationController?.popViewController(animated: true)
@@ -232,9 +235,9 @@ class MeditationDetailViewController: UIViewController {
     
     @objc func doneButtonPressed() {
         if isCreatingNew {
-            meditationCreatorService.createMeditation()
+            meditationService.createMeditation()
         } else {
-            meditationCreatorService.updateMeditation()
+            meditationService.updateMeditation()
         }
         
         setEditing(false)
@@ -266,13 +269,24 @@ class MeditationDetailViewController: UIViewController {
     private func showSectionChangerWith(section: MeditationSection, sectionNumber: Int, action: MeditationAction, completion: @escaping (_ section: MeditationSection?)->Void) {
         let sheetController = SectionChangerSheetViewController(
             section: section,
-            meditationCreatorService: meditationCreatorService,
+            meditationService: meditationService,
             action: action,
             sectionNumber: sectionNumber,
-            numSections: meditationCreatorService.meditation.sections.count
+            numSections: meditationService.meditation.sections.count
         )
         
         sheetController.showSheet(animated: true, completion: completion)
+    }
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == K.Segues.goToMeditation {
+            let vc = segue.destination as! MeditationViewController
+            
+            print("START")
+            
+//            vc.meditationService = container.resolve(MeditationService.self)
+//            vc.disruptMeditationAlert = container.resolve(DisruptMeditationAlertViewController.self)
+        }
     }
 }
 
@@ -305,7 +319,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        let sections = meditationCreatorService.meditation.sections
+        let sections = meditationService.meditation.sections
                 
         if indexPath.section == sectionMasterHeader {
             return 0
@@ -322,15 +336,15 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     }
     
     func tableView(_ tableView: UITableView, editingStyleForRowAt indexPath: IndexPath) -> UITableViewCell.EditingStyle {
-        let sections = meditationCreatorService.meditation.sections
+        let sections = meditationService.meditation.sections
         
         return indexPath.row < sections.count ? .delete : .none
     }
     
     func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         if editingStyle == .delete {
-            let section = meditationCreatorService.meditation.sections[indexPath.row]
-            meditationCreatorService.delete(section: section)
+            let section = meditationService.meditation.sections[indexPath.row]
+            meditationService.delete(section: section)
             tableView.deleteRows(at: [indexPath], with: .fade)
         }
     }
@@ -342,24 +356,24 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
         guard destinationIndexPath.section == 2 else {  return  }
         
-        let sections = meditationCreatorService.meditation.sections
+        let sections = meditationService.meditation.sections
                     
         if sourceIndexPath.row == sections.count {
             if sourceIndexPath.row != destinationIndexPath.row {
                 // Insert new Section between elements
                 showSectionChangerWith(section: MeditationSection.empty(), sectionNumber: destinationIndexPath.row, action: .new) { section in
                     if let section = section {
-                        self.meditationCreatorService.insertSectionAt(section, at: destinationIndexPath.row)
+                        self.meditationService.insertSectionAt(section, at: destinationIndexPath.row)
                     }
                     self.reloadData()
                 }
             }
         } else {
             if sourceIndexPath.section == sectionListSection && destinationIndexPath.section == sectionListSection {
-                let sourceSection = meditationCreatorService.meditation.sections[sourceIndexPath.row]
+                let sourceSection = meditationService.meditation.sections[sourceIndexPath.row]
                 
-                meditationCreatorService.meditation.sections.remove(at: sourceIndexPath.row)
-                meditationCreatorService.meditation.sections.insert(sourceSection, at: destinationIndexPath.row)
+                meditationService.meditation.sections.remove(at: sourceIndexPath.row)
+                meditationService.meditation.sections.insert(sourceSection, at: destinationIndexPath.row)
             }
         }
         
@@ -368,7 +382,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     
     func tableView(_ tableView: UITableView, targetIndexPathForMoveFromRowAt sourceIndexPath: IndexPath, toProposedIndexPath proposedDestinationIndexPath: IndexPath) -> IndexPath {
     
-        let sections = meditationCreatorService.meditation.sections
+        let sections = meditationService.meditation.sections
         
         if proposedDestinationIndexPath.row == sections.count || proposedDestinationIndexPath.section != sectionListSection {
             return sourceIndexPath
@@ -383,7 +397,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if isEditing {
-            let meditation = meditationCreatorService.meditation
+            let meditation = meditationService.meditation
             
             if indexPath.section == sectionListSection {
                 if indexPath.row < meditation.sections.count {
@@ -392,7 +406,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     // Edit a Section
                     showSectionChangerWith(section: selectedSection!, sectionNumber: indexPath.row, action: .edit) { section in
                         if let section = section {
-                            self.meditationCreatorService.updateSectionAt(section, at: indexPath.row)
+                            self.meditationService.updateSectionAt(section, at: indexPath.row)
                         }
                     
                         self.reloadData()
@@ -414,7 +428,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         }
         
         if section == sectionListSection {
-            return meditationCreatorService.meditation.sections.count + 1
+            return meditationService.meditation.sections.count + 1
         }
         
         return 1
@@ -428,7 +442,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             
             return reminderCell!
         } else if indexPath.section == sectionListSection {
-            let sections = meditationCreatorService.meditation.sections
+            let sections = meditationService.meditation.sections
             
             if indexPath.row < sections.count {
                 let cell = tableView.dequeueReusableCell(withIdentifier: SectionItemPreviewCell.identifier, for: indexPath) as! SectionItemPreviewCell

@@ -7,22 +7,28 @@
 
 import UIKit
 import RealmSwift
+import SwinjectStoryboard
+import Swinject
 
 class MeditationOverviewViewController: UIViewController {
+    static let storyboardID = "MeditationOverview"
+    
+    let container = SwinjectStoryboard.defaultContainer
+    
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var createMeditationButton: UIButton!
     
-    let repository = MeditationRepositoryImpl()
-
-    var meditationService = MeditationService.main
+    // Dependencies
+    var repository: MeditationRepository!
+    var meditationService: MeditationService!
     
     var meditations: [Meditation] = []
     
     var selectedMeditation: Meditation = Meditation.empty()
-        
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-                            
+        
         setupTableView()
         
         createMeditationButton.tintColor = UIColor(named: "MyGreen")
@@ -61,7 +67,7 @@ class MeditationOverviewViewController: UIViewController {
     }
     
     func longPressedOnCell(cell: MeditationCell) {
-        meditationService.meditation = cell.meditation
+        selectedMeditation = cell.meditation
         
         if !cell.meditation.sections.isEmpty {
             performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
@@ -71,15 +77,27 @@ class MeditationOverviewViewController: UIViewController {
     }
     
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        super.prepare(for: segue, sender: sender)
-        
-        if (segue.identifier == K.Segues.goToMeditationDetail) {
+        if segue.identifier == K.Segues.goToMeditation {
+            let vc = segue.destination as! MeditationViewController
+            
+            container.resolve(MeditationService.self)?.meditation = selectedMeditation
+            
+            vc.meditationService = container.resolve(MeditationService.self)
+            
+        } else if (segue.identifier == K.Segues.goToMeditationDetail) {
             let vc = segue.destination as! MeditationDetailViewController
-            vc.meditationCreatorService = MeditationCreatorService(meditation: selectedMeditation)
-            }
+            
+            container.resolve(MeditationService.self)?.meditation = selectedMeditation
+            
+            vc.meditationService = container.resolve(MeditationService.self)!
+        }
         else if (segue.identifier == K.Segues.goToMeditationCreate) {
             let vc = segue.destination as! MeditationDetailViewController
-            vc.meditationCreatorService = MeditationCreatorService(meditation: Meditation.empty())
+            
+            container.resolve(MeditationService.self)?.meditation = Meditation.empty()
+
+            vc.meditationService = container.resolve(MeditationService.self)!
+            
             vc.isCreatingNew = true
         }
     }
@@ -105,6 +123,7 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+       // Meditation.global = meditations[indexPath.row]
         selectedMeditation = meditations[indexPath.row]
         performSegue(withIdentifier: K.Segues.goToMeditationDetail, sender: self)
     }
