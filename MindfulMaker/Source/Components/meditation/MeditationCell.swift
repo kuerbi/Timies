@@ -17,9 +17,9 @@ class MeditationCell: UITableViewCell {
     
     var longPressedAction: ((MeditationCell) -> Void)? = nil
 
-    private var _meditation: Meditation?
+    private var _meditation: Meditation!
     
-    var meditation: Meditation? {
+    var meditation: Meditation {
         get {
             return _meditation
         }

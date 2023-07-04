@@ -61,8 +61,7 @@ class MeditationOverviewViewController: UIViewController {
     }
     
     func longPressedOnCell(cell: MeditationCell) {
-        // TODO??
-        meditationService.meditation = selectedMeditation
+        meditationService.meditation = cell.meditation
         performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
     }
     
@@ -92,7 +91,7 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "MeditationCell", for: indexPath) as! MeditationCell
+        let cell = tableView.dequeueReusableCell(withIdentifier: MeditationCell.identifier, for: indexPath) as! MeditationCell
         
         cell.setMeditation(meditations[indexPath.row])
         cell.longPressedAction = longPressedOnCell
