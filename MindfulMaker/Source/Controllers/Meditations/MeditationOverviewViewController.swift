@@ -62,7 +62,12 @@ class MeditationOverviewViewController: UIViewController {
     
     func longPressedOnCell(cell: MeditationCell) {
         meditationService.meditation = cell.meditation
-        performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
+        
+        if !cell.meditation.sections.isEmpty {
+            performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
+        } else {
+            print("TODO SHOW INFO")
+        }
     }
     
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
