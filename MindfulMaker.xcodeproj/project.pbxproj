@@ -18,6 +18,8 @@
 		4C2279E82A5176F70014FCE6 /* Fixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2279E72A5176F70014FCE6 /* Fixtures.swift */; };
 		4C2279EB2A5177FD0014FCE6 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279EA2A5177FD0014FCE6 /* LoremSwiftum */; settings = {ATTRIBUTES = (Weak, ); }; };
 		4C2279ED2A51780B0014FCE6 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279EC2A51780B0014FCE6 /* LoremSwiftum */; };
+		4C373DAE2A555B8100F3BAB8 /* SeshAlertViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C373DAC2A555B8100F3BAB8 /* SeshAlertViewController.swift */; };
+		4C373DAF2A555B8100F3BAB8 /* SeshAlertViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C373DAD2A555B8100F3BAB8 /* SeshAlertViewController.xib */; };
 		4C3B82A52A540F9000A26788 /* SwinjectStoryboard in Frameworks */ = {isa = PBXBuildFile; productRef = 4C3B82A42A540F9000A26788 /* SwinjectStoryboard */; };
 		4C47140A2A51F97A0005428B /* MeditationSectionTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4714092A51F97A0005428B /* MeditationSectionTest.swift */; };
 		4C47140C2A5200800005428B /* Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C47140B2A5200800005428B /* Helpers.swift */; };
@@ -140,6 +142,8 @@
 		4C2279D02A516C750014FCE6 /* MindfulMakerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MindfulMakerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C2279DD2A5170550014FCE6 /* MeditationTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationTest.swift; sourceTree = "<group>"; };
 		4C2279E72A5176F70014FCE6 /* Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fixtures.swift; sourceTree = "<group>"; };
+		4C373DAC2A555B8100F3BAB8 /* SeshAlertViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SeshAlertViewController.swift; sourceTree = "<group>"; };
+		4C373DAD2A555B8100F3BAB8 /* SeshAlertViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SeshAlertViewController.xib; sourceTree = "<group>"; };
 		4C4714092A51F97A0005428B /* MeditationSectionTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionTest.swift; sourceTree = "<group>"; };
 		4C47140B2A5200800005428B /* Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Helpers.swift; sourceTree = "<group>"; };
 		4C47140F2A52AFE40005428B /* SectionChangerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionChangerView.swift; sourceTree = "<group>"; };
@@ -313,12 +317,6 @@
 				4C90C7F52A46E58E00964C45 /* MeditationDetailViewController.swift */,
 				4C9104F22A404C8000C9DB46 /* MeditationViewController.swift */,
 				4CEFD0C32A40BC1000A02FB2 /* MeditationPrefinishViewController.swift */,
-				4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */,
-				4CEFD0BE2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib */,
-				4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */,
-				4C4BBA432A4ADEC80014C6FD /* ReasonsBoxViewController.xib */,
-				4CF895C92A4ED62D00D25774 /* SectionChangerSheetViewController.swift */,
-				4CF895CA2A4ED62D00D25774 /* SectionChangerSheetViewController.xib */,
 			);
 			path = Meditations;
 			sourceTree = "<group>";
@@ -334,7 +332,15 @@
 		4C2E954F2A4833E700D20878 /* common */ = {
 			isa = PBXGroup;
 			children = (
+				4CF895C92A4ED62D00D25774 /* SectionChangerSheetViewController.swift */,
+				4CF895CA2A4ED62D00D25774 /* SectionChangerSheetViewController.xib */,
 				4CA1B80A2A4744C1007061A5 /* MyTabBarController.swift */,
+				4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */,
+				4CEFD0BE2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib */,
+				4C373DAC2A555B8100F3BAB8 /* SeshAlertViewController.swift */,
+				4C373DAD2A555B8100F3BAB8 /* SeshAlertViewController.xib */,
+				4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */,
+				4C4BBA432A4ADEC80014C6FD /* ReasonsBoxViewController.xib */,
 			);
 			path = common;
 			sourceTree = "<group>";
@@ -753,6 +759,7 @@
 				4C6E9EB32A45AB54005C821C /* HistoryCell.xib in Resources */,
 				4C991E792A37169300C0102A /* Assets.xcassets in Resources */,
 				4C8FAE0D2A39C2C0000FBFE0 /* Main.storyboard in Resources */,
+				4C373DAF2A555B8100F3BAB8 /* SeshAlertViewController.xib in Resources */,
 				4C8FAE0C2A39C2C0000FBFE0 /* LaunchScreen.storyboard in Resources */,
 				4CEFD0C02A405F8F00A02FB2 /* DisruptMeditationAlertViewController.xib in Resources */,
 				4C7BF7642A49836B000034BC /* ReminderCell.xib in Resources */,
@@ -827,6 +834,7 @@
 				4C4714122A52B2160005428B /* SectionChangerTimerView.swift in Sources */,
 				4CA1B8082A46F9EF007061A5 /* SectionItemPreviewCell.swift in Sources */,
 				4C4BBA442A4ADEC80014C6FD /* ReasonsBoxViewController.swift in Sources */,
+				4C373DAE2A555B8100F3BAB8 /* SeshAlertViewController.swift in Sources */,
 				4C6E9EB22A45AB54005C821C /* HistoryCell.swift in Sources */,
 				4C17A3392A531FD3009B6936 /* DevelopHelpers.swift in Sources */,
 				4CDFB54E2A3C7F88006BEDC2 /* MeditationReasonCell.swift in Sources */,

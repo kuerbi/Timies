@@ -219,20 +219,25 @@ class MeditationDetailViewController: UIViewController {
         navigationItem.rightBarButtonItem = editButton
     }
     
+    private func cancelChanges() {
+        self.meditationService.resetMeditation()
+        self.setEditing(false)
+        self.reloadData()
+
+        if self.isCreatingNew {
+            self.navigationController?.popViewController(animated: true)
+        }
+    }
+    
     @objc func cancelButtonPressed() {
         if meditationService.meditationHasChanges {
-            print("Show Dialog")
+            let alertView = SeshAlertViewController()
+            
+            alertView.yesPressed = cancelChanges
+            alertView.show()
         } else {
-            meditationService.resetMeditation()
-            setEditing(false)
-            reloadData()
-            if isCreatingNew {
-                navigationController?.popViewController(animated: true)
-            }
+            cancelChanges()
         }
-
-      
-        
 
     }
     
