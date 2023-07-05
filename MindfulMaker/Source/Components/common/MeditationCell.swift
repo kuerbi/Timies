@@ -14,9 +14,18 @@ class MeditationCell: UITableViewCell {
     @IBOutlet weak var subtitleLabel: UILabel!
     @IBOutlet weak var durationLabel: UILabel!
     @IBOutlet weak var indicatorImage: UIImageView!
+    @IBOutlet weak var archiveOptions: UIStackView!
+    
+    @IBOutlet weak var deleteButton: UIButton!
+    @IBOutlet weak var unarchiveButton: UIButton!
+    
+    var deleteButtonWasPressed: (() -> Void) = {}
+    var unarchiveButtonWasPressed: (() -> Void) = {}
     
     var longPressedAction: ((MeditationCell) -> Void)? = nil
 
+    var isArchivItem: Bool = false
+    
     private var _meditation: Meditation!
     
     var meditation: Meditation {
@@ -41,18 +50,28 @@ class MeditationCell: UITableViewCell {
     
     override func awakeFromNib() {
         super.awakeFromNib()
-                
+        
         let longPressRecognizer = UILongPressGestureRecognizer(target: self, action: #selector(handleLongPress(_:)))
         longPressRecognizer.minimumPressDuration = 0.5
         contentView.addGestureRecognizer(longPressRecognizer)
     }
     
-    @objc func handleLongPress(_ recognizer: UILongPressGestureRecognizer) {
+    @objc private func handleLongPress(_ recognizer: UILongPressGestureRecognizer) {
         if recognizer.state == .began {
             if let longPressedAction = longPressedAction {
                 longPressedAction(self)
             }
         }
+    }
+    
+    
+    @IBAction private func unarchiveButtonPressed(_ sender: UIButton) {
+        unarchiveButtonWasPressed()
+    }
+    
+    
+    @IBAction private func deleteButtonPressed(_ sender: UIButton) {
+        deleteButtonWasPressed()
     }
 
     override func layoutSubviews() {
@@ -69,6 +88,9 @@ class MeditationCell: UITableViewCell {
         layer.masksToBounds = false
         
         contentView.layer.cornerRadius = 16.0
+        
+        
+        archiveOptions.isHidden = !isArchivItem
     }
     
     func setMeditation(_ meditation: Meditation) {

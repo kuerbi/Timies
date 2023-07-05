@@ -117,14 +117,26 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
         }
     }
     
-    func archive(meditation: Meditation) {
+    func archive(meditation: Meditation, _ yes: Bool = true) {
         do {
             guard let object = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditation.id) else {
                 return
             }
-                
+            
             try! realm.write {
-                object.isArchived = true
+                object.isArchived = yes
+            }
+        }
+    }
+    
+    func delete(meditation: Meditation) {
+        do {
+            guard let object = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditation.id) else {
+                return
+            }
+            
+            try! realm.write {
+                realm.delete(object)
             }
         }
     }

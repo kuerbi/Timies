@@ -87,5 +87,12 @@ extension SwinjectStoryboard {
         defaultContainer.storyboardInitCompleted(MeditationPrefinishViewController.self) { r, vc in
             vc.meditationService = r.resolve(MeditationService.self)
         }
+        
+        
+        defaultContainer.storyboardInitCompleted(ArchivedMeditationsViewController.self) { r, vc in
+            vc.repository = r.resolve(MeditationRepository.self)
+        }
+        
+        
     }
 }

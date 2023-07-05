@@ -127,6 +127,6 @@ class MeditationServiceMock: MeditationService {
     }
     
     func archiveMeditation() {
-        repository.archive(meditation: meditation)
+        repository.archive(meditation: meditation, true)
     }
 }

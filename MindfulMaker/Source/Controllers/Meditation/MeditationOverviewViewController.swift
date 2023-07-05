@@ -63,7 +63,8 @@ class MeditationOverviewViewController: UIViewController {
         tableView.dataSource = self
         tableView.register(UINib(nibName: MeditationCell.identifier, bundle: nil), forCellReuseIdentifier: MeditationCell.identifier)
         tableView.backgroundColor = UIColor.clear
-        tableView.contentInset.bottom = createMeditationButton.frame.height + 24.0
+//        tableView.contentInset.bottom = createMeditationButton.frame.height + 24.0
+        tableView.contentInset.bottom = 16
     }
     
     func longPressedOnCell(cell: MeditationCell) {
