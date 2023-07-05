@@ -222,6 +222,8 @@ class MeditationDetailViewController: UIViewController {
     @objc func cancelButtonPressed() {
         // TODO: Show a dialog that the user will lose the data
         
+
+        
         meditationService.resetMeditation()
         
         if isCreatingNew {

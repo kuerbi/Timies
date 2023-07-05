@@ -25,12 +25,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         }
         
         if launchArguments.contains("3-meditations") {
+            DevelopHelpers.resetRealm()
             DevelopHelpers.createRandomMeditations(num: 3)
         }
         
-        DevelopHelpers.resetRealm()
-        DevelopHelpers.createRandomMeditations(num: 10)
-
         return true
     }
     
