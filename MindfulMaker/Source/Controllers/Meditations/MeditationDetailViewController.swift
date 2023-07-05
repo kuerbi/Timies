@@ -88,7 +88,7 @@ class MeditationDetailViewController: UIViewController {
             previewPauseButton.hideWithAnimation()
             reminderCell?.editButton.showWithAnimation()
         } else {
-            navigationItem.leftBarButtonItem = nil
+            navigationItem.leftBarButtonItems = nil
             addEditButton()
             sectionItemAdd.hideWithAnimation()
             startMeditationButton.showWithAnimation()
@@ -203,8 +203,9 @@ class MeditationDetailViewController: UIViewController {
     
     private func addCancelButton() {
         let cancelButton = UIBarButtonItem(title: "Cancel", style: .plain, target: self, action: #selector(cancelButtonPressed))
-
-        navigationItem.leftBarButtonItem = cancelButton
+        let archiveButton =  UIBarButtonItem(image: UIImage(systemName: "archivebox"), style: .plain, target: self, action: #selector(cancelButtonPressed))
+        
+        navigationItem.leftBarButtonItems = [cancelButton, archiveButton]
     }
     
     private func addDoneButton() {
