@@ -18,10 +18,23 @@ struct MeditationStats {
     
     var lastMeditatedValue: String {
         if let lastMeditated = lastMeditated {
-            let calendar = Calendar.current
-            let dateComponent = calendar.dateComponents([.day], from: Date(), to: lastMeditated)
+            let currentDate = Date()
             
-            if let daysDifference = dateComponent.day {
+            let calendar = Calendar.current
+            
+            let components: Set<Calendar.Component> = [.year, .month, .day]
+            
+            let date1Components = calendar.dateComponents(components, from: currentDate)
+            let date2Components = calendar.dateComponents(components, from: lastMeditated)
+
+            let dateComponent = calendar.dateComponents([.day], from: currentDate, to: lastMeditated)
+            
+            if let date1Only = calendar.date(from: date1Components),
+               let date2Only = calendar.date(from: date2Components) {
+                
+                let dateDifference = calendar.dateComponents([.day], from: date1Only, to: date2Only)
+                let daysDifference = dateDifference.day ?? 0
+                
                 if daysDifference == 0 {
                     return "Today".localized()
                 } else if daysDifference == 1 {
@@ -34,6 +47,8 @@ struct MeditationStats {
                     return dateFormatter.string(from: lastMeditated)
                 }
             }
+            
+        
         }
         
         return "Not Yet".localized()
