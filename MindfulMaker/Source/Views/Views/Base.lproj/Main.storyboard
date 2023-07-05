@@ -114,9 +114,6 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 <buttonConfiguration key="configuration" style="filled" imagePlacement="leading" imagePadding="4" cornerStyle="capsule">
                                     <imageReference key="image" image="plus" catalog="system" variableValue="1"/>
                                 </buttonConfiguration>
-                                <connections>
-                                    <segue destination="BEJ-HY-tYW" kind="show" identifier="GoToMeditationCreate" animates="NO" id="htL-7h-txy"/>
-                                </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="mxn-aK-PfM"/>
