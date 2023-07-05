@@ -66,6 +66,7 @@
 		4C99ECB32A55AD1D002FC0AC /* DisruptMeditationAlertViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C99ECB52A55AD1D002FC0AC /* DisruptMeditationAlertViewController.xib */; };
 		4C99ECBA2A55AF22002FC0AC /* SectionChangerSheetViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C99ECBC2A55AF22002FC0AC /* SectionChangerSheetViewController.xib */; };
 		4C99ECC12A55B15A002FC0AC /* SectionItemAdd.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C99ECC32A55B15A002FC0AC /* SectionItemAdd.xib */; };
+		4C99ECC92A55BD06002FC0AC /* MeditationStatsTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C99ECC82A55BD06002FC0AC /* MeditationStatsTest.swift */; };
 		4CA1B8082A46F9EF007061A5 /* SectionItemPreviewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA1B8062A46F9EF007061A5 /* SectionItemPreviewCell.swift */; };
 		4CA1B8092A46F9EF007061A5 /* SectionItemPreviewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CA1B8072A46F9EF007061A5 /* SectionItemPreviewCell.xib */; };
 		4CA1B80B2A4744C1007061A5 /* MyTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA1B80A2A4744C1007061A5 /* MyTabBarController.swift */; };
@@ -211,6 +212,7 @@
 		4C99ECC22A55B15A002FC0AC /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/SectionItemAdd.xib; sourceTree = "<group>"; };
 		4C99ECC52A55B15C002FC0AC /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/SectionItemAdd.strings; sourceTree = "<group>"; };
 		4C99ECC72A55B15C002FC0AC /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/SectionItemAdd.strings; sourceTree = "<group>"; };
+		4C99ECC82A55BD06002FC0AC /* MeditationStatsTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationStatsTest.swift; sourceTree = "<group>"; };
 		4CA1B8062A46F9EF007061A5 /* SectionItemPreviewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionItemPreviewCell.swift; sourceTree = "<group>"; };
 		4CA1B8072A46F9EF007061A5 /* SectionItemPreviewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionItemPreviewCell.xib; sourceTree = "<group>"; };
 		4CA1B80A2A4744C1007061A5 /* MyTabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyTabBarController.swift; sourceTree = "<group>"; };
@@ -323,6 +325,7 @@
 			children = (
 				4C2279DD2A5170550014FCE6 /* MeditationTest.swift */,
 				4C4714092A51F97A0005428B /* MeditationSectionTest.swift */,
+				4C99ECC82A55BD06002FC0AC /* MeditationStatsTest.swift */,
 			);
 			path = Domains;
 			sourceTree = "<group>";
@@ -838,6 +841,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4C2279DE2A5170550014FCE6 /* MeditationTest.swift in Sources */,
+				4C99ECC92A55BD06002FC0AC /* MeditationStatsTest.swift in Sources */,
 				4C47140A2A51F97A0005428B /* MeditationSectionTest.swift in Sources */,
 				4C2279E82A5176F70014FCE6 /* Fixtures.swift in Sources */,
 			);
@@ -1050,7 +1054,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = LJCV4NW7P4;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = de.michaelgolenia.MindfulMakerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1069,7 +1073,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = LJCV4NW7P4;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = de.michaelgolenia.MindfulMakerTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1269,7 +1273,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = LJCV4NW7P4;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = de.michaelgolenia.MindfulMakerUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1287,7 +1291,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = LJCV4NW7P4;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = de.michaelgolenia.MindfulMakerUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
