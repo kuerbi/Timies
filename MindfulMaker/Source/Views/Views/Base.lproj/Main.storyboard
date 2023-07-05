@@ -638,7 +638,56 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="5ec-7v-4qm" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1234" y="2923"/>
+            <point key="canvasLocation" x="958" y="2819"/>
+        </scene>
+        <!--Table View Controller-->
+        <scene sceneID="u48-tc-ZHx">
+            <objects>
+                <tableViewController id="7xo-8t-vE7" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="3mK-Ub-Zbs">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <sections>
+                            <tableViewSection id="1qM-mn-CVr">
+                                <cells>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="6XR-5u-Drd">
+                                        <rect key="frame" x="0.0" y="50" width="375" height="43.5"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="6XR-5u-Drd" id="uuV-uU-0pu">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="43.5"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="HIM-Ck-0LX">
+                                        <rect key="frame" x="0.0" y="93.5" width="375" height="43.5"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="HIM-Ck-0LX" id="xOO-6O-5MZ">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="43.5"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="Rb8-Ve-cIJ">
+                                        <rect key="frame" x="0.0" y="137" width="375" height="43.5"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Rb8-Ve-cIJ" id="1tl-vH-tHO">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="43.5"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </cells>
+                            </tableViewSection>
+                        </sections>
+                        <connections>
+                            <outlet property="dataSource" destination="7xo-8t-vE7" id="A3t-G8-UV9"/>
+                            <outlet property="delegate" destination="7xo-8t-vE7" id="b2D-nn-RxQ"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="SCB-5h-B0u"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="7SB-tB-tJe" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1641" y="2819"/>
         </scene>
         <!--Settings-->
         <scene sceneID="AFe-wd-rOl">
@@ -656,7 +705,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         </textAttributes>
                     </navigationBar>
                     <connections>
-                        <segue destination="rgZ-kr-jlZ" kind="relationship" relationship="rootViewController" id="N5e-DZ-ePu"/>
+                        <segue destination="7xo-8t-vE7" kind="relationship" relationship="rootViewController" id="DZ9-i2-GYt"/>
                     </connections>
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="z9M-Xv-OiO" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
