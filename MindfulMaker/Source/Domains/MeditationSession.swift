@@ -9,15 +9,15 @@ import Foundation
 
 struct MeditationSession {
     let id: String
-    let meditation: Meditation
+    let meditationId: String
     let startDate: Date
     let duration: Seconds
     let mood: Mood
     let endDate: Date
     
-    init(id: String = UUID().uuidString, meditation: Meditation, startDate: Date, duration: Seconds, mood: Mood, endDate: Date) {
+    init(id: String = UUID().uuidString, meditationId: String, startDate: Date, duration: Seconds, mood: Mood, endDate: Date) {
         self.id = id
-        self.meditation = meditation
+        self.meditationId = meditationId
         self.startDate = startDate
         self.duration = duration
         self.mood = mood

@@ -19,7 +19,7 @@ import RealmSwift
 final class MeditationSessionObject: Object {
     @objc dynamic var id: String = UUID().uuidString
 
-    @objc dynamic var meditation: MeditationObject?
+    @objc dynamic var meditationId: String = ""
     @objc dynamic var mood: Mood = .unknown
     @objc dynamic var duration: Seconds = 0
     @objc dynamic var startDate: Date = Date()

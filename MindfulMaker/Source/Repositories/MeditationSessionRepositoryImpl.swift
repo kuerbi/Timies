@@ -37,7 +37,7 @@ final class MeditationSessionRepositoryImpl: RealmRepository, MeditationSessionR
     func save(meditationSession: MeditationSession) {
         let meditationSessionObject = MeditationSessionObject()
         
-        meditationSessionObject.meditation = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditationSession.meditation.id)
+        meditationSessionObject.meditationId = meditationSession.meditationId
         meditationSessionObject.duration = meditationSession.duration
         meditationSessionObject.mood = meditationSession.mood
  

@@ -179,9 +179,8 @@ final class MeditationServiceImpl: MeditationService {
         let sessionRepository = MeditationSessionRepositoryImpl()
         
         let session = MeditationSession(
-            meditation: self.meditation,
-            startDate:
-            startDate!,
+            meditationId: self.meditation.id,
+            startDate: startDate!,
             duration: totalDuration,
             mood: mood,
             endDate: Date()

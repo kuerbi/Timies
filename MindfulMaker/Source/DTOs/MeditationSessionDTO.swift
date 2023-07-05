@@ -9,7 +9,7 @@ import Foundation
 
 struct MeditationSessionDTO {
     let id: String
-    let meditation: MeditationDTO
+    let meditationId: String
     let startDate: Date
     let duration: Seconds
     let mood: Mood
@@ -18,7 +18,7 @@ struct MeditationSessionDTO {
     static func fromDomain(_ meditationSession: MeditationSession) -> MeditationSessionDTO {
         return MeditationSessionDTO(
             id: meditationSession.id,
-            meditation: MeditationDTO.fromDomain(meditationSession.meditation),
+            meditationId: meditationSession.id,
             startDate: meditationSession.startDate,
             duration: meditationSession.duration,
             mood: meditationSession.mood,
@@ -29,7 +29,7 @@ struct MeditationSessionDTO {
     static func fromObject(_ meditationSession: MeditationSessionObject) -> MeditationSessionDTO {
         return MeditationSessionDTO(
             id: meditationSession.id,
-            meditation: MeditationDTO.fromObject(meditationSession.meditation!),
+            meditationId: meditationSession.id,
             startDate: meditationSession.startDate,
             duration: meditationSession.duration,
             mood: meditationSession.mood,
@@ -40,7 +40,7 @@ struct MeditationSessionDTO {
     func toDomain() -> MeditationSession {
         return MeditationSession(
             id: id,
-            meditation: meditation.toDomain(),
+            meditationId: meditationId,
             startDate: startDate,
             duration: duration,
             mood: mood,
