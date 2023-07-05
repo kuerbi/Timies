@@ -10,6 +10,10 @@ import AVFoundation
 import RealmSwift
 
 class MeditationServiceImpl: MeditationService {
+    var meditationHasChanges: Bool {
+        return meditation != copyOfMeditation
+    }
+    
     var delegate: MeditationServiceDelegate?
     
     var copyOfMeditation: Meditation = Meditation.empty()

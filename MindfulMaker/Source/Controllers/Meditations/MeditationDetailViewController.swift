@@ -220,18 +220,20 @@ class MeditationDetailViewController: UIViewController {
     }
     
     @objc func cancelButtonPressed() {
-        // TODO: Show a dialog that the user will lose the data
+        if meditationService.meditationHasChanges {
+            print("Show Dialog")
+        } else {
+            meditationService.resetMeditation()
+            setEditing(false)
+            reloadData()
+            if isCreatingNew {
+                navigationController?.popViewController(animated: true)
+            }
+        }
+
+      
         
 
-        
-        meditationService.resetMeditation()
-        
-        if isCreatingNew {
-            navigationController?.popViewController(animated: true)
-        }
-        
-        setEditing(false)
-        reloadData()
     }
     
     @objc func doneButtonPressed() {

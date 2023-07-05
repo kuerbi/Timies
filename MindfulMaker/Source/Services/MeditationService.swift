@@ -22,6 +22,7 @@ protocol MeditationService: AnyObject {
     var isInterrupted: Bool { get set }
     var repository: MeditationRepository! { get set }
     var audioService: AudioService { get set }
+    var meditationHasChanges: Bool { get }
     
     func changeState(_ meditationState: MeditationState)
     func lastDurationSectionNumber() -> Int

@@ -9,6 +9,8 @@ import Foundation
 
 // Nur zum ausprobieren
 class MeditationServiceMock: MeditationService {
+    var meditationHasChanges: Bool = false
+    
     var audioService: AudioService
     
     required init(meditation: Meditation, audioService: AudioService) {
