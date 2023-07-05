@@ -125,4 +125,8 @@ class MeditationServiceMock: MeditationService {
     func skipSection() {
         
     }
+    
+    func archiveMeditation() {
+        repository.archive(meditation: meditation)
+    }
 }

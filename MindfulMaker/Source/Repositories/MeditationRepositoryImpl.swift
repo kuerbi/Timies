@@ -93,7 +93,6 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
     func deleteSectionFrom(meditation: Meditation, section: MeditationSection) {
         do {
             try! realm.write {
-                let object = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditation.id)
                 if let sectionObject = realm.object(ofType: MeditationSectionObject.self, forPrimaryKey: section.id) {
                     realm.delete(sectionObject)
                 } else {
@@ -116,4 +115,15 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
         }
     }
     
+    func archive(meditation: Meditation) {
+        do {
+            guard let object = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditation.id) else {
+                return
+            }
+                
+            try! realm.write {
+                object.isArchived = true
+            }
+        }
+    }
 }

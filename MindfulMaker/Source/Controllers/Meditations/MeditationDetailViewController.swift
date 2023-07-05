@@ -83,6 +83,7 @@ class MeditationDetailViewController: UIViewController {
             addCancelButton()
             addDoneButton()
             
+            
             sectionItemAdd.showWithAnimation()
             startMeditationButton.hideWithAnimation()
             previewPauseButton.hideWithAnimation()
@@ -203,21 +204,23 @@ class MeditationDetailViewController: UIViewController {
     
     private func addCancelButton() {
         let cancelButton = UIBarButtonItem(title: "Cancel", style: .plain, target: self, action: #selector(cancelButtonPressed))
-        let archiveButton =  UIBarButtonItem(image: UIImage(systemName: "archivebox"), style: .plain, target: self, action: #selector(cancelButtonPressed))
         
-        navigationItem.leftBarButtonItems = [cancelButton, archiveButton]
+        navigationItem.leftBarButtonItem = cancelButton
     }
     
     private func addDoneButton() {
         let doneButton = UIBarButtonItem(title: "Done", style: .plain, target: self, action: #selector(doneButtonPressed))
         
+        navigationItem.rightBarButtonItems = nil
         navigationItem.rightBarButtonItem = doneButton
     }
     
     private func addEditButton() {
-        let editButton = UIBarButtonItem(title: "Edit", style: .plain, target: self, action: #selector(editButtonPressed))
+        let editButton = UIBarButtonItem(image: UIImage(systemName: "pencil"), style: .plain, target: self, action: #selector(editButtonPressed))
+
+        let archiveButton =  UIBarButtonItem(image: UIImage(systemName: "archivebox"), style: .plain, target: self, action: #selector(archiveButtonPressed))
         
-        navigationItem.rightBarButtonItem = editButton
+        navigationItem.rightBarButtonItems = [ editButton, archiveButton ]
     }
     
     private func cancelChanges() {
@@ -240,6 +243,18 @@ class MeditationDetailViewController: UIViewController {
             cancelChanges()
         }
 
+    }
+    
+    @objc func archiveButtonPressed() {
+        let seshAlert = SeshAlertViewController()
+        seshAlert.show()
+        seshAlert.titleText = "Meditation Archivieren?"
+        seshAlert.bodyText = "Möchtest du diese Meditation Archivieren?. Du siehst Sie dann nicht mehr unter Meditation sondern in den Einstellungen. Dort kannst du Sie dann endgültig Löschen, wenn du willst"
+        
+        seshAlert.yesPressed = {
+            self.meditationService.archiveMeditation()
+            self.navigationController?.popViewController(animated: true)
+        }
     }
     
     @objc func doneButtonPressed() {

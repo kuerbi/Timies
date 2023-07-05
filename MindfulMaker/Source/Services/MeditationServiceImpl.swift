@@ -322,4 +322,8 @@ class MeditationServiceImpl: MeditationService {
         
         meditation.sections[at] = section
     }
+    
+    func archiveMeditation() {
+        repository.archive(meditation: meditation)
+    }
 }

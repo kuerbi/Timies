@@ -12,6 +12,7 @@ final class MeditationObject: Object {
     @objc dynamic var id: String = UUID().uuidString
     @objc dynamic var title = ""
     @objc dynamic var subtitle = ""
+    @objc dynamic var isArchived: Bool = false
     
     var sectionObjects = List<MeditationSectionObject>()
     

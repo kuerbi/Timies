@@ -48,4 +48,5 @@ protocol MeditationService: AnyObject {
     func createMeditation()
     func insertSectionAt(_ section: MeditationSection, at: Int)
     func updateSectionAt(_ section: MeditationSection, at: Int)
+    func archiveMeditation()
 }
