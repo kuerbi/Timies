@@ -6,7 +6,6 @@
 //
 
 import UIKit
-import SwinjectStoryboard
 
 class SeshAlertViewController: UIViewController {
     static let nibName = "SeshAlertViewController"
