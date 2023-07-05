@@ -70,6 +70,7 @@ final class MeditationViewController: UIViewController {
         
         // Setup NavigationBar
         navigationController?.navigationBar.isHidden = true
+        tabBarController?.tabBar.isHidden = true
         
         // Setup TimerView
         timerView.backgroundColor = UIColor.clear
@@ -84,9 +85,7 @@ final class MeditationViewController: UIViewController {
         
         finishButton.touchesEndedFinished = finishTouchesEndedFinished
         
-        // Hide Tab Bar
-        tabBarController?.tabBar.isHidden = true
-        
+    
         // Deactivate the swipe back gesture
         navigationController?.interactivePopGestureRecognizer?.isEnabled = false
         
