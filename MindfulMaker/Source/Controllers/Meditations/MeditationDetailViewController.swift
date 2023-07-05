@@ -132,7 +132,6 @@ class MeditationDetailViewController: UIViewController {
         
         tableView.backgroundColor = .clear
         tableView.allowsSelectionDuringEditing = true
-        tableView.contentInset.bottom = startMeditationButton.frame.height
         tableView.delegate = self
         tableView.dataSource = self
        
