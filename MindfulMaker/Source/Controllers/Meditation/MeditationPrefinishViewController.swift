@@ -25,20 +25,20 @@ final class MeditationPrefinishViewController: UIViewController {
     
     var mood: Mood = .unknown
     
-    let titleWords = ["Wonderful",
-                      "Marvelous",
-                      "Fantastic",
-                      "Excellent",
-                      "Delightful",
-                      "Splendid",
-                      "Nice",
-                      "Beautiful"]
+    let titleWords = ["Wonderful".localized(),
+                      "Marvelous".localized(),
+                      "Fantastic".localized(),
+                      "Excellent".localized(),
+                      "Delightful".localized(),
+                      "Splendid".localized(),
+                      "Nice".localized(),
+                      "Beautiful".localized()]
     
     func setPointsLabelFrom(points: Int) {
         if points == 1 {
-            pointsLabel.text = String(format: "You got 1 light point", points)
+            pointsLabel.text = "one_light_point".localized()
         } else {
-            pointsLabel.text = String(format: "You got %2d light points", points)
+            pointsLabel.text = String(format: "more_light_points".localized(), points)
         }
         
     }
@@ -79,22 +79,22 @@ final class MeditationPrefinishViewController: UIViewController {
                 bigMood.image = nil
             
             case .okay:
-                feelLabel.text = "Okay"
+                feelLabel.text = "okay_mood".localized()
                 bigMood.image = UIImage(named: "mood-okay")
                 okayMoodButton.isSelected = true
             
             case .good:
-                feelLabel.text = "Good"
+                feelLabel.text = "Good".localized()
                 bigMood.image = UIImage(named: "mood-good")
                 goodMoodButton.isSelected = true
 
             case .happy:
-                feelLabel.text = "Happy"
+                feelLabel.text = "Happy".localized()
                 bigMood.image = UIImage(named: "mood-happy")
                 happyMoodButton.isSelected = true
 
             case .veryhappy:
-                feelLabel.text = "Very Happy"
+                feelLabel.text = "Very Happy".localized()
                 bigMood.image = UIImage(named: "mood-very_happy")
                 veryHappyMoodButton.isSelected = true
         }
@@ -103,8 +103,17 @@ final class MeditationPrefinishViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
-        titleLabel.text = titleWords.randomElement()
-        setPointsLabelFrom(points: meditationService.totalDuration)
+        // TODO: LightPoints berechnen?
+        let lightPoints = meditationService.totalDuration
+        
+        
+        if lightPoints > 3 {
+            titleLabel.text = titleWords.randomElement()
+        } else {
+            titleLabel.text = "Oh".localized()
+        }
+        
+        setPointsLabelFrom(points: lightPoints)
         
         deselectAll()
         
@@ -120,22 +129,22 @@ final class MeditationPrefinishViewController: UIViewController {
         
         if sender == okayMoodButton {
             mood = .okay
-            feelLabel.text = "Okay"
+            feelLabel.text = "okay_mood".localized()
         } else if sender == goodMoodButton {
             mood = .good
-            feelLabel.text = "Good"
+            feelLabel.text = "Good".localized()
         } else if sender == happyMoodButton {
             mood = .happy
-            feelLabel.text = "Happy"
+            feelLabel.text = "Happy".localized()
         } else if sender == veryHappyMoodButton {
             mood = .veryhappy
-            feelLabel.text = "Very Happy"
+            feelLabel.text = "Very Happy".localized()
         }
         
         if sender.isSelected {
             select = false
             bigMood.image = nil
-            feelLabel.text = "Unknown"
+            feelLabel.text = "Unknown".localized()
             mood = .unknown
         } else {
             bigMood.image = sender.imageView?.image

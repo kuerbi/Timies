@@ -1,0 +1,12 @@
+
+/* Class = "UILabel"; text = "New Meditation"; ObjectID = "ONG-sU-g8g"; */
+"ONG-sU-g8g.text" = "Neue Meditation";
+
+/* Class = "UILabel"; text = "Select a reason for your meditation"; ObjectID = "yDe-dS-TRS"; */
+"yDe-dS-TRS.text" = "Wähle einen Grund für die Meditation";
+
+/* Class = "UIButton"; configuration.title = "Okay"; ObjectID = "zUx-va-5XJ"; */
+"zUx-va-5XJ.configuration.title" = "Okay";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "zUx-va-5XJ"; */
+"zUx-va-5XJ.normalTitle" = "Button";

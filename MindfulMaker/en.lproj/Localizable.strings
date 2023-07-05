@@ -1,0 +1,43 @@
+/* 
+  Localizable.strings
+  MindfulMaker
+
+  Created by Michael Golenia on 05.07.23.
+  
+*/
+
+"zero_seconds" = "0 seconds";
+"one_second" = "1 second";
+"seconds_format" = "%1$ld seconds";
+
+"zero_minutes" = "0 minutes";
+"one_minute" = "1 minute";
+"minutes_format" = "%1$ld minutes";
+"minutes_and_seconds" = "%1$ld min %2$ld sec";
+
+"days_ago_format" = "%1$ld days ago";
+"date_format" = "yyyy-MM-dd";
+
+"one_light_point" = "You got 1 Lightpoint";
+"more_light_points" = "You got %1d Lightpoints";
+
+"okay_mood" = "Oh well";
+
+"section_x/x" = "Section %1d / %1d";
+"x_min" = "%1d min";
+"x_sec" = "%1d sec";
+
+"archive_meditation_title" = "Archive Meditation?";
+"archive_meditation_body" = "Do you want to archive this meditation? You will then no longer see it under Meditation but in the settings. There you can delete it permanently if you want to.";
+
+"meditation_finish_title" = "Finish Meditation";
+"meditation_finish_body_format" = "Your meditation has been paused. You have been meditating for %@ long. Do you want to end the meditation now?";
+
+"meditation_cancel_title" = "Cancel Meditation";
+"meditation_cancel_body" = "Your meditation has been paused. You have been meditating for %@. Do you really want to cancel the meditation now?";
+
+"delete_meditation_title" = "Delete Meditation";
+"delete_meditation_body" = "Do you want to delete this meditation for good? You cannot undo it.";
+
+"Meditation" = "Meditation";
+"Archived Meditations" = "Archived Meditations";

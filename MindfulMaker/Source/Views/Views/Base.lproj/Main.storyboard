@@ -97,7 +97,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
             <objects>
                 <viewController storyboardIdentifier="MeditationOverview" useStoryboardIdentifierAsRestorationIdentifier="YES" id="87p-vR-WoU" customClass="MeditationOverviewViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Dlz-Ot-n6D">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="647"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="4r8-Uq-ulh">
@@ -325,9 +325,9 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="cancel" translatesAutoresizingMaskIntoConstraints="NO" id="YXU-Kt-WyE">
-                                <rect key="frame" x="8" y="16" width="63.5" height="45.5"/>
+                                <rect key="frame" x="8" y="16" width="54" height="45.5"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" image="multiply.circle" catalog="system">
+                                <buttonConfiguration key="configuration" style="plain" image="multiply" catalog="system">
                                     <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="26"/>
                                 </buttonConfiguration>
                                 <connections>
@@ -387,7 +387,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="-5" translatesAutoresizingMaskIntoConstraints="NO" id="uYd-LB-FeD" userLabel="Top Stack View">
                                         <rect key="frame" x="38" y="0.0" width="235.5" height="81.5"/>
                                         <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Marvelous" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zcq-0y-q27" userLabel="Title">
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Marvelous" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="20" translatesAutoresizingMaskIntoConstraints="NO" id="Zcq-0y-q27" userLabel="Title">
                                                 <rect key="frame" x="1.5" y="0.0" width="232" height="55"/>
                                                 <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="46"/>
                                                 <color key="textColor" name="MyBlack"/>
@@ -665,7 +665,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                             <constraint firstItem="8cT-Ck-tuK" firstAttribute="bottom" secondItem="uVZ-v0-Uoq" secondAttribute="bottom" id="uWI-Fy-WwI"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Archiv" id="xld-P4-8fm"/>
+                    <navigationItem key="navigationItem" title="Archive" id="xld-P4-8fm"/>
                     <connections>
                         <outlet property="tableView" destination="uVZ-v0-Uoq" id="SFE-eG-qaD"/>
                     </connections>
@@ -711,7 +711,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
         <image name="mood-happy" width="48" height="48"/>
         <image name="mood-okay" width="48" height="48"/>
         <image name="mood-very_happy" width="48" height="48"/>
-        <image name="multiply.circle" catalog="system" width="128" height="123"/>
+        <image name="multiply" catalog="system" width="128" height="111"/>
         <image name="pause.circle" catalog="system" width="128" height="123"/>
         <image name="photo" catalog="system" width="128" height="93"/>
         <image name="plus" catalog="system" width="128" height="113"/>

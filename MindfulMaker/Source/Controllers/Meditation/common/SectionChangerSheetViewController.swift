@@ -14,7 +14,7 @@ enum MeditationAction {
 }
 
 final class SectionChangerSheetViewController: UIViewController, UISheetPresentationControllerDelegate {
-    static let nibName = "SectionChangerSheetViewController"
+    static let identifier = "SectionChangerSheetViewController"
     
     let container = SwinjectStoryboard.defaultContainer
     
@@ -56,7 +56,7 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
         self.outputSection = self.inputSection
         self.meditationService = meditationService
         
-        super.init(nibName: Self.nibName, bundle: Bundle(for: SectionChangerSheetViewController.self))
+        super.init(nibName: Self.identifier, bundle: Bundle(for: SectionChangerSheetViewController.self))
         
         sections = [
             MeditationSection.timer(duration: inputSection.duration),
@@ -105,7 +105,8 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
    
     private func setupView() {
         containerView.backgroundColor = .clear
-        sectionLabel.text = "Section \(sectionNumber + 1) / \(numSections + (action == .new ? 1 : 0))"
+        
+        sectionLabel.text = String(format: "section_x/x".localized(), (sectionNumber + 1), (numSections + (action == .new ? 1 : 0)))
         commandButton.imageView?.transform = CGAffineTransform(rotationAngle: .pi / 2)
 
         commandButton.setText(inputSection.title)

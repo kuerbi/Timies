@@ -1,0 +1,18 @@
+
+/* Class = "UILabel"; text = "Total Meditationtime"; ObjectID = "DBA-k7-wor"; */
+"DBA-k7-wor.text" = "Gesamtzeit";
+
+/* Class = "UILabel"; text = "Last meditated"; ObjectID = "IRk-qr-Ngd"; */
+"IRk-qr-Ngd.text" = "Zuletzt meditiert";
+
+/* Class = "UILabel"; text = "40 minutes"; ObjectID = "NS5-Ur-alc"; */
+"NS5-Ur-alc.text" = "40 Minuten";
+
+/* Class = "UILabel"; text = "Sessions"; ObjectID = "T3D-Nm-uiz"; */
+"T3D-Nm-uiz.text" = "Sitzungen";
+
+/* Class = "UILabel"; text = "3 days ago"; ObjectID = "Usw-F4-dCD"; */
+"Usw-F4-dCD.text" = "vor 3 Tagen";
+
+/* Class = "UILabel"; text = "23"; ObjectID = "j12-4i-RoK"; */
+"j12-4i-RoK.text" = "23";

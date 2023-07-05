@@ -65,9 +65,9 @@ final class SectionChangerTimerView: SectionChangerView {
 extension SectionChangerTimerView: UIPickerViewDelegate {
     func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
        if component == 0 {
-           return "\(minutes[row]) min"
+           return String(format: "x_min".localized(), minutes[row])
        } else {
-           return "\(seconds[row]) sec"
+           return String(format: "x_sec".localized(), seconds[row])
        }
     }
     

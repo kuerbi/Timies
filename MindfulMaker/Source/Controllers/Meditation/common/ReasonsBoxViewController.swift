@@ -10,6 +10,8 @@ import UIKit
 import Combine
 
 final class ReasonsBoxViewController: UIViewController {
+    static let identifier = "ReasonsBoxViewController"
+    
     @IBOutlet weak var placeholderView: UIView!
     @IBOutlet weak var viewForPlaceholder: UIView!
     @IBOutlet weak var containerView: UIView!
@@ -20,7 +22,7 @@ final class ReasonsBoxViewController: UIViewController {
     var completion: (() -> Void)?
 
     init() {
-        super.init(nibName: "ReasonsBoxViewController", bundle: Bundle(for: ReasonsBoxViewController.self))
+        super.init(nibName: ReasonsBoxViewController.identifier, bundle: Bundle(for: ReasonsBoxViewController.self))
        
         self.modalPresentationStyle = .overCurrentContext
         self.modalTransitionStyle = .crossDissolve
@@ -47,7 +49,7 @@ final class ReasonsBoxViewController: UIViewController {
 
         tableView?.dataSource = self
         tableView?.delegate = self
-        tableView?.register(UINib(nibName: "ReasonCell", bundle: nil), forCellReuseIdentifier: "ReasonCell")
+        tableView?.register(UINib(nibName: ReasonCell.identifier, bundle: nil), forCellReuseIdentifier: ReasonCell.identifier)
         tableView?.separatorStyle = .none
         tableView?.allowsSelection = true
         tableView?.showsVerticalScrollIndicator = false
@@ -84,8 +86,9 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
     
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        // TODO: Braucht man das hier beginUpdates und endUpdates?
         tableView.beginUpdates()
-                    
+        
         parentController?.titleLabel.text = meditationReasonList[indexPath.row].title
         
         okayButton.isEnabled = true
@@ -94,7 +97,7 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "ReasonCell", for: indexPath) as! ReasonCell
+        let cell = tableView.dequeueReusableCell(withIdentifier: ReasonCell.identifier, for: indexPath) as! ReasonCell
         
         cell.titleLabel.text = meditationReasonList[indexPath.row].title
         cell.descriptionLabel.text = meditationReasonList[indexPath.row].description

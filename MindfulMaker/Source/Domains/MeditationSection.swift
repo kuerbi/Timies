@@ -108,38 +108,38 @@ struct MeditationSection: Equatable {
     var title: String {
         switch type {
             case .pause:
-                return "Start Pause"
+                return "Start Pause".localized()
             case .timer:
-                return "Start Timer"
+                return "Start Timer".localized()
             case .sound:
-                return "Play Sound"
+                return "Play Sound".localized()
             case .music:
-                return "Play Music"
+                return "Play Music".localized()
             case .picture:
-                return "Show Picture"
+                return "Show Picture".localized()
             case .affirmation:
-                return "Play Affirmation"
+                return "Play Affirmation".localized()
             case .guide:
-                return "Play Guide"
+                return "Play Guide".localized()
         }
     }
     
     var instruction: String {
         switch type {
             case .pause:
-                return "Pause"
+                return "Pause".localized()
             case .timer:
-                return "Timer"
+                return "Timer".localized()
             case .sound:
-                return "Sound plays"
+                return "Sound plays".localized()
             case .music:
-                return "Music plays"
+                return "Music plays".localized()
             case .picture:
-                return "Picture"
+                return "Picture".localized()
             case .affirmation:
-                return "Affirmation"
+                return "Affirmation".localized()
             case .guide:
-                return "Guide"
+                return "Guide".localized()
         }
     }
 }

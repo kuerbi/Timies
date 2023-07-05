@@ -6,7 +6,7 @@
 //
 
 struct K {
-    static let appName = "Meditation App"
+    static let appName = "Mindful Maker"
     
     struct UserDefaults {
         static let displayStatus = "isDisplayStatusLocked"

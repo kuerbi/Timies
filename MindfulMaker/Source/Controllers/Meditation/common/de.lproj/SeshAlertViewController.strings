@@ -1,0 +1,18 @@
+
+/* Class = "UILabel"; text = "Discard changes?"; ObjectID = "bYW-J2-7Rq"; */
+"bYW-J2-7Rq.text" = "Änderungen verwerfen?";
+
+/* Class = "UIButton"; configuration.title = "Yes"; ObjectID = "h9v-Y8-2h4"; */
+"h9v-Y8-2h4.configuration.title" = "Ja";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "h9v-Y8-2h4"; */
+"h9v-Y8-2h4.normalTitle" = "Button";
+
+/* Class = "UIButton"; configuration.title = "No"; ObjectID = "nY0-9G-iyi"; */
+"nY0-9G-iyi.configuration.title" = "Nein";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "nY0-9G-iyi"; */
+"nY0-9G-iyi.normalTitle" = "Button";
+
+/* Class = "UILabel"; text = "If you continue, all unsaved changes will be lost. Do you really want to cancel the process?"; ObjectID = "nkh-vy-9to"; */
+"nkh-vy-9to.text" = "Wenn Sie fortfahren, werden alle ungespeicherten Änderungen verloren gehen. Möchten Sie den Vorgang wirklich abbrechen?";

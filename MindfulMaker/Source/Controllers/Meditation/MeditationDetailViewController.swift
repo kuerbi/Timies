@@ -51,11 +51,11 @@ final class MeditationDetailViewController: UIViewController {
         
         if isCreatingNew {
             isEditing = true
-            meditationService.meditation = Meditation(title: "No Title", subtitle: "No Subtitle", sections: [])
+            meditationService.meditation = Meditation(title: "No Title".localized(), subtitle: "No Subtitle".localized(), sections: [])
         }
         
-        reminderHeader = Helpers.sectionHeader("Reminder", view: view)
-        sectionsHeader = Helpers.sectionHeader("Instructions", view: view)
+        reminderHeader = Helpers.sectionHeader("Reminder".localized(), view: view)
+        sectionsHeader = Helpers.sectionHeader("Instructions".localized(), view: view)
         masterHeader = sectionHeaderMaster()
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
@@ -203,13 +203,13 @@ final class MeditationDetailViewController: UIViewController {
     }
     
     private func addCancelButton() {
-        let cancelButton = UIBarButtonItem(title: "Cancel", style: .plain, target: self, action: #selector(cancelButtonPressed))
+        let cancelButton = UIBarButtonItem(title: "Cancel".localized(), style: .plain, target: self, action: #selector(cancelButtonPressed))
         
         navigationItem.leftBarButtonItem = cancelButton
     }
     
     private func addDoneButton() {
-        let doneButton = UIBarButtonItem(title: "Done", style: .plain, target: self, action: #selector(doneButtonPressed))
+        let doneButton = UIBarButtonItem(title: "Done".localized(), style: .plain, target: self, action: #selector(doneButtonPressed))
         
         navigationItem.rightBarButtonItems = nil
         navigationItem.rightBarButtonItem = doneButton
@@ -248,8 +248,9 @@ final class MeditationDetailViewController: UIViewController {
     @objc func archiveButtonPressed() {
         let seshAlert = SeshAlertViewController()
         seshAlert.show()
-        seshAlert.titleText = "Meditation Archivieren?"
-        seshAlert.bodyText = "Möchtest du diese Meditation Archivieren?. Du siehst Sie dann nicht mehr unter Meditation sondern in den Einstellungen. Dort kannst du Sie dann endgültig Löschen, wenn du willst"
+                
+        seshAlert.titleText = "archive_meditation_title".localized()
+        seshAlert.bodyText =  "archive_meditation_body".localized()
         
         seshAlert.yesPressed = {
             self.meditationService.archiveMeditation()
@@ -300,17 +301,6 @@ final class MeditationDetailViewController: UIViewController {
         )
         
         sheetController.showSheet(animated: true, completion: completion)
-    }
-    
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        if segue.identifier == K.Segues.goToMeditation {
-            let vc = segue.destination as! MeditationViewController
-            
-            print("START")
-            
-//            vc.meditationService = container.resolve(MeditationService.self)
-//            vc.disruptMeditationAlert = container.resolve(DisruptMeditationAlertViewController.self)
-        }
     }
 }
 

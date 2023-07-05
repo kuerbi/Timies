@@ -31,18 +31,18 @@ final class HistoryViewController: UIViewController {
         
         setupTableView()
         
-        dateFormatter.dateFormat = "yyyy-MM-dd"
+        dateFormatter.dateFormat = "date_format".localized()
         
         statsHeader = UIView()
-        historyHeader = Helpers.sectionHeader("History", view: view)
+        historyHeader = Helpers.sectionHeader("History".localized(), view: view)
     }
     
     private func setupTableView() {
         tableView.backgroundColor = UIColor.clear
         tableView.delegate = self
         tableView.dataSource = self
-        tableView.register(UINib(nibName: "HistoryCell", bundle: nil), forCellReuseIdentifier: HistoryCell.identifier)
-        tableView.register(UINib(nibName: "StatsCell", bundle: nil), forCellReuseIdentifier: StatsCell.identifier)
+        tableView.register(UINib(nibName: HistoryCell.identifier, bundle: nil), forCellReuseIdentifier: HistoryCell.identifier)
+        tableView.register(UINib(nibName: StatsCell.identifier, bundle: nil), forCellReuseIdentifier: StatsCell.identifier)
         tableView.separatorColor = .none
     }
     
@@ -94,7 +94,7 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
         if indexPath.section == 0 {
-            let cell = tableView.dequeueReusableCell(withIdentifier: "StatsCell", for: indexPath) as! StatsCell
+            let cell = tableView.dequeueReusableCell(withIdentifier: StatsCell.identifier, for: indexPath) as! StatsCell
             
             cell.lastMeditatedLabel.text = stats.lastMeditatedValue
             cell.sessionLabel.text = stats.sessionValue
@@ -102,7 +102,7 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
 
             return cell
         } else {
-            let cell = tableView.dequeueReusableCell(withIdentifier: "HistoryCell", for: indexPath) as! HistoryCell
+            let cell = tableView.dequeueReusableCell(withIdentifier: HistoryCell.identifier, for: indexPath) as! HistoryCell
             let session = sessions[indexPath.row]
             
             cell.dateLabel.text = dateFormatter.string(from: session.startDate)

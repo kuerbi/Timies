@@ -59,8 +59,8 @@ extension ArchivedMeditationsViewController: UITableViewDataSource, UITableViewD
         cell.deleteButtonWasPressed = {
             let dialog = SeshAlertViewController()
             dialog.show()
-            dialog.titleText = "Meditation Löschen"
-            dialog.bodyText = "Möchtest du diese Meditation endgültig löschen? Du kannst das nicht rückgängig machen"
+            dialog.titleText = "delete_meditation_title".localized()
+            dialog.bodyText = "delete_meditation_body".localized()
             dialog.yesPressed = {
                 self.repository.delete(meditation: meditation)
                 self.meditations = self.repository.getMeditations(isArchived: true)

@@ -34,11 +34,11 @@ final class Utils {
     static func toMinuteOrSecondsString(_ seconds: Int) -> String {
         if seconds < 60 {
             if seconds == 0 {
-                return "0 seconds"
+                return "zero_seconds".localized()
             } else if seconds == 1 {
-                return "1 second"
+                return "one_second".localized()
             } else {
-                return String(format: "%1d seconds", seconds)
+                return String(format: "seconds_format".localized(), seconds)
             }
         } else {
             let minutes = seconds / 60
@@ -46,14 +46,14 @@ final class Utils {
             
             if r == 0 {
                 if minutes == 0 {
-                    return "0 minutes"
+                    return "zero_minutes".localized()
                 } else if minutes == 1 {
-                    return "1 minute"
+                    return "one_minute".localized()
                 } else {
-                    return String(format: "%1d minutes", minutes)
+                    return String(format: "minutes_format".localized(), minutes)
                 }
             } else {
-                return String(format: "%1d min %1d sec", minutes, r)
+                return String(format: "minutes_and_seconds".localized(), minutes, r)
             }
           
             

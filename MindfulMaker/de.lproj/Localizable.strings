@@ -1,0 +1,88 @@
+/* 
+  Localizable.strings
+  MindfulMaker
+
+  Created by Michael Golenia on 05.07.23.
+  
+*/
+
+"zero_seconds" = "0 Sekunden";
+"one_second" = "1 Sekunde";
+"seconds_format" = "%1$ld Sekunden";
+
+"zero_minutes" = "0 Minuten";
+"one_minute" = "1 Minute";
+"minutes_format" = "%1$ld Minuten";
+"minutes_and_seconds" = "%1$ld Min %2$ld Sek";
+
+"Start Pause" = "Starte Pause";
+"Start Timer" = "Starte Timer";
+"Play Sound" = "Spiele Sound";
+"Play Music" = "Spiele Musik";
+"Show Picture" = "Zeige Bild";
+"Play Affirmation" = "Spiele Affirmation";
+"Play Guide" = "Spiele Leitfaden";
+"Pause" = "Pause";
+"Timer" = "Timer";
+"Sound plays" = "Sound spielt";
+"Music plays" = "Musik spielt";
+"Picture" = "Bild";
+"Affirmation" = "Affirmation";
+"Guide" = "Leitfaden";
+
+"Today" = "Heute";
+"Yesterday" = "Gestern";
+"days_ago_format" = "vor %1$ld Tagen";
+"date_format" = "dd.MM.yyyy";
+"Not Yet" = "Noch nicht";
+
+"Settings" = "Einstellungen";
+
+"Cancel" = "Abbrechen";
+"Done" = "Fertig";
+"Save" = "Speichern";
+
+"x_min" = "%1d Min";
+"x_sec" = "%1d Sek";
+
+"History" = "Verlauf";
+
+"Wonderful" = "Wunderbar";
+"Marvelous" = "Klasse";
+"Fantastic" = "Fantastisch";
+"Excellent" = "Ausgezeichnet";
+"Delightful" = "Entzückend";
+"Splendid" = "Prächtig";
+"Beautiful" = "Schön";
+
+"one_light_point" = "1 Lichtpunkt erhalten";
+"more_light_points" = "%1d Lichtpunkte erhalten";
+
+"okay_mood" = "Naja";
+"Good" = "Gut";
+"Happy" = "Glücklich";
+"Very Happy" = "Sehr Glücklich";
+"Unknown" = "Weiß nicht";
+
+"No Title" = "Kein Titel";
+"No Subtitle" = "Kein Untertitel";
+
+"section_x/x" = "Abschnitt %1d / %1d";
+
+"archive_meditation_title" = "Meditation Archivieren?";
+"archive_meditation_body" = "Möchtest du diese Meditation Archivieren?. Du siehst Sie dann nicht mehr unter Meditation sondern in den Einstellungen. Dort kannst du Sie dann endgültig Löschen, wenn du willst";
+
+"Reminder" = "Erinnerung";
+"Instructions" = "Anweisungen";
+
+"meditation_finish_title" = "Meditation Beenden";
+"meditation_finish_body_format" = "Deine Meditation wurde pausiert. Du hast schon %@ lang meditiert. Möchtest du die Meditation jetzt beenden?";
+
+"meditation_cancel_title" = "Meditation Abbrechen";
+"meditation_cancel_body_format" = "Deine Meditation wurde pausiert. Du hast %@ lang meditiert. Möchtest du die Meditation jetzt wirklich abbrechen?";
+
+"delete_meditation_title" = "Meditation Löschen";
+"delete_meditation_body" = "Möchtest du diese Meditation endgültig löschen? Du kannst das nicht rückgängig machen.";
+
+"Meditation" = "Meditation";
+"Archived Meditations" = "Archivierte Meditationen";

@@ -209,7 +209,8 @@ extension MeditationViewController: MeditationServiceDelegate {
         finishButton.isEnabled = meditation.currentSectionNumber > 0
         skipButton.isEnabled = meditation.currentDurationSectionNumber != meditation.lastDurationSectionNumber()
         
-        sectionLabel.text = "Section \(meditation.currentDurationSectionNumber + 1) / \(meditation.lastDurationSectionNumber() + 1)"
+        sectionLabel.text = String(format: "section_x/x".localized(), (meditation.currentDurationSectionNumber + 1), (meditation.lastDurationSectionNumber() + 1))
+        
         instructionLabel.text = sectionChanged.instruction
     }
     

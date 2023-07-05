@@ -27,18 +27,18 @@ final class SettingsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        title = "Settings"
+        title = "Settings".localized()
         
         setupTableView()
         configureModel()
     }
-    
+        
     private func configureModel() {
         self.models = [
             Section(
-                title: "Meditation",
+                title: "Meditation".localized(),
                 options: [
-                    SettingsOption(title: "Archivierte Meditationen") {
+                    SettingsOption(title: "Archived Meditations".localized()) {
                         self.performSegue(withIdentifier: K.Segues.goToArchive, sender: self)
                     }
             ])

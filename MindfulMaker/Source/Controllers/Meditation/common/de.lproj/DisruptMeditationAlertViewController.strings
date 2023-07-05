@@ -1,0 +1,18 @@
+
+/* Class = "UIButton"; configuration.title = "Yes"; ObjectID = "CBR-dh-qob"; */
+"CBR-dh-qob.configuration.title" = "Ja";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "CBR-dh-qob"; */
+"CBR-dh-qob.normalTitle" = "Button";
+
+/* Class = "UILabel"; text = "Finish Session"; ObjectID = "bYW-J2-7Rq"; */
+"bYW-J2-7Rq.text" = "Sitzung beenden";
+
+/* Class = "UIButton"; configuration.title = "No"; ObjectID = "nY0-9G-iyi"; */
+"nY0-9G-iyi.configuration.title" = "Nein";
+
+/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "nY0-9G-iyi"; */
+"nY0-9G-iyi.normalTitle" = "Button";
+
+/* Class = "UILabel"; text = "Your mediation was paused. You meditated for 15 minutes. Do you want to finish the meditation now?"; ObjectID = "nkh-vy-9to"; */
+"nkh-vy-9to.text" = "Ihre Mediation wurde unterbrochen. Sie haben 15 Minuten lang meditiert. Willst du die Meditation jetzt beenden?";

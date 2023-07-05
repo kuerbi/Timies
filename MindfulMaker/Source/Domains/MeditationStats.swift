@@ -19,25 +19,24 @@ struct MeditationStats {
     var lastMeditatedValue: String {
         if let lastMeditated = lastMeditated {
             let calendar = Calendar.current
-            
-            let dateComponent = calendar.dateComponents([.day], from: lastMeditated, to: Date())
+            let dateComponent = calendar.dateComponents([.day], from: Date(), to: lastMeditated)
             
             if let daysDifference = dateComponent.day {
                 if daysDifference == 0 {
-                    return "Today"
+                    return "Today".localized()
                 } else if daysDifference == 1 {
-                    return "Yesterday"
+                    return "Yesterday".localized()
                 } else if daysDifference > 1 && daysDifference <= 14 {
-                    return "\(daysDifference) days ago"
+                    return String(format: "days_ago_format".localized(), daysDifference)
                 } else {
                     let dateFormatter = DateFormatter()
-                    dateFormatter.dateFormat = "yyyy-MM-dd"
+                    dateFormatter.dateFormat = "date_format".localized()
                     return dateFormatter.string(from: lastMeditated)
                 }
             }
         }
         
-        return "Not Yet"
+        return "Not Yet".localized()
     }
     
     var sessionValue: String {
