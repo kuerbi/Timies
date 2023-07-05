@@ -206,7 +206,6 @@ extension MeditationViewController: MeditationServiceDelegate {
     }
     
     func meditationService(_ meditation: MeditationService, sectionChanged: MeditationSection) {
-        finishButton.isEnabled = meditation.currentSectionNumber > 0
         skipButton.isEnabled = meditation.currentDurationSectionNumber != meditation.lastDurationSectionNumber()
         
         sectionLabel.text = String(format: "section_x/x".localized(), (meditation.currentDurationSectionNumber + 1), (meditation.lastDurationSectionNumber() + 1))
