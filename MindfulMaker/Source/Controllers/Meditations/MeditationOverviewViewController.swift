@@ -45,7 +45,7 @@ class MeditationOverviewViewController: UIViewController {
         navigationItem.hidesBackButton = true
 
         // It is here so that we always update the data
-        meditations = repository.getMeditations()
+        meditations = repository.getMeditations(isArchived: false)
         
         // TODO: It would be better if we only reload the table when something had changed
         tableView.reloadData()

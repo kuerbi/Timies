@@ -6,14 +6,19 @@
 //
 
 class MeditationRepositoryMock: MeditationRepository {
+    func getMeditations(isArchived: Bool) -> [Meditation] {
+        return []
+    }
+    
+    func archive(meditation: Meditation) {
+        
+    }
+    
     func deleteAll() {
         
     }
     
-    func getMeditations() -> [Meditation] {
-        return []
-    }
-    
+
     func getAllSectionsFrom(meditation: Meditation) -> [MeditationSection] {
         return []
     }

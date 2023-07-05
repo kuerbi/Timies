@@ -6,7 +6,7 @@
 //
 
 protocol MeditationRepository: AnyObject {
-    func getMeditations() -> [Meditation]
+    func getMeditations(isArchived: Bool) -> [Meditation]
     func getAllSectionsFrom(meditation: Meditation) -> [MeditationSection]
     func replace(meditation: Meditation)
     func create(meditation: Meditation)
