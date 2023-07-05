@@ -8,7 +8,7 @@
 import UIKit
 import SwinjectStoryboard
 
-class MeditationDetailViewController: UIViewController {
+final class MeditationDetailViewController: UIViewController {
     static let storyboardID = "MeditationDetail"
     
     let container = SwinjectStoryboard.defaultContainer

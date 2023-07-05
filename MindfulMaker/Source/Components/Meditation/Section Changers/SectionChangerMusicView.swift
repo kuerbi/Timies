@@ -8,7 +8,7 @@
 import UIKit
 
 // This class is fast so wie SectionChangerSoundView
-class SectionChangerMusicView: SectionChangerView {
+final class SectionChangerMusicView: SectionChangerView {
     var pickerView: UIPickerView
     
     var soundNames: [String]

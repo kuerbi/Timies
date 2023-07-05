@@ -7,7 +7,7 @@
 
 import UIKit
 
-class ReasonCell: UITableViewCell {
+final class ReasonCell: UITableViewCell {
     static let identifier = "ReasonCell"
     
     @IBOutlet weak var circleImageView: UIImageView!

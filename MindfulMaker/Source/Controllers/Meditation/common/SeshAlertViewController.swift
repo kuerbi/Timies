@@ -7,7 +7,7 @@
 
 import UIKit
 
-class SeshAlertViewController: UIViewController {
+final class SeshAlertViewController: UIViewController {
     static let nibName = "SeshAlertViewController"
     
     @IBOutlet weak var bodyView: UIView!

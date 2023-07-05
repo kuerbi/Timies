@@ -8,7 +8,7 @@
 import UIKit
 import SwinjectStoryboard
 
-class MeditationViewController: UIViewController {
+final class MeditationViewController: UIViewController {
     static let storyboardID = "MeditationView"
         
     // Outlets

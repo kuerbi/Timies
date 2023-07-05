@@ -9,7 +9,7 @@ import Foundation
 import UIKit
 import Combine
 
-class ReasonsBoxViewController: UIViewController {
+final class ReasonsBoxViewController: UIViewController {
     @IBOutlet weak var placeholderView: UIView!
     @IBOutlet weak var viewForPlaceholder: UIView!
     @IBOutlet weak var containerView: UIView!

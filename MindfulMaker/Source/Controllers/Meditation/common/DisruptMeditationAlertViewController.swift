@@ -8,7 +8,7 @@
 import UIKit
 import SwinjectStoryboard
 
-class DisruptMeditationAlertViewController: UIViewController {
+final class DisruptMeditationAlertViewController: UIViewController {
     static let nibName = "DisruptMeditationAlertViewController"
     
     @IBOutlet weak var bodyView: UIView!

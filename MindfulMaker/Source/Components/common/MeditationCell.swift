@@ -7,7 +7,7 @@
 
 import UIKit
 
-class MeditationCell: UITableViewCell {
+final class MeditationCell: UITableViewCell {
     static let identifier = "MeditationCell"
 
     @IBOutlet weak var titleLabel: UILabel!

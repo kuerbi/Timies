@@ -7,7 +7,7 @@
 
 import Foundation
 
-class MusicRepository {
+final class MusicRepository {
     func getSoundNames() -> [String] {
         return [
             "silent",

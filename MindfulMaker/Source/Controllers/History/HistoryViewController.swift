@@ -9,7 +9,7 @@ import UIKit
 import RealmSwift
 import SwinjectStoryboard
 
-class HistoryViewController: UIViewController {
+final class HistoryViewController: UIViewController {
     static let storyboardID = "HistoryView"
         
     @IBOutlet weak var tableView: UITableView!

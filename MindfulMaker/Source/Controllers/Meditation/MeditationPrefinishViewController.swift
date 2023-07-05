@@ -7,7 +7,7 @@
 
 import UIKit
 
-class MeditationPrefinishViewController: UIViewController {
+final class MeditationPrefinishViewController: UIViewController {
     static let storyboardID = "MeditationPrefinishView"
 
     var meditationService: MeditationService!

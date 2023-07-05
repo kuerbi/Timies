@@ -8,7 +8,7 @@
 import Foundation
 import UIKit
 
-class Utils {
+final class Utils {
     /// Expects an Integer in seconds and returns "00:00"
     /// Example: SecondsToClockFormat(60) returns "01:00"
     static func secondsToClockFormat(_ seconds: Int) -> String {

@@ -8,7 +8,7 @@
 import UIKit
 
 // TODO: Maybe we can share the code of the tableview with ArchivedMeditationsViewController and MeditationOverviewController
-class ArchivedMeditationsViewController: UIViewController {
+final class ArchivedMeditationsViewController: UIViewController {
     static let storyboardID = "ArchivedMeditationView"
     
     var meditations: [Meditation] = []

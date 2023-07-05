@@ -7,7 +7,7 @@
 
 import UIKit
 
-class MeditationReasonCell: UITableViewCell {
+final class MeditationReasonCell: UITableViewCell {
     static let identifier = "MeditationReasonCell"
     
     override func awakeFromNib() {

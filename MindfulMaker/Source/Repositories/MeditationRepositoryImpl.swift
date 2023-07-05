@@ -7,7 +7,7 @@
 
 import RealmSwift
 
-class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
+final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
     func getAllSectionsFrom(meditation: Meditation) -> [MeditationSection] {
         // This implementation is not really necessary now because there is already every section in meditation object
         

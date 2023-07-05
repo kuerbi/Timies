@@ -7,7 +7,7 @@
 
 import UIKit
 
-class MeditationTimerView: UIView {
+final class MeditationTimerView: UIView {
     let nibName = "MeditationTimerView"
     var contentView: UIView?
    

@@ -9,7 +9,7 @@ import Foundation
 import AVFoundation
 import RealmSwift
 
-class MeditationServiceImpl: MeditationService {
+final class MeditationServiceImpl: MeditationService {
     var meditationHasChanges: Bool {
         return meditation != copyOfMeditation
     }

@@ -8,7 +8,7 @@
 import Foundation
 import UserNotifications
 
-class NotificationManager {
+final class NotificationManager {
     let pauseIdentifier = "PauseIdentifier"
     
     func requestAuthorization() {

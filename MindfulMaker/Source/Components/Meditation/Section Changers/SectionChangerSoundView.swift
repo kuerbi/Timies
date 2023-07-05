@@ -7,7 +7,7 @@
 
 import UIKit
 
-class SectionChangerSoundView: SectionChangerView {
+final class SectionChangerSoundView: SectionChangerView {
     var pickerView: UIPickerView
     
     var soundNames: [String]

@@ -7,7 +7,7 @@
 
 import Foundation
 
-class MeditationSectionCommandSound: MeditationSectionCommandAudio {
+final class MeditationSectionCommandSound: MeditationSectionCommandAudio {
     var section: MeditationSection
     var audioService: AudioService?
     

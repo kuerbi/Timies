@@ -7,7 +7,7 @@
 
 import Foundation
 
-class SoundRepositoryImpl: SoundRepository {
+final class SoundRepositoryImpl: SoundRepository {
     func getSoundNames() -> [String] {
         return [
             "boen-300g",

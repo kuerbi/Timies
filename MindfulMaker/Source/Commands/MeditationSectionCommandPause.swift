@@ -7,6 +7,6 @@
 
 import Foundation
 
-class MeditationSectionCommandPause: MeditationSectionCommandTimer {
+final class MeditationSectionCommandPause: MeditationSectionCommandTimer {
     
 }

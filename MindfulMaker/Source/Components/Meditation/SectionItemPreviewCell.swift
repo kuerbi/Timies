@@ -7,7 +7,7 @@
 
 import UIKit
 
-class SectionItemPreviewCell: UITableViewCell {
+final class SectionItemPreviewCell: UITableViewCell {
     static let identifier = "SectionItemPreviewCell"
 
     static let controlClassName = "UITableViewCellReorderControl"

@@ -7,7 +7,7 @@
 
 import UIKit
 
-class Helpers {
+final class Helpers {
     static func sectionHeader(_ text: String, view: UIView) -> UIView {
         let label = UILabel()
         

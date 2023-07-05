@@ -7,7 +7,7 @@
 
 import UIKit
 
-class SectionChangerTimerView: SectionChangerView {
+final class SectionChangerTimerView: SectionChangerView {
     var timerPickerView: UIPickerView
     var seconds: [Int]
     var minutes: [Int]

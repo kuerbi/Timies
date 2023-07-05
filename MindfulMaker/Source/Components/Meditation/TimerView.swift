@@ -7,7 +7,7 @@
 
 import UIKit
 
-class TimerView: UIView {
+final class TimerView: UIView {
     private let lineWidth = 3.0
     private let progressLayer = CAShapeLayer()
     private let progressBgLayer = CAShapeLayer()

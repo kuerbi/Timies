@@ -7,7 +7,7 @@
 
 import UIKit
 
-class ReminderCell: UITableViewCell {
+final class ReminderCell: UITableViewCell {
     static let identifier = "ReminderCell"
 
     @IBOutlet weak var editButton: UIButton!

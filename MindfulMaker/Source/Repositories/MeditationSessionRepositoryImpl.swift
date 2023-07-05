@@ -7,7 +7,7 @@
 
 import RealmSwift
 
-class MeditationSessionRepositoryImpl: RealmRepository, MeditationSessionRepository {
+final class MeditationSessionRepositoryImpl: RealmRepository, MeditationSessionRepository {
     func loadStats() -> MeditationStats {
         let objects = realm.objects(MeditationSessionObject.self).sorted(byKeyPath: "startDate")
    

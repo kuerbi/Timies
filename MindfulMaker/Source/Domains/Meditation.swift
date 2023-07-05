@@ -7,7 +7,7 @@
 
 import Foundation
 
-class Meditation: NSCopying, Equatable {    
+final class Meditation: NSCopying, Equatable {    
     let id: String
     var title: String
     var subtitle: String

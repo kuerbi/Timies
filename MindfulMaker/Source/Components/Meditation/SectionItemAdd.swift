@@ -7,7 +7,7 @@
 
 import UIKit
 
-class SectionItemAdd: UITableViewCell {
+final class SectionItemAdd: UITableViewCell {
     static let identifier = "SectionItemAdd"
     
     @IBOutlet weak var addSectionButton: UIButton!

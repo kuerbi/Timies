@@ -9,7 +9,7 @@ import Foundation
 import RealmSwift
 import LoremSwiftum
 
-class DevelopHelpers {
+final class DevelopHelpers {
 #if DEBUG
     static let realm = try! Realm()
     static let meditationRepository = MeditationRepositoryImpl()

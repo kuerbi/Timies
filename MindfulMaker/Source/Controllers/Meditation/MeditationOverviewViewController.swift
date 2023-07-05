@@ -10,7 +10,7 @@ import RealmSwift
 import SwinjectStoryboard
 import Swinject
 
-class MeditationOverviewViewController: UIViewController {
+final class MeditationOverviewViewController: UIViewController {
     static let storyboardID = "MeditationOverview"
     
     let container = SwinjectStoryboard.defaultContainer

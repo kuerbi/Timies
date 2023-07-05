@@ -17,7 +17,7 @@ struct SettingsOption {
     let handler: ((() -> Void))
 }
 
-class SettingsViewController: UIViewController {
+final class SettingsViewController: UIViewController {
     static let storyboardID = "SettingsView"
     
     private let tableView: UITableView = UITableView(frame: .zero, style: .grouped)

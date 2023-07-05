@@ -13,7 +13,7 @@ enum MeditationAction {
     case new
 }
 
-class SectionChangerSheetViewController: UIViewController, UISheetPresentationControllerDelegate {
+final class SectionChangerSheetViewController: UIViewController, UISheetPresentationControllerDelegate {
     static let nibName = "SectionChangerSheetViewController"
     
     let container = SwinjectStoryboard.defaultContainer

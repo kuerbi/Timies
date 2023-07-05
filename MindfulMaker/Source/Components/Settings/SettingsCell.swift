@@ -7,11 +7,10 @@
 
 import UIKit
 
-class SettingsCell: UITableViewCell {
-    
-    @IBOutlet weak var titleLabel: UILabel!
-    
+final class SettingsCell: UITableViewCell {
     static let identifier = "SettingsCell"
+
+    @IBOutlet weak var titleLabel: UILabel!
     
     override func awakeFromNib() {
         super.awakeFromNib()
