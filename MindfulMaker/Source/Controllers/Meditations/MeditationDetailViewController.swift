@@ -55,7 +55,7 @@ class MeditationDetailViewController: UIViewController {
         }
         
         reminderHeader = Helpers.sectionHeader("Reminder", view: view)
-        sectionsHeader = Helpers.sectionHeader("Sections", view: view)
+        sectionsHeader = Helpers.sectionHeader("Instructions", view: view)
         masterHeader = sectionHeaderMaster()
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
