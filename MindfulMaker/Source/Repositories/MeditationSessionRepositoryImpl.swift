@@ -14,7 +14,7 @@ final class MeditationSessionRepositoryImpl: RealmRepository, MeditationSessionR
         if objects.count == 0 {
             return MeditationStats.empty()
         } else {
-            let lastMeditated = objects.first!.startDate
+            let lastMeditated = objects.last!.startDate
             let sessions = objects.count
             let totalMeditationTime = objects.reduce(0) { $0 + $1.duration }
             

@@ -61,7 +61,7 @@ final class MeditationStatsTest: XCTestCase {
     }
     
     func test_lastMeditatedValue_4() throws {
-        let lastMeditated: Date? = create_date_object(daysInFuture: 1)
+        let lastMeditated: Date? = create_date_object(daysInFuture: -1)
         
         let stats = MeditationStats(
             lastMeditated: lastMeditated,
@@ -79,7 +79,7 @@ final class MeditationStatsTest: XCTestCase {
         
         var dateComponents = DateComponents()
         dateComponents.day = daysInFuture
-        
+
         return Calendar.current.date(byAdding: dateComponents, to: currentDate)!
     }
 

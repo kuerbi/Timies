@@ -25,7 +25,6 @@ final class HistoryViewController: UIViewController {
     var statsHeader: UIView?
     var historyHeader: UIView?
     
-    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -48,6 +47,9 @@ final class HistoryViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        
+        navigationController?.navigationBar.isHidden = false
+        tabBarController?.tabBar.isHidden = false
         
         sessions = sessionRepository.loadAllSessions()
         stats = sessionRepository.loadStats()

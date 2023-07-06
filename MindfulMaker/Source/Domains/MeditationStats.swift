@@ -21,7 +21,7 @@ struct MeditationStats {
             let currentDate = Date()
             
             let calendar = Calendar.current
-            
+                        
             let components: Set<Calendar.Component> = [.year, .month, .day]
             
             let date1Components = calendar.dateComponents(components, from: currentDate)
@@ -32,7 +32,7 @@ struct MeditationStats {
             if let date1Only = calendar.date(from: date1Components),
                let date2Only = calendar.date(from: date2Components) {
                 
-                let dateDifference = calendar.dateComponents([.day], from: date1Only, to: date2Only)
+                let dateDifference = calendar.dateComponents([.day], from: date2Only, to: date1Only)
                 let daysDifference = dateDifference.day ?? 0
                 
                 if daysDifference == 0 {
