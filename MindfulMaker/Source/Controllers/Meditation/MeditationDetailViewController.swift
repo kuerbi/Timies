@@ -420,13 +420,11 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        print(indexPath.section)
-        
         if indexPath.section == TableViewSections.general.rawValue {
             let generalCell = tableView.dequeueReusableCell(withIdentifier: GeneralCell.identifier, for: indexPath) as! GeneralCell
                         
             return generalCell
-        } else if indexPath.section == 1 {
+        } else if indexPath.section == TableViewSections.reminder.rawValue {
             reminderCell = tableView.dequeueReusableCell(withIdentifier: ReminderCell.identifier, for: indexPath) as? ReminderCell
             
             // TODO: Fill with data
