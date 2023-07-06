@@ -9,7 +9,7 @@ import UIKit
 import Foundation
 import AVFoundation
 
-enum AudioPlayerType: Int {
+enum AudioPlayerType: String {
     // A sound, affirmation and guide is only play once
     case sound
     case affirmation
@@ -18,22 +18,21 @@ enum AudioPlayerType: Int {
     // music is playing endless
     case music
     case previewMusic
+    
+    // This is the player for when we tap in the sectionpreviewcell
+    case previewInSection
 }
 
 protocol AudioService: AnyObject {
     static var fadeDuration: TimeInterval  { get }
     
-    var soundAudioPlayer: AVAudioPlayer? { get }
-    var musicAudioPlayer: AVAudioPlayer?  { get }
-    var previewMusicAudioPlayer: AVAudioPlayer?  { get }
-    var affirmationAudioPlayer: AVAudioPlayer? { get }
-    var guideAudioPlayer: AVAudioPlayer?  { get }
+    var players: [String: AVAudioPlayer?] { get }
+    
     var allHasStopped: Bool { get }
     
     func stopAll()
     func pauseAll()
     func deleteAll()
-    func setAudioPlayerForType(playerType: AudioPlayerType, _ audioPlayer: AVAudioPlayer?)
     func loadAudio(path: String?, playerType: AudioPlayerType, isLocal: Bool)
     func playAudio(playerType: AudioPlayerType)
     

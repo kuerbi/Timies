@@ -88,6 +88,9 @@ final class MeditationDetailViewController: UIViewController {
             startMeditationButton.hideWithAnimation()
             previewPauseButton.hideWithAnimation()
             reminderCell?.editButton.showWithAnimation()
+            
+            SectionItemPreviewCell.lastCell?.stopPreview()
+            
         } else {
             navigationItem.leftBarButtonItems = nil
             addEditButton()
@@ -464,8 +467,8 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 if indexPath.row < sections.count {
                     let section = sections[indexPath.row]
                     
-                    cell.titleLabel.text = section.title
-                    cell.valueLabel.text = section.value
+                    cell.configure(with: section)
+              
                   }
                 
                 return cell

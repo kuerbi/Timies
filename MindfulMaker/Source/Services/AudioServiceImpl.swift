@@ -12,51 +12,35 @@ import UIKit
 final class AudioServiceImpl: AudioService {
     internal static var fadeDuration: TimeInterval = 2
     
-    internal var soundAudioPlayer: AVAudioPlayer?
-    internal var musicAudioPlayer: AVAudioPlayer?
-    internal var previewMusicAudioPlayer: AVAudioPlayer?
-    internal var affirmationAudioPlayer: AVAudioPlayer?
-    internal var guideAudioPlayer: AVAudioPlayer?
+    var players: [String: AVAudioPlayer?] = [:]
+    
     internal var allHasStopped = false
     
+    deinit {
+        for key in players.keys {
+            players[key] = nil
+        }
+    }
+
     func stopAll() {
-        previewMusicAudioPlayer?.stop()
-        soundAudioPlayer?.stop()
-        musicAudioPlayer?.stop()
-        affirmationAudioPlayer?.stop()
-        guideAudioPlayer?.stop()
+        players.forEach { key, player in
+            player?.stop()
+        }
         
         allHasStopped = true
     }
     
     func pauseAll() {
-        soundAudioPlayer?.pause()
-        musicAudioPlayer?.pause()
-        affirmationAudioPlayer?.pause()
-        guideAudioPlayer?.pause()
+        players.forEach { key, player in
+            player?.pause()
+        }
     }
     
     func deleteAll() {
         assert(allHasStopped == true)
         
-        soundAudioPlayer = nil
-        musicAudioPlayer = nil
-        affirmationAudioPlayer = nil
-        guideAudioPlayer = nil
-    }
-    
-    internal func setAudioPlayerForType(playerType: AudioPlayerType, _ audioPlayer: AVAudioPlayer?) {
-        switch playerType {
-            case .sound:
-                soundAudioPlayer = audioPlayer
-            case .music:
-                musicAudioPlayer = audioPlayer
-            case .affirmation:
-                affirmationAudioPlayer = audioPlayer
-            case .guide:
-                guideAudioPlayer = audioPlayer
-            case .previewMusic:
-                previewMusicAudioPlayer = audioPlayer
+        for key in players.keys {
+            players[key] = nil
         }
     }
     
@@ -74,7 +58,7 @@ final class AudioServiceImpl: AudioService {
                     audioPlayer?.numberOfLoops = -1
                 }
                 
-                setAudioPlayerForType(playerType: playerType, audioPlayer)
+                players[playerType.rawValue] = audioPlayer
             } else {
                 print("Error in loadAudio maybe the path: \(path) is incorrect")
             }
@@ -84,78 +68,40 @@ final class AudioServiceImpl: AudioService {
     }
     
     func playAudio(playerType: AudioPlayerType) {
-        switch playerType {
-            case .sound:
-                soundAudioPlayer?.play()
-            case .music:
-                musicAudioPlayer?.play()
-            case .affirmation:
-                affirmationAudioPlayer?.play()
-            case .guide:
-                guideAudioPlayer?.play()
-            case .previewMusic:
-                previewMusicAudioPlayer?.play()
-        }
+        guard let player = players[playerType.rawValue] else { return }
+
+        player?.play()
     }
     
     func setVolume(_ volume: Float, playerType: AudioPlayerType, fadeDuration: TimeInterval = AudioServiceImpl.fadeDuration) {
-        switch playerType {
-            case .sound:
-                soundAudioPlayer?.setVolume(volume, fadeDuration: fadeDuration)
-            case .music:
-                musicAudioPlayer?.setVolume(volume, fadeDuration: fadeDuration)
-            case .affirmation:
-                affirmationAudioPlayer?.setVolume(volume, fadeDuration: fadeDuration)
-            case .guide:
-                guideAudioPlayer?.setVolume(volume, fadeDuration: fadeDuration)
-            case .previewMusic:
-                previewMusicAudioPlayer?.setVolume(volume, fadeDuration: fadeDuration)
-        }
+        guard let player = players[playerType.rawValue] else { return }
+
+        player?.setVolume(volume, fadeDuration: fadeDuration)
     }
     
     func stopAudio(playerType: AudioPlayerType) {
-        switch playerType {
-            case .sound:
-                soundAudioPlayer?.stop()
-            case .music:
-                musicAudioPlayer?.stop()
-            case .affirmation:
-                affirmationAudioPlayer?.stop()
-            case .guide:
-                guideAudioPlayer?.stop()
-            case .previewMusic:
-                previewMusicAudioPlayer?.stop()
-        }
+        guard let player = players[playerType.rawValue] else { return }
+        
+        player?.stop()
     }
     
     func pause(playerType: AudioPlayerType) {
-        switch playerType {
-            case .sound:
-                soundAudioPlayer?.pause()
-            case .music:
-                musicAudioPlayer?.pause()
-            case .affirmation:
-                affirmationAudioPlayer?.pause()
-            case .guide:
-                guideAudioPlayer?.pause()
-            case .previewMusic:
-                previewMusicAudioPlayer?.pause()
-        }
+        guard let player = players[playerType.rawValue] else { return }
+
+        player?.pause()
     }
     
     
     func setVolumeForAll(_ volume: Float) {
-        soundAudioPlayer?.setVolume(volume, fadeDuration: Self.fadeDuration)
-        musicAudioPlayer?.setVolume(volume, fadeDuration: Self.fadeDuration)
-        affirmationAudioPlayer?.setVolume(volume, fadeDuration: Self.fadeDuration)
-        guideAudioPlayer?.setVolume(volume, fadeDuration: Self.fadeDuration)
+        players.forEach { key, player in
+            player?.setVolume(volume, fadeDuration: Self.fadeDuration)
+        }
     }
     
     func playAllAudios() {
-        soundAudioPlayer?.play()
-        musicAudioPlayer?.play()
-        affirmationAudioPlayer?.play()
-        guideAudioPlayer?.play()
+        players.forEach { key, player in
+            player?.play()
+        }
     }
     
     func setCorrectVolumeForAll() {

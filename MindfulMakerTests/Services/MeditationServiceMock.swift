@@ -6,16 +6,20 @@
 //
 
 import Foundation
+import SwinjectStoryboard
 
 // Nur zum ausprobieren
 class MeditationServiceMock: MeditationService {
+    let container = SwinjectStoryboard.defaultContainer
+    
     var meditationHasChanges: Bool = false
     
     var audioService: AudioService
     
-    required init(meditation: Meditation, audioService: AudioService) {
+    required init(meditation: Meditation, audioService: AudioService, repository: MeditationRepository) {
         self.meditation = meditation
         self.audioService = audioService
+        self.repository = repository
     }
     
     static var main: MeditationService!

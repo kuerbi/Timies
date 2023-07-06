@@ -34,7 +34,7 @@
 "meditation_finish_body_format" = "Your meditation has been paused. You have been meditating for %@ long. Do you want to end the meditation now?";
 
 "meditation_cancel_title" = "Cancel Meditation";
-"meditation_cancel_body" = "Your meditation has been paused. You have been meditating for %@. Do you really want to cancel the meditation now?";
+"meditation_cancel_body_format" = "Your meditation has been paused. You have been meditating for %@. Do you really want to cancel the meditation now?";
 
 "delete_meditation_title" = "Delete Meditation";
 "delete_meditation_body" = "Do you want to delete this meditation for good? You cannot undo it.";

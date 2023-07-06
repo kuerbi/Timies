@@ -11,11 +11,9 @@ protocol MeditationSectionCommand {
     var section: MeditationSection { get set }
     
     func execute(_ meditationService: MeditationService, completionHandler: @escaping ()->Void)
+    func executePreview()
+    func stopPreview()
     func pause()
     func resume()
     func clean()
-}
-
-protocol MeditationSectionCommandAudio: MeditationSectionCommand {
-    var audioService: AudioService? { get set }
 }

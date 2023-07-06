@@ -27,12 +27,27 @@
                                 <color key="textColor" name="MyBlack"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="value" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pb3-ze-etI" userLabel="value">
-                                <rect key="frame" x="249.66666666666671" y="0.0" width="38.333333333333343" height="42"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                <color key="textColor" name="MyBlack"/>
-                                <nil key="highlightedColor"/>
-                            </label>
+                            <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="BKe-zR-gBm">
+                                <rect key="frame" x="209.66666666666666" y="0.0" width="78.333333333333343" height="42"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="value" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pb3-ze-etI" userLabel="value">
+                                        <rect key="frame" x="0.0" y="11.333333333333334" width="38.333333333333336" height="19.333333333333329"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <color key="textColor" name="MyBlack"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="J50-qj-Bdf" userLabel="ActionButton">
+                                        <rect key="frame" x="46.333333333333343" y="5.9999999999999982" width="32" height="30.666666666666664"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="32" id="KmD-i3-EH9"/>
+                                            <constraint firstAttribute="width" constant="32" id="tHb-Ql-8EX"/>
+                                        </constraints>
+                                        <color key="tintColor" name="MyBlack"/>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" backgroundImage="timer" catalog="system"/>
+                                    </button>
+                                </subviews>
+                            </stackView>
                         </subviews>
                         <color key="backgroundColor" name="MyWhite"/>
                         <constraints>
@@ -50,6 +65,7 @@
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
+                <outlet property="actionButton" destination="J50-qj-Bdf" id="orJ-PS-whx"/>
                 <outlet property="titleLabel" destination="zsv-Wz-3tK" id="BdM-zr-pkN"/>
                 <outlet property="valueLabel" destination="pb3-ze-etI" id="YXc-Ex-7lc"/>
             </connections>
@@ -57,6 +73,7 @@
         </tableViewCell>
     </objects>
     <resources>
+        <image name="timer" catalog="system" width="128" height="123"/>
         <namedColor name="MyBlack">
             <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>

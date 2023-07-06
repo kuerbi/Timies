@@ -63,6 +63,14 @@ class MeditationSectionCommandTimer: MeditationSectionCommand {
         }
     }
     
+    func executePreview() {
+        print("Preview")
+    }
+    
+    func stopPreview() {
+        print("Stop Preview")
+    }
+    
     func pause() {
         timer?.invalidate()
         timer = nil

@@ -39,7 +39,7 @@ protocol MeditationService: AnyObject {
     func nextSection()
     func skipSection()
     
-    init(meditation: Meditation, audioService: AudioService)
+    init(meditation: Meditation, audioService: AudioService, repository: MeditationRepository)
     
     func delete(section: MeditationSection)
     func makeCopyOfMeditation()

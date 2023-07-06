@@ -8,8 +8,11 @@
 import Foundation
 import AVFoundation
 import RealmSwift
+import SwinjectStoryboard
 
 final class MeditationServiceImpl: MeditationService {
+    let container = SwinjectStoryboard.defaultContainer
+    
     var meditationHasChanges: Bool {
         return meditation != copyOfMeditation
     }
@@ -71,9 +74,10 @@ final class MeditationServiceImpl: MeditationService {
         }
     }
     
-    required init(meditation: Meditation, audioService: AudioService) {
+    required init(meditation: Meditation, audioService: AudioService, repository: MeditationRepository) {
         self.meditation = meditation
         self.audioService = audioService
+        self.repository = repository
     }
         
     deinit {
@@ -213,6 +217,7 @@ final class MeditationServiceImpl: MeditationService {
     
     func stopPreviewMusic() {
         audioService.stopAudio(playerType: .previewMusic)
+        audioService.stopAudio(playerType: .previewInSection)
     }
     
     func prefinish() {

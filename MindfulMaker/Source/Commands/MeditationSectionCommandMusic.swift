@@ -6,16 +6,10 @@
 //
 
 import Foundation
+import SwinjectStoryboard
 
 final class MeditationSectionCommandMusic: MeditationSectionCommandAudio {
-    var section: MeditationSection
-    var audioService: AudioService?
-    
-    init(section: MeditationSection) {
-        self.section = section
-    }
-
-    func execute(_ meditationService: MeditationService, completionHandler: @escaping ()->Void) {
+    override func execute(_ meditationService: MeditationService, completionHandler: @escaping ()->Void) {
         if section.path == "silent" {
             audioService?.stopAudio(playerType: .music)
         } else {
@@ -25,19 +19,6 @@ final class MeditationSectionCommandMusic: MeditationSectionCommandAudio {
             audioService?.playAudio(playerType: .music)
         }
         
-
         completionHandler()
-    }
-    
-    func pause() {
-        
-    }
-    
-    func resume() {
-        
-    }
-    
-    func clean() {
-        
     }
 }
