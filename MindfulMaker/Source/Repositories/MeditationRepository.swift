@@ -6,6 +6,9 @@
 //
 
 protocol MeditationRepository: AnyObject {
+    var isDirty: Bool { get }
+    var cachedMeditations: [Meditation] { get }
+    
     func getMeditations(isArchived: Bool) -> [Meditation]
     func getAllSectionsFrom(meditation: Meditation) -> [MeditationSection]
     func update(meditation: Meditation)

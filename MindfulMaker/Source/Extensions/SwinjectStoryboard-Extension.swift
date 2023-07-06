@@ -33,8 +33,9 @@ extension SwinjectStoryboard {
             return vc
         }.inObjectScope(.container)
         
-        
-        defaultContainer.register(MeditationRepository.self) { _ in  MeditationRepositoryImpl() }
+        defaultContainer.register(MeditationRepository.self) { _ in
+            MeditationRepositoryImpl()
+        }.inObjectScope(.container)
         
         defaultContainer.register(SectionChangerSoundView.self) { r, section in
             let v = SectionChangerSoundView(

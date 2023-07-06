@@ -6,6 +6,10 @@
 //
 
 class MeditationRepositoryMock: MeditationRepository {
+    var cachedMeditations: [Meditation] = []
+    
+    var isDirty: Bool = true
+    
     func delete(meditation: Meditation) {
         
     }

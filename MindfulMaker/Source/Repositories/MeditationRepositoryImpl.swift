@@ -8,6 +8,17 @@
 import RealmSwift
 
 final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
+    // if dirty is true we have new data
+    private var _isDirty = true
+    var cachedMeditations: [Meditation] = []
+    var cachedArchiveMeditations: [Meditation] = []
+    
+    public var isDirty: Bool {
+        get {
+            _isDirty
+        }
+    }
+    
     func getAllSectionsFrom(meditation: Meditation) -> [MeditationSection] {
         // This implementation is not really necessary now because there is already every section in meditation object
         
@@ -19,22 +30,28 @@ final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
             meditationSections.append(MeditationSectionDTO.fromObject(section).toDomain())
         })
         
+        _isDirty = false
+        
         return meditationSections
     }
     
     // TODO: Improve performence! This is not good. We load everything means not only the meditation but also every section in it. But that's okay for first because the app still loads fast even with 1000 Session where each session has 47 Sections. Even intense user would have maybe 50 Sessions? So I ignore this for now. I know a lot of code is not necessary and could be updated like getAllSectionsFrom becuase we have already the sections in meditation Object. but i leave it for now
     func getMeditations(isArchived: Bool = false) -> [Meditation] {
-        let results: Results<MeditationObject> = realm.objects(MeditationObject.self).where { query in
-            query.isArchived == isArchived
+        if _isDirty {
+            let results: Results<MeditationObject> = realm.objects(MeditationObject.self).where { query in
+                query.isArchived == isArchived
+            }
+            
+            cachedMeditations = []
+            
+            results.forEach { meditationObject in
+                cachedMeditations.append(MeditationDTO.fromObject(meditationObject).toDomain())
+            }
+            
+            _isDirty = false
         }
         
-        var meditations: [Meditation] = []
-   
-        results.forEach { meditationObject in
-            meditations.append(MeditationDTO.fromObject(meditationObject).toDomain())
-        }
-                
-        return meditations
+        return cachedMeditations
     }
     
     // replaces the sections in a meditation
@@ -60,13 +77,12 @@ final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                         object.sectionObjects.append(meditationSectionObject)
                     }
                     
+                    _isDirty = true
                 }
             } catch {
                 
             }
         }
-        
-
     }
     
     func create(meditation: Meditation) {
@@ -88,6 +104,7 @@ final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                 }
                 
                 realm.add(object)
+                _isDirty = true
             }
         } catch {
             
@@ -106,6 +123,8 @@ final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                 meditation.sections.removeAll { s in
                     return s.id == section.id
                 }
+                
+                _isDirty = true
             }
         }
     }
@@ -115,6 +134,7 @@ final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
             try! realm.write {
                 let objects = realm.objects(MeditationObject.self)
                 realm.delete(objects)
+                _isDirty = true
             }
         }
     }
@@ -127,7 +147,9 @@ final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
             
             try! realm.write {
                 object.isArchived = yes
+                _isDirty = true
             }
+            
         }
     }
     
@@ -139,6 +161,7 @@ final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
             
             try! realm.write {
                 realm.delete(object)
+                _isDirty = true
             }
         }
     }

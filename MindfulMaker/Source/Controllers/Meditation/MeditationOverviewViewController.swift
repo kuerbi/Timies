@@ -36,25 +36,24 @@ final class MeditationOverviewViewController: UIViewController {
         createMeditationButton.alpha = 0.75
     }
     
-    
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        
-        print("JOOO")
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
         
         navigationController?.navigationBar.isHidden = false
         navigationItem.hidesBackButton = true
         
+        // store if repo is dirty which means there are new data
+        let isRepoDirty = repository.isDirty
+ 
         meditations = repository.getMeditations(isArchived: false)
-
-        // TODO: It would be better if we only reload the table when something had changed
-        tableView.reloadData()
+        
+        // reload table after we have the data for meditations
+        if isRepoDirty {
+            tableView.reloadData()
+        }
         
         // No Sound
         meditationService.stopPreviewMusic()
-                
-        view.setNeedsLayout()
-        view.setNeedsDisplay()
     }
     
     private func setupTableView() {
