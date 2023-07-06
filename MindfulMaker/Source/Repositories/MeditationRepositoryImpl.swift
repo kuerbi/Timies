@@ -37,6 +37,7 @@ final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
     
     // TODO: Improve performence! This is not good. We load everything means not only the meditation but also every section in it. But that's okay for first because the app still loads fast even with 1000 Session where each session has 47 Sections. Even intense user would have maybe 50 Sessions? So I ignore this for now. I know a lot of code is not necessary and could be updated like getAllSectionsFrom becuase we have already the sections in meditation Object. but i leave it for now
     func getMeditations(isArchived: Bool = false) -> [Meditation] {
+        // TODO: It would be better when the archived meditation use caching too
         if _isDirty || isArchived {
             let results: Results<MeditationObject> = realm.objects(MeditationObject.self).where { query in
                 query.isArchived == isArchived
