@@ -36,31 +36,25 @@ final class MeditationOverviewViewController: UIViewController {
         createMeditationButton.alpha = 0.75
     }
     
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        
-        // Got to History when we finished a meditation
-        if let tabBarController = self.tabBarController, meditationService.state == .finished {
-            tabBarController.selectedIndex = 2
-        }
-    }
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        
+        print("JOOO")
         
         navigationController?.navigationBar.isHidden = false
         navigationItem.hidesBackButton = true
         
         meditations = repository.getMeditations(isArchived: false)
 
-        
         // TODO: It would be better if we only reload the table when something had changed
         tableView.reloadData()
         
         // No Sound
         meditationService.stopPreviewMusic()
-        
-        // It is here so that we always update the data
+                
+        view.setNeedsLayout()
+        view.setNeedsDisplay()
     }
     
     private func setupTableView() {

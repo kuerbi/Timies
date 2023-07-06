@@ -156,8 +156,10 @@ final class MeditationPrefinishViewController: UIViewController {
     }
         
     @IBAction func finishButtonPressed(_ sender: UIButton) {
-        if let navigationController = self.navigationController {
-            navigationController.popToRootViewController(animated: false)
+        // Navigate to Stats/History
+        if let navigationController = navigationController {
+            let vc = navigationController.popToRootViewController(animated: false)?.last
+            navigationController.tabBarController?.selectedIndex = 2
         }
         
         UserDefaults.standard.set(mood.rawValue, forKey: K.UserDefaults.mood)
