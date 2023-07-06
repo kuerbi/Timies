@@ -23,10 +23,11 @@ final class MeditationServiceImpl: MeditationService {
     
     var repository: MeditationRepository!
 
-    private var _isActive: Bool = false
-    private var _currentSectionNumber: Int = 0
-    private var _currentDurationSectionNumber: Int = 0
-    
+    internal var isActive: Bool = false
+    internal var currentSectionNumber: Int = 0
+    internal var currentDurationSectionNumber: Int = 0
+    internal var state: MeditationState = .none
+
     var hasSkippedCurrentSection = false
     
     var meditation: Meditation = Meditation.empty() {
@@ -44,36 +45,11 @@ final class MeditationServiceImpl: MeditationService {
     
     var isInterrupted: Bool = false
         
-    var currentSectionNumber: Int {
-        get {
-            _currentSectionNumber
-        }
-    }
-    
-    var currentDurationSectionNumber: Int {
-        get {
-            _currentDurationSectionNumber
-        }
-    }
-    
     var currentSection: MeditationSection {
         return meditation.sections[currentSectionNumber]
     }
-    
-    var isActive: Bool {
-        get {
-            return _isActive
-        }
-    }
-    
-    private var _state: MeditationState = .none
-    
-    var state: MeditationState {
-        get {
-            return _state
-        }
-    }
-    
+        
+        
     required init(meditation: Meditation, audioService: AudioService, repository: MeditationRepository) {
         self.meditation = meditation
         self.audioService = audioService
@@ -86,10 +62,10 @@ final class MeditationServiceImpl: MeditationService {
     }
     
     func changeState(_ meditationState: MeditationState) {
-        let lastState = _state
-        _state = meditationState
+        let lastState = state
+        state = meditationState
     
-        delegate?.meditationService(self, oldState: lastState, newState: _state)
+        delegate?.meditationService(self, oldState: lastState, newState: state)
     }
     
     private var cachedLastDurationSectionNumber: Int?
@@ -131,10 +107,10 @@ final class MeditationServiceImpl: MeditationService {
         // TODO:
         // audioService.loadAll()
         
-        _isActive = true
+        isActive = true
         isInterrupted = false
-        _currentSectionNumber = 0
-        _currentDurationSectionNumber = 0
+        currentSectionNumber = 0
+        currentDurationSectionNumber = 0
         totalDuration = 0
         
         startDate = Date()
@@ -174,7 +150,7 @@ final class MeditationServiceImpl: MeditationService {
             section.command.clean()
         }
         
-        _isActive = false
+        isActive = false
     }
     
     
@@ -239,10 +215,10 @@ final class MeditationServiceImpl: MeditationService {
     func nextSection()  {
         if hasNextSection() {
             if currentSection.type == .timer || currentSection.type == .pause {
-                _currentDurationSectionNumber += 1
+                currentDurationSectionNumber += 1
             }
             
-            _currentSectionNumber += 1
+            currentSectionNumber += 1
             
             delegate?.meditationService(self, sectionChanged: self.currentSection)
         }
@@ -264,7 +240,7 @@ final class MeditationServiceImpl: MeditationService {
             executeSections()
         }
         
-        var audioCommand = (self.currentSection.command as? MeditationSectionCommandAudio)
+        let audioCommand = (self.currentSection.command as? MeditationSectionCommandAudio)
         audioCommand?.audioService = self.audioService
                 
         if !hasNextSection() || !isActive {
