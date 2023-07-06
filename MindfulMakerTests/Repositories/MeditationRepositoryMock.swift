@@ -26,7 +26,7 @@ class MeditationRepositoryMock: MeditationRepository {
         return []
     }
     
-    func replace(meditation: Meditation) {
+    func update(meditation: Meditation) {
         
     }
     

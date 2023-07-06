@@ -302,7 +302,10 @@ final class MeditationServiceImpl: MeditationService {
             fatalError("Meditation must not be empty")
         }
         
-        repository.replace(meditation: meditation)
+        // only save when there are changes
+        if meditation != copyOfMeditation {
+            repository.update(meditation: meditation)
+        }
     }
     
     func createMeditation() {

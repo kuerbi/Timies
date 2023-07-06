@@ -38,33 +38,35 @@ final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
     }
     
     // replaces the sections in a meditation
-    func replace(meditation: Meditation) {
+    func update(meditation: Meditation) {
         let object = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditation.id)
-        
-        guard object != nil else { return }
-        
-        do {
-            try realm.write {
-                object?.sectionObjects.removeAll()
-                
-                object?.title = meditation.title
-                object?.subtitle = meditation.subtitle
-                
-                meditation.sections.forEach { section in
-                    let meditationSectionObject = MeditationSectionObject()
-        
-                    meditationSectionObject.type = section.type
-                    meditationSectionObject.path = section.path
-                    meditationSectionObject.source = section.source
-                    meditationSectionObject.duration = section.duration
+            
+        if let object = object {
+            do {
+                try realm.write {
+                    object.sectionObjects.removeAll()
                     
-                    object?.sectionObjects.append(meditationSectionObject)
+                    object.title = meditation.title
+                    object.subtitle = meditation.subtitle
+                    
+                    meditation.sections.forEach { section in
+                        let meditationSectionObject = MeditationSectionObject()
+            
+                        meditationSectionObject.type = section.type
+                        meditationSectionObject.path = section.path
+                        meditationSectionObject.source = section.source
+                        meditationSectionObject.duration = section.duration
+                        
+                        object.sectionObjects.append(meditationSectionObject)
+                    }
+                    
                 }
+            } catch {
                 
             }
-        } catch {
-            
         }
+        
+
     }
     
     func create(meditation: Meditation) {
