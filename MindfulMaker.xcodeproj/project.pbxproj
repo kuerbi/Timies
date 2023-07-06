@@ -41,6 +41,7 @@
 		4C6BC33F2A39C3F2001F3E79 /* MeditationState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */; };
 		4C6BC3452A39F985001F3E79 /* UIPickerView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6BC3442A39F985001F3E79 /* UIPickerView+Extension.swift */; };
 		4C6CC28A2A56D37B00FF689B /* MeditationSectionCommandAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6CC2892A56D37B00FF689B /* MeditationSectionCommandAudio.swift */; };
+		4C6CC2902A56F54700FF689B /* Toast in Frameworks */ = {isa = PBXBuildFile; productRef = 4C6CC28F2A56F54700FF689B /* Toast */; };
 		4C6E9EAF2A45AAA0005C821C /* HistoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6E9EAE2A45AA9F005C821C /* HistoryViewController.swift */; };
 		4C6E9EB22A45AB54005C821C /* HistoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6E9EB02A45AB54005C821C /* HistoryCell.swift */; };
 		4C6E9EB32A45AB54005C821C /* HistoryCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C6E9EB12A45AB54005C821C /* HistoryCell.xib */; };
@@ -282,6 +283,7 @@
 				4C2279EB2A5177FD0014FCE6 /* LoremSwiftum in Frameworks */,
 				4C3B82A52A540F9000A26788 /* SwinjectStoryboard in Frameworks */,
 				4CEFD0CE2A41C54C00A02FB2 /* Realm in Frameworks */,
+				4C6CC2902A56F54700FF689B /* Toast in Frameworks */,
 				4CA33C622A5413970095A53F /* Swinject in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -712,6 +714,7 @@
 				4C2279EA2A5177FD0014FCE6 /* LoremSwiftum */,
 				4C3B82A42A540F9000A26788 /* SwinjectStoryboard */,
 				4CA33C612A5413970095A53F /* Swinject */,
+				4C6CC28F2A56F54700FF689B /* Toast */,
 			);
 			productName = MindfulMaker;
 			productReference = 4C991E6C2A37169000C0102A /* MindfulMaker.app */;
@@ -778,6 +781,7 @@
 				4C2279E92A5177FD0014FCE6 /* XCRemoteSwiftPackageReference "LoremSwiftum" */,
 				4C3B82A32A540F9000A26788 /* XCRemoteSwiftPackageReference "SwinjectStoryboard" */,
 				4CA33C602A5413970095A53F /* XCRemoteSwiftPackageReference "Swinject" */,
+				4C6CC28E2A56F54700FF689B /* XCRemoteSwiftPackageReference "toast-swift" */,
 			);
 			productRefGroup = 4C991E6D2A37169000C0102A /* Products */;
 			projectDirPath = "";
@@ -1356,6 +1360,14 @@
 				minimumVersion = 2.0.0;
 			};
 		};
+		4C6CC28E2A56F54700FF689B /* XCRemoteSwiftPackageReference "toast-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/BastiaanJansen/toast-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
 		4CA33C602A5413970095A53F /* XCRemoteSwiftPackageReference "Swinject" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Swinject/Swinject.git";
@@ -1399,6 +1411,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 4C3B82A32A540F9000A26788 /* XCRemoteSwiftPackageReference "SwinjectStoryboard" */;
 			productName = SwinjectStoryboard;
+		};
+		4C6CC28F2A56F54700FF689B /* Toast */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4C6CC28E2A56F54700FF689B /* XCRemoteSwiftPackageReference "toast-swift" */;
+			productName = Toast;
 		};
 		4CA33C612A5413970095A53F /* Swinject */ = {
 			isa = XCSwiftPackageProductDependency;

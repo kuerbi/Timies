@@ -9,6 +9,7 @@ import UIKit
 import RealmSwift
 import SwinjectStoryboard
 import Swinject
+import Toast
 
 final class MeditationOverviewViewController: UIViewController {
     static let storyboardID = "MeditationOverview"
@@ -77,7 +78,8 @@ final class MeditationOverviewViewController: UIViewController {
         if !cell.meditation.sections.isEmpty {
             performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
         } else {
-            print("TODO SHOW INFO")
+            let toast = Toast.text("Zero Sections".localized())
+            toast.show()
         }
     }
     
