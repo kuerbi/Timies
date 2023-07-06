@@ -54,7 +54,7 @@ final class MeditationDetailViewController: UIViewController {
         
         generalHeader = Helpers.sectionHeader("General".localized(), view: view)
         reminderHeader = Helpers.sectionHeader("Reminder".localized(), view: view)
-        sectionsHeader = Helpers.sectionHeader("Instructions".localized(), view: view)
+        sectionsHeader = Helpers.sectionHeader("Sections".localized(), view: view)
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
         

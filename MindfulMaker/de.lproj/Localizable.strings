@@ -74,6 +74,7 @@
 
 "Reminder" = "Erinnerung";
 "Instructions" = "Anweisungen";
+"Sections" = "Abschnitte";
 
 "meditation_finish_title" = "Meditation Beenden";
 "meditation_finish_body_format" = "Deine Meditation wurde pausiert. Du hast schon %@ lang meditiert. Möchtest du die Meditation jetzt beenden?";
