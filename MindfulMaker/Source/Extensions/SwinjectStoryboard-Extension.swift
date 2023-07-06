@@ -10,8 +10,7 @@ import SwinjectStoryboard
 import Swinject
 
 extension SwinjectStoryboard {
-    @objc class func setup() {
-        
+    @objc class func setup() {        
         defaultContainer.register(Meditation.self) { r in
             return Meditation.empty()
         }
