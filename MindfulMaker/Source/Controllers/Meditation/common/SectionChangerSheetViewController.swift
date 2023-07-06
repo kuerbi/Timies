@@ -46,7 +46,7 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
         
     var completion: CompletionSection!
     
-    var sections: [MeditationSection]!
+    var possibleSections: [MeditationSection]!
     
     init(section: MeditationSection, meditationService: MeditationService, action: MeditationAction, sectionNumber: Int, numSections: Int) {
         self.inputSection = section
@@ -58,7 +58,7 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
         
         super.init(nibName: Self.identifier, bundle: Bundle(for: SectionChangerSheetViewController.self))
         
-        sections = [
+        possibleSections = [
             MeditationSection.timer(duration: inputSection.duration),
             MeditationSection.pause(duration: inputSection.duration),
             MeditationSection.sound(path: inputSection.path, source: inputSection.source),
@@ -75,7 +75,7 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
         
         setupSheetPresentationController()
         setupTableView()
-        updateSectionChangerView(inputSection)
+        changeSectionChangerView(inputSection)
         setupView()
     }
     
@@ -118,10 +118,10 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
     
     private func sectionChangerChangedValue(_ section: MeditationSection) {
         outputSection = section
-        sections[outputSection.type.rawValue] = section
+        possibleSections[outputSection.type.rawValue] = section
     }
     
-    private func updateSectionChangerView(_ section: MeditationSection) {
+    private func changeSectionChangerView(_ section: MeditationSection) {
         containerView.subviews.first?.removeFromSuperview()
         
         switch section.type {
@@ -156,7 +156,7 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
     
     private func changeSectionCommand(_ section: MeditationSection) {
         commandButton.setText(section.title)
-        updateSectionChangerView(section)
+        changeSectionChangerView(section)
     }
         
     @IBAction func deleteSectionButtonPressed(_ sender: UIButton) {
@@ -245,13 +245,13 @@ extension SectionChangerSheetViewController: UITableViewDelegate, UITableViewDat
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         selectRow(indexPath: indexPath)
         
-        changeSectionCommand(sections[indexPath.row])
+        changeSectionCommand(possibleSections[indexPath.row])
         
         hideTableView()
     }
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return sections.count
+        return possibleSections.count
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
@@ -259,7 +259,7 @@ extension SectionChangerSheetViewController: UITableViewDelegate, UITableViewDat
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let section = sections[indexPath.row]
+        let section = possibleSections[indexPath.row]
         let cell = UITableViewCell(style: .default, reuseIdentifier: "test")
         
         var content = cell.defaultContentConfiguration()

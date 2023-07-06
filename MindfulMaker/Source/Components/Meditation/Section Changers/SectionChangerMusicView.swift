@@ -34,7 +34,11 @@ final class SectionChangerMusicView: SectionChangerView {
     override func layoutSubviews() {
         super.layoutSubviews()
         
-        pickerView.selectRow(soundNames.firstIndex(of: section.path) ?? 0, inComponent: 0, animated: false)
+        let row = soundNames.firstIndex(of: section.path) ?? 0
+
+        pickerView.selectRow(row, inComponent: 0, animated: false)
+        
+        section = MeditationSection.music(path: soundNames[row], source: .local)
         
         changedValue(section)
     }
