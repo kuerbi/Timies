@@ -161,9 +161,7 @@ final class MeditationDetailViewController: UIViewController {
                 
         navigationController?.navigationBar.isHidden = false
         navigationController?.interactivePopGestureRecognizer?.isEnabled = true
-        
-        tabBarController?.tabBar.isHidden = true
-        
+                
         isPreviewMusicPaused = UserDefaults.standard.bool(forKey: K.UserDefaults.previewMusicPaused)
         
         if !isPreviewMusicPaused {

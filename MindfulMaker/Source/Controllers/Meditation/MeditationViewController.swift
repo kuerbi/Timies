@@ -70,7 +70,6 @@ final class MeditationViewController: UIViewController {
         
         // Setup NavigationBar
         navigationController?.navigationBar.isHidden = true
-        tabBarController?.tabBar.isHidden = true
         
         // Setup TimerView
         timerView.backgroundColor = UIColor.clear

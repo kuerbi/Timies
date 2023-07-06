@@ -49,7 +49,6 @@ final class HistoryViewController: UIViewController {
         super.viewWillAppear(animated)
         
         navigationController?.navigationBar.isHidden = false
-        tabBarController?.tabBar.isHidden = false
         
         sessions = sessionRepository.loadAllSessions()
         stats = sessionRepository.loadStats()

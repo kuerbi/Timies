@@ -48,7 +48,6 @@ final class MeditationOverviewViewController: UIViewController {
         super.viewDidAppear(animated)
         
         navigationController?.navigationBar.isHidden = false
-        tabBarController?.tabBar.isHidden = false
         navigationItem.hidesBackButton = true
         
         meditations = repository.getMeditations(isArchived: false)
