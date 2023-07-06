@@ -1,7 +1,6 @@
 # Todo
 
 - Implement General Box (siehe Adobe XD)
-- Vorschau Play Button ausblenden wenn es keine Musik zum abspielen gibt. Vorschau pausieren wenn neben einen Eintrag ein Sound abgespült wird.
 
 # Done:
 
@@ -10,3 +9,4 @@
 - Meditation soll auch gespeichert werden können wenn es keine Abschnitte hat
 - Neben Sound und Musik will ich ein Play Icon sehen. Wenn ich da drauf tippe soll der entsprechende sound von daneben abgespielt werden. Der Play button wird dann zu einen Pause Butten. Wenn ich den tippe hört das abspielen sofort auf
 - Änderungen sollten nur gespeichert werden wenn es sie gibt
+- Vorschau Play Button ausblenden wenn es keine Musik zum abspielen gibt. Vorschau pausieren wenn neben einen Eintrag ein Sound abgespült wird. Vorschau Play Button wird erstmal nicht angezeigt

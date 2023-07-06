@@ -233,6 +233,11 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                             <constraint firstItem="Q2P-E7-Nv9" firstAttribute="centerX" secondItem="ByA-tu-jdq" secondAttribute="centerX" id="iS9-cM-n5K"/>
                             <constraint firstItem="owd-cj-MEX" firstAttribute="leading" secondItem="PxO-jh-OT7" secondAttribute="leading" constant="32" id="pfj-sy-18D"/>
                         </constraints>
+                        <variation key="default">
+                            <mask key="subviews">
+                                <exclude reference="owd-cj-MEX"/>
+                            </mask>
+                        </variation>
                     </view>
                     <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="C3z-sT-sHO"/>
                     <connections>
@@ -696,7 +701,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="qaZ-P1-2AT"/>
+        <segue reference="v4i-gN-TKf"/>
         <segue reference="Lwu-CO-ZR3"/>
         <segue reference="btH-NJ-kTQ"/>
     </inferredMetricsTieBreakers>
