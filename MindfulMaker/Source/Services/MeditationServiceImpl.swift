@@ -301,9 +301,7 @@ final class MeditationServiceImpl: MeditationService {
     }
     
     func createMeditation() {
-        if !meditation.sections.isEmpty {
-            repository.create(meditation: meditation)
-        }
+        repository.create(meditation: meditation)
     }
 
     func insertSectionAt(_ section: MeditationSection, at: Int) {
