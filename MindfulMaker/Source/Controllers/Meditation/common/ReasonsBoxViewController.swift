@@ -88,9 +88,7 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         // TODO: Braucht man das hier beginUpdates und endUpdates?
         tableView.beginUpdates()
-        
-        parentController?.titleLabel.text = meditationReasonList[indexPath.row].title
-        
+                
         okayButton.isEnabled = true
         
         tableView.endUpdates()

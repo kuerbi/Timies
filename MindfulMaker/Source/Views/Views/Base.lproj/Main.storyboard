@@ -198,39 +198,18 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                                     <action selector="startMeditationButtonPressed:" destination="BEJ-HY-tYW" eventType="touchUpInside" id="sIs-iL-AhC"/>
                                 </connections>
                             </button>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="Q2P-E7-Nv9" userLabel="MeditationHeader">
-                                <rect key="frame" x="16" y="16" width="343" height="74.5"/>
-                                <subviews>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Relaxation" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fbk-CD-bfz" userLabel="Title">
-                                        <rect key="frame" x="0.0" y="0.0" width="343" height="43"/>
-                                        <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="36"/>
-                                        <color key="textColor" name="MyBlack"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ocean Sound" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iKO-mZ-Vj0" userLabel="Subtitle">
-                                        <rect key="frame" x="0.0" y="43" width="343" height="31.5"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="26"/>
-                                        <color key="textColor" name="MyBlack"/>
-                                        <nil key="highlightedColor"/>
-                                    </label>
-                                </subviews>
-                            </stackView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="PxO-jh-OT7"/>
                         <color key="backgroundColor" name="Background"/>
                         <constraints>
-                            <constraint firstItem="Q2P-E7-Nv9" firstAttribute="top" secondItem="PxO-jh-OT7" secondAttribute="top" constant="16" id="0ty-JR-oDP"/>
                             <constraint firstItem="PxO-jh-OT7" firstAttribute="bottom" secondItem="FQG-0J-hvJ" secondAttribute="bottom" id="B2U-ih-se0"/>
                             <constraint firstItem="PxO-jh-OT7" firstAttribute="trailing" secondItem="FQG-0J-hvJ" secondAttribute="trailing" constant="16" id="DHO-nf-sgu"/>
-                            <constraint firstItem="PxO-jh-OT7" firstAttribute="trailing" secondItem="Q2P-E7-Nv9" secondAttribute="trailing" constant="16" id="H5l-aB-H6a"/>
                             <constraint firstItem="FQG-0J-hvJ" firstAttribute="leading" secondItem="PxO-jh-OT7" secondAttribute="leading" constant="16" id="JHL-FQ-FYG"/>
                             <constraint firstItem="FQG-0J-hvJ" firstAttribute="top" secondItem="PxO-jh-OT7" secondAttribute="top" id="Lth-ZU-rY5"/>
                             <constraint firstItem="owd-cj-MEX" firstAttribute="centerY" secondItem="OHD-FH-gHt" secondAttribute="centerY" id="P0O-ii-2nH"/>
                             <constraint firstItem="OHD-FH-gHt" firstAttribute="centerX" secondItem="ByA-tu-jdq" secondAttribute="centerX" id="PMD-Z3-h7l"/>
                             <constraint firstItem="PxO-jh-OT7" firstAttribute="bottom" secondItem="OHD-FH-gHt" secondAttribute="bottom" constant="16" id="Xcm-kc-to0"/>
-                            <constraint firstItem="Q2P-E7-Nv9" firstAttribute="leading" secondItem="PxO-jh-OT7" secondAttribute="leading" constant="16" id="bnq-hF-xpU"/>
                             <constraint firstItem="owd-cj-MEX" firstAttribute="height" secondItem="OHD-FH-gHt" secondAttribute="height" id="gxv-dJ-dVs"/>
-                            <constraint firstItem="Q2P-E7-Nv9" firstAttribute="centerX" secondItem="ByA-tu-jdq" secondAttribute="centerX" id="iS9-cM-n5K"/>
                             <constraint firstItem="owd-cj-MEX" firstAttribute="leading" secondItem="PxO-jh-OT7" secondAttribute="leading" constant="32" id="pfj-sy-18D"/>
                         </constraints>
                         <variation key="default">
@@ -241,12 +220,9 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                     </view>
                     <navigationItem key="navigationItem" largeTitleDisplayMode="never" id="C3z-sT-sHO"/>
                     <connections>
-                        <outlet property="meditationHeader" destination="Q2P-E7-Nv9" id="Yy1-nv-IHg"/>
                         <outlet property="previewPauseButton" destination="owd-cj-MEX" id="YZk-hf-5eB"/>
                         <outlet property="startMeditationButton" destination="OHD-FH-gHt" id="dT9-lP-Wm1"/>
-                        <outlet property="subtitleLabel" destination="iKO-mZ-Vj0" id="c8E-Ip-atx"/>
                         <outlet property="tableView" destination="FQG-0J-hvJ" id="kyw-GR-8dQ"/>
-                        <outlet property="titleLabel" destination="fbk-CD-bfz" id="fG1-Yv-Cch"/>
                         <segue destination="Nvx-3O-cOz" kind="show" identifier="GoToMeditation" animates="NO" id="v4i-gN-TKf"/>
                     </connections>
                 </viewController>

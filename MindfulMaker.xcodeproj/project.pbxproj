@@ -42,6 +42,8 @@
 		4C6BC3452A39F985001F3E79 /* UIPickerView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6BC3442A39F985001F3E79 /* UIPickerView+Extension.swift */; };
 		4C6CC28A2A56D37B00FF689B /* MeditationSectionCommandAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6CC2892A56D37B00FF689B /* MeditationSectionCommandAudio.swift */; };
 		4C6CC2902A56F54700FF689B /* Toast in Frameworks */ = {isa = PBXBuildFile; productRef = 4C6CC28F2A56F54700FF689B /* Toast */; };
+		4C6CC2932A56F8A800FF689B /* GeneralCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6CC2912A56F8A800FF689B /* GeneralCell.swift */; };
+		4C6CC2942A56F8A800FF689B /* GeneralCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C6CC2922A56F8A800FF689B /* GeneralCell.xib */; };
 		4C6E9EAF2A45AAA0005C821C /* HistoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6E9EAE2A45AA9F005C821C /* HistoryViewController.swift */; };
 		4C6E9EB22A45AB54005C821C /* HistoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6E9EB02A45AB54005C821C /* HistoryCell.swift */; };
 		4C6E9EB32A45AB54005C821C /* HistoryCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C6E9EB12A45AB54005C821C /* HistoryCell.xib */; };
@@ -171,6 +173,8 @@
 		4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MeditationState.swift; sourceTree = "<group>"; };
 		4C6BC3442A39F985001F3E79 /* UIPickerView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIPickerView+Extension.swift"; sourceTree = "<group>"; };
 		4C6CC2892A56D37B00FF689B /* MeditationSectionCommandAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionCommandAudio.swift; sourceTree = "<group>"; };
+		4C6CC2912A56F8A800FF689B /* GeneralCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralCell.swift; sourceTree = "<group>"; };
+		4C6CC2922A56F8A800FF689B /* GeneralCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GeneralCell.xib; sourceTree = "<group>"; };
 		4C6E9EAE2A45AA9F005C821C /* HistoryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryViewController.swift; sourceTree = "<group>"; };
 		4C6E9EB02A45AB54005C821C /* HistoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryCell.swift; sourceTree = "<group>"; };
 		4C6E9EB12A45AB54005C821C /* HistoryCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HistoryCell.xib; sourceTree = "<group>"; };
@@ -447,6 +451,8 @@
 				4C7BF7622A49836B000034BC /* ReminderCell.xib */,
 				4C4BBA482A4AE4C20014C6FD /* ReasonCell.swift */,
 				4C4BBA492A4AE4C20014C6FD /* ReasonCell.xib */,
+				4C6CC2912A56F8A800FF689B /* GeneralCell.swift */,
+				4C6CC2922A56F8A800FF689B /* GeneralCell.xib */,
 			);
 			path = Meditation;
 			sourceTree = "<group>";
@@ -818,6 +824,7 @@
 				4C7BF7642A49836B000034BC /* ReminderCell.xib in Resources */,
 				4CDFB54F2A3C7F88006BEDC2 /* MeditationReasonCell.xib in Resources */,
 				4C99ECC12A55B15A002FC0AC /* SectionItemAdd.xib in Resources */,
+				4C6CC2942A56F8A800FF689B /* GeneralCell.xib in Resources */,
 				4C373DB92A556DC900F3BAB8 /* SettingsCell.xib in Resources */,
 				4C99EC842A559119002FC0AC /* Localizable.strings in Resources */,
 				4C99ECA52A55AAD7002FC0AC /* ReasonsBoxViewController.xib in Resources */,
@@ -871,6 +878,7 @@
 				4CA33C642A5419FC0095A53F /* MeditationServiceImpl.swift in Sources */,
 				4C7BF75B2A48B032000034BC /* StatsCell.swift in Sources */,
 				4CF895C62A4EC2C500D25774 /* MeditationStats.swift in Sources */,
+				4C6CC2932A56F8A800FF689B /* GeneralCell.swift in Sources */,
 				4CFFC03A2A508C9100872DE7 /* UIView+Extension.swift in Sources */,
 				4CFD7E762A4D76F500DC230D /* MeditationSectionDTO.swift in Sources */,
 				4CA33C6C2A543C530095A53F /* SwinjectStoryboard-Extension.swift in Sources */,
