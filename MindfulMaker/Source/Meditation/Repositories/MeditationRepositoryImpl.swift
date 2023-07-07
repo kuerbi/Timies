@@ -47,11 +47,8 @@ final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
         } else {
             print("Got meditations from cache")
         }
-        
-        // TODO: Improve this
-        if !isArchived {
-            isDirty = false
-        }
+    
+        isDirty = isArchived
         
         return cachedMeditations
     }

@@ -46,7 +46,7 @@ final class MeditationOverviewViewController: UIViewController {
         let isRepoDirty = repository.isDirty
  
         meditations = repository.getMeditations(isArchived: false)
-        
+                
         // reload table after we have the data for meditations
         if isRepoDirty {
             tableView.reloadData()

@@ -14,6 +14,10 @@ extension SwinjectStoryboard {
         // see: https://github.com/Swinject/Swinject/issues/213
         Container.loggingFunction = nil
         
+        defaultContainer.register(MeditationRepository.self) { _ in
+            MeditationRepositoryImpl()
+        }.inObjectScope(.container)
+        
         defaultContainer.register(Meditation.self) { r in
             return Meditation.empty()
         }
@@ -35,11 +39,6 @@ extension SwinjectStoryboard {
         
             return vc
         }.inObjectScope(.container)
-        
-        defaultContainer.register(MeditationRepository.self) { _ in
-            MeditationRepositoryImpl()
-        }.inObjectScope(.container)
-        
         
         defaultContainer.register(MeditationReasonRepository.self) { _ in
             MeditationReasonRepositoryImpl()
