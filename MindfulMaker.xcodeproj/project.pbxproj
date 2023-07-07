@@ -452,6 +452,8 @@
 				4CA1B8072A46F9EF007061A5 /* SectionItemPreviewCell.xib */,
 				4CFD7E582A4C35DF00DC230D /* SectionItemAdd.swift */,
 				4C99ECC32A55B15A002FC0AC /* SectionItemAdd.xib */,
+				4C5CEED62A3F41E300B8CD98 /* MeditationCell.swift */,
+				4C5CEED72A3F41E300B8CD98 /* MeditationCell.xib */,
 				4CDFB54C2A3C7F88006BEDC2 /* MeditationReasonCell.swift */,
 				4CDFB54D2A3C7F88006BEDC2 /* MeditationReasonCell.xib */,
 				4CA3E21D2A3CBD8F00BE9E2F /* TimerView.swift */,
@@ -471,8 +473,6 @@
 				4CDFB5452A3B3004006BEDC2 /* BorderedButton.swift */,
 				4CEFD0C12A40748D00A02FB2 /* SpecialButton.swift */,
 				4C47140B2A5200800005428B /* Helpers.swift */,
-				4C5CEED62A3F41E300B8CD98 /* MeditationCell.swift */,
-				4C5CEED72A3F41E300B8CD98 /* MeditationCell.xib */,
 			);
 			path = common;
 			sourceTree = "<group>";

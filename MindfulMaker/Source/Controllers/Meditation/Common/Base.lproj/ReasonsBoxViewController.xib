@@ -30,8 +30,8 @@
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RIi-6l-DrM">
                             <rect key="frame" x="16" y="16" width="311" height="583"/>
                             <subviews>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="New Meditation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ONG-sU-g8g">
-                                    <rect key="frame" x="75.5" y="0.0" width="160.5" height="32"/>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="My Motivation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ONG-sU-g8g">
+                                    <rect key="frame" x="83.5" y="0.0" width="144.5" height="32"/>
                                     <constraints>
                                         <constraint firstAttribute="height" constant="32" id="Dxs-uS-m18"/>
                                     </constraints>

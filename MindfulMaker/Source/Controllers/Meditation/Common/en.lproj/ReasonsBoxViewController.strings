@@ -1,9 +1,9 @@
 
 /* Class = "UILabel"; text = "New Meditation"; ObjectID = "ONG-sU-g8g"; */
-"ONG-sU-g8g.text" = "New Meditation";
+"ONG-sU-g8g.text" = "My Motivation";
 
 /* Class = "UILabel"; text = "Select a reason for your meditation"; ObjectID = "yDe-dS-TRS"; */
-"yDe-dS-TRS.text" = "Select a reason for your meditation";
+"yDe-dS-TRS.text" = "Select a reason that will motivate you";
 
 /* Class = "UIButton"; configuration.title = "Okay"; ObjectID = "zUx-va-5XJ"; */
 "zUx-va-5XJ.configuration.title" = "Okay";
