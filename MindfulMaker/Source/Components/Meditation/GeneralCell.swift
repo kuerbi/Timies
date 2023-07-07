@@ -45,6 +45,8 @@ class GeneralCell: UITableViewCell {
         
         myIsEditing = editing
         
+        titleTextField.isUserInteractionEnabled = editing
+        subtitleTextField.isUserInteractionEnabled = editing
         reasonButton.setTitleColor(color, for: .normal)
         titleTextField.textColor = color
         subtitleTextField.textColor = color
