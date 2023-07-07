@@ -26,78 +26,65 @@
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zqQ-gJ-9jD" userLabel="ContentView">
                     <rect key="frame" x="16" y="36" width="343" height="615"/>
                     <subviews>
-                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RIi-6l-DrM">
-                            <rect key="frame" x="16" y="16" width="311" height="583"/>
-                            <subviews>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="My Motivation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ONG-sU-g8g">
-                                    <rect key="frame" x="83.5" y="0.0" width="144.5" height="32"/>
-                                    <constraints>
-                                        <constraint firstAttribute="height" constant="32" id="Dxs-uS-m18"/>
-                                    </constraints>
-                                    <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="21"/>
-                                    <color key="textColor" name="MyBlack"/>
-                                    <nil key="highlightedColor"/>
-                                </label>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Select a reason for your meditation" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yDe-dS-TRS">
-                                    <rect key="frame" x="23" y="40" width="265.5" height="24"/>
-                                    <constraints>
-                                        <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="24" id="MXf-6B-ZNt"/>
-                                    </constraints>
-                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                    <color key="textColor" name="MyBlack"/>
-                                    <nil key="highlightedColor"/>
-                                </label>
-                                <view contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="NBS-YY-Dap" userLabel="ContainerView">
-                                    <rect key="frame" x="0.0" y="80" width="311" height="423"/>
-                                </view>
-                                <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zUx-va-5XJ">
-                                    <rect key="frame" x="75.5" y="519" width="160" height="64"/>
-                                    <constraints>
-                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="160" id="40T-O3-QeF"/>
-                                        <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="64" id="fM3-tt-7Lb"/>
-                                    </constraints>
-                                    <color key="tintColor" name="MyGreen"/>
-                                    <state key="normal" title="Button"/>
-                                    <buttonConfiguration key="configuration" style="filled" title="Okay" cornerStyle="capsule" titleAlignment="center">
-                                        <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
-                                    </buttonConfiguration>
-                                    <connections>
-                                        <action selector="okayButtonPressed:" destination="-1" eventType="touchUpInside" id="1PA-Tl-KRk"/>
-                                    </connections>
-                                </button>
-                            </subviews>
-                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                            <constraints>
-                                <constraint firstItem="ONG-sU-g8g" firstAttribute="centerX" secondItem="RIi-6l-DrM" secondAttribute="centerX" id="1QN-EE-gbL"/>
-                                <constraint firstItem="yDe-dS-TRS" firstAttribute="top" secondItem="ONG-sU-g8g" secondAttribute="bottom" constant="8" id="2jC-MX-o6h"/>
-                                <constraint firstAttribute="bottom" secondItem="zUx-va-5XJ" secondAttribute="bottom" id="3h3-b3-pxm"/>
-                                <constraint firstItem="NBS-YY-Dap" firstAttribute="leading" secondItem="RIi-6l-DrM" secondAttribute="leading" id="F3L-3c-Nwk"/>
-                                <constraint firstItem="yDe-dS-TRS" firstAttribute="centerX" secondItem="RIi-6l-DrM" secondAttribute="centerX" id="KVt-rg-8pS"/>
-                                <constraint firstItem="zUx-va-5XJ" firstAttribute="top" secondItem="NBS-YY-Dap" secondAttribute="bottom" constant="16" id="OQZ-k2-xmJ"/>
-                                <constraint firstItem="ONG-sU-g8g" firstAttribute="top" secondItem="RIi-6l-DrM" secondAttribute="top" id="QzS-u0-up6"/>
-                                <constraint firstAttribute="trailing" secondItem="NBS-YY-Dap" secondAttribute="trailing" id="Zpn-nD-kQG"/>
-                                <constraint firstItem="zUx-va-5XJ" firstAttribute="centerX" secondItem="RIi-6l-DrM" secondAttribute="centerX" id="jtn-Op-YP7"/>
-                                <constraint firstItem="NBS-YY-Dap" firstAttribute="top" secondItem="yDe-dS-TRS" secondAttribute="bottom" constant="16" id="pyR-GB-dUi"/>
-                            </constraints>
+                        <view contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="NBS-YY-Dap" userLabel="ContainerView">
+                            <rect key="frame" x="16" y="88" width="311" height="435"/>
                         </view>
+                        <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zUx-va-5XJ">
+                            <rect key="frame" x="91.5" y="535" width="160" height="64"/>
+                            <constraints>
+                                <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="160" id="40T-O3-QeF"/>
+                                <constraint firstAttribute="height" constant="64" id="fM3-tt-7Lb"/>
+                            </constraints>
+                            <color key="tintColor" name="MyGreen"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="filled" title="Okay" cornerStyle="capsule" titleAlignment="center">
+                                <fontDescription key="titleFontDescription" type="system" pointSize="27"/>
+                            </buttonConfiguration>
+                            <connections>
+                                <action selector="okayButtonPressed:" destination="-1" eventType="touchUpInside" id="1PA-Tl-KRk"/>
+                            </connections>
+                        </button>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Select a reason for your meditation" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yDe-dS-TRS">
+                            <rect key="frame" x="39" y="52" width="265.5" height="24"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="24" id="MXf-6B-ZNt"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <color key="textColor" name="MyBlack"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="My Motivation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ONG-sU-g8g">
+                            <rect key="frame" x="99.5" y="16" width="144.5" height="32"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="32" id="Dxs-uS-m18"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="21"/>
+                            <color key="textColor" name="MyBlack"/>
+                            <nil key="highlightedColor"/>
+                        </label>
                     </subviews>
                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     <constraints>
-                        <constraint firstAttribute="trailing" secondItem="RIi-6l-DrM" secondAttribute="trailing" constant="16" id="257-MC-lSt"/>
-                        <constraint firstAttribute="bottom" secondItem="RIi-6l-DrM" secondAttribute="bottom" constant="16" id="HkF-2H-Are"/>
-                        <constraint firstItem="RIi-6l-DrM" firstAttribute="top" secondItem="zqQ-gJ-9jD" secondAttribute="top" constant="16" id="JPI-1M-DmS"/>
-                        <constraint firstItem="RIi-6l-DrM" firstAttribute="leading" secondItem="zqQ-gJ-9jD" secondAttribute="leading" constant="16" id="Lcx-eU-5sy"/>
-                        <constraint firstItem="NBS-YY-Dap" firstAttribute="height" secondItem="zqQ-gJ-9jD" secondAttribute="height" multiplier="0.687805" id="vrF-ea-pl0"/>
+                        <constraint firstAttribute="bottom" secondItem="zUx-va-5XJ" secondAttribute="bottom" constant="16" id="5yR-Yt-CEy"/>
+                        <constraint firstItem="zUx-va-5XJ" firstAttribute="top" secondItem="NBS-YY-Dap" secondAttribute="bottom" constant="12" id="CJr-El-iEL"/>
+                        <constraint firstAttribute="trailing" secondItem="NBS-YY-Dap" secondAttribute="trailing" constant="16" id="EKf-u2-NvG"/>
+                        <constraint firstItem="NBS-YY-Dap" firstAttribute="leading" secondItem="zqQ-gJ-9jD" secondAttribute="leading" constant="16" id="EsH-L9-rmT"/>
+                        <constraint firstItem="yDe-dS-TRS" firstAttribute="centerX" secondItem="zqQ-gJ-9jD" secondAttribute="centerX" id="MuU-ge-cHF"/>
+                        <constraint firstItem="ONG-sU-g8g" firstAttribute="centerX" secondItem="zqQ-gJ-9jD" secondAttribute="centerX" id="OgX-5d-P5h"/>
+                        <constraint firstItem="zUx-va-5XJ" firstAttribute="centerX" secondItem="zqQ-gJ-9jD" secondAttribute="centerX" id="ico-cJ-GBN"/>
+                        <constraint firstItem="ONG-sU-g8g" firstAttribute="top" secondItem="zqQ-gJ-9jD" secondAttribute="top" constant="16" id="lmQ-tN-quE"/>
+                        <constraint firstItem="yDe-dS-TRS" firstAttribute="top" secondItem="ONG-sU-g8g" secondAttribute="bottom" constant="4" id="vBU-GW-OeG"/>
+                        <constraint firstItem="NBS-YY-Dap" firstAttribute="top" secondItem="yDe-dS-TRS" secondAttribute="bottom" constant="12" id="zw1-nr-Nb2"/>
                     </constraints>
                 </view>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" red="0.66666666666666663" green="0.66666666666666663" blue="0.66666666666666663" alpha="0.5" colorSpace="custom" customColorSpace="sRGB"/>
             <constraints>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="zqQ-gJ-9jD" secondAttribute="bottom" constant="16" id="2dc-pE-AFh"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="zqQ-gJ-9jD" secondAttribute="trailing" constant="16" id="6rb-SR-WLu"/>
-                <constraint firstItem="zqQ-gJ-9jD" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="16" id="Qfb-rl-ayM"/>
-                <constraint firstItem="zqQ-gJ-9jD" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="WD6-Cf-sKM"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="zqQ-gJ-9jD" secondAttribute="bottom" constant="16" id="JDW-RX-qjZ"/>
+                <constraint firstItem="zqQ-gJ-9jD" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="M5g-OW-b07"/>
+                <constraint firstItem="zqQ-gJ-9jD" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="16" id="Ury-Vc-EMO"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="zqQ-gJ-9jD" secondAttribute="trailing" constant="16" id="gtb-mv-omS"/>
             </constraints>
             <point key="canvasLocation" x="8.8000000000000007" y="20.239880059970016"/>
         </view>
