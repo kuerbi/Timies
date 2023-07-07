@@ -84,8 +84,21 @@ class GeneralCell: UITableViewCell {
     
     private func setupTextFields() {
         titleTextField.textColor = defaultTextColor
+        titleTextField.delegate = self
+
         subtitleTextField.textColor = defaultTextColor
-        titleTextField.setPlaceholder(string: "Title 1", color: defaultTextColor)
-        subtitleTextField.setPlaceholder(string: "Subtitle 2", color: defaultTextColor)
+        subtitleTextField.delegate = self
+    }
+}
+
+extension GeneralCell: UITextFieldDelegate {
+    
+    func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
+        let currentText = textField.text ?? ""
+        let newText = (currentText as NSString).replacingCharacters(in: range, with: string)
+        
+        let maxLength = 30
+        
+        return newText.count <= maxLength
     }
 }
