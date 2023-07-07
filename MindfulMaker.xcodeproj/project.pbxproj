@@ -99,10 +99,10 @@
 		4CEFD0D22A41C70B00A02FB2 /* SectionObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0D12A41C70B00A02FB2 /* SectionObject.swift */; };
 		4CEFD0D62A41CCDF00A02FB2 /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0D52A41CCDF00A02FB2 /* Utils.swift */; };
 		4CEFD0DF2A42ED5D00A02FB2 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4CEFD0DE2A42ED5D00A02FB2 /* AVFoundation.framework */; };
-		4CEFD0E32A4366B900A02FB2 /* SessionObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0E22A4366B900A02FB2 /* SessionObject.swift */; };
 		4CF859F22A586F81009AD481 /* MyNavigationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CF859F12A586F81009AD481 /* MyNavigationController.swift */; };
 		4CF85A092A58858A009AD481 /* Realm in Frameworks */ = {isa = PBXBuildFile; productRef = 4CF85A082A58858A009AD481 /* Realm */; };
 		4CF85A0B2A58858A009AD481 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 4CF85A0A2A58858A009AD481 /* RealmSwift */; };
+		4CF85A152A589974009AD481 /* SessionObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CF85A142A589974009AD481 /* SessionObject.swift */; };
 		4CF895C62A4EC2C500D25774 /* MeditationStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CF895C52A4EC2C500D25774 /* MeditationStats.swift */; };
 		4CF895CB2A4ED62D00D25774 /* SectionChangerSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CF895C92A4ED62D00D25774 /* SectionChangerSheetViewController.swift */; };
 		4CF895CE2A4EFAB500D25774 /* UIButton+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CF895CD2A4EFAB500D25774 /* UIButton+Extension.swift */; };
@@ -244,8 +244,8 @@
 		4CEFD0D12A41C70B00A02FB2 /* SectionObject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionObject.swift; sourceTree = "<group>"; };
 		4CEFD0D52A41CCDF00A02FB2 /* Utils.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Utils.swift; sourceTree = "<group>"; };
 		4CEFD0DE2A42ED5D00A02FB2 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
-		4CEFD0E22A4366B900A02FB2 /* SessionObject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionObject.swift; sourceTree = "<group>"; };
 		4CF859F12A586F81009AD481 /* MyNavigationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyNavigationController.swift; sourceTree = "<group>"; };
+		4CF85A142A589974009AD481 /* SessionObject.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SessionObject.swift; sourceTree = "<group>"; };
 		4CF895C52A4EC2C500D25774 /* MeditationStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationStats.swift; sourceTree = "<group>"; };
 		4CF895C92A4ED62D00D25774 /* SectionChangerSheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionChangerSheetViewController.swift; sourceTree = "<group>"; };
 		4CF895CD2A4EFAB500D25774 /* UIButton+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIButton+Extension.swift"; sourceTree = "<group>"; };
@@ -575,7 +575,6 @@
 				4C9104EA2A3F94AE00C9DB46 /* MeditationObject.swift */,
 				4C6CC2982A582BAA00FF689B /* ReasonObject.swift */,
 				4CEFD0D12A41C70B00A02FB2 /* SectionObject.swift */,
-				4CEFD0E22A4366B900A02FB2 /* SessionObject.swift */,
 			);
 			path = Objects;
 			sourceTree = "<group>";
@@ -594,6 +593,7 @@
 			isa = PBXGroup;
 			children = (
 				4CF85A052A587F43009AD481 /* Domains */,
+				4CF85A112A58994C009AD481 /* Objects */,
 				4CF85A0C2A5886B4009AD481 /* DTOs */,
 				4CF85A0D2A5886F7009AD481 /* Repositories */,
 				4CF85A002A587DBC009AD481 /* Controllers */,
@@ -694,6 +694,14 @@
 				4CFD7E672A4D6EB100DC230D /* MeditationSessionRepositoryImpl.swift */,
 			);
 			path = Repositories;
+			sourceTree = "<group>";
+		};
+		4CF85A112A58994C009AD481 /* Objects */ = {
+			isa = PBXGroup;
+			children = (
+				4CF85A142A589974009AD481 /* SessionObject.swift */,
+			);
+			path = Objects;
 			sourceTree = "<group>";
 		};
 		4CFD7E6E2A4D713C00DC230D /* DTOs */ = {
@@ -907,8 +915,8 @@
 				4C373DB42A55694900F3BAB8 /* SettingsViewController.swift in Sources */,
 				4CA33C682A54241A0095A53F /* MeditationRepositoryMock.swift in Sources */,
 				4CFD7E682A4D6EB100DC230D /* MeditationSessionRepositoryImpl.swift in Sources */,
-				4CEFD0E32A4366B900A02FB2 /* SessionObject.swift in Sources */,
 				4C90C7F62A46E58F00964C45 /* MeditationDetailViewController.swift in Sources */,
+				4CF85A152A589974009AD481 /* SessionObject.swift in Sources */,
 				4CA3E21E2A3CBD8F00BE9E2F /* TimerView.swift in Sources */,
 				4CFD7E642A4D6C1500DC230D /* MeditationRepositoryImpl.swift in Sources */,
 				4C47140C2A5200800005428B /* Helpers.swift in Sources */,
