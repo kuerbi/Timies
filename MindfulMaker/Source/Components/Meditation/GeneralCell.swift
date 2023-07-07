@@ -14,7 +14,7 @@ class GeneralCell: UITableViewCell {
     @IBOutlet weak var subtitleTextField: UITextField!
     @IBOutlet weak var reasonButton: UIButton!
     
-    weak var defaultTextColor: UIColor!
+    var defaultTextColor: UIColor!
     
     var myIsEditing = false
         
@@ -50,8 +50,8 @@ class GeneralCell: UITableViewCell {
         reasonButton.setTitleColor(color, for: .normal)
         titleTextField.textColor = color
         subtitleTextField.textColor = color
-        titleTextField.setPlaceholder(string: titleTextField.placeholder ?? "Foo Title", color: color)
-        subtitleTextField.setPlaceholder(string: subtitleTextField.placeholder ?? "Foo Subtitle", color: color)
+        titleTextField.setPlaceholder(string: titleTextField.placeholder ?? "", color: color.withAlphaComponent(0.6))
+        subtitleTextField.setPlaceholder(string: subtitleTextField.placeholder ?? "", color: color.withAlphaComponent(0.6))
     }
     
     @IBAction func reasonButtonPressed(_ sender: UIButton) {
