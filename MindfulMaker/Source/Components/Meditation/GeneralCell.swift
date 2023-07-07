@@ -47,7 +47,6 @@ class GeneralCell: UITableViewCell {
             titleTextField.setTextColor(UIColor.tintColor)
             subtitleTextField.setPlaceholder(string: subtitleTextField.text ?? "", color: UIColor.tintColor)
             subtitleTextField.setTextColor(UIColor.tintColor)
-            
             reasonButton.setTitleColor(UIColor.tintColor, for: .normal)
         } else {
             titleTextField.setTextColor(defaultTextColor)
