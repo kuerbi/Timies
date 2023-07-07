@@ -32,7 +32,7 @@ final class ReminderCell: UITableViewCell {
         contentView.backgroundColor = .white
         contentView.layer.cornerRadius = 16.0
         
-        editButton.isHidden = true
+        editButton.isHidden = false
         
         editButton.tintColor = K.Colors.editableColor
         
@@ -41,6 +41,8 @@ final class ReminderCell: UITableViewCell {
     
     override func setEditing(_ editing: Bool, animated: Bool) {
         messageLabel.textColor = editing ? K.Colors.editableColor : defaultColor
-    
+        editButton.isHidden = !editing
+        
+        print("H#")
     }
 }
