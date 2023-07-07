@@ -39,10 +39,12 @@
                                         <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="16"/>
                                         <color key="tintColor" name="AccentColor"/>
                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                        <state key="normal" title="Better Focus">
+                                        <state key="normal" title=" Better Focus">
                                             <color key="titleColor" name="MyBlack"/>
-                                            <imageReference key="image" image="checkmark.circle.fill" catalog="system" symbolScale="small" variableValue="1"/>
-                                            <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="pointSize" pointSize="19" scale="default"/>
+                                            <imageReference key="image" image="checkmark.circle.fill" catalog="system" symbolScale="default" variableValue="1"/>
+                                            <preferredSymbolConfiguration key="preferredSymbolConfiguration" configurationType="font" scale="default" weight="regular">
+                                                <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                            </preferredSymbolConfiguration>
                                         </state>
                                         <connections>
                                             <action selector="reasonButtonPressed:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="wXD-An-qlL"/>
