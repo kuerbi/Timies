@@ -14,8 +14,9 @@ class GeneralCell: UITableViewCell {
     @IBOutlet weak var subtitleTextField: UITextField!
     @IBOutlet weak var reasonButton: UIButton!
     
-    
     weak var defaultTextColor: UIColor!
+    
+    var myIsEditing = false
         
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -40,7 +41,9 @@ class GeneralCell: UITableViewCell {
     }
     
     override func setEditing(_ editing: Bool, animated: Bool) {
-        var color = editing ? K.Colors.editableColor : defaultTextColor!
+        let color = editing ? K.Colors.editableColor : defaultTextColor!
+        
+        myIsEditing = editing
         
         reasonButton.setTitleColor(color, for: .normal)
         titleTextField.textColor = color
@@ -50,7 +53,7 @@ class GeneralCell: UITableViewCell {
     }
     
     @IBAction func reasonButtonPressed(_ sender: UIButton) {
-        if isEditing {
+        if myIsEditing {
             showReasonsBox()
         }
     }
@@ -58,6 +61,9 @@ class GeneralCell: UITableViewCell {
     func configure(with meditation: Meditation) {
         titleTextField.text = meditation.title
         subtitleTextField.text = meditation.subtitle
+        
+        titleTextField.placeholder = "TITLE 1 Bar"
+        subtitleTextField.placeholder = "SUBTITLE 2 BAR"
     }
         
     private func showReasonsBox() {
@@ -70,11 +76,9 @@ class GeneralCell: UITableViewCell {
     
     
     private func setupTextFields() {
-        let textColor = UIColor(named: "MyBlack")!
-        
-        titleTextField.textColor = textColor
-        subtitleTextField.textColor = textColor
-        titleTextField.setPlaceholder(string: "Title 1", color: textColor)
-        subtitleTextField.setPlaceholder(string: "Subtitle 2", color: textColor)
+        titleTextField.textColor = defaultTextColor
+        subtitleTextField.textColor = defaultTextColor
+        titleTextField.setPlaceholder(string: "Title 1", color: defaultTextColor)
+        subtitleTextField.setPlaceholder(string: "Subtitle 2", color: defaultTextColor)
     }
 }
