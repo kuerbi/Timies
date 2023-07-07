@@ -22,7 +22,8 @@ final class MeditationDetailViewController: UIViewController {
     @IBOutlet weak var startMeditationButton: UIButton!
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var previewPauseButton: UIButton!
-            
+        
+    weak var generalCell: GeneralCell?
     weak var reminderCell: ReminderCell?
     
     var reminderHeader: UIView!
@@ -47,11 +48,6 @@ final class MeditationDetailViewController: UIViewController {
         
         addEditButton()
         
-        if isCreatingNew {
-            isEditing = true
-            meditationService.meditation = Meditation(title: "No Title".localized(), subtitle: "No Subtitle".localized(), sections: [])
-        }
-        
         generalHeader = Helpers.sectionHeader("General".localized(), view: view)
         reminderHeader = Helpers.sectionHeader("Reminder".localized(), view: view)
         sectionsHeader = Helpers.sectionHeader("Sections".localized(), view: view)
@@ -59,21 +55,30 @@ final class MeditationDetailViewController: UIViewController {
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
         
         updateInfoBox()
+        
+        if isCreatingNew {
+            setEditing(true)
+            meditationService.meditation = Meditation(title: "No Title".localized(), subtitle: "No Subtitle".localized(), sections: [])
+        }
     }
     
-//    DON'T SHOW REASON BOX
-//    override func viewDidAppear(_ animated: Bool) {
-//        super.viewDidAppear(animated)
-//
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+
 //        if isCreatingNew {
 //            showReasonsBox()
 //        }
-//    }
 //
+        if isCreatingNew {
+            generalCell?.setEditing(true, animated: false)
+        }
+    }
+
     override func setEditing(_ editing: Bool, animated: Bool = true) {
         super.setEditing(editing, animated: animated)
         
         tableView.setEditing(editing, animated: true)
+        generalCell?.setEditing(editing, animated: false)
         
         if editing {
             meditationService.makeCopyOfMeditation()
@@ -120,7 +125,7 @@ final class MeditationDetailViewController: UIViewController {
     private func showReasonsBox() {
         let reasonsBoxViewController = ReasonsBoxViewController()
         // TODO: Show callback should return a MeditationReason Domain Object with infos about the reason
-        reasonsBoxViewController.show(parentController: self, animated: false) {
+        reasonsBoxViewController.show(animated: false) {
             self.updateInfoBox()
         }
     }
@@ -420,9 +425,9 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.section == TableViewSections.general.rawValue {
-            let generalCell = tableView.dequeueReusableCell(withIdentifier: GeneralCell.identifier, for: indexPath) as! GeneralCell
-                        
-            return generalCell
+            generalCell = tableView.dequeueReusableCell(withIdentifier: GeneralCell.identifier, for: indexPath) as? GeneralCell
+            
+            return generalCell!
         } else if indexPath.section == TableViewSections.reminder.rawValue {
             reminderCell = tableView.dequeueReusableCell(withIdentifier: ReminderCell.identifier, for: indexPath) as? ReminderCell
             

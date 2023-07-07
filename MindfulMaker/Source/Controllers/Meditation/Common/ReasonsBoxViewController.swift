@@ -18,7 +18,6 @@ final class ReasonsBoxViewController: UIViewController {
     @IBOutlet weak var okayButton: UIButton!
     
     var tableView: UITableView?
-    var parentController: MeditationDetailViewController?
     var completion: (() -> Void)?
 
     init() {
@@ -62,8 +61,7 @@ final class ReasonsBoxViewController: UIViewController {
         containerView.layer.cornerRadius = 16
     }
     
-    func show(parentController: MeditationDetailViewController, animated: Bool, completion: @escaping () -> Void) {
-        self.parentController = parentController
+    func show(animated: Bool, completion: @escaping () -> Void) {
         self.completion = completion
         
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,

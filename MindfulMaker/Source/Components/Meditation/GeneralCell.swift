@@ -33,6 +33,24 @@ class GeneralCell: UITableViewCell {
         setupTextFields()
     }
     
+    
+    @IBAction func reasonButtonPressed(_ sender: UIButton) {
+        if isEditing {
+            showReasonsBox()
+        }
+    }
+    
+    
+    private func showReasonsBox() {
+        let reasonsBoxViewController = ReasonsBoxViewController()
+        // TODO: Show callback should return a MeditationReason Domain Object with infos about the reason
+        reasonsBoxViewController.show(animated: false) {
+            print("FOO")
+        }
+    }
+    
+    
+    
     private func setupTextFields() {
         let font = UIFont.systemFont(ofSize: 16.0)
         
