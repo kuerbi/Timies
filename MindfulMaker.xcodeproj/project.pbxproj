@@ -394,7 +394,6 @@
 			children = (
 				4C6BC33E2A39C3F2001F3E79 /* MeditationState.swift */,
 				4C5747CA2A372C8E00D63C9C /* MeditationServiceDelegate.swift */,
-				4CDE3ABF2A4B00780041F228 /* MeditationReasonList.swift */,
 			);
 			path = Meditation;
 			sourceTree = "<group>";
@@ -454,6 +453,14 @@
 				4CA1B80A2A4744C1007061A5 /* MyTabBarController.swift */,
 			);
 			path = Common;
+			sourceTree = "<group>";
+		};
+		4C6CC2A22A58330E00FF689B /* Datas */ = {
+			isa = PBXGroup;
+			children = (
+				4CDE3ABF2A4B00780041F228 /* MeditationReasonList.swift */,
+			);
+			path = Datas;
 			sourceTree = "<group>";
 		};
 		4C7BF7562A48AEF7000034BC /* Meditation */ = {
@@ -593,6 +600,7 @@
 				4CEFD0D52A41CCDF00A02FB2 /* Utils.swift */,
 				4CA33C862A548ADA0095A53F /* RealmConfiguration.swift */,
 				4CE9FC042A3F8FF5001775D5 /* Extensions */,
+				4C6CC2A22A58330E00FF689B /* Datas */,
 				4CEFD0C52A40C01800A02FB2 /* Objects */,
 				4CFD7E6D2A4D6F9300DC230D /* Domains */,
 				4CFD7E6E2A4D713C00DC230D /* DTOs */,

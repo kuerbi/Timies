@@ -11,13 +11,15 @@ struct MeditationReasonDTO: DTO {
     typealias Domain = MeditationReason
     typealias Object = ReasonObject
     
-    let id: Int
+    let id: String
     let title: String
     let description: String
+    let lang: String
     
     func toDomain() -> Domain {
         MeditationReason(
             id: id,
+            lang: lang,
             title: title,
             description: description
         )
@@ -27,7 +29,8 @@ struct MeditationReasonDTO: DTO {
         MeditationReasonDTO(
             id: domain.id,
             title: domain.title,
-            description: domain.description
+            description: domain.description,
+            lang: domain.lang
         )
     }
     
@@ -35,7 +38,8 @@ struct MeditationReasonDTO: DTO {
         MeditationReasonDTO(
             id: object.id,
             title: object.title,
-            description: object.descr
+            description: object.descr,
+            lang: object.lang
         )
     }
 }
