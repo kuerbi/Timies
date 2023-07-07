@@ -9,13 +9,13 @@ import UIKit
 import SwinjectStoryboard
 
 final class MeditationDetailViewController: UIViewController {
+    static let storyboardID = "MeditationDetail"
+
     enum TableViewSections: Int {
         case general
         case reminder
         case sections
     }
-    
-    static let storyboardID = "MeditationDetail"
     
     let container = SwinjectStoryboard.defaultContainer
     
@@ -81,14 +81,12 @@ final class MeditationDetailViewController: UIViewController {
             addCancelButton()
             addDoneButton()
             
-            
             sectionItemAdd.showWithAnimation()
             startMeditationButton.hideWithAnimation()
             previewPauseButton.hideWithAnimation()
             reminderCell?.editButton.showWithAnimation()
             
             SectionItemPreviewCell.lastCell?.stopPreview()
-            
         } else {
             navigationItem.leftBarButtonItems = nil
             addEditButton()

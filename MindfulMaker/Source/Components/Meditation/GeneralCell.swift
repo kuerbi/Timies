@@ -9,7 +9,10 @@ import UIKit
 
 class GeneralCell: UITableViewCell {
     static let identifier = "GeneralCell"
-
+    
+    @IBOutlet weak var titleTextField: UITextField!
+    @IBOutlet weak var subtitleTextField: UITextField!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         
@@ -26,5 +29,33 @@ class GeneralCell: UITableViewCell {
         
         contentView.backgroundColor = .white
         contentView.layer.cornerRadius = 16.0
+        
+        setupTextFields()
+    }
+    
+    private func setupTextFields() {
+        let font = UIFont.systemFont(ofSize: 16.0)
+        
+        let textColor = UIColor(named: "MyBlack")!
+        
+        let attributes: [NSAttributedString.Key: Any] = [
+            .font: font,
+            .foregroundColor: textColor
+        ]
+        
+        let titleAttributedString: NSAttributedString = NSAttributedString(
+            string: "Title",
+            attributes: attributes
+        )
+        
+        let subtitleAttributedString: NSAttributedString = NSAttributedString(
+            string: "Subtitle",
+            attributes: attributes
+        )
+        
+        titleTextField.textColor = textColor
+        subtitleTextField.textColor = textColor
+        titleTextField.attributedPlaceholder = titleAttributedString
+        subtitleTextField.attributedPlaceholder = subtitleAttributedString
     }
 }

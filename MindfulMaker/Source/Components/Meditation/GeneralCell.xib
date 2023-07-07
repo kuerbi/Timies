@@ -100,6 +100,10 @@
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="subtitleTextField" destination="dGa-m6-djQ" id="zNy-pW-3JP"/>
+                <outlet property="titleTextField" destination="WN3-ce-mhd" id="zkH-nR-SNq"/>
+            </connections>
             <point key="canvasLocation" x="126.71755725190839" y="65.492957746478879"/>
         </tableViewCell>
     </objects>
