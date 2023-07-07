@@ -90,10 +90,10 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: ReasonCell.identifier, for: indexPath) as! ReasonCell
+        let reason = meditationReasonList[indexPath.row]
         
-        cell.titleLabel.text = meditationReasonList[indexPath.row].title
-        cell.descriptionLabel.text = meditationReasonList[indexPath.row].description
-        
+        cell.configure(with: reason)
+                
         return cell
     }
     

@@ -13,7 +13,7 @@ final class ReasonCell: UITableViewCell {
     @IBOutlet weak var circleImageView: UIImageView!
     @IBOutlet weak var descriptionLabel: UILabel!
     @IBOutlet weak var titleLabel: UILabel!
-    
+            
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
@@ -22,13 +22,13 @@ final class ReasonCell: UITableViewCell {
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
         
-        if selected {
-            circleImageView.image = UIImage(systemName: "checkmark.circle.fill")
-            descriptionLabel.isHidden = false
-        } else {
-            circleImageView.image = UIImage(systemName: "circle")
-            descriptionLabel.isHidden = true
-        }
+        descriptionLabel.isHidden = !selected
+        circleImageView.image = UIImage(systemName: selected ? "checkmark.circle.fill" : "circle")
+    }
+    
+    func configure(with reason: MeditationReason) {
+        titleLabel.text = reason.title
+        descriptionLabel.text = reason.description
     }
     
 }
