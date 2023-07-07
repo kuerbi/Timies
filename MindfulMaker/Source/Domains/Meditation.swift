@@ -26,6 +26,14 @@ final class Meditation: NSCopying, Equatable {
         return Meditation(id: "", title: "", subtitle: "", sections: [])
     }
     
+    var hasUserTitle: Bool {
+        !title.isEmpty
+    }
+    
+    var hasUserSubtitle: Bool {
+        !subtitle.isEmpty
+    }
+    
     // @tested
     func isNotEmpty() -> Bool {
         return id != ""

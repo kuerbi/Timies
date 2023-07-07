@@ -59,11 +59,16 @@ class GeneralCell: UITableViewCell {
     }
     
     func configure(with meditation: Meditation) {
+        
+        if meditation.hasUserTitle {
+            
+        }
+        
         titleTextField.text = meditation.title
         subtitleTextField.text = meditation.subtitle
         
-        titleTextField.placeholder = "TITLE 1 Bar"
-        subtitleTextField.placeholder = "SUBTITLE 2 BAR"
+        titleTextField.placeholder = meditation.title
+        subtitleTextField.placeholder = meditation.subtitle
     }
         
     private func showReasonsBox() {
