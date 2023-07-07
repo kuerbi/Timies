@@ -31,4 +31,10 @@ class StatsCell: UITableViewCell {
         contentView.backgroundColor = .white
         contentView.layer.cornerRadius = 16.0
     }
+    
+    public func configure(with stats: MeditationStats) {
+        lastMeditatedLabel.text = stats.lastMeditatedValue
+        sessionLabel.text = stats.sessionValue
+        totalMeditationTimeLabel.text = stats.totalMeditationTimeValue
+    }
 }

@@ -98,35 +98,15 @@ extension StatsViewController: UITableViewDataSource, UITableViewDelegate {
         if indexPath.section == 0 {
             let cell = tableView.dequeueReusableCell(withIdentifier: StatsCell.identifier, for: indexPath) as! StatsCell
             
-            cell.lastMeditatedLabel.text = stats.lastMeditatedValue
-            cell.sessionLabel.text = stats.sessionValue
-            cell.totalMeditationTimeLabel.text = stats.totalMeditationTimeValue
-
+            cell.configure(with: stats)
+            
             return cell
         } else {
-            let cell = tableView.dequeueReusableCell(withIdentifier: HistoryCell.identifier, for: indexPath) as! HistoryCell
             let session = sessions[indexPath.row]
-            
-            cell.dateLabel.text = dateFormatter.string(from: session.startDate)
-            cell.durationLabel.text = Utils.toMinuteOrSecondsString(session.duration)
-            
-            switch session.mood {
-                case .unknown:
-                    cell.moodImage.image = nil
-    
-                case .okay:
-                    cell.moodImage.image = UIImage(named: "mood-okay")
-                
-                case .good:
-                    cell.moodImage.image = UIImage(named: "mood-good")
 
-                case .happy:
-                    cell.moodImage.image = UIImage(named: "mood-happy")
-
-                case .veryhappy:
-                    cell.moodImage.image = UIImage(named: "mood-very_happy")
-            }
-           
+            let cell = tableView.dequeueReusableCell(withIdentifier: HistoryCell.identifier, for: indexPath) as! HistoryCell
+            
+            cell.configure(with: session, dateFormatter: dateFormatter)
             
             return cell
         }
