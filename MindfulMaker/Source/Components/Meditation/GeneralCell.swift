@@ -17,6 +17,8 @@ class GeneralCell: UITableViewCell {
     var defaultTextColor: UIColor!
     
     var myIsEditing = false
+    
+    var storedText: String?
         
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -81,7 +83,6 @@ class GeneralCell: UITableViewCell {
         }
     }
     
-    
     private func setupTextFields() {
         titleTextField.textColor = defaultTextColor
         titleTextField.delegate = self
@@ -92,10 +93,18 @@ class GeneralCell: UITableViewCell {
 }
 
 extension GeneralCell: UITextFieldDelegate {
-    
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        if ((textField.text?.isEmpty) != nil) {
+            textField.text = storedText
+        }
+        
         textField.resignFirstResponder()
         return true
+    }
+    
+    func textFieldDidBeginEditing(_ textField: UITextField) {
+        storedText = textField.text
+        textField.text = ""
     }
     
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
