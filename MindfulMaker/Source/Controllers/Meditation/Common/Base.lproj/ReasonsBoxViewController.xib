@@ -12,11 +12,10 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ReasonsBoxViewController" customModule="MindfulMaker" customModuleProvider="target">
             <connections>
-                <outlet property="containerView" destination="NBS-YY-Dap" id="29e-iI-kMZ"/>
-                <outlet property="contentView" destination="zqQ-gJ-9jD" id="g8x-PJ-DgV"/>
-                <outlet property="okayButton" destination="zUx-va-5XJ" id="QMN-nr-bs0"/>
+                <outlet property="containerView" destination="NBS-YY-Dap" id="jBg-qA-OUh"/>
+                <outlet property="contentView" destination="zqQ-gJ-9jD" id="5II-aS-lKa"/>
+                <outlet property="okayButton" destination="zUx-va-5XJ" id="ArN-oG-oQW"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
-                <outlet property="viewForPlaceholder" destination="RIi-6l-DrM" id="lNv-p3-IUw"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
@@ -48,15 +47,13 @@
                                     <color key="textColor" name="MyBlack"/>
                                     <nil key="highlightedColor"/>
                                 </label>
-                                <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="NBS-YY-Dap" userLabel="ContainerView">
+                                <view contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="NBS-YY-Dap" userLabel="ContainerView">
                                     <rect key="frame" x="0.0" y="80" width="311" height="423"/>
-                                    <color key="backgroundColor" red="0.1843137255" green="0.97647058819999999" blue="0.36862745099999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                    <color key="tintColor" red="0.1843137255" green="0.97647058819999999" blue="0.36862745099999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 </view>
                                 <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" enabled="NO" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zUx-va-5XJ">
                                     <rect key="frame" x="75.5" y="519" width="160" height="64"/>
                                     <constraints>
-                                        <constraint firstAttribute="width" constant="160" id="40T-O3-QeF"/>
+                                        <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="160" id="40T-O3-QeF"/>
                                         <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="64" id="fM3-tt-7Lb"/>
                                     </constraints>
                                     <color key="tintColor" name="MyGreen"/>
@@ -78,7 +75,6 @@
                                 <constraint firstItem="yDe-dS-TRS" firstAttribute="centerX" secondItem="RIi-6l-DrM" secondAttribute="centerX" id="KVt-rg-8pS"/>
                                 <constraint firstItem="zUx-va-5XJ" firstAttribute="top" secondItem="NBS-YY-Dap" secondAttribute="bottom" constant="16" id="OQZ-k2-xmJ"/>
                                 <constraint firstItem="ONG-sU-g8g" firstAttribute="top" secondItem="RIi-6l-DrM" secondAttribute="top" id="QzS-u0-up6"/>
-                                <constraint firstItem="NBS-YY-Dap" firstAttribute="centerY" secondItem="RIi-6l-DrM" secondAttribute="centerY" id="Y6b-5E-7Zw"/>
                                 <constraint firstAttribute="trailing" secondItem="NBS-YY-Dap" secondAttribute="trailing" id="Zpn-nD-kQG"/>
                                 <constraint firstItem="zUx-va-5XJ" firstAttribute="centerX" secondItem="RIi-6l-DrM" secondAttribute="centerX" id="jtn-Op-YP7"/>
                                 <constraint firstItem="NBS-YY-Dap" firstAttribute="top" secondItem="yDe-dS-TRS" secondAttribute="bottom" constant="16" id="pyR-GB-dUi"/>
@@ -91,6 +87,7 @@
                         <constraint firstAttribute="bottom" secondItem="RIi-6l-DrM" secondAttribute="bottom" constant="16" id="HkF-2H-Are"/>
                         <constraint firstItem="RIi-6l-DrM" firstAttribute="top" secondItem="zqQ-gJ-9jD" secondAttribute="top" constant="16" id="JPI-1M-DmS"/>
                         <constraint firstItem="RIi-6l-DrM" firstAttribute="leading" secondItem="zqQ-gJ-9jD" secondAttribute="leading" constant="16" id="Lcx-eU-5sy"/>
+                        <constraint firstItem="NBS-YY-Dap" firstAttribute="height" secondItem="zqQ-gJ-9jD" secondAttribute="height" multiplier="0.687805" id="vrF-ea-pl0"/>
                     </constraints>
                 </view>
             </subviews>

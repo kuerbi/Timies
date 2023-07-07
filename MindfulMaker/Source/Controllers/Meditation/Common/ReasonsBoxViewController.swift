@@ -13,11 +13,10 @@ final class ReasonsBoxViewController: UIViewController {
     static let identifier = "ReasonsBoxViewController"
     
     @IBOutlet weak var containerView: UIView!
-    @IBOutlet weak var viewForPlaceholder: UIView!
     @IBOutlet weak var contentView: UIView!
     @IBOutlet weak var okayButton: UIButton!
     
-    var tableView: UITableView?
+    var tableView: UITableView!
     var completion: (() -> Void)?
 
     init() {
@@ -34,30 +33,28 @@ final class ReasonsBoxViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        containerView.backgroundColor = .clear
-        viewForPlaceholder.backgroundColor = .red
-        
-        print(containerView.frame)
+        setupContentView()
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
         
         setupTableView()
-        setupContentView()
     }
         
     func setupTableView() {
-        tableView = UITableView(frame: containerView.frame)
-        
-        containerView.removeFromSuperview()
-        viewForPlaceholder.insertSubview(tableView!, at: 0)
+        tableView = UITableView(frame: containerView.bounds)
+        containerView.addSubview(tableView)
 
-        tableView?.dataSource = self
-        tableView?.delegate = self
-        tableView?.register(UINib(nibName: ReasonCell.identifier, bundle: nil), forCellReuseIdentifier: ReasonCell.identifier)
-        tableView?.separatorStyle = .none
-        tableView?.allowsSelection = true
-        tableView?.showsVerticalScrollIndicator = false
-        tableView?.showsHorizontalScrollIndicator = false
-        tableView?.bounces = false
-        tableView?.backgroundColor = UIColor.clear
+        tableView.dataSource = self
+        tableView.delegate = self
+        tableView.register(UINib(nibName: ReasonCell.identifier, bundle: nil), forCellReuseIdentifier: ReasonCell.identifier)
+        tableView.separatorStyle = .none
+        tableView.allowsSelection = true
+        tableView.showsVerticalScrollIndicator = false
+        tableView.showsHorizontalScrollIndicator = false
+        tableView.bounces = false
+        tableView.backgroundColor = UIColor.clear
     }
     
     func setupContentView() {
@@ -85,13 +82,9 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
         return meditationReasonList.count
     }
     
-
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        // TODO: Braucht man das hier beginUpdates und endUpdates?
+        // We need this so that the cell shows the description of a motivation
         tableView.beginUpdates()
-                
-        okayButton.isEnabled = true
-        
         tableView.endUpdates()
     }
     
