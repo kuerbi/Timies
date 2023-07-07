@@ -61,14 +61,15 @@ final class MeditationDetailViewController: UIViewController {
         updateInfoBox()
     }
     
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        
-        if isCreatingNew {
-            showReasonsBox()
-        }
-    }
-    
+//    DON'T SHOW REASON BOX
+//    override func viewDidAppear(_ animated: Bool) {
+//        super.viewDidAppear(animated)
+//
+//        if isCreatingNew {
+//            showReasonsBox()
+//        }
+//    }
+//
     override func setEditing(_ editing: Bool, animated: Bool = true) {
         super.setEditing(editing, animated: animated)
         
