@@ -9,8 +9,11 @@ import UIKit
 
 final class ReminderCell: UITableViewCell {
     static let identifier = "ReminderCell"
-
+    
     @IBOutlet weak var editButton: UIButton!
+    @IBOutlet weak var messageLabel: UILabel!
+    
+    var defaultColor: UIColor!
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -30,9 +33,14 @@ final class ReminderCell: UITableViewCell {
         contentView.layer.cornerRadius = 16.0
         
         editButton.isHidden = true
+        
+        editButton.tintColor = K.Colors.editableColor
+        
+        defaultColor = messageLabel.textColor
     }
     
     override func setEditing(_ editing: Bool, animated: Bool) {
-        
+        messageLabel.textColor = editing ? K.Colors.editableColor : defaultColor
+    
     }
 }
