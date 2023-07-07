@@ -8,8 +8,11 @@
 import Foundation
 import UIKit
 import Combine
+import SwinjectStoryboard
 
 final class ReasonsBoxViewController: UIViewController {
+    let container = SwinjectStoryboard.defaultContainer
+    
     static let identifier = "ReasonsBoxViewController"
     
     @IBOutlet weak var containerView: UIView!
@@ -18,8 +21,13 @@ final class ReasonsBoxViewController: UIViewController {
     
     var tableView: UITableView!
     var completion: (() -> Void)?
+    
+    var reasons: [MeditationReason]
 
     init() {
+        let repository = container.resolve(MeditationReasonRepository.self)!
+        reasons = repository.getReasons()
+        
         super.init(nibName: ReasonsBoxViewController.identifier, bundle: Bundle(for: ReasonsBoxViewController.self))
        
         self.modalPresentationStyle = .overCurrentContext
@@ -79,18 +87,19 @@ final class ReasonsBoxViewController: UIViewController {
 
 extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return meditationReasonList.count
+        return reasons.count
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         // We need this so that the cell shows the description of a motivation
         tableView.beginUpdates()
+
         tableView.endUpdates()
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: ReasonCell.identifier, for: indexPath) as! ReasonCell
-        let reason = meditationReasonList[indexPath.row]
+        let reason = reasons[indexPath.row]
         
         cell.configure(with: reason)
                 

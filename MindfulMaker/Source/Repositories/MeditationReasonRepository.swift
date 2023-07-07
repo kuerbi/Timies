@@ -8,5 +8,5 @@
 import Foundation
 
 protocol MeditationReasonRepository: AnyObject {
-    
+    func getReasons() -> [MeditationReason]
 }
