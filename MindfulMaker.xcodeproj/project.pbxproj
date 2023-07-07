@@ -500,7 +500,6 @@
 				4CF859FD2A587D64009AD481 /* Objects */,
 				4CF859FE2A587D8F009AD481 /* DTOs */,
 				4CF859FB2A587D1D009AD481 /* Repositories */,
-				4CF859F72A587C7E009AD481 /* Views */,
 				4CF859F52A587C59009AD481 /* Controllers */,
 				4CF85A042A587EF9009AD481 /* Components */,
 				4CFD7E792A4D7AA000DC230D /* Commands */,
@@ -525,13 +524,6 @@
 				4C99ECA72A55AAD7002FC0AC /* ReasonsBoxViewController.xib */,
 			);
 			path = Controllers;
-			sourceTree = "<group>";
-		};
-		4CF859F72A587C7E009AD481 /* Views */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Views;
 			sourceTree = "<group>";
 		};
 		4CF859F82A587C89009AD481 /* Components */ = {
