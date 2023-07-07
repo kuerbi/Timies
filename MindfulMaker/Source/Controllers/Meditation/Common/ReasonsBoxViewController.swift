@@ -34,6 +34,8 @@ final class ReasonsBoxViewController: UIViewController {
     var tableView: UITableView!
     var completion: (() -> Void)?
     
+    var lastSelectedIndexPath: IndexPath?
+    
     var reasons: [ReasonsWithSelectable]
 
     init() {
@@ -109,20 +111,21 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        // We need this so that the cell shows the description of a motivation
         tableView.beginUpdates()
-        
-        let selected = reasons[indexPath.row].isSelected
-        
-        for i in 0..<reasons.count {
-            reasons[i].isSelected = false
+        // We need this so that the cell shows the description of a motivation
+        if let lastSelectedIndexPath = lastSelectedIndexPath {
+            if indexPath == lastSelectedIndexPath {
+                let reason = reasons[indexPath.row]
+                reason.isSelected = !reason.isSelected
+                
+                if reason.isSelected {
+                    tableView.deselectRow(at: indexPath, animated: true)
+                }
+            }
         }
         
-        reasons[indexPath.row].isSelected = !selected
-        
+        lastSelectedIndexPath = indexPath
         tableView.endUpdates()
-        
-        tableView.reloadData()
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
