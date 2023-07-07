@@ -552,8 +552,6 @@
 			children = (
 				4CFD7E612A4D6B6E00DC230D /* MeditationRepository.swift */,
 				4CFD7E632A4D6C1500DC230D /* MeditationRepositoryImpl.swift */,
-				4CFD7E652A4D6E7C00DC230D /* MeditationSessionRepository.swift */,
-				4CFD7E672A4D6EB100DC230D /* MeditationSessionRepositoryImpl.swift */,
 				4C17A3302A5317A8009B6936 /* SoundRepository.swift */,
 				4CA33C6F2A546DC10095A53F /* SoundRepositoryImpl.swift */,
 				4C17A3342A531C73009B6936 /* MusicRepository.swift */,
@@ -596,6 +594,8 @@
 			isa = PBXGroup;
 			children = (
 				4CF85A052A587F43009AD481 /* Domains */,
+				4CF85A0C2A5886B4009AD481 /* DTOs */,
+				4CF85A0D2A5886F7009AD481 /* Repositories */,
 				4CF85A002A587DBC009AD481 /* Controllers */,
 				4CF85A062A587F66009AD481 /* Components */,
 			);
@@ -679,11 +679,27 @@
 			path = Components;
 			sourceTree = "<group>";
 		};
+		4CF85A0C2A5886B4009AD481 /* DTOs */ = {
+			isa = PBXGroup;
+			children = (
+				4CFD7E6F2A4D714C00DC230D /* MeditationSessionDTO.swift */,
+			);
+			path = DTOs;
+			sourceTree = "<group>";
+		};
+		4CF85A0D2A5886F7009AD481 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				4CFD7E652A4D6E7C00DC230D /* MeditationSessionRepository.swift */,
+				4CFD7E672A4D6EB100DC230D /* MeditationSessionRepositoryImpl.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
 		4CFD7E6E2A4D713C00DC230D /* DTOs */ = {
 			isa = PBXGroup;
 			children = (
 				4C6CC29C2A582DF500FF689B /* DTO.swift */,
-				4CFD7E6F2A4D714C00DC230D /* MeditationSessionDTO.swift */,
 			);
 			path = DTOs;
 			sourceTree = "<group>";
