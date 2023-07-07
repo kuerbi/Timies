@@ -112,7 +112,7 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.beginUpdates()
-        // We need this so that the cell shows the description of a motivation
+
         if let lastSelectedIndexPath = lastSelectedIndexPath {
             if indexPath == lastSelectedIndexPath {
                 let reason = reasons[indexPath.row]
@@ -126,6 +126,7 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
         
         lastSelectedIndexPath = indexPath
         tableView.endUpdates()
+        tableView.scrollToRow(at: indexPath, at: .bottom, animated: true)
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {

@@ -23,20 +23,16 @@ final class ReasonCell: UITableViewCell {
 
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
-
-        self.selected(selected)
+        
+        descriptionLabel.isHidden = !selected
+        circleImageView.image = UIImage(systemName: selected ? "checkmark.circle.fill" : "circle")
     }
-    
-    func selected(_ yes: Bool) {
-        descriptionLabel.isHidden = !yes
-        circleImageView.image = UIImage(systemName: yes ? "checkmark.circle.fill" : "circle")
-    }
-    
+        
     func configure(with reason: ReasonsWithSelectable) {
         self.reason = reason
         
         titleLabel.text = reason.title
         descriptionLabel.text = reason.description
-        selected(reason.isSelected)
+        // selected(reason.isSelected)
     }
 }
