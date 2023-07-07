@@ -35,11 +35,14 @@ final class ReasonsBoxViewController: UIViewController {
         super.viewDidLoad()
         
         containerView.backgroundColor = .clear
+        viewForPlaceholder.backgroundColor = .red
+        
+        print(containerView.frame)
         
         setupTableView()
         setupContentView()
     }
-    
+        
     func setupTableView() {
         tableView = UITableView(frame: containerView.frame)
         
