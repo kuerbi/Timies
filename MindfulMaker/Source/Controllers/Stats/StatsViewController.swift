@@ -9,8 +9,8 @@ import UIKit
 import RealmSwift
 import SwinjectStoryboard
 
-final class HistoryViewController: UIViewController {
-    static let storyboardID = "HistoryView"
+final class StatsViewController: UIViewController {
+    static let storyboardID = "StatsView"
         
     @IBOutlet weak var tableView: UITableView!
     
@@ -60,7 +60,7 @@ final class HistoryViewController: UIViewController {
     }
 }
 
-extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
+extension StatsViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         
         if section == 0 {

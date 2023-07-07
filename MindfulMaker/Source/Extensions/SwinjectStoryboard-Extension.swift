@@ -77,7 +77,7 @@ extension SwinjectStoryboard {
         }
         
         
-        defaultContainer.storyboardInitCompleted(HistoryViewController.self) { r, vc in
+        defaultContainer.storyboardInitCompleted(StatsViewController.self) { r, vc in
             vc.sessionRepository = r.resolve(MeditationSessionRepository.self)
             vc.meditationService = r.resolve(MeditationService.self)
         }

@@ -572,7 +572,7 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
         <!--Stats-->
         <scene sceneID="gES-M8-8WU">
             <objects>
-                <viewController storyboardIdentifier="HistoryView" id="Vfe-zv-ayt" customClass="HistoryViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="StatsView" id="Vfe-zv-ayt" customClass="StatsViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="krd-hD-reL">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
