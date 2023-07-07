@@ -12,6 +12,6 @@ class MyTabBarController: UITabBarController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        tabBar.tintColor = UIColor.purple
+        tabBar.tintColor = UIColor.systemPurple
     }
 }

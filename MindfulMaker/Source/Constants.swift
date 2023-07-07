@@ -11,7 +11,7 @@ struct K {
     static let appName = "Mindful Maker"
     
     struct Colors {
-        static let editableColor = UIColor.systemBlue
+        static let editableColor = UIColor.systemPurple
     }
     
     struct UserDefaults {
