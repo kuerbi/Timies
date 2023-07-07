@@ -24,7 +24,7 @@ struct MeditationSectionDTO {
         )
     }
     
-    static func fromObject(_ meditationSectionObject: MeditationSectionObject) -> MeditationSectionDTO {
+    static func fromObject(_ meditationSectionObject: SectionObject) -> MeditationSectionDTO {
         return MeditationSectionDTO(
             id: meditationSectionObject.id,
             type: meditationSectionObject.type,

@@ -26,7 +26,7 @@ import RealmSwift
     case server
 }
 
-final class MeditationSectionObject : Object {
+final class SectionObject : Object {
     @objc dynamic var id: String = UUID().uuidString
 
     // Section Type can be a duration or a sound or backgroudn music

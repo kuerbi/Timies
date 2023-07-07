@@ -69,7 +69,7 @@ final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                     object.subtitle = meditation.subtitle
                     
                     meditation.sections.forEach { section in
-                        let meditationSectionObject = MeditationSectionObject()
+                        let meditationSectionObject = SectionObject()
             
                         meditationSectionObject.type = section.type
                         meditationSectionObject.path = section.path
@@ -96,7 +96,7 @@ final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                 object.subtitle = meditation.subtitle
                 
                 for section in meditation.sections {
-                    let sectionObject = MeditationSectionObject()
+                    let sectionObject = SectionObject()
                     
                     sectionObject.duration = section.duration
                     sectionObject.path = section.path
@@ -116,7 +116,7 @@ final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
     func deleteSectionFrom(meditation: Meditation, section: MeditationSection) {
         do {
             try! realm.write {
-                if let sectionObject = realm.object(ofType: MeditationSectionObject.self, forPrimaryKey: section.id) {
+                if let sectionObject = realm.object(ofType: SectionObject.self, forPrimaryKey: section.id) {
                     realm.delete(sectionObject)
                 } else {
                     print("Ups i have nothing deleted")

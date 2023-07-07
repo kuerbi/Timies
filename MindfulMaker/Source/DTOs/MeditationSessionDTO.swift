@@ -26,7 +26,7 @@ struct MeditationSessionDTO {
         )
     }
     
-    static func fromObject(_ meditationSession: MeditationSessionObject) -> MeditationSessionDTO {
+    static func fromObject(_ meditationSession: SessionObject) -> MeditationSessionDTO {
         return MeditationSessionDTO(
             id: meditationSession.id,
             meditationId: meditationSession.id,

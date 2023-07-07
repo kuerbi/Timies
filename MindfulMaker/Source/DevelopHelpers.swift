@@ -45,7 +45,7 @@ final class DevelopHelpers {
     
     static func createRandomSections() -> [MeditationSection] {
         var sections = [MeditationSection]()
-        var num = Int.random(in: 2...5)
+        let num = Int.random(in: 2...5)
         
         for _ in 1...num {
             sections.append(createRandomSection())
@@ -59,7 +59,8 @@ final class DevelopHelpers {
             let meditation = Meditation(
                 title: Lorem.word,
                 subtitle: Lorem.words(2),
-                sections: createRandomSections())
+                sections: createRandomSections()
+            )
             
             meditationRepository.create(meditation: meditation)
         }

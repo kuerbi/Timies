@@ -16,7 +16,7 @@ import RealmSwift
   case veryhappy
 }
 
-final class MeditationSessionObject: Object {
+final class SessionObject: Object {
     @objc dynamic var id: String = UUID().uuidString
 
     @objc dynamic var meditationId: String = ""
