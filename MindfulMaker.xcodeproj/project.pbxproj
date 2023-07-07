@@ -345,7 +345,7 @@
 		4C2E954D2A48339400D20878 /* Meditation */ = {
 			isa = PBXGroup;
 			children = (
-				4C2E954F2A4833E700D20878 /* common */,
+				4C2E954F2A4833E700D20878 /* Common */,
 				4C5CEEDA2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift */,
 				4C90C7F52A46E58E00964C45 /* MeditationDetailViewController.swift */,
 				4C9104F22A404C8000C9DB46 /* MeditationViewController.swift */,
@@ -362,12 +362,11 @@
 			path = Stats;
 			sourceTree = "<group>";
 		};
-		4C2E954F2A4833E700D20878 /* common */ = {
+		4C2E954F2A4833E700D20878 /* Common */ = {
 			isa = PBXGroup;
 			children = (
 				4CF895C92A4ED62D00D25774 /* SectionChangerSheetViewController.swift */,
 				4C99ECBC2A55AF22002FC0AC /* SectionChangerSheetViewController.xib */,
-				4CA1B80A2A4744C1007061A5 /* MyTabBarController.swift */,
 				4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */,
 				4C99ECB52A55AD1D002FC0AC /* DisruptMeditationAlertViewController.xib */,
 				4C373DAC2A555B8100F3BAB8 /* SeshAlertViewController.swift */,
@@ -375,7 +374,7 @@
 				4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */,
 				4C99ECA72A55AAD7002FC0AC /* ReasonsBoxViewController.xib */,
 			);
-			path = common;
+			path = Common;
 			sourceTree = "<group>";
 		};
 		4C2E95502A48341200D20878 /* Meditation */ = {
@@ -409,6 +408,7 @@
 		4C5747BF2A37180900D63C9C /* Controllers */ = {
 			isa = PBXGroup;
 			children = (
+				4C6CC2952A58041F00FF689B /* Common */,
 				4C373DB22A55692500F3BAB8 /* Settings */,
 				4C2E954D2A48339400D20878 /* Meditation */,
 				4C2E954E2A4833D700D20878 /* Stats */,
@@ -434,6 +434,14 @@
 				4C2E95502A48341200D20878 /* Meditation */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		4C6CC2952A58041F00FF689B /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				4CA1B80A2A4744C1007061A5 /* MyTabBarController.swift */,
+			);
+			path = Common;
 			sourceTree = "<group>";
 		};
 		4C7BF7562A48AEF7000034BC /* Meditation */ = {
