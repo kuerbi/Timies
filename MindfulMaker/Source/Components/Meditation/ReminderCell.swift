@@ -42,7 +42,5 @@ final class ReminderCell: UITableViewCell {
     override func setEditing(_ editing: Bool, animated: Bool) {
         messageLabel.textColor = editing ? K.Colors.editableColor : defaultColor
         editButton.isHidden = !editing
-        
-        print("H#")
     }
 }
