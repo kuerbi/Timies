@@ -110,6 +110,7 @@
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
+                <outlet property="reasonButton" destination="S8M-X9-eG6" id="bUR-qi-Stq"/>
                 <outlet property="subtitleTextField" destination="dGa-m6-djQ" id="zNy-pW-3JP"/>
                 <outlet property="titleTextField" destination="WN3-ce-mhd" id="zkH-nR-SNq"/>
             </connections>

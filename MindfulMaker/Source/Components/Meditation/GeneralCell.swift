@@ -12,7 +12,11 @@ class GeneralCell: UITableViewCell {
     
     @IBOutlet weak var titleTextField: UITextField!
     @IBOutlet weak var subtitleTextField: UITextField!
+    @IBOutlet weak var reasonButton: UIButton!
     
+    
+    var defaultTextColor: UIColor!
+        
     override func awakeFromNib() {
         super.awakeFromNib()
         
@@ -30,17 +34,34 @@ class GeneralCell: UITableViewCell {
         contentView.backgroundColor = .white
         contentView.layer.cornerRadius = 16.0
         
+        defaultTextColor = titleTextField.textColor
+        
         setupTextFields()
     }
     
+    override func setEditing(_ editing: Bool, animated: Bool) {
+        super.setEditing(editing, animated: animated)
+        
+        if editing {
+            titleTextField.setPlaceholder(string: titleTextField.text ?? "", color: UIColor.tintColor)
+            titleTextField.setTextColor(UIColor.tintColor)
+            subtitleTextField.setPlaceholder(string: subtitleTextField.text ?? "", color: UIColor.tintColor)
+            subtitleTextField.setTextColor(UIColor.tintColor)
+            
+            reasonButton.setTitleColor(UIColor.tintColor, for: .normal)
+        } else {
+            titleTextField.setTextColor(defaultTextColor)
+            subtitleTextField.setTextColor(defaultTextColor)
+            reasonButton.setTitleColor(defaultTextColor, for: .normal)
+        }
+    }
     
     @IBAction func reasonButtonPressed(_ sender: UIButton) {
         if isEditing {
             showReasonsBox()
         }
     }
-    
-    
+        
     private func showReasonsBox() {
         let reasonsBoxViewController = ReasonsBoxViewController()
         // TODO: Show callback should return a MeditationReason Domain Object with infos about the reason
@@ -50,30 +71,12 @@ class GeneralCell: UITableViewCell {
     }
     
     
-    
     private func setupTextFields() {
-        let font = UIFont.systemFont(ofSize: 16.0)
-        
         let textColor = UIColor(named: "MyBlack")!
-        
-        let attributes: [NSAttributedString.Key: Any] = [
-            .font: font,
-            .foregroundColor: textColor
-        ]
-        
-        let titleAttributedString: NSAttributedString = NSAttributedString(
-            string: "Title",
-            attributes: attributes
-        )
-        
-        let subtitleAttributedString: NSAttributedString = NSAttributedString(
-            string: "Subtitle",
-            attributes: attributes
-        )
         
         titleTextField.textColor = textColor
         subtitleTextField.textColor = textColor
-        titleTextField.attributedPlaceholder = titleAttributedString
-        subtitleTextField.attributedPlaceholder = subtitleAttributedString
+        titleTextField.setPlaceholder(string: "Title", color: textColor)
+        subtitleTextField.setPlaceholder(string: "Subtitle", color: textColor)
     }
 }

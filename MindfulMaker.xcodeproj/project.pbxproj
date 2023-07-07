@@ -44,6 +44,7 @@
 		4C6CC2902A56F54700FF689B /* Toast in Frameworks */ = {isa = PBXBuildFile; productRef = 4C6CC28F2A56F54700FF689B /* Toast */; };
 		4C6CC2932A56F8A800FF689B /* GeneralCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6CC2912A56F8A800FF689B /* GeneralCell.swift */; };
 		4C6CC2942A56F8A800FF689B /* GeneralCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C6CC2922A56F8A800FF689B /* GeneralCell.xib */; };
+		4C6CC2972A58130800FF689B /* UITextField+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6CC2962A58130800FF689B /* UITextField+Extension.swift */; };
 		4C6E9EAF2A45AAA0005C821C /* StatsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6E9EAE2A45AA9F005C821C /* StatsViewController.swift */; };
 		4C6E9EB22A45AB54005C821C /* HistoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6E9EB02A45AB54005C821C /* HistoryCell.swift */; };
 		4C6E9EB32A45AB54005C821C /* HistoryCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C6E9EB12A45AB54005C821C /* HistoryCell.xib */; };
@@ -175,6 +176,7 @@
 		4C6CC2892A56D37B00FF689B /* MeditationSectionCommandAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionCommandAudio.swift; sourceTree = "<group>"; };
 		4C6CC2912A56F8A800FF689B /* GeneralCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralCell.swift; sourceTree = "<group>"; };
 		4C6CC2922A56F8A800FF689B /* GeneralCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = GeneralCell.xib; sourceTree = "<group>"; };
+		4C6CC2962A58130800FF689B /* UITextField+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITextField+Extension.swift"; sourceTree = "<group>"; };
 		4C6E9EAE2A45AA9F005C821C /* StatsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsViewController.swift; sourceTree = "<group>"; };
 		4C6E9EB02A45AB54005C821C /* HistoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryCell.swift; sourceTree = "<group>"; };
 		4C6E9EB12A45AB54005C821C /* HistoryCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HistoryCell.xib; sourceTree = "<group>"; };
@@ -566,6 +568,7 @@
 				4CF895CD2A4EFAB500D25774 /* UIButton+Extension.swift */,
 				4CA33C6B2A543C530095A53F /* SwinjectStoryboard-Extension.swift */,
 				4C99EC7F2A558E75002FC0AC /* String+Extension.swift */,
+				4C6CC2962A58130800FF689B /* UITextField+Extension.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -871,6 +874,7 @@
 				4CEFD0D22A41C70B00A02FB2 /* MeditationSectionObject.swift in Sources */,
 				4C5747CB2A372C8E00D63C9C /* MeditationServiceDelegate.swift in Sources */,
 				4C5747C42A371D4D00D63C9C /* MeditationSection.swift in Sources */,
+				4C6CC2972A58130800FF689B /* UITextField+Extension.swift in Sources */,
 				4C7BF76B2A4ACF74000034BC /* MeditationSectionCommandMusic.swift in Sources */,
 				4CA3E2122A3C85F300BE9E2F /* SetupViewController.swift in Sources */,
 				4CEFD0D62A41CCDF00A02FB2 /* Utils.swift in Sources */,

@@ -56,19 +56,33 @@ final class MeditationDetailViewController: UIViewController {
         
         updateInfoBox()
         
+//        if isCreatingNew {
+//            setEditing(true)
+//            meditationService.meditation = Meditation(title: "No Title".localized(), subtitle: "No Subtitle".localized(), sections: [])
+//        }
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+                
+        navigationController?.navigationBar.isHidden = false
+        navigationController?.interactivePopGestureRecognizer?.isEnabled = true
+                
+        isPreviewMusicPaused = UserDefaults.standard.bool(forKey: K.UserDefaults.previewMusicPaused)
+        
+        if !isPreviewMusicPaused {
+            meditationService.playPreviewMusic()
+        }
+        
         if isCreatingNew {
             setEditing(true)
             meditationService.meditation = Meditation(title: "No Title".localized(), subtitle: "No Subtitle".localized(), sections: [])
         }
+        
+        previewPauseButton.setImage(UIImage(systemName: isPreviewMusicPaused ? "play.circle": "pause.circle"), for: .normal)
     }
     
     override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-
-//        if isCreatingNew {
-//            showReasonsBox()
-//        }
-//
         if isCreatingNew {
             generalCell?.setEditing(true, animated: false)
         }
@@ -158,23 +172,6 @@ final class MeditationDetailViewController: UIViewController {
         }
     }
 
-    
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-                
-        navigationController?.navigationBar.isHidden = false
-        navigationController?.interactivePopGestureRecognizer?.isEnabled = true
-                
-        isPreviewMusicPaused = UserDefaults.standard.bool(forKey: K.UserDefaults.previewMusicPaused)
-        
-        if !isPreviewMusicPaused {
-            meditationService.playPreviewMusic()
-        }
-        
-        previewPauseButton.setImage(UIImage(systemName: isPreviewMusicPaused ? "play.circle": "pause.circle"), for: .normal)
-    }
-    
-    
     @IBAction func previewPauseButtonPressed(_ sender: UIButton) {
         let userDefaults = UserDefaults.standard
         
@@ -444,7 +441,6 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     let section = sections[indexPath.row]
                     
                     cell.configure(with: section)
-              
                   }
                 
                 return cell
