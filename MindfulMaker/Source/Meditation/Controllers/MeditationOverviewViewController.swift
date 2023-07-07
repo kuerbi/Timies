@@ -123,7 +123,6 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-       // Meditation.global = meditations[indexPath.row]
         selectedMeditation = meditations[indexPath.row]
         performSegue(withIdentifier: K.Segues.goToMeditationDetail, sender: self)
     }
