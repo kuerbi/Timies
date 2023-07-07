@@ -15,7 +15,7 @@ class GeneralCell: UITableViewCell {
     @IBOutlet weak var reasonButton: UIButton!
     
     
-    var defaultTextColor: UIColor!
+    weak var defaultTextColor: UIColor!
         
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -40,27 +40,24 @@ class GeneralCell: UITableViewCell {
     }
     
     override func setEditing(_ editing: Bool, animated: Bool) {
+        var color = editing ? K.Colors.editableColor : defaultTextColor!
         
-//        if editing {
-//            titleTextField.textColor = UIColor.tintColor
-//            subtitleTextField.textColor = UIColor.tintColor
-//            
-//            titleTextField.setPlaceholder(string: titleTextField.text ?? "Title", color: UIColor.tintColor)
-//            subtitleTextField.setPlaceholder(string: subtitleTextField.text ?? "Subtitle", color: UIColor.tintColor)
-//
-//            reasonButton.setTitleColor(UIColor.tintColor, for: .normal)
-//        } else {
-//            titleTextField.textColor = defaultTextColor
-//            subtitleTextField.textColor = defaultTextColor
-//            
-//            reasonButton.setTitleColor(defaultTextColor, for: .normal)
-//        }
+        reasonButton.setTitleColor(color, for: .normal)
+        titleTextField.textColor = color
+        subtitleTextField.textColor = color
+        titleTextField.setPlaceholder(string: titleTextField.placeholder ?? "Foo Title", color: color)
+        subtitleTextField.setPlaceholder(string: subtitleTextField.placeholder ?? "Foo Subtitle", color: color)
     }
     
     @IBAction func reasonButtonPressed(_ sender: UIButton) {
         if isEditing {
             showReasonsBox()
         }
+    }
+    
+    func configure(with meditation: Meditation) {
+        titleTextField.text = meditation.title
+        subtitleTextField.text = meditation.subtitle
     }
         
     private func showReasonsBox() {
@@ -77,7 +74,7 @@ class GeneralCell: UITableViewCell {
         
         titleTextField.textColor = textColor
         subtitleTextField.textColor = textColor
-        titleTextField.setPlaceholder(string: "Title", color: textColor)
-        subtitleTextField.setPlaceholder(string: "Subtitle", color: textColor)
+        titleTextField.setPlaceholder(string: "Title 1", color: textColor)
+        subtitleTextField.setPlaceholder(string: "Subtitle 2", color: textColor)
     }
 }

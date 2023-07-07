@@ -55,11 +55,6 @@ final class MeditationDetailViewController: UIViewController {
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
         
         updateInfoBox()
-        
-//        if isCreatingNew {
-//            setEditing(true)
-//            meditationService.meditation = Meditation(title: "No Title".localized(), subtitle: "No Subtitle".localized(), sections: [])
-//        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -76,7 +71,7 @@ final class MeditationDetailViewController: UIViewController {
         
         if isCreatingNew {
             setEditing(true)
-            meditationService.meditation = Meditation(title: "No Title".localized(), subtitle: "No Subtitle".localized(), sections: [])
+            meditationService.meditation = Meditation.empty()
         }
         
         previewPauseButton.setImage(UIImage(systemName: isPreviewMusicPaused ? "play.circle": "pause.circle"), for: .normal)
@@ -412,6 +407,8 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.section == TableViewSections.general.rawValue {
             generalCell = tableView.dequeueReusableCell(withIdentifier: GeneralCell.identifier, for: indexPath) as? GeneralCell
+            
+            generalCell?.configure(with: meditationService.meditation)
             
             return generalCell!
         } else if indexPath.section == TableViewSections.reminder.rawValue {
