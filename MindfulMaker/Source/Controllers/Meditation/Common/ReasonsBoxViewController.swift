@@ -12,9 +12,9 @@ import Combine
 final class ReasonsBoxViewController: UIViewController {
     static let identifier = "ReasonsBoxViewController"
     
-    @IBOutlet weak var placeholderView: UIView!
-    @IBOutlet weak var viewForPlaceholder: UIView!
     @IBOutlet weak var containerView: UIView!
+    @IBOutlet weak var viewForPlaceholder: UIView!
+    @IBOutlet weak var contentView: UIView!
     @IBOutlet weak var okayButton: UIButton!
     
     var tableView: UITableView?
@@ -34,16 +34,16 @@ final class ReasonsBoxViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        placeholderView.backgroundColor = .clear
+        containerView.backgroundColor = .clear
         
         setupTableView()
-        setupContainerView()
+        setupContentView()
     }
     
     func setupTableView() {
-        tableView = UITableView(frame: placeholderView.frame)
+        tableView = UITableView(frame: containerView.frame)
         
-        placeholderView.removeFromSuperview()
+        containerView.removeFromSuperview()
         viewForPlaceholder.insertSubview(tableView!, at: 0)
 
         tableView?.dataSource = self
@@ -57,8 +57,8 @@ final class ReasonsBoxViewController: UIViewController {
         tableView?.backgroundColor = UIColor.clear
     }
     
-    func setupContainerView() {
-        containerView.layer.cornerRadius = 16
+    func setupContentView() {
+        contentView.layer.cornerRadius = 16
     }
     
     func show(animated: Bool, completion: @escaping () -> Void) {

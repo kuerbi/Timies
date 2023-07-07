@@ -12,9 +12,9 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ReasonsBoxViewController" customModule="MindfulMaker" customModuleProvider="target">
             <connections>
-                <outlet property="containerView" destination="zqQ-gJ-9jD" id="g8x-PJ-DgV"/>
+                <outlet property="containerView" destination="NBS-YY-Dap" id="29e-iI-kMZ"/>
+                <outlet property="contentView" destination="zqQ-gJ-9jD" id="g8x-PJ-DgV"/>
                 <outlet property="okayButton" destination="zUx-va-5XJ" id="QMN-nr-bs0"/>
-                <outlet property="placeholderView" destination="NBS-YY-Dap" id="29e-iI-kMZ"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
                 <outlet property="viewForPlaceholder" destination="RIi-6l-DrM" id="lNv-p3-IUw"/>
             </connections>
@@ -24,7 +24,7 @@
             <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zqQ-gJ-9jD" userLabel="ContainerView">
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zqQ-gJ-9jD" userLabel="ContentView">
                     <rect key="frame" x="16" y="36" width="343" height="615"/>
                     <subviews>
                         <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RIi-6l-DrM">
@@ -48,7 +48,7 @@
                                     <color key="textColor" name="MyBlack"/>
                                     <nil key="highlightedColor"/>
                                 </label>
-                                <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="NBS-YY-Dap" userLabel="PlaceholderView">
+                                <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="NBS-YY-Dap" userLabel="ContainerView">
                                     <rect key="frame" x="0.0" y="80" width="311" height="423"/>
                                     <color key="backgroundColor" red="0.1843137255" green="0.97647058819999999" blue="0.36862745099999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                     <color key="tintColor" red="0.1843137255" green="0.97647058819999999" blue="0.36862745099999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
