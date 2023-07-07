@@ -13,8 +13,6 @@
 		4C17A3392A531FD3009B6936 /* DevelopHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C17A3382A531FD3009B6936 /* DevelopHelpers.swift */; };
 		4C22798F2A51371E0014FCE6 /* MeditationSectionCommandPause.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C22798E2A51371E0014FCE6 /* MeditationSectionCommandPause.swift */; };
 		4C2279DE2A5170550014FCE6 /* MeditationTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2279DD2A5170550014FCE6 /* MeditationTest.swift */; };
-		4C2279E02A5171600014FCE6 /* Realm in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279DF2A5171600014FCE6 /* Realm */; };
-		4C2279E22A5171600014FCE6 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279E12A5171600014FCE6 /* RealmSwift */; };
 		4C2279E82A5176F70014FCE6 /* Fixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2279E72A5176F70014FCE6 /* Fixtures.swift */; };
 		4C2279EB2A5177FD0014FCE6 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279EA2A5177FD0014FCE6 /* LoremSwiftum */; settings = {ATTRIBUTES = (Weak, ); }; };
 		4C2279ED2A51780B0014FCE6 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279EC2A51780B0014FCE6 /* LoremSwiftum */; };
@@ -88,8 +86,6 @@
 		4CA33C702A546DC10095A53F /* SoundRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA33C6F2A546DC10095A53F /* SoundRepositoryImpl.swift */; };
 		4CA33C782A547BD50095A53F /* MindfulMakerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA33C772A547BD50095A53F /* MindfulMakerUITests.swift */; };
 		4CA33C7A2A547BD50095A53F /* MindfulMakerUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA33C792A547BD50095A53F /* MindfulMakerUITestsLaunchTests.swift */; };
-		4CA33C812A547EB80095A53F /* Realm in Frameworks */ = {isa = PBXBuildFile; productRef = 4CA33C802A547EB80095A53F /* Realm */; };
-		4CA33C832A547EB80095A53F /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 4CA33C822A547EB80095A53F /* RealmSwift */; };
 		4CA33C852A547EB80095A53F /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 4CA33C842A547EB80095A53F /* LoremSwiftum */; };
 		4CA33C872A548ADA0095A53F /* RealmConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA33C862A548ADA0095A53F /* RealmConfiguration.swift */; };
 		4CA3E21E2A3CBD8F00BE9E2F /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA3E21D2A3CBD8F00BE9E2F /* TimerView.swift */; };
@@ -100,13 +96,13 @@
 		4CEFD0C42A40BC1000A02FB2 /* MeditationPrefinishViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0C32A40BC1000A02FB2 /* MeditationPrefinishViewController.swift */; };
 		4CEFD0C92A41951900A02FB2 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0C82A41951800A02FB2 /* NotificationManager.swift */; };
 		4CEFD0CB2A4198FE00A02FB2 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0CA2A4198FE00A02FB2 /* Constants.swift */; };
-		4CEFD0CE2A41C54C00A02FB2 /* Realm in Frameworks */ = {isa = PBXBuildFile; productRef = 4CEFD0CD2A41C54C00A02FB2 /* Realm */; };
-		4CEFD0D02A41C54C00A02FB2 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 4CEFD0CF2A41C54C00A02FB2 /* RealmSwift */; };
 		4CEFD0D22A41C70B00A02FB2 /* SectionObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0D12A41C70B00A02FB2 /* SectionObject.swift */; };
 		4CEFD0D62A41CCDF00A02FB2 /* Utils.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0D52A41CCDF00A02FB2 /* Utils.swift */; };
 		4CEFD0DF2A42ED5D00A02FB2 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4CEFD0DE2A42ED5D00A02FB2 /* AVFoundation.framework */; };
 		4CEFD0E32A4366B900A02FB2 /* SessionObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0E22A4366B900A02FB2 /* SessionObject.swift */; };
 		4CF859F22A586F81009AD481 /* MyNavigationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CF859F12A586F81009AD481 /* MyNavigationController.swift */; };
+		4CF85A092A58858A009AD481 /* Realm in Frameworks */ = {isa = PBXBuildFile; productRef = 4CF85A082A58858A009AD481 /* Realm */; };
+		4CF85A0B2A58858A009AD481 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 4CF85A0A2A58858A009AD481 /* RealmSwift */; };
 		4CF895C62A4EC2C500D25774 /* MeditationStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CF895C52A4EC2C500D25774 /* MeditationStats.swift */; };
 		4CF895CB2A4ED62D00D25774 /* SectionChangerSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CF895C92A4ED62D00D25774 /* SectionChangerSheetViewController.swift */; };
 		4CF895CE2A4EFAB500D25774 /* UIButton+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CF895CD2A4EFAB500D25774 /* UIButton+Extension.swift */; };
@@ -274,8 +270,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4C2279E22A5171600014FCE6 /* RealmSwift in Frameworks */,
-				4C2279E02A5171600014FCE6 /* Realm in Frameworks */,
 				4C2279ED2A51780B0014FCE6 /* LoremSwiftum in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -284,11 +278,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4CF85A092A58858A009AD481 /* Realm in Frameworks */,
 				4CEFD0DF2A42ED5D00A02FB2 /* AVFoundation.framework in Frameworks */,
-				4CEFD0D02A41C54C00A02FB2 /* RealmSwift in Frameworks */,
+				4CF85A0B2A58858A009AD481 /* RealmSwift in Frameworks */,
 				4C2279EB2A5177FD0014FCE6 /* LoremSwiftum in Frameworks */,
 				4C3B82A52A540F9000A26788 /* SwinjectStoryboard in Frameworks */,
-				4CEFD0CE2A41C54C00A02FB2 /* Realm in Frameworks */,
 				4C6CC2902A56F54700FF689B /* Toast in Frameworks */,
 				4CA33C622A5413970095A53F /* Swinject in Frameworks */,
 			);
@@ -298,8 +292,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4CA33C832A547EB80095A53F /* RealmSwift in Frameworks */,
-				4CA33C812A547EB80095A53F /* Realm in Frameworks */,
 				4CA33C852A547EB80095A53F /* LoremSwiftum in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -728,8 +720,6 @@
 			);
 			name = MindfulMakerTests;
 			packageProductDependencies = (
-				4C2279DF2A5171600014FCE6 /* Realm */,
-				4C2279E12A5171600014FCE6 /* RealmSwift */,
 				4C2279EC2A51780B0014FCE6 /* LoremSwiftum */,
 			);
 			productName = MindfulMakerTests;
@@ -750,12 +740,12 @@
 			);
 			name = MindfulMaker;
 			packageProductDependencies = (
-				4CEFD0CD2A41C54C00A02FB2 /* Realm */,
-				4CEFD0CF2A41C54C00A02FB2 /* RealmSwift */,
 				4C2279EA2A5177FD0014FCE6 /* LoremSwiftum */,
 				4C3B82A42A540F9000A26788 /* SwinjectStoryboard */,
 				4CA33C612A5413970095A53F /* Swinject */,
 				4C6CC28F2A56F54700FF689B /* Toast */,
+				4CF85A082A58858A009AD481 /* Realm */,
+				4CF85A0A2A58858A009AD481 /* RealmSwift */,
 			);
 			productName = MindfulMaker;
 			productReference = 4C991E6C2A37169000C0102A /* MindfulMaker.app */;
@@ -776,8 +766,6 @@
 			);
 			name = MindfulMakerUITests;
 			packageProductDependencies = (
-				4CA33C802A547EB80095A53F /* Realm */,
-				4CA33C822A547EB80095A53F /* RealmSwift */,
 				4CA33C842A547EB80095A53F /* LoremSwiftum */,
 			);
 			productName = MindfulMakerUITests;
@@ -818,11 +806,11 @@
 			);
 			mainGroup = 4C991E632A37169000C0102A;
 			packageReferences = (
-				4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */,
 				4C2279E92A5177FD0014FCE6 /* XCRemoteSwiftPackageReference "LoremSwiftum" */,
 				4C3B82A32A540F9000A26788 /* XCRemoteSwiftPackageReference "SwinjectStoryboard" */,
 				4CA33C602A5413970095A53F /* XCRemoteSwiftPackageReference "Swinject" */,
 				4C6CC28E2A56F54700FF689B /* XCRemoteSwiftPackageReference "toast-swift" */,
+				4CF85A072A58858A009AD481 /* XCRemoteSwiftPackageReference "realm-swift" */,
 			);
 			productRefGroup = 4C991E6D2A37169000C0102A /* Products */;
 			projectDirPath = "";
@@ -1420,7 +1408,7 @@
 				minimumVersion = 2.0.0;
 			};
 		};
-		4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */ = {
+		4CF85A072A58858A009AD481 /* XCRemoteSwiftPackageReference "realm-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/realm/realm-swift.git";
 			requirement = {
@@ -1431,16 +1419,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		4C2279DF2A5171600014FCE6 /* Realm */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */;
-			productName = Realm;
-		};
-		4C2279E12A5171600014FCE6 /* RealmSwift */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */;
-			productName = RealmSwift;
-		};
 		4C2279EA2A5177FD0014FCE6 /* LoremSwiftum */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 4C2279E92A5177FD0014FCE6 /* XCRemoteSwiftPackageReference "LoremSwiftum" */;
@@ -1466,29 +1444,19 @@
 			package = 4CA33C602A5413970095A53F /* XCRemoteSwiftPackageReference "Swinject" */;
 			productName = Swinject;
 		};
-		4CA33C802A547EB80095A53F /* Realm */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */;
-			productName = Realm;
-		};
-		4CA33C822A547EB80095A53F /* RealmSwift */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */;
-			productName = RealmSwift;
-		};
 		4CA33C842A547EB80095A53F /* LoremSwiftum */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 4C2279E92A5177FD0014FCE6 /* XCRemoteSwiftPackageReference "LoremSwiftum" */;
 			productName = LoremSwiftum;
 		};
-		4CEFD0CD2A41C54C00A02FB2 /* Realm */ = {
+		4CF85A082A58858A009AD481 /* Realm */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */;
+			package = 4CF85A072A58858A009AD481 /* XCRemoteSwiftPackageReference "realm-swift" */;
 			productName = Realm;
 		};
-		4CEFD0CF2A41C54C00A02FB2 /* RealmSwift */ = {
+		4CF85A0A2A58858A009AD481 /* RealmSwift */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 4CEFD0CC2A41C54C00A02FB2 /* XCRemoteSwiftPackageReference "realm-swift" */;
+			package = 4CF85A072A58858A009AD481 /* XCRemoteSwiftPackageReference "realm-swift" */;
 			productName = RealmSwift;
 		};
 /* End XCSwiftPackageProductDependency section */
