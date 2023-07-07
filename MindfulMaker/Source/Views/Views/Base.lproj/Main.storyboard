@@ -11,37 +11,6 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--Setup View Controller-->
-        <scene sceneID="TOR-39-cgh">
-            <objects>
-                <viewController id="fsP-rs-SgG" customClass="SetupViewController" customModule="MindfulMaker" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="1Ye-fl-dqP">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="647"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Y3y-2M-ieL">
-                                <rect key="frame" x="16" y="80" width="361" height="317"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <string key="text">Hallo,
-
-schön das du dich dazu entschieden hast mit Light Rose zu meditieren.
-
-Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
-</string>
-                                <fontDescription key="fontDescription" type="system" pointSize="24"/>
-                                <color key="textColor" name="MyBlack"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="wO7-yU-gc7"/>
-                        <color key="backgroundColor" name="Background"/>
-                    </view>
-                    <navigationItem key="navigationItem" id="3ZV-bh-wQy"/>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="vjM-mw-YcJ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="-2871" y="2005"/>
-        </scene>
         <!--My Tab Bar Controller-->
         <scene sceneID="P0p-Ng-czV">
             <objects>
@@ -87,7 +56,6 @@ Du verwendest die App scheinbar zum ersten mal. Daher wollen wir
                         <autoresizingMask key="autoresizingMask"/>
                     </toolbar>
                     <connections>
-                        <segue destination="fsP-rs-SgG" kind="show" identifier="rootToSetup" animates="NO" id="0GY-KU-NlH"/>
                         <segue destination="87p-vR-WoU" kind="relationship" relationship="rootViewController" id="YVJ-QC-yiw"/>
                     </connections>
                 </navigationController>

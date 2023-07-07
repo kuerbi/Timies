@@ -9,6 +9,23 @@ import Foundation
 import AVFoundation
 import RealmSwift
 
+enum MeditationState {
+    case none
+    case started
+    case runs
+    case pause
+    case resume
+    case prefinished
+    case finished
+    case canceled
+}
+
+protocol MeditationServiceDelegate {
+    func meditationService(_ meditationService: MeditationService, timeLeftInSeconds: Int)
+    func meditationService(_ meditationService: MeditationService, sectionChanged: MeditationSection)
+    func meditationService(_ meditationService: MeditationService, oldState: MeditationState, newState: MeditationState)
+}
+
 protocol MeditationService: AnyObject {    
     var delegate: MeditationServiceDelegate? { get set }
     var meditation: Meditation { get set }
