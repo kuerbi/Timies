@@ -40,19 +40,21 @@ class GeneralCell: UITableViewCell {
     }
     
     override func setEditing(_ editing: Bool, animated: Bool) {
-        super.setEditing(editing, animated: animated)
         
-        if editing {
-            titleTextField.setPlaceholder(string: titleTextField.text ?? "", color: UIColor.tintColor)
-            titleTextField.setTextColor(UIColor.tintColor)
-            subtitleTextField.setPlaceholder(string: subtitleTextField.text ?? "", color: UIColor.tintColor)
-            subtitleTextField.setTextColor(UIColor.tintColor)
-            reasonButton.setTitleColor(UIColor.tintColor, for: .normal)
-        } else {
-            titleTextField.setTextColor(defaultTextColor)
-            subtitleTextField.setTextColor(defaultTextColor)
-            reasonButton.setTitleColor(defaultTextColor, for: .normal)
-        }
+//        if editing {
+//            titleTextField.textColor = UIColor.tintColor
+//            subtitleTextField.textColor = UIColor.tintColor
+//            
+//            titleTextField.setPlaceholder(string: titleTextField.text ?? "Title", color: UIColor.tintColor)
+//            subtitleTextField.setPlaceholder(string: subtitleTextField.text ?? "Subtitle", color: UIColor.tintColor)
+//
+//            reasonButton.setTitleColor(UIColor.tintColor, for: .normal)
+//        } else {
+//            titleTextField.textColor = defaultTextColor
+//            subtitleTextField.textColor = defaultTextColor
+//            
+//            reasonButton.setTitleColor(defaultTextColor, for: .normal)
+//        }
     }
     
     @IBAction func reasonButtonPressed(_ sender: UIButton) {

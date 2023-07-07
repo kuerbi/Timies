@@ -42,8 +42,8 @@ final class SectionItemPreviewCell: UITableViewCell {
         super.setEditing(editing, animated: animated)
         
         if editing {
-            titleLabel.textColor = UIColor.tintColor
-            valueLabel.textColor = UIColor.tintColor
+            titleLabel.textColor = K.Colors.editableColor
+            valueLabel.textColor = K.Colors.editableColor
             actionButton.isHidden = true
         } else {
             titleLabel.textColor = defaultTextColor
@@ -51,9 +51,9 @@ final class SectionItemPreviewCell: UITableViewCell {
             actionButton.isHidden = false
         }
         
-        if isLastCell {
-            // applyDesignForLastCell(cellBounds: bounds)
-        }
+//        if isLastCell {
+//            // applyDesignForLastCell(cellBounds: bounds)
+//        }
         
       //  if isEditing { setReorderImageColor(.tintColor) }
     }

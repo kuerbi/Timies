@@ -31,4 +31,8 @@ final class ReminderCell: UITableViewCell {
         
         editButton.isHidden = true
     }
+    
+    override func setEditing(_ editing: Bool, animated: Bool) {
+        
+    }
 }

@@ -82,17 +82,10 @@ final class MeditationDetailViewController: UIViewController {
         previewPauseButton.setImage(UIImage(systemName: isPreviewMusicPaused ? "play.circle": "pause.circle"), for: .normal)
     }
     
-    override func viewDidAppear(_ animated: Bool) {
-        if isCreatingNew {
-            generalCell?.setEditing(true, animated: false)
-        }
-    }
-
     override func setEditing(_ editing: Bool, animated: Bool = true) {
         super.setEditing(editing, animated: animated)
         
         tableView.setEditing(editing, animated: true)
-        generalCell?.setEditing(editing, animated: false)
         
         if editing {
             meditationService.makeCopyOfMeditation()
@@ -319,10 +312,6 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             // TODO: Maybe should fix hardcoded values
             return indexPath.row == sections.count ? 88 : 53
         }
-    }
-    
-    func tableView(_ tableView: UITableView, canEditRowAt indexPath: IndexPath) -> Bool {
-        return indexPath.section == TableViewSections.sections.rawValue
     }
     
     func tableView(_ tableView: UITableView, editingStyleForRowAt indexPath: IndexPath) -> UITableViewCell.EditingStyle {
