@@ -32,15 +32,21 @@ final class ReasonsBoxViewController: UIViewController {
     @IBOutlet weak var okayButton: UIButton!
     
     var tableView: UITableView!
-    var completion: (() -> Void)?
+    var completion: ((_ reason: MeditationReason?) -> Void)?
     
     var lastSelectedIndexPath: IndexPath?
     
-    var reasons: [ReasonsWithSelectable]
-
+    var reasonsWithSelectable: [ReasonsWithSelectable]
+    
+    var reasons: [MeditationReason]
+    
+    var selectedReason: MeditationReason?
+    
     init() {
         let repository = container.resolve(MeditationReasonRepository.self)!
-        reasons = repository.getReasons().map({ reason in
+        reasons = repository.getReasons()
+        
+        reasonsWithSelectable = reasons.map({ reason in
             ReasonsWithSelectable(
                 title: reason.title,
                 description: reason.description,
@@ -69,7 +75,7 @@ final class ReasonsBoxViewController: UIViewController {
         
         setupTableView()
     }
-        
+    
     func setupTableView() {
         tableView = UITableView(frame: containerView.bounds)
         containerView.addSubview(tableView)
@@ -89,7 +95,7 @@ final class ReasonsBoxViewController: UIViewController {
         contentView.layer.cornerRadius = 16
     }
     
-    func show(animated: Bool, completion: @escaping () -> Void) {
+    func show(animated: Bool, completion: @escaping (_ reason: MeditationReason?) -> Void) {
         self.completion = completion
         
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
@@ -100,7 +106,7 @@ final class ReasonsBoxViewController: UIViewController {
     }
     
     @IBAction func okayButtonPressed(_ sender: UIButton) {
-        completion!()
+        completion!(selectedReason)
         dismiss(animated: true)
     }
 }
@@ -110,16 +116,23 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
         return reasons.count
     }
     
+    func tableView(_ tableView: UITableView, willSelectRowAt indexPath: IndexPath) -> IndexPath? {
+        selectedReason = reasons[indexPath.row]
+        
+        return indexPath
+    }
+    
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.beginUpdates()
-
+        
         if let lastSelectedIndexPath = lastSelectedIndexPath {
             if indexPath == lastSelectedIndexPath {
-                let reason = reasons[indexPath.row]
-                reason.isSelected = !reason.isSelected
+                let reasonWithSelectable = reasonsWithSelectable[indexPath.row]
+                reasonWithSelectable.isSelected = !reasonWithSelectable.isSelected
                 
-                if reason.isSelected {
+                if reasonWithSelectable.isSelected {
                     tableView.deselectRow(at: indexPath, animated: true)
+                    selectedReason = nil
                 }
             }
         }
@@ -131,13 +144,9 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: ReasonCell.identifier, for: indexPath) as! ReasonCell
-        let reason = reasons[indexPath.row]
-        
-        cell.configure(with: reason)
-        
-    
-        print(indexPath.row)
-                
+  
+        cell.configure(with: reasonsWithSelectable[indexPath.row])
+
         return cell
     }
     

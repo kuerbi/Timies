@@ -74,8 +74,8 @@ class GeneralCell: UITableViewCell {
     private func showReasonsBox() {
         let reasonsBoxViewController = ReasonsBoxViewController()
         // TODO: Show callback should return a MeditationReason Domain Object with infos about the reason
-        reasonsBoxViewController.show(animated: false) {
-            print("FOO")
+        reasonsBoxViewController.show(animated: false) { reason in
+            print(reason?.title)
         }
     }
     
