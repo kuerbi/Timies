@@ -48,6 +48,8 @@
 		4C6CC2992A582BAA00FF689B /* ReasonObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6CC2982A582BAA00FF689B /* ReasonObject.swift */; };
 		4C6CC29B2A582DE000FF689B /* MeditationReasonDTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6CC29A2A582DE000FF689B /* MeditationReasonDTO.swift */; };
 		4C6CC29D2A582DF500FF689B /* DTO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6CC29C2A582DF500FF689B /* DTO.swift */; };
+		4C6CC29F2A5830AB00FF689B /* MeditationReasonRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6CC29E2A5830AB00FF689B /* MeditationReasonRepository.swift */; };
+		4C6CC2A12A5830F300FF689B /* MeditationReasonRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6CC2A02A5830F300FF689B /* MeditationReasonRepositoryImpl.swift */; };
 		4C6E9EAF2A45AAA0005C821C /* StatsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6E9EAE2A45AA9F005C821C /* StatsViewController.swift */; };
 		4C6E9EB22A45AB54005C821C /* HistoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6E9EB02A45AB54005C821C /* HistoryCell.swift */; };
 		4C6E9EB32A45AB54005C821C /* HistoryCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C6E9EB12A45AB54005C821C /* HistoryCell.xib */; };
@@ -183,6 +185,8 @@
 		4C6CC2982A582BAA00FF689B /* ReasonObject.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ReasonObject.swift; sourceTree = "<group>"; };
 		4C6CC29A2A582DE000FF689B /* MeditationReasonDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationReasonDTO.swift; sourceTree = "<group>"; };
 		4C6CC29C2A582DF500FF689B /* DTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DTO.swift; sourceTree = "<group>"; };
+		4C6CC29E2A5830AB00FF689B /* MeditationReasonRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationReasonRepository.swift; sourceTree = "<group>"; };
+		4C6CC2A02A5830F300FF689B /* MeditationReasonRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationReasonRepositoryImpl.swift; sourceTree = "<group>"; };
 		4C6E9EAE2A45AA9F005C821C /* StatsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsViewController.swift; sourceTree = "<group>"; };
 		4C6E9EB02A45AB54005C821C /* HistoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryCell.swift; sourceTree = "<group>"; };
 		4C6E9EB12A45AB54005C821C /* HistoryCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HistoryCell.xib; sourceTree = "<group>"; };
@@ -653,6 +657,8 @@
 				4C17A3302A5317A8009B6936 /* SoundRepository.swift */,
 				4CA33C6F2A546DC10095A53F /* SoundRepositoryImpl.swift */,
 				4C17A3342A531C73009B6936 /* MusicRepository.swift */,
+				4C6CC29E2A5830AB00FF689B /* MeditationReasonRepository.swift */,
+				4C6CC2A02A5830F300FF689B /* MeditationReasonRepositoryImpl.swift */,
 			);
 			path = Repositories;
 			sourceTree = "<group>";
@@ -920,6 +926,7 @@
 				4CA1B80B2A4744C1007061A5 /* MyTabBarController.swift in Sources */,
 				4C4714122A52B2160005428B /* SectionChangerTimerView.swift in Sources */,
 				4CA1B8082A46F9EF007061A5 /* SectionItemPreviewCell.swift in Sources */,
+				4C6CC2A12A5830F300FF689B /* MeditationReasonRepositoryImpl.swift in Sources */,
 				4C4BBA442A4ADEC80014C6FD /* ReasonsBoxViewController.swift in Sources */,
 				4C373DAE2A555B8100F3BAB8 /* SeshAlertViewController.swift in Sources */,
 				4C6E9EB22A45AB54005C821C /* HistoryCell.swift in Sources */,
@@ -956,6 +963,7 @@
 				4C6BC33F2A39C3F2001F3E79 /* MeditationState.swift in Sources */,
 				4C4BBA4A2A4AE4C20014C6FD /* ReasonCell.swift in Sources */,
 				4CEFD0C92A41951900A02FB2 /* NotificationManager.swift in Sources */,
+				4C6CC29F2A5830AB00FF689B /* MeditationReasonRepository.swift in Sources */,
 				4C4714142A52B2550005428B /* SectionChangerSoundView.swift in Sources */,
 				4C17A3372A531C95009B6936 /* SectionChangerMusicView.swift in Sources */,
 				4CEFD0CB2A4198FE00A02FB2 /* Constants.swift in Sources */,
