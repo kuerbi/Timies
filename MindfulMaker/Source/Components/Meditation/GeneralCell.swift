@@ -75,7 +75,7 @@ class GeneralCell: UITableViewCell {
         let reasonsBoxViewController = ReasonsBoxViewController()
         // TODO: Show callback should return a MeditationReason Domain Object with infos about the reason
         reasonsBoxViewController.show(animated: false) { reason in
-            print(reason?.title)
+            self.reasonButton.setText(reason?.title ?? "No Reason")
         }
     }
     
