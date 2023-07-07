@@ -32,8 +32,8 @@
                                             <constraint firstAttribute="height" constant="32" id="k2z-5u-IiD"/>
                                         </constraints>
                                     </imageView>
-                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="ZyV-HM-Knd">
-                                        <rect key="frame" x="48" y="0.0" width="331" height="103"/>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillProportionally" translatesAutoresizingMaskIntoConstraints="NO" id="ZyV-HM-Knd">
+                                        <rect key="frame" x="48" y="0.0" width="331" height="99"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="751" text="Verbesserte kognitive Funktion" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8a8-58-bVe" userLabel="title">
                                                 <rect key="frame" x="0.0" y="0.0" width="331" height="32"/>
@@ -45,7 +45,7 @@
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cHS-ea-YRP" userLabel="description">
-                                                <rect key="frame" x="0.0" y="36" width="331" height="67"/>
+                                                <rect key="frame" x="0.0" y="32" width="331" height="67"/>
                                                 <string key="text">Ich praktiziere Meditation, um Stress abzubauen und innere Ruhe zu finden. Ich möchte lernen, meinen Geist zu beruhigen und eine tiefere Entspannung zu erleben.</string>
                                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                                 <color key="textColor" name="MyBlack"/>
