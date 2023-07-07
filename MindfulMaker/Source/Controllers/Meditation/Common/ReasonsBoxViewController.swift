@@ -10,6 +10,18 @@ import UIKit
 import Combine
 import SwinjectStoryboard
 
+class ReasonsWithSelectable {
+    let title: String
+    let description: String
+    var isSelected: Bool
+    
+    init(title: String, description: String, isSelected: Bool) {
+        self.title = title
+        self.description = description
+        self.isSelected = isSelected
+    }
+}
+
 final class ReasonsBoxViewController: UIViewController {
     let container = SwinjectStoryboard.defaultContainer
     
@@ -22,11 +34,17 @@ final class ReasonsBoxViewController: UIViewController {
     var tableView: UITableView!
     var completion: (() -> Void)?
     
-    var reasons: [MeditationReason]
+    var reasons: [ReasonsWithSelectable]
 
     init() {
         let repository = container.resolve(MeditationReasonRepository.self)!
-        reasons = repository.getReasons()
+        reasons = repository.getReasons().map({ reason in
+            ReasonsWithSelectable(
+                title: reason.title,
+                description: reason.description,
+                isSelected: false
+            )
+        })
         
         super.init(nibName: ReasonsBoxViewController.identifier, bundle: Bundle(for: ReasonsBoxViewController.self))
        
@@ -93,8 +111,18 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         // We need this so that the cell shows the description of a motivation
         tableView.beginUpdates()
-
+        
+        let selected = reasons[indexPath.row].isSelected
+        
+        for i in 0..<reasons.count {
+            reasons[i].isSelected = false
+        }
+        
+        reasons[indexPath.row].isSelected = !selected
+        
         tableView.endUpdates()
+        
+        tableView.reloadData()
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -102,6 +130,9 @@ extension ReasonsBoxViewController: UITableViewDelegate, UITableViewDataSource {
         let reason = reasons[indexPath.row]
         
         cell.configure(with: reason)
+        
+    
+        print(indexPath.row)
                 
         return cell
     }
