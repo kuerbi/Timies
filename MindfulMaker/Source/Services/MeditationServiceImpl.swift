@@ -156,7 +156,7 @@ final class MeditationServiceImpl: MeditationService {
     
     func finish(withMood mood: Mood) {
         // Save Session
-        let sessionRepository = MeditationSessionRepositoryImpl()
+        let sessionRepository = container.resolve(MeditationSessionRepository.self)!
         
         let session = MeditationSession(
             meditationId: self.meditation.id,

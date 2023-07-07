@@ -47,13 +47,14 @@ final class StatsViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        
+                
         navigationController?.navigationBar.isHidden = false
         
-        sessions = sessionRepository.loadAllSessions()
-        stats = sessionRepository.loadStats()
-        
-        tableView.reloadData()
+        DispatchQueue.main.async {
+            self.sessions = self.sessionRepository.loadAllSessions()
+            self.stats = self.sessionRepository.loadStats()
+            self.tableView.reloadData()
+        }
         
         // so that we don't go back to history again
         meditationService.changeState(.none)
