@@ -331,6 +331,8 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         guard destinationIndexPath.section == 2 else {  return  }
         
         let sections = meditationService.meditation.sections
+        
+        // TODO: Change design if the sourceIndexPath was the last row
                     
         if sourceIndexPath.row == sections.count {
             if sourceIndexPath.row != destinationIndexPath.row {

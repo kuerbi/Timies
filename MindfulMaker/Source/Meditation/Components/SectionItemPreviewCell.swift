@@ -121,17 +121,7 @@ final class SectionItemPreviewCell: UITableViewCell {
                 actionButton.setBackgroundImage(UIImage(systemName: "book.circle"), for: .normal)
         }
     }
-    
-    // For making the sort icon blue
-//    func setReorderImageColor(_ color: UIColor) {
-//        for view in subviews where view.classForCoder.description() == Self.controlClassName {
-//            if let imageView = view.subviews
-//                .first(where: { $0.isKind(of: UIImageView.self) }) as? UIImageView {
-//                imageView.image = imageView.image?.withTintColor(color)
-//            }
-//        }
-//    }
-//        
+      
     func applyDesignForFirstCell() {
         let maskPath = UIBezierPath(roundedRect: bounds, byRoundingCorners: [.topLeft, .topRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
 
@@ -140,16 +130,12 @@ final class SectionItemPreviewCell: UITableViewCell {
 
         layer.mask = maskLayer
     }
-//
+
     func applyDesignForLastCell() {
         layer.applyDefaultShadow()
-       
-        let maskPath = UIBezierPath(roundedRect: bounds, byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
-        
-        let maskLayer = CAShapeLayer()
-        maskLayer.path = maskPath.cgPath
-        layer.mask = maskLayer
-    }
 
-    
+        layer.cornerRadius = 16
+        contentView.layer.cornerRadius = 16.0
+        contentView.layer.maskedCorners = [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
+    }
 }
