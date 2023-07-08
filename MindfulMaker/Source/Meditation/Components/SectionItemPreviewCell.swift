@@ -93,6 +93,9 @@ final class SectionItemPreviewCell: UITableViewCell {
         super.prepareForReuse()
         
         isExecuting = false
+        layer.shadowOpacity = 0.0
+        layer.cornerRadius = 0.0
+        layer.mask = nil
     }
     
     func configure(with section: MeditationSection) {
@@ -129,27 +132,24 @@ final class SectionItemPreviewCell: UITableViewCell {
 //        }
 //    }
 //        
-//    func applyDesignForFirstCell(cellBounds: CGRect) {
-//        let maskPath = UIBezierPath(roundedRect: cellBounds, byRoundingCorners: [.topLeft, .topRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
-//
-//        let maskLayer = CAShapeLayer()
-//        maskLayer.path = maskPath.cgPath
-//
-//        layer.mask = maskLayer
-//    }
-//
-//    func applyDesignForLastCell(cellBounds: CGRect) {
-//        let maskPath = UIBezierPath(roundedRect: cellBounds, byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
-//
-//        let maskLayer = CAShapeLayer()
-//        maskLayer.path = maskPath.cgPath
-//
-//        layer.mask = maskLayer
-//    }
-    
-    func cleanDesign() {
-        layer.shadowOpacity = 0.0
-        layer.cornerRadius = 0.0
-        layer.mask = nil
+    func applyDesignForFirstCell() {
+        let maskPath = UIBezierPath(roundedRect: bounds, byRoundingCorners: [.topLeft, .topRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
+
+        let maskLayer = CAShapeLayer()
+        maskLayer.path = maskPath.cgPath
+
+        layer.mask = maskLayer
     }
+//
+    func applyDesignForLastCell() {
+        layer.applyDefaultShadow()
+       
+        let maskPath = UIBezierPath(roundedRect: bounds, byRoundingCorners: [.bottomLeft, .bottomRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
+        
+        let maskLayer = CAShapeLayer()
+        maskLayer.path = maskPath.cgPath
+        layer.mask = maskLayer
+    }
+
+    
 }

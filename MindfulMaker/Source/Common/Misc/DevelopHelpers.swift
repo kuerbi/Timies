@@ -45,7 +45,7 @@ final class DevelopHelpers {
     
     static func createRandomSections() -> [MeditationSection] {
         var sections = [MeditationSection]()
-        let num = Int.random(in: 2...5)
+        let num = Int.random(in: 20...30)
         
         for _ in 1...num {
             sections.append(createRandomSection())

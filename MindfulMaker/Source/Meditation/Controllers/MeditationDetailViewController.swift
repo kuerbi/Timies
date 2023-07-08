@@ -143,7 +143,7 @@ final class MeditationDetailViewController: UIViewController {
         tableView.allowsSelectionDuringEditing = true
         tableView.delegate = self
         tableView.dataSource = self
-       
+        
         sectionItemAdd = tableView.dequeueReusableCell(withIdentifier: SectionItemAdd.identifier) as? SectionItemAdd
         sectionItemAdd.isHidden = true
         sectionItemAdd.pressedActionButton = {
@@ -436,6 +436,22 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         }
         
         return UITableViewCell(frame: CGRect.zero)
-
+    }
+    
+    func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
+        if indexPath.section == TableViewSections.sections.rawValue {
+            let cell = (cell as? SectionItemPreviewCell)
+            let sections = meditationService.meditation.sections
+            
+//            tableView.cellForRow(at: index)
+            
+            print(indexPath.row)
+            
+            if indexPath.row == 0 {
+                cell?.applyDesignForFirstCell()
+            } else if indexPath.row == sections.count - 1 {
+                cell?.applyDesignForLastCell()
+            }
+        }
     }
 }
