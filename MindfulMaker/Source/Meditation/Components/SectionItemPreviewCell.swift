@@ -41,21 +41,11 @@ final class SectionItemPreviewCell: UITableViewCell {
     override func setEditing(_ editing: Bool, animated: Bool) {
         super.setEditing(editing, animated: animated)
         
-        if editing {
-            titleLabel.textColor = K.Colors.editableColor
-            valueLabel.textColor = K.Colors.editableColor
-            actionButton.isHidden = true
-        } else {
-            titleLabel.textColor = defaultTextColor
-            valueLabel.textColor = defaultTextColor
-            actionButton.isHidden = false
-        }
+        let color = editing ? K.Colors.editableColor : defaultTextColor
         
-//        if isLastCell {
-//            // applyDesignForLastCell(cellBounds: bounds)
-//        }
-        
-      //  if isEditing { setReorderImageColor(.tintColor) }
+        titleLabel.textColor = color
+        valueLabel.textColor = color
+        actionButton.isHidden = editing
     }
     
     func executePreview() {
@@ -135,7 +125,10 @@ final class SectionItemPreviewCell: UITableViewCell {
         layer.applyDefaultShadow()
 
         layer.cornerRadius = 16
+
         contentView.layer.cornerRadius = 16.0
-        contentView.layer.maskedCorners = [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
+
+        layer.maskedCorners = [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
+        contentView.layer.maskedCorners = layer.maskedCorners
     }
 }

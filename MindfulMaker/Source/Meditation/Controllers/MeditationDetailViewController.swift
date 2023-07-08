@@ -350,6 +350,12 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 
                 meditationService.meditation.sections.remove(at: sourceIndexPath.row)
                 meditationService.meditation.sections.insert(sourceSection, at: destinationIndexPath.row)
+               
+                // ugly solution. but it works. it fix a design issues, means. when we don't reload the table and we
+                // swaped the last cell (which has a shadow) with another cell the shadow is not more on the last cell
+                if !tableView.hasUncommittedUpdates {
+                    tableView.reloadData()
+                }
             }
         }
         
@@ -445,14 +451,11 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             let cell = (cell as? SectionItemPreviewCell)
             let sections = meditationService.meditation.sections
             
-//            tableView.cellForRow(at: index)
-            
-            print(indexPath.row)
-            
             if indexPath.row == 0 {
                 cell?.applyDesignForFirstCell()
             } else if indexPath.row == sections.count - 1 {
                 cell?.applyDesignForLastCell()
+                cell?.isLastCell = true
             }
         }
     }
