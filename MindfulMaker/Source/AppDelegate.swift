@@ -29,8 +29,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             DevelopHelpers.createRandomMeditations(num: 3)
         }
         
-        DevelopHelpers.resetRealm()
-        DevelopHelpers.createRandomMeditations(num: 5)
+        // DevelopHelpers.resetRealm()
+        // DevelopHelpers.createRandomMeditations(num: 5)
         
         return true
     }

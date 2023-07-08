@@ -274,10 +274,6 @@ final class MeditationServiceImpl: MeditationService {
     }
     
     func updateMeditation() {
-        guard meditation.isNotEmpty() else {
-            fatalError("Meditation must not be empty")
-        }
-        
         // only save when there are changes
         if meditation != copyOfMeditation {
             repository.update(meditation: meditation)
@@ -289,18 +285,10 @@ final class MeditationServiceImpl: MeditationService {
     }
 
     func insertSectionAt(_ section: MeditationSection, at: Int) {
-        guard meditation.isNotEmpty() else {
-            fatalError("Meditation must not be empty")
-        }
-        
         meditation.sections.insert(section, at: at)
     }
     
     func updateSectionAt(_ section: MeditationSection, at: Int) {
-        guard meditation.isNotEmpty() else {
-            fatalError("Meditation must not be empty")
-        }
-        
         meditation.sections[at] = section
     }
     
