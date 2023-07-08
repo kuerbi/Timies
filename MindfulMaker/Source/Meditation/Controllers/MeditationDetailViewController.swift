@@ -455,7 +455,6 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 cell?.applyDesignForFirstCell()
             } else if indexPath.row == sections.count - 1 {
                 cell?.applyDesignForLastCell()
-                cell?.isLastCell = true
             }
         }
     }

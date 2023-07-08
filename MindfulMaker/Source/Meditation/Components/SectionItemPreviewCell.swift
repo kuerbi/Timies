@@ -9,8 +9,6 @@ import UIKit
 
 final class SectionItemPreviewCell: UITableViewCell {
     static let identifier = "SectionItemPreviewCell"
-
-    static let controlClassName = "UITableViewCellReorderControl"
     
     // we store the last cell so that we know what was the last cell the user has pressed to show the preview
     static var lastCell: SectionItemPreviewCell?
@@ -20,9 +18,7 @@ final class SectionItemPreviewCell: UITableViewCell {
     @IBOutlet weak var actionButton: UIButton!
     
     private let cornerRadius = 16.0
-    
-    var isLastCell: Bool = false
-    
+        
     var defaultTextColor: UIColor?
         
     var section: MeditationSection!
@@ -124,10 +120,8 @@ final class SectionItemPreviewCell: UITableViewCell {
     func applyDesignForLastCell() {
         layer.applyDefaultShadow()
 
-        layer.cornerRadius = 16
-
-        contentView.layer.cornerRadius = 16.0
-
+        layer.cornerRadius = cornerRadius
+        contentView.layer.cornerRadius = cornerRadius
         layer.maskedCorners = [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
         contentView.layer.maskedCorners = layer.maskedCorners
     }
