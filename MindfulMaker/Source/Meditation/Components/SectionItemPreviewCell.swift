@@ -125,4 +125,11 @@ final class SectionItemPreviewCell: UITableViewCell {
         layer.maskedCorners = [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
         contentView.layer.maskedCorners = layer.maskedCorners
     }
+    
+    func applyDesignForOnlyOneCell() {
+        layer.applyDefaultShadow()
+
+        layer.cornerRadius = cornerRadius
+        contentView.layer.cornerRadius = cornerRadius
+    }
 }

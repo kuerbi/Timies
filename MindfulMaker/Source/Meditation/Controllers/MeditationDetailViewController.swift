@@ -451,11 +451,17 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             let cell = (cell as? SectionItemPreviewCell)
             let sections = meditationService.meditation.sections
             
-            if indexPath.row == 0 {
-                cell?.applyDesignForFirstCell()
-            } else if indexPath.row == sections.count - 1 {
-                cell?.applyDesignForLastCell()
+            if sections.count > 1 {
+                if indexPath.row == 0 {
+                    cell?.applyDesignForFirstCell()
+                } else if indexPath.row == sections.count - 1 {
+                    cell?.applyDesignForLastCell()
+                }
+            } else {
+                cell?.applyDesignForOnlyOneCell()
             }
+            
+         
         }
     }
 }
