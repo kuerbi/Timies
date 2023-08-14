@@ -12,10 +12,8 @@ final class MeditationSessionRepositoryImpl: RealmRepository, MeditationSessionR
     
     private func loadObjects() -> Results<SessionObject> {
         if cachedObjects != nil {
-           print("Got Meditation Session from cache")
            return cachedObjects!
         } else {
-            print("Got Meditation Session from realm")
             cachedObjects = realm.objects(SessionObject.self).sorted(byKeyPath: "startDate", ascending: false)
         }
         

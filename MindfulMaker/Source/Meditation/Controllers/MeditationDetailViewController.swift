@@ -53,8 +53,6 @@ final class MeditationDetailViewController: UIViewController {
         sectionsHeader = Helpers.sectionHeader("Sections".localized(), view: view)
         
         startMeditationButton.tintColor = UIColor(named: "MyGreen")
-        
-        updateInfoBox()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -113,25 +111,12 @@ final class MeditationDetailViewController: UIViewController {
         startMeditationButton.isEnabled = meditationService.meditation.sections.count > 0
     }
     
-    private func updateInfoBox() {
-//        titleLabel.text = meditationService.meditation.title
-//        subtitleLabel.text = meditationService.meditation.subtitle
-    }
-    
     private func reloadData() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
             self.tableView.reloadData()
         }
     }
-    
-    private func showReasonsBox() {
-        let reasonsBoxViewController = ReasonsBoxViewController()
-        // TODO: Show callback should return a MeditationReason Domain Object with infos about the reason
-        reasonsBoxViewController.show(animated: false) { reason in
-            self.updateInfoBox()
-        }
-    }
-    
+        
     func setupTableView() {
         tableView.register(UINib(nibName: SectionItemPreviewCell.identifier, bundle: nil), forCellReuseIdentifier: SectionItemPreviewCell.identifier)
         tableView.register(UINib(nibName: StatsCell.identifier, bundle: nil), forCellReuseIdentifier: StatsCell.identifier)
