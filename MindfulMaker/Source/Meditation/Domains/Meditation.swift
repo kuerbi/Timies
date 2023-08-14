@@ -23,7 +23,7 @@ final class Meditation: NSCopying, Equatable {
     
     // @tested
     static func empty() -> Meditation {
-        return Meditation(id: "oVCWCaCGhK1geYgFu2CQJPuv82fmht", title: "", subtitle: "", sections: [])
+        return Meditation(id: "", title: "", subtitle: "", sections: [])
     }
     
     var hasUserTitle: Bool {
@@ -36,7 +36,7 @@ final class Meditation: NSCopying, Equatable {
     
     // @tested
     func isNotEmpty() -> Bool {
-        return id != "oVCWCaCGhK1geYgFu2CQJPuv82fmht"
+        return id != ""
     }
     
     // @tested

@@ -30,7 +30,8 @@ class MeditationSectionCommandTimer: MeditationSectionCommand {
                     meditationService.hasSkippedCurrentSection = false
                     self.timer?.invalidate()
                     self.timer = nil
-
+// AppNames: Timeflex, Flexytime
+                    // TODO: Kategorien hinzufügen
                     completionHandler()
                 } else {
                     self.timeLeftInSeconds = self.section.duration - self.currentSeconds
