@@ -63,7 +63,6 @@ class GeneralCell: UITableViewCell {
     }
     
     func configure(with meditation: Meditation) {
-        
         if meditation.hasUserTitle {
             
         }
@@ -98,22 +97,33 @@ extension GeneralCell: UITextFieldDelegate {
         if ((textField.text?.isEmpty) != nil) {
             textField.text = storedText
         }
-        
+
         textField.resignFirstResponder()
         return true
     }
-    
+
     func textFieldDidBeginEditing(_ textField: UITextField) {
         storedText = textField.text
         textField.text = ""
     }
     
+    func textFieldDidEndEditing(_ textField: UITextField) {
+        if ((textField.text?.isEmpty) != nil) {
+            textField.text = storedText
+        }
+
+        textField.resignFirstResponder()
+    }
+
+    
     func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool {
         let currentText = textField.text ?? ""
         let newText = (currentText as NSString).replacingCharacters(in: range, with: string)
+
+        storedText = newText
         
         let maxLength = 30
-        
+
         return newText.count <= maxLength
     }
 }
