@@ -43,9 +43,7 @@ final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
             results.forEach { meditationObject in
                 cachedMeditations.append(MeditationDTO.fromObject(meditationObject).toDomain())
             }
-            print("Got meditations from realm")
-        } else {
-            print("Got meditations from cache")
+
         }
     
         isDirty = isArchived
