@@ -49,6 +49,7 @@
 		4C6E9EAF2A45AAA0005C821C /* StatsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6E9EAE2A45AA9F005C821C /* StatsViewController.swift */; };
 		4C6E9EB22A45AB54005C821C /* HistoryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6E9EB02A45AB54005C821C /* HistoryCell.swift */; };
 		4C6E9EB32A45AB54005C821C /* HistoryCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C6E9EB12A45AB54005C821C /* HistoryCell.xib */; };
+		4C7BD7352B3376D4009316B6 /* NSObject-Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7BD7342B3376D4009316B6 /* NSObject-Extension.swift */; };
 		4C7BF75B2A48B032000034BC /* StatsCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7BF7592A48B032000034BC /* StatsCell.swift */; };
 		4C7BF7632A49836B000034BC /* ReminderCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7BF7612A49836B000034BC /* ReminderCell.swift */; };
 		4C7BF7642A49836B000034BC /* ReminderCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C7BF7622A49836B000034BC /* ReminderCell.xib */; };
@@ -178,6 +179,7 @@
 		4C6E9EAE2A45AA9F005C821C /* StatsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsViewController.swift; sourceTree = "<group>"; };
 		4C6E9EB02A45AB54005C821C /* HistoryCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryCell.swift; sourceTree = "<group>"; };
 		4C6E9EB12A45AB54005C821C /* HistoryCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = HistoryCell.xib; sourceTree = "<group>"; };
+		4C7BD7342B3376D4009316B6 /* NSObject-Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSObject-Extension.swift"; sourceTree = "<group>"; };
 		4C7BF7592A48B032000034BC /* StatsCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsCell.swift; sourceTree = "<group>"; };
 		4C7BF7612A49836B000034BC /* ReminderCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderCell.swift; sourceTree = "<group>"; };
 		4C7BF7622A49836B000034BC /* ReminderCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ReminderCell.xib; sourceTree = "<group>"; };
@@ -422,6 +424,7 @@
 				4CA33C6B2A543C530095A53F /* SwinjectStoryboard-Extension.swift */,
 				4C99EC7F2A558E75002FC0AC /* String+Extension.swift */,
 				4C6CC2962A58130800FF689B /* UITextField+Extension.swift */,
+				4C7BD7342B3376D4009316B6 /* NSObject-Extension.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -919,6 +922,7 @@
 				4C47140C2A5200800005428B /* Helpers.swift in Sources */,
 				4CA33C642A5419FC0095A53F /* MeditationServiceImpl.swift in Sources */,
 				4C7BF75B2A48B032000034BC /* StatsCell.swift in Sources */,
+				4C7BD7352B3376D4009316B6 /* NSObject-Extension.swift in Sources */,
 				4C6CC2992A582BAA00FF689B /* ReasonObject.swift in Sources */,
 				4CF895C62A4EC2C500D25774 /* MeditationStats.swift in Sources */,
 				4C6CC2932A56F8A800FF689B /* GeneralCell.swift in Sources */,

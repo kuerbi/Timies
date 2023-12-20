@@ -102,7 +102,6 @@ final class MeditationDetailViewController: UIViewController {
             
             playOrPausePreviewMusic()
             
-            // When we finished a new editing the meditation is not new anymore
             isCreatingNew = false
         }
         
@@ -132,7 +131,6 @@ final class MeditationDetailViewController: UIViewController {
         sectionItemAdd.pressedActionButton = {
             let sectionNumber = self.meditationService.meditation.sections.count
             
-            // Create a new Section
             self.showSectionChangerWith(section: MeditationSection.empty(), sectionNumber: sectionNumber, action: .new) { section  in
                 if let section = section {
                     self.meditationService.insertSectionAt(section, at: sectionNumber)
@@ -156,11 +154,7 @@ final class MeditationDetailViewController: UIViewController {
     }
     
     private func playOrPausePreviewMusic() {
-        if isPreviewMusicPaused {
-            meditationService.stopPreviewMusic()
-        } else {
-            meditationService.playPreviewMusic()
-        }
+        isPreviewMusicPaused ? meditationService.stopPreviewMusic() : meditationService.playPreviewMusic()
     }
     
     
@@ -175,11 +169,13 @@ final class MeditationDetailViewController: UIViewController {
         setEditing(true)
     }
     
+    
     private func addCancelButton() {
         let cancelButton = UIBarButtonItem(title: "Cancel".localized(), style: .plain, target: self, action: #selector(cancelButtonPressed))
         
         navigationItem.leftBarButtonItem = cancelButton
     }
+    
     
     private func addDoneButton() {
         let doneButton = UIBarButtonItem(title: "Done".localized(), style: .plain, target: self, action: #selector(doneButtonPressed))
@@ -187,6 +183,7 @@ final class MeditationDetailViewController: UIViewController {
         navigationItem.rightBarButtonItems = nil
         navigationItem.rightBarButtonItem = doneButton
     }
+    
     
     private func addEditButton() {
         let editButton = UIBarButtonItem(image: UIImage(systemName: "pencil"), style: .plain, target: self, action: #selector(editButtonPressed))
@@ -231,6 +228,7 @@ final class MeditationDetailViewController: UIViewController {
         }
     }
     
+    
     @objc func doneButtonPressed() {
         if isCreatingNew {
             meditationService.createMeditation()
@@ -241,6 +239,7 @@ final class MeditationDetailViewController: UIViewController {
         setEditing(false)
     }
 
+    
     private func showSectionChangerWith(section: MeditationSection, sectionNumber: Int, action: MeditationAction, completion: @escaping (_ section: MeditationSection?)->Void) {
         let sheetController = SectionChangerSheetViewController(
             section: section,
@@ -253,6 +252,7 @@ final class MeditationDetailViewController: UIViewController {
         sheetController.showSheet(animated: true, completion: completion)
     }
 }
+
 
 //MARK: - TableViewDelegates
 extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSource  {

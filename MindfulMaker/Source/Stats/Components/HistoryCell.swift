@@ -7,9 +7,7 @@
 
 import UIKit
 
-class HistoryCell: UITableViewCell {
-    static let identifier = "HistoryCell"
-        
+class HistoryCell: UITableViewCell {        
     @IBOutlet weak var moodImage: UIImageView!
     @IBOutlet weak var dateLabel: UILabel!
     @IBOutlet weak var durationLabel: UILabel!

@@ -7,9 +7,7 @@
 
 import UIKit
 
-final class SectionItemPreviewCell: UITableViewCell {
-    static let identifier = "SectionItemPreviewCell"
-    
+final class SectionItemPreviewCell: UITableViewCell {    
     // we store the last cell so that we know what was the last cell the user has pressed to show the preview
     static var lastCell: SectionItemPreviewCell?
 

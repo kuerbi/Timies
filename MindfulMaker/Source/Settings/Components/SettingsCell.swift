@@ -8,8 +8,6 @@
 import UIKit
 
 final class SettingsCell: UITableViewCell {
-    static let identifier = "SettingsCell"
-
     @IBOutlet weak var titleLabel: UILabel!
     
     override func awakeFromNib() {

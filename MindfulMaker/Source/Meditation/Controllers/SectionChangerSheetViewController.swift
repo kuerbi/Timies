@@ -14,11 +14,9 @@ enum MeditationAction {
 }
 
 final class SectionChangerSheetViewController: UIViewController, UISheetPresentationControllerDelegate {
-    static let identifier = "SectionChangerSheetViewController"
+    typealias CompletionSection = ((_ section: MeditationSection?) -> Void)?
     
     let container = SwinjectStoryboard.defaultContainer
-    
-    typealias CompletionSection = ((_ section: MeditationSection?) -> Void)?
     
     @IBOutlet weak var sectionLabel: UILabel!
     @IBOutlet weak var commandButton: BorderedButton!

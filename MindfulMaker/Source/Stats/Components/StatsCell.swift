@@ -7,9 +7,7 @@
 
 import UIKit
 
-class StatsCell: UITableViewCell {
-    static let identifier = "StatsCell"
-    
+class StatsCell: UITableViewCell {    
     @IBOutlet weak var lastMeditatedLabel: UILabel!
     @IBOutlet weak var sessionLabel: UILabel!
     @IBOutlet weak var totalMeditationTimeLabel: UILabel!

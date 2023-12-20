@@ -41,16 +41,11 @@ final class MeditationOverviewViewController: UIViewController {
         
         navigationController?.navigationBar.isHidden = false
         navigationItem.hidesBackButton = true
-        
-        // store if repo is dirty which means there are new data
-        let isRepoDirty = repository.isDirty
- 
+         
         meditations = repository.getMeditations(isArchived: false)
                 
         // reload table after we have the data for meditations
-        if isRepoDirty {
-            tableView.reloadData()
-        }
+        tableView.reloadData()
         
         // No Sound
         meditationService.stopPreviewMusic()

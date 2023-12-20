@@ -14,11 +14,11 @@ final class Helpers {
         label.text = text
         label.textColor = UIColor(named: "MyBlack")!
         label.font = UIFont.systemFont(ofSize: 24, weight: .regular)
+        label.translatesAutoresizingMaskIntoConstraints = false
         
         let containerView = UIView(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 40.0))
         containerView.addSubview(label)
                         
-        label.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             label.topAnchor.constraint(equalTo: containerView.topAnchor),
             label.leadingAnchor.constraint(equalTo: containerView.leadingAnchor),

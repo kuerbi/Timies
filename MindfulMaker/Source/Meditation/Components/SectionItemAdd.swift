@@ -7,9 +7,7 @@
 
 import UIKit
 
-final class SectionItemAdd: UITableViewCell {
-    static let identifier = "SectionItemAdd"
-    
+final class SectionItemAdd: UITableViewCell {    
     @IBOutlet weak var addSectionButton: UIButton!
     
     var pressedActionButton: (() -> Void)?

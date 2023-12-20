@@ -7,9 +7,7 @@
 
 import UIKit
 
-class GeneralCell: UITableViewCell {
-    static let identifier = "GeneralCell"
-    
+class GeneralCell: UITableViewCell {    
     @IBOutlet weak var titleTextField: UITextField!
     @IBOutlet weak var subtitleTextField: UITextField!
     @IBOutlet weak var reasonButton: UIButton!
@@ -63,10 +61,6 @@ class GeneralCell: UITableViewCell {
     }
     
     func configure(with meditation: Meditation) {
-        if meditation.hasUserTitle {
-            
-        }
-        
         titleTextField.text = meditation.title
         subtitleTextField.text = meditation.subtitle
         

@@ -24,9 +24,7 @@ class ReasonsWithSelectable {
 
 final class ReasonsBoxViewController: UIViewController {
     let container = SwinjectStoryboard.defaultContainer
-    
-    static let identifier = "ReasonsBoxViewController"
-    
+        
     @IBOutlet weak var containerView: UIView!
     @IBOutlet weak var contentView: UIView!
     @IBOutlet weak var okayButton: UIButton!
