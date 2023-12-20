@@ -55,8 +55,6 @@ final class Utils {
             } else {
                 return String(format: "minutes_and_seconds".localized(), minutes, r)
             }
-          
-            
         }
     }
     
