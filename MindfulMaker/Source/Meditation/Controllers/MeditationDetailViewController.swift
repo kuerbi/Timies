@@ -16,9 +16,7 @@ final class MeditationDetailViewController: UIViewController {
         case reminder
         case sections
     }
-    
-    let container = SwinjectStoryboard.defaultContainer
-    
+        
     @IBOutlet weak var startMeditationButton: UIButton!
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var previewPauseButton: UIButton!
@@ -164,6 +162,7 @@ final class MeditationDetailViewController: UIViewController {
             meditationService.playPreviewMusic()
         }
     }
+    
     
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {
         meditationService.meditation = meditationService.meditation
@@ -318,7 +317,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         let sections = meditationService.meditation.sections
         
         // TODO: Change design if the sourceIndexPath was the last row
-                    
+        
         if sourceIndexPath.row == sections.count {
             if sourceIndexPath.row != destinationIndexPath.row {
                 // Insert new Section between elements

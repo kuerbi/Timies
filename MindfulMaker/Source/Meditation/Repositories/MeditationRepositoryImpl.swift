@@ -8,7 +8,6 @@
 import RealmSwift
 
 final class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
-
     var cachedMeditations: [Meditation] = []
     
     // if dirty is true we have new data
