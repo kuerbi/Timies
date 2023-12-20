@@ -108,8 +108,7 @@
 		4CF895CE2A4EFAB500D25774 /* UIButton+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CF895CD2A4EFAB500D25774 /* UIButton+Extension.swift */; };
 		4CFD7E5A2A4C35DF00DC230D /* SectionItemAdd.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E582A4C35DF00DC230D /* SectionItemAdd.swift */; };
 		4CFD7E5F2A4CC38000DC230D /* Layer+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E5E2A4CC38000DC230D /* Layer+Extension.swift */; };
-		4CFD7E622A4D6B6E00DC230D /* MeditationRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E612A4D6B6E00DC230D /* MeditationRepository.swift */; };
-		4CFD7E642A4D6C1500DC230D /* MeditationRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E632A4D6C1500DC230D /* MeditationRepositoryImpl.swift */; };
+		4CFD7E642A4D6C1500DC230D /* MeditationRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E632A4D6C1500DC230D /* MeditationRepository.swift */; };
 		4CFD7E662A4D6E7C00DC230D /* MeditationSessionRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E652A4D6E7C00DC230D /* MeditationSessionRepository.swift */; };
 		4CFD7E682A4D6EB100DC230D /* MeditationSessionRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E672A4D6EB100DC230D /* MeditationSessionRepositoryImpl.swift */; };
 		4CFD7E6A2A4D6EF000DC230D /* RealmRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFD7E692A4D6EF000DC230D /* RealmRepository.swift */; };
@@ -251,8 +250,7 @@
 		4CF895CD2A4EFAB500D25774 /* UIButton+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIButton+Extension.swift"; sourceTree = "<group>"; };
 		4CFD7E582A4C35DF00DC230D /* SectionItemAdd.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionItemAdd.swift; sourceTree = "<group>"; };
 		4CFD7E5E2A4CC38000DC230D /* Layer+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Layer+Extension.swift"; sourceTree = "<group>"; };
-		4CFD7E612A4D6B6E00DC230D /* MeditationRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationRepository.swift; sourceTree = "<group>"; };
-		4CFD7E632A4D6C1500DC230D /* MeditationRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationRepositoryImpl.swift; sourceTree = "<group>"; };
+		4CFD7E632A4D6C1500DC230D /* MeditationRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationRepository.swift; sourceTree = "<group>"; };
 		4CFD7E652A4D6E7C00DC230D /* MeditationSessionRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSessionRepository.swift; sourceTree = "<group>"; };
 		4CFD7E672A4D6EB100DC230D /* MeditationSessionRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSessionRepositoryImpl.swift; sourceTree = "<group>"; };
 		4CFD7E692A4D6EF000DC230D /* RealmRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealmRepository.swift; sourceTree = "<group>"; };
@@ -550,8 +548,7 @@
 		4CF859FB2A587D1D009AD481 /* Repositories */ = {
 			isa = PBXGroup;
 			children = (
-				4CFD7E612A4D6B6E00DC230D /* MeditationRepository.swift */,
-				4CFD7E632A4D6C1500DC230D /* MeditationRepositoryImpl.swift */,
+				4CFD7E632A4D6C1500DC230D /* MeditationRepository.swift */,
 				4C17A3302A5317A8009B6936 /* SoundRepository.swift */,
 				4CA33C6F2A546DC10095A53F /* SoundRepositoryImpl.swift */,
 				4C17A3342A531C73009B6936 /* MusicRepository.swift */,
@@ -918,7 +915,7 @@
 				4C90C7F62A46E58F00964C45 /* MeditationDetailViewController.swift in Sources */,
 				4CF85A152A589974009AD481 /* SessionObject.swift in Sources */,
 				4CA3E21E2A3CBD8F00BE9E2F /* TimerView.swift in Sources */,
-				4CFD7E642A4D6C1500DC230D /* MeditationRepositoryImpl.swift in Sources */,
+				4CFD7E642A4D6C1500DC230D /* MeditationRepository.swift in Sources */,
 				4C47140C2A5200800005428B /* Helpers.swift in Sources */,
 				4CA33C642A5419FC0095A53F /* MeditationServiceImpl.swift in Sources */,
 				4C7BF75B2A48B032000034BC /* StatsCell.swift in Sources */,
@@ -938,7 +935,6 @@
 				4C9104F32A404C8000C9DB46 /* MeditationViewController.swift in Sources */,
 				4CFD7E722A4D754300DC230D /* MeditationDTO.swift in Sources */,
 				4CFD7E6A2A4D6EF000DC230D /* RealmRepository.swift in Sources */,
-				4CFD7E622A4D6B6E00DC230D /* MeditationRepository.swift in Sources */,
 				4C9104EB2A3F94AE00C9DB46 /* MeditationObject.swift in Sources */,
 				4C5747C92A37290000D63C9C /* MeditationService.swift in Sources */,
 				4CA1B80B2A4744C1007061A5 /* MyTabBarController.swift in Sources */,

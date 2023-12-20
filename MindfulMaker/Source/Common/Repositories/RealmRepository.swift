@@ -13,19 +13,9 @@ class RealmRepository {
     
     init() {
         do {
-            realm = try Realm(configuration: Self.getRealmConfiguration())
+            realm = try Realm()
         } catch {
             fatalError("Failed to initialize Realm: \(error)")
         }
-    }
-    
-    static private func getRealmConfiguration() -> Realm.Configuration {
-        #if DEBUG
-        if ProcessInfo.processInfo.environment["UITestMode"] != nil {
-            return RealmConfig.uiTests
-        }
-        #endif
-        
-        return RealmConfig.defaultConfig
     }
 }

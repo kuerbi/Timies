@@ -1,20 +1,149 @@
 //
-//  MeditationRepository.swift
+//  MeditationRepositoryImpl.swift
 //  MindfulMaker
 //
 //  Created by Michael Golenia on 29.06.23.
 //
 
+import RealmSwift
+
 protocol MeditationRepository: AnyObject {
-    var isDirty: Bool { get }
-    var cachedMeditations: [Meditation] { get }
-    
+    func create(meditation: Meditation)
     func getMeditations(isArchived: Bool) -> [Meditation]
     func getAllSectionsFrom(meditation: Meditation) -> [MeditationSection]
     func update(meditation: Meditation)
-    func create(meditation: Meditation)
     func deleteSectionFrom(meditation: Meditation, section: MeditationSection)
     func deleteAll()
     func archive(meditation: Meditation, _ yes: Bool)
     func delete(meditation: Meditation)
+}
+
+class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
+    func getAllSectionsFrom(meditation: Meditation) -> [MeditationSection] {
+        var meditationSections: [MeditationSection] = []
+        
+        let object = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditation.id)
+    
+        object?.sectionObjects.forEach({ section in
+            meditationSections.append(MeditationSectionDTO.fromObject(section).toDomain())
+        })
+        
+        return meditationSections
+    }
+    
+    func getMeditations(isArchived: Bool = false) -> [Meditation] {
+        let results: Results<MeditationObject> = realm.objects(MeditationObject.self).where { query in
+            query.isArchived == isArchived
+        }
+        
+        var meditations: [Meditation] = []
+                    
+        results.forEach { meditationObject in
+            meditations.append(MeditationDTO.fromObject(meditationObject).toDomain())
+        }
+
+        return meditations
+    }
+    
+    // replaces the sections in a meditation
+    func update(meditation: Meditation) {
+        if let object = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditation.id) {
+        do {
+            try realm.write {
+                object.sectionObjects.removeAll()
+                
+                object.title = meditation.title
+                object.subtitle = meditation.subtitle
+                
+                meditation.sections.forEach { section in
+                    let meditationSectionObject = SectionObject()
+        
+                    meditationSectionObject.type = section.type
+                    meditationSectionObject.path = section.path
+                    meditationSectionObject.source = section.source
+                    meditationSectionObject.duration = section.duration
+                    
+                    object.sectionObjects.append(meditationSectionObject)
+                }
+            }
+        } catch {
+                
+            }
+        }
+    }
+    
+    func create(meditation: Meditation) {
+        do {
+            try realm.write {
+                let object = MeditationObject()
+                object.id = meditation.id
+                object.title = meditation.title
+                object.subtitle = meditation.subtitle
+                
+                for section in meditation.sections {
+                    let sectionObject = SectionObject()
+                    
+                    sectionObject.duration = section.duration
+                    sectionObject.path = section.path
+                    sectionObject.type = section.type
+        
+                    object.sectionObjects.append(sectionObject)
+                }
+                
+                realm.add(object)
+            }
+        } catch {
+            
+        }
+    }
+    
+    func deleteSectionFrom(meditation: Meditation, section: MeditationSection) {
+        do {
+            try! realm.write {
+                if let sectionObject = realm.object(ofType: SectionObject.self, forPrimaryKey: section.id) {
+                    realm.delete(sectionObject)
+                } else {
+                    print("Ups i have nothing deleted")
+                }
+          
+                meditation.sections.removeAll { s in
+                    return s.id == section.id
+                }
+            }
+        }
+    }
+    
+    func deleteAll() {
+        do {
+            try! realm.write {
+                let objects = realm.objects(MeditationObject.self)
+                realm.delete(objects)
+            }
+        }
+    }
+    
+    func archive(meditation: Meditation, _ yes: Bool = true) {
+        do {
+            guard let object = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditation.id) else {
+                return
+            }
+            
+            try! realm.write {
+                object.isArchived = yes
+            }
+            
+        }
+    }
+    
+    func delete(meditation: Meditation) {
+        do {
+            guard let object = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditation.id) else {
+                return
+            }
+            
+            try! realm.write {
+                realm.delete(object)
+            }
+        }
+    }
 }
