@@ -8,6 +8,8 @@
 import UIKit
 
 class StatsCell: UITableViewCell {    
+    static let height: CGFloat = 150
+    
     @IBOutlet weak var lastMeditatedLabel: UILabel!
     @IBOutlet weak var sessionLabel: UILabel!
     @IBOutlet weak var totalMeditationTimeLabel: UILabel!
@@ -26,7 +28,6 @@ class StatsCell: UITableViewCell {
         layer.applyDefaultShadow()
         layer.masksToBounds = false
         
-        contentView.backgroundColor = .white
         contentView.layer.cornerRadius = 16.0
     }
     

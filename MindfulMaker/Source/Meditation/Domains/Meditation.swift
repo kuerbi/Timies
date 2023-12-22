@@ -7,31 +7,26 @@
 
 import Foundation
 
-final class Meditation: NSCopying, Equatable {    
+class Meditation: Equatable {
     let id: String
     var title: String
-    var subtitle: String
+    var reason: MeditationReason?
     var sections: [MeditationSection]
     
     // @tested
-    init(id: String = UUID().uuidString, title: String, subtitle: String, sections: [MeditationSection]) {
+    init(id: String = UUID().uuidString, 
+         title: String = "",
+         reason: MeditationReason?,
+         sections: [MeditationSection] = []) {
         self.id = id
         self.title = title
-        self.subtitle = subtitle
+        self.reason = reason
         self.sections = sections
     }
     
     // @tested
     static func empty() -> Meditation {
-        return Meditation(id: "", title: "", subtitle: "", sections: [])
-    }
-    
-    var hasUserTitle: Bool {
-        !title.isEmpty
-    }
-    
-    var hasUserSubtitle: Bool {
-        !subtitle.isEmpty
+        return Meditation(id: "", title: "", reason: nil, sections: [])
     }
     
     // @tested
@@ -40,11 +35,11 @@ final class Meditation: NSCopying, Equatable {
     }
     
     // @tested
-    func copy(with zone: NSZone? = nil) -> Any {
+    func copy() -> Meditation {
         return Meditation(
             id: self.id,
             title: self.title,
-            subtitle: self.subtitle,
+            reason: self.reason,
             sections: self.sections
         )
     }
@@ -63,9 +58,9 @@ final class Meditation: NSCopying, Equatable {
     // @tested
     public static func == (lhs: MindfulMaker.Meditation, rhs: MindfulMaker.Meditation) -> Bool {
         lhs.id == rhs.id &&
-        lhs.sections == rhs.sections &&
         lhs.title == rhs.title &&
-        lhs.subtitle == rhs.subtitle &&
+        lhs.reason == rhs.reason &&
+        lhs.sections == rhs.sections &&
         lhs.totalDuration == rhs.totalDuration
     }
 }

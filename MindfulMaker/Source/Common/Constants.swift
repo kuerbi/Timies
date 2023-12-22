@@ -12,12 +12,17 @@ struct K {
     
     struct Colors {
         static let editableColor = UIColor.systemPurple
+        static let myWhite = UIColor(named: "MyWhite")
+        static let tintColor = UIColor(named: "TintColor")
     }
     
     struct UserDefaults {
         static let displayStatus = "isDisplayStatusLocked"
         static let mood = "UserMood"
         static let previewMusicPaused = "PreviewMusicPaused"
+        static let language = "language"
+        static let notification = "notificationOn"
+        static let interfaceStyle = "InterfaceStyle"
     }
     
     struct Segues {
@@ -25,5 +30,10 @@ struct K {
         static let goToMeditationDetail = "GoToMeditationDetail"
         static let goToMeditationCreate = "GoToMeditationCreate"
         static let goToArchive = "GoToArchive"
+    }
+    
+    struct Notifications {
+        static let changeInterfaceNotification = NSNotification.Name("changeInterface")
+        static let changeLanguageNotification = NSNotification.Name("changeLanguage")
     }
 }

@@ -29,7 +29,7 @@ final class StatsViewController: UIViewController {
         super.viewDidLoad()
         
         setupTableView()
-        
+                
         dateFormatter.dateFormat = "date_format".localized()
         
         statsHeader = UIView()
@@ -47,7 +47,7 @@ final class StatsViewController: UIViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-                
+        
         navigationController?.navigationBar.isHidden = false
         
         DispatchQueue.main.async {
@@ -74,6 +74,14 @@ extension StatsViewController: UITableViewDataSource, UITableViewDelegate {
     
     func numberOfSections(in tableView: UITableView) -> Int {
         return 2
+    }
+    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        if indexPath.section == 1 {
+            return HistoryCell.height
+        }
+        
+        return StatsCell.height
     }
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {

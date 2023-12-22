@@ -39,7 +39,7 @@ final class MeditationDetailViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+                
         setupTableView()
         
         startMeditationButton.isEnabled = meditationService.meditation.sections.count != 0
@@ -57,6 +57,8 @@ final class MeditationDetailViewController: UIViewController {
         super.viewWillAppear(animated)
                 
         navigationController?.navigationBar.isHidden = false
+        tabBarController?.tabBar.isHidden = true
+        
         navigationController?.interactivePopGestureRecognizer?.isEnabled = true
                 
         isPreviewMusicPaused = UserDefaults.standard.bool(forKey: K.UserDefaults.previewMusicPaused)
@@ -159,8 +161,6 @@ final class MeditationDetailViewController: UIViewController {
     
     
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {
-        meditationService.meditation = meditationService.meditation
-        
         performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
     }
     
@@ -229,13 +229,13 @@ final class MeditationDetailViewController: UIViewController {
     }
     
     
-    @objc func doneButtonPressed() {
+    @objc func doneButtonPressed() {                
         if isCreatingNew {
             meditationService.createMeditation()
         } else {
             meditationService.updateMeditation()
         }
-        
+                
         setEditing(false)
     }
 
@@ -284,12 +284,11 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         let sections = meditationService.meditation.sections
                 
         if indexPath.section == TableViewSections.general.rawValue {
-            return 128
+            return 90
         } else if indexPath.section == TableViewSections.reminder.rawValue {
             return 111
         } else {
-            // TODO: Maybe should fix hardcoded values
-            return indexPath.row == sections.count ? 88 : 53
+            return indexPath.row == sections.count ? 72 : 53
         }
     }
     
@@ -405,9 +404,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             return generalCell!
         } else if indexPath.section == TableViewSections.reminder.rawValue {
             reminderCell = tableView.dequeueReusableCell(withIdentifier: ReminderCell.identifier, for: indexPath) as? ReminderCell
-            
-            // TODO: Fill with data
-            
+                        
             return reminderCell!
         } else if indexPath.section == TableViewSections.sections.rawValue {
             let sections = meditationService.meditation.sections

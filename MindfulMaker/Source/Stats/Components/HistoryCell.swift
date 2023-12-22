@@ -7,7 +7,9 @@
 
 import UIKit
 
-class HistoryCell: UITableViewCell {        
+class HistoryCell: UITableViewCell {
+    static let height: CGFloat = 90
+    
     @IBOutlet weak var moodImage: UIImageView!
     @IBOutlet weak var dateLabel: UILabel!
     @IBOutlet weak var durationLabel: UILabel!
@@ -17,30 +19,28 @@ class HistoryCell: UITableViewCell {
             return super.frame
         }
         set (newFrame) {
-            var frame =  newFrame
-            frame.origin.y += 4
-            frame.size.height -= 2 * 4
+            var frame = newFrame
+            frame.origin.y += 6
+            frame.origin.x += 5
+            frame.size.height -= 2 * 6
+            frame.size.width -= 10
             super.frame = frame
         }
     }
+    
     
     override func awakeFromNib() {
         super.awakeFromNib()
         
         contentView.backgroundColor = UIColor.clear
-    
-        backgroundColor = UIColor(named: "MyWhite")
-        
+  
         layer.cornerRadius = 16.0
         layer.borderWidth = 0.0
-        layer.borderColor = UIColor(named: "MyBlack")?.cgColor
         
         layer.applyDefaultShadow()
         layer.masksToBounds = false
         
-        contentView.backgroundColor = .white
         contentView.layer.cornerRadius = 16.0
-        
     }
     
     public func configure(with session: MeditationSession, dateFormatter: DateFormatter) {

@@ -27,7 +27,6 @@ final class ReminderCell: UITableViewCell {
         layer.applyDefaultShadow()
         layer.masksToBounds = false
         
-        contentView.backgroundColor = .white
         contentView.layer.cornerRadius = 16.0
         
         editButton.isHidden = false

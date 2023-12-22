@@ -41,7 +41,7 @@ protocol MeditationService: AnyObject {
     var audioService: AudioService { get set }
     var meditationHasChanges: Bool { get }
     
-    init(meditation: Meditation, audioService: AudioService, repository: MeditationRepository)
+    init(audioService: AudioService, repository: MeditationRepository)
     
     func changeState(_ meditationState: MeditationState)
     func lastDurationSectionNumber() -> Int
@@ -49,7 +49,6 @@ protocol MeditationService: AnyObject {
     func start()
     func resume()
     func pause()
-    func finish(withMood mood: Mood)
     func playPreviewMusic()
     func stopMusic()
     func stopPreviewMusic()
@@ -57,11 +56,13 @@ protocol MeditationService: AnyObject {
     func cancel()
     func nextSection()
     func skipSection()
-    func delete(section: MeditationSection)
     func makeCopyOfMeditation()
     func resetMeditation()
+    
+    func finish(withMood mood: Mood)
     func updateMeditation()
     func createMeditation()
+    func delete(section: MeditationSection)
     func insertSectionAt(_ section: MeditationSection, at: Int)
     func updateSectionAt(_ section: MeditationSection, at: Int)
     func archiveMeditation()

@@ -16,7 +16,7 @@ struct MeditationReasonDTO: DTO {
     let description: String
     let lang: String
     
-    func toDomain() -> Domain {
+    func toDomain() -> Domain? {
         MeditationReason(
             id: id,
             lang: lang,
@@ -25,8 +25,10 @@ struct MeditationReasonDTO: DTO {
         )
     }
     
-    static func fromDomain(_ domain: Domain) -> MeditationReasonDTO {
-        MeditationReasonDTO(
+    static func fromDomain(_ domain: Domain?) -> MeditationReasonDTO? {
+        guard let domain = domain else { return nil }
+        
+        return MeditationReasonDTO(
             id: domain.id,
             title: domain.title,
             description: domain.description,
@@ -34,12 +36,16 @@ struct MeditationReasonDTO: DTO {
         )
     }
     
-    static func fromObject(_ object: Object) -> MeditationReasonDTO {
-        MeditationReasonDTO(
-            id: object.id,
-            title: object.title,
-            description: object.descr,
-            lang: object.lang
-        )
+    static func fromObject(_ object: Object?) -> MeditationReasonDTO? {
+        if let object = object {
+            return MeditationReasonDTO(
+                id: object.id,
+                title: object.title,
+                description: object.descr,
+                lang: object.lang
+            )
+        }
+        
+        return nil
     }
 }

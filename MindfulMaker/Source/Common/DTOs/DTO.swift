@@ -9,7 +9,7 @@ protocol DTO {
     associatedtype Domain
     associatedtype Object
     
-    static func fromDomain(_ domain: Domain) -> Self
-    static func fromObject(_ object: Object) -> Self
-    func toDomain() -> Domain
+    static func fromDomain(_ domain: Domain?) -> Self?
+    static func fromObject(_ object: Object?) -> Self?
+    func toDomain() -> Domain?
 }

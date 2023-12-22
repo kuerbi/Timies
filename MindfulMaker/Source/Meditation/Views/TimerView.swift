@@ -25,10 +25,10 @@ final class TimerView: UIView {
         }
     }
     
-    var color: UIColor = UIColor.white {
+    var color: UIColor? = K.Colors.myWhite {
         didSet {
             titleLabel.textColor = color
-            progressLayer.strokeColor = color.cgColor
+            progressLayer.strokeColor = color?.cgColor
         }
     }
     

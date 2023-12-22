@@ -30,6 +30,7 @@ final class MeditationOverviewViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        
         setupTableView()
         
         createMeditationButton.tintColor = UIColor(named: "MyGreen")

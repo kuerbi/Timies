@@ -128,7 +128,7 @@ class SpecialButton: BorderedButton {
     private func setupLabel() {
         overlayLabel.text = titleLabel?.text
         overlayLabel.textAlignment = .center
-        overlayLabel.textColor = .white
+        overlayLabel.textColor = K.Colors.myWhite
         overlayLabel.translatesAutoresizingMaskIntoConstraints = false
         overlayLabel.font = titleLabel?.font
         

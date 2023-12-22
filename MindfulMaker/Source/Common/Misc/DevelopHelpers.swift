@@ -58,7 +58,7 @@ final class DevelopHelpers {
         for _ in 1...num {
             let meditation = Meditation(
                 title: Lorem.word,
-                subtitle: Lorem.words(2),
+                reason: MeditationReason(lang: "de", title: "Joo", description: "lkjdf"),
                 sections: createRandomSections()
             )
             

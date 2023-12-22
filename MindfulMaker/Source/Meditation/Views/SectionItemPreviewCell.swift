@@ -27,7 +27,6 @@ final class SectionItemPreviewCell: UITableViewCell {
         super.awakeFromNib()
         // Initialization code
         layer.masksToBounds = false
-        backgroundColor = .white
         
         defaultTextColor = titleLabel.textColor
     }

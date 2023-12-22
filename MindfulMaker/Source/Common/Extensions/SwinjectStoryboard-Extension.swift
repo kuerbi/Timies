@@ -18,10 +18,6 @@ extension SwinjectStoryboard {
             MeditationRepositoryImpl()
         }.inObjectScope(.container)
         
-        defaultContainer.register(Meditation.self) { r in
-            return Meditation.empty()
-        }
-        
         defaultContainer.register(AudioService.self) { r in
             return AudioServiceImpl()
         }.inObjectScope(.container)
@@ -32,7 +28,6 @@ extension SwinjectStoryboard {
         
         defaultContainer.register(MeditationService.self) { r in
             let vc = MeditationServiceImpl(
-                meditation: r.resolve(Meditation.self)!,
                 audioService: r.resolve(AudioService.self)!,
                 repository: r.resolve(MeditationRepository.self)!
             )

@@ -53,7 +53,7 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                 object.sectionObjects.removeAll()
                 
                 object.title = meditation.title
-                object.subtitle = meditation.subtitle
+                // object.reason = meditation.reason?.toObject()
                 
                 meditation.sections.forEach { section in
                     let meditationSectionObject = SectionObject()
@@ -76,9 +76,9 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
         do {
             try realm.write {
                 let object = MeditationObject()
-                object.id = meditation.id
+                
                 object.title = meditation.title
-                object.subtitle = meditation.subtitle
+               // object.reason = meditation.reason!.toObject()
                 
                 for section in meditation.sections {
                     let sectionObject = SectionObject()
@@ -105,7 +105,7 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                 } else {
                     print("Ups i have nothing deleted")
                 }
-          
+                        
                 meditation.sections.removeAll { s in
                     return s.id == section.id
                 }

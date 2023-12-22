@@ -67,17 +67,14 @@ final class MeditationViewController: UIViewController {
         
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        // Setup NavigationBar
-        navigationController?.navigationBar.isHidden = true
-        
+         
         // Setup TimerView
         timerView.backgroundColor = UIColor.clear
         timerView.color = UIColor(named: "MyBlack")!
         
         // Set Labels
         titleLabel.text = meditationService.meditation.title
-        subtitleLabel.text = meditationService.meditation.subtitle
+        subtitleLabel.text = meditationService.meditation.reason?.title
         
         meditationService.delegate = self
         meditationService.start()
@@ -104,6 +101,9 @@ final class MeditationViewController: UIViewController {
         UIApplication.shared.isIdleTimerDisabled = true
         
         hasFinishTouchesEndedFinished = false
+        
+        navigationController?.navigationBar.isHidden = true
+        navigationController?.tabBarController?.tabBar.isHidden = true
     }
     
     //MARK: - App States
@@ -156,6 +156,9 @@ final class MeditationViewController: UIViewController {
         NotificationCenter.default.removeObserver(self, name: UIApplication.didBecomeActiveNotification, object: nil)
         NotificationCenter.default.removeObserver(self, name: UIApplication.willEnterForegroundNotification, object: nil)
         NotificationCenter.default.removeObserver(self, name: UIScreen.brightnessDidChangeNotification, object: nil)
+        
+        navigationController?.navigationBar.isHidden = false
+        navigationController?.tabBarController?.tabBar.isHidden = false
     }
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {

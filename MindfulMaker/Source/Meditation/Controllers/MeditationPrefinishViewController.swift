@@ -34,14 +34,14 @@ final class MeditationPrefinishViewController: UIViewController {
                       "Nice".localized(),
                       "Beautiful".localized()]
     
-    func setPointsLabelFrom(points: Int) {
-        if points == 1 {
-            pointsLabel.text = "one_light_point".localized()
-        } else {
-            pointsLabel.text = String(format: "more_light_points".localized(), points)
-        }
-        
-    }
+//    func setPointsLabelFrom(points: Int) {
+//        if points == 1 {
+//            pointsLabel.text = "one_light_point".localized()
+//        } else {
+//            pointsLabel.text = String(format: "more_light_points".localized(), points)
+//        }
+//        
+//    }
         
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -50,6 +50,7 @@ final class MeditationPrefinishViewController: UIViewController {
        deselectAll()
        cancelButton.touchesEndedFinished = cancelTouchesEndedFinished
     }
+    
     
     func cancelTouchesEndedFinished() {
         if let navigationController = self.navigationController {
@@ -103,9 +104,11 @@ final class MeditationPrefinishViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
+        navigationController?.navigationBar.isHidden = true
+        navigationController?.tabBarController?.tabBar.isHidden = true
+        
         // TODO: LightPoints berechnen?
         let lightPoints = meditationService.totalDuration
-        
         
         if lightPoints > 3 {
             titleLabel.text = titleWords.randomElement()
@@ -113,7 +116,7 @@ final class MeditationPrefinishViewController: UIViewController {
             titleLabel.text = "Oh".localized()
         }
         
-        setPointsLabelFrom(points: lightPoints)
+        // setPointsLabelFrom(points: lightPoints)
         
         deselectAll()
         
@@ -121,6 +124,14 @@ final class MeditationPrefinishViewController: UIViewController {
      
         mood = Mood(rawValue: lastMood)!
         updateMood()
+    }
+    
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        
+        navigationController?.navigationBar.isHidden = false
+        navigationController?.tabBarController?.tabBar.isHidden = false
     }
     
     
@@ -158,8 +169,8 @@ final class MeditationPrefinishViewController: UIViewController {
     @IBAction func finishButtonPressed(_ sender: UIButton) {
         // Navigate to Stats/History
         if let navigationController = navigationController {
-            let vc = navigationController.popToRootViewController(animated: false)?.last
-            navigationController.tabBarController?.selectedIndex = 2
+            _ = navigationController.popToRootViewController(animated: false)?.last
+            navigationController.tabBarController?.selectedIndex = 1
         }
         
         UserDefaults.standard.set(mood.rawValue, forKey: K.UserDefaults.mood)

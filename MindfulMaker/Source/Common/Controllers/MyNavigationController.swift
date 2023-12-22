@@ -11,6 +11,6 @@ class MyNavigationController: UINavigationController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        navigationBar.tintColor = UIColor.systemPurple
+        navigationBar.tintColor = K.Colors.tintColor
     }
 }

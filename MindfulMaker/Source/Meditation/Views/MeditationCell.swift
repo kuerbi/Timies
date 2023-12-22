@@ -95,7 +95,7 @@ final class MeditationCell: UITableViewCell {
         self._meditation = meditation
 
         titleLabel.text = meditation.title
-        subtitleLabel.text = meditation.subtitle
+        subtitleLabel.text = meditation.reason?.title
         durationLabel.text = Utils.toMinuteOrSecondsString(meditation.totalDuration)
     }
 }

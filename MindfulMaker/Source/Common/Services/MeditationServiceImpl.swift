@@ -10,7 +10,9 @@ import AVFoundation
 import RealmSwift
 import SwinjectStoryboard
 
-final class MeditationServiceImpl: MeditationService {
+class MeditationServiceImpl: MeditationService {
+    var repository: MeditationRepository!
+
     let container = SwinjectStoryboard.defaultContainer
     
     var meditationHasChanges: Bool {
@@ -21,7 +23,6 @@ final class MeditationServiceImpl: MeditationService {
     
     var copyOfMeditation: Meditation = Meditation.empty()
     
-    var repository: MeditationRepository!
 
     internal var isActive: Bool = false
     internal var currentSectionNumber: Int = 0
@@ -50,8 +51,7 @@ final class MeditationServiceImpl: MeditationService {
     }
         
         
-    required init(meditation: Meditation, audioService: AudioService, repository: MeditationRepository) {
-        self.meditation = meditation
+    required init(audioService: AudioService, repository: MeditationRepository) {
         self.audioService = audioService
         self.repository = repository
     }
@@ -266,7 +266,7 @@ final class MeditationServiceImpl: MeditationService {
     }
     
     func makeCopyOfMeditation() {
-        copyOfMeditation = meditation.copy() as! Meditation
+        copyOfMeditation = meditation.copy()
     }
     
     func resetMeditation() {
@@ -274,7 +274,6 @@ final class MeditationServiceImpl: MeditationService {
     }
     
     func updateMeditation() {
-        // only save when there are changes
         if meditation != copyOfMeditation {
             repository.update(meditation: meditation)
         }

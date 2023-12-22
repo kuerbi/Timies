@@ -9,7 +9,6 @@ import UIKit
 
 class GeneralCell: UITableViewCell {    
     @IBOutlet weak var titleTextField: UITextField!
-    @IBOutlet weak var subtitleTextField: UITextField!
     @IBOutlet weak var reasonButton: UIButton!
     
     var defaultTextColor: UIColor!
@@ -17,7 +16,9 @@ class GeneralCell: UITableViewCell {
     var myIsEditing = false
     
     var storedText: String?
-        
+    
+    var meditation: Meditation?
+                    
     override func awakeFromNib() {
         super.awakeFromNib()
         
@@ -32,7 +33,6 @@ class GeneralCell: UITableViewCell {
         layer.applyDefaultShadow()
         layer.masksToBounds = false
         
-        contentView.backgroundColor = .white
         contentView.layer.cornerRadius = 16.0
         
         defaultTextColor = titleTextField.textColor
@@ -46,12 +46,9 @@ class GeneralCell: UITableViewCell {
         myIsEditing = editing
         
         titleTextField.isUserInteractionEnabled = editing
-        subtitleTextField.isUserInteractionEnabled = editing
         reasonButton.setTitleColor(color, for: .normal)
         titleTextField.textColor = color
-        subtitleTextField.textColor = color
         titleTextField.setPlaceholder(string: titleTextField.placeholder ?? "", color: color.withAlphaComponent(0.6))
-        subtitleTextField.setPlaceholder(string: subtitleTextField.placeholder ?? "", color: color.withAlphaComponent(0.6))
     }
     
     @IBAction func reasonButtonPressed(_ sender: UIButton) {
@@ -61,18 +58,22 @@ class GeneralCell: UITableViewCell {
     }
     
     func configure(with meditation: Meditation) {
+        self.meditation = meditation
+                
         titleTextField.text = meditation.title
-        subtitleTextField.text = meditation.subtitle
         
         titleTextField.placeholder = meditation.title
-        subtitleTextField.placeholder = meditation.subtitle
     }
         
     private func showReasonsBox() {
         let reasonsBoxViewController = ReasonsBoxViewController()
         
         reasonsBoxViewController.show(animated: false) { reason in
-            self.reasonButton.setText(reason?.title ?? "No Reason")
+            let reasonText = reason?.title ?? "No Reason"
+            
+            self.reasonButton.setText(reasonText)
+            
+            self.meditation?.reason = reason
             
         }
     }
@@ -80,9 +81,6 @@ class GeneralCell: UITableViewCell {
     private func setupTextFields() {
         titleTextField.textColor = defaultTextColor
         titleTextField.delegate = self
-
-        subtitleTextField.textColor = defaultTextColor
-        subtitleTextField.delegate = self
     }
 }
 
@@ -95,17 +93,21 @@ extension GeneralCell: UITextFieldDelegate {
         textField.resignFirstResponder()
         return true
     }
-
+    
     func textFieldDidBeginEditing(_ textField: UITextField) {
         storedText = textField.text
         textField.text = ""
     }
     
     func textFieldDidEndEditing(_ textField: UITextField) {
-        if ((textField.text?.isEmpty) != nil) {
+        guard let text = textField.text else { return }
+        
+        if (text.isEmpty) {
             textField.text = storedText
         }
-
+        
+        meditation?.title = text
+        
         textField.resignFirstResponder()
     }
 
@@ -115,9 +117,8 @@ extension GeneralCell: UITextFieldDelegate {
         let newText = (currentText as NSString).replacingCharacters(in: range, with: string)
 
         storedText = newText
-        
-        let maxLength = 30
+        meditation?.title = newText
 
-        return newText.count <= maxLength
+        return newText.count <= 30
     }
 }
