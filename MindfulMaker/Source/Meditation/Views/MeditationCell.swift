@@ -39,9 +39,7 @@ final class MeditationCell: UITableViewCell {
         set (newFrame) {
             var frame = newFrame
             frame.origin.y += 6
-            frame.origin.x += 5
-            frame.size.height -= 2 * 6
-            frame.size.width -= 10
+            frame.size.height -= 2 * 6    
             super.frame = frame
         }
     }

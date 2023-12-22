@@ -320,7 +320,7 @@
             <objects>
                 <viewController storyboardIdentifier="MeditationPrefinishView" modalTransitionStyle="crossDissolve" id="vVO-As-tjC" customClass="MeditationPrefinishViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="kp6-mm-TaV">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="647"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="UTR-vC-3de">
@@ -602,7 +602,7 @@
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="v4i-gN-TKf"/>
+        <segue reference="qaZ-P1-2AT"/>
         <segue reference="Lwu-CO-ZR3"/>
         <segue reference="LI7-LZ-7PA"/>
     </inferredMetricsTieBreakers>
