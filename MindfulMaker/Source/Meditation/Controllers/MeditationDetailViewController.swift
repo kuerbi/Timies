@@ -210,6 +210,10 @@ final class MeditationDetailViewController: UIViewController {
             alertView.yesPressed = cancelChanges
             alertView.show()
         } else {
+            if isCreatingNew {
+                navigationController?.popViewController(animated: true)
+            }
+            
             cancelChanges()
         }
 
