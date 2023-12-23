@@ -21,9 +21,6 @@ final class MeditationCell: UITableViewCell {
     var unarchiveButtonWasPressed: (() -> Void) = {}
     var didTapOnMeditateNow: (() -> Void)?
     
-    
-    var longPressedAction: ((MeditationCell) -> Void)? = nil
-
     var isArchivItem: Bool = false
     
     private var _meditation: Meditation!
@@ -49,17 +46,6 @@ final class MeditationCell: UITableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         
-        let longPressRecognizer = UILongPressGestureRecognizer(target: self, action: #selector(handleLongPress(_:)))
-        longPressRecognizer.minimumPressDuration = 0.5
-        contentView.addGestureRecognizer(longPressRecognizer)
-    }
-    
-    @objc private func handleLongPress(_ recognizer: UILongPressGestureRecognizer) {
-        if recognizer.state == .began {
-            if let longPressedAction = longPressedAction {
-                longPressedAction(self)
-            }
-        }
     }
     
     
@@ -76,6 +62,7 @@ final class MeditationCell: UITableViewCell {
     @IBAction func meditateNowButtonTapped(_ sender: UIButton) {
         didTapOnMeditateNow?()
     }
+    
     
     override func layoutSubviews() {
         super.layoutSubviews()

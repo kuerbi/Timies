@@ -19,7 +19,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         setUserDefaults()
         
-        DevelopHelpers.resetRealm()
+       // DevelopHelpers.resetRealm()
         MeditationReasonRepositoryImpl().initReasons()
     
         if let realmURL = Realm.Configuration.defaultConfiguration.fileURL {
