@@ -10,10 +10,10 @@ import Foundation
 final class SoundRepositoryImpl: SoundRepository {
     func getSoundNames() -> [String] {
         return [
-            "boen-300g",
-            "boen-500g",
-            "boen-700g",
-            "boen-900g"
+            "Klang 1",
+            "Klang 2",
+            "Klang 3",
+            "Klang 4"
         ]
     }
 }
