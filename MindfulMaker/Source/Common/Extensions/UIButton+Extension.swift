@@ -8,7 +8,9 @@
 import UIKit
 
 extension UIButton {
-    func setText(_ text: String) {
+    func setText(_ text: String?) {
+        guard let text = text else { return }
+        
         if let font = titleLabel?.font {
             let attributes: [NSAttributedString.Key: Any] = [
                 .font: font,

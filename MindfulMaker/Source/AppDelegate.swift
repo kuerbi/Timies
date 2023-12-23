@@ -19,8 +19,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         setUserDefaults()
         
-//        DevelopHelpers.resetRealm()
-//        DevelopHelpers.createRandomMeditations(num: 30)
+        DevelopHelpers.resetRealm()
+        DevelopHelpers.createRandomMeditations(num: 30)
 
     
         if let realmURL = Realm.Configuration.defaultConfiguration.fileURL {

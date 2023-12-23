@@ -61,10 +61,10 @@ class GeneralCell: UITableViewCell {
         self.meditation = meditation
                 
         titleTextField.text = meditation.title
-        
         titleTextField.placeholder = meditation.title
+        reasonButton.setText(meditation.reason?.title)
     }
-        
+    
     private func showReasonsBox() {
         let reasonsBoxViewController = ReasonsBoxViewController()
         
@@ -74,7 +74,6 @@ class GeneralCell: UITableViewCell {
             self.reasonButton.setText(reasonText)
             
             self.meditation?.reason = reason
-            
         }
     }
     

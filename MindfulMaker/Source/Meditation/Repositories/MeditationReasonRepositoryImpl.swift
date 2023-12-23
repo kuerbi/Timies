@@ -29,6 +29,10 @@ class MeditationReasonRepositoryImpl: RealmRepository, MeditationReasonRepositor
         
         MeditationReason(id: "9-en", lang: "en", title: "Spiritual Connection", description: "For those seeking a spiritual path, meditation can deepen the connection with their inner self or higher power. It provides a space for introspection, self-discovery, and a sense of transcendence."),
     ]
+    
+    func initReasons() {
+        
+    }
 
     func getReasons() -> [MeditationReason] {
         return meditationReasonList
