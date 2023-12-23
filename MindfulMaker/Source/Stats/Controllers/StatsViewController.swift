@@ -49,6 +49,7 @@ final class StatsViewController: UIViewController {
         super.viewWillAppear(animated)
         
         navigationController?.navigationBar.isHidden = false
+        tabBarController?.tabBar.isHidden = false
         
         DispatchQueue.main.async {
             self.sessions = self.sessionRepository.loadAllSessions()
