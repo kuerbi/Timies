@@ -53,7 +53,20 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                 object.sectionObjects.removeAll()
                 
                 object.title = meditation.title
-                object.reason = realm.object(ofType: ReasonObject.self, forPrimaryKey: meditation.reason?.id)
+                
+                if let reason = meditation.reason {
+                    object.reason = realm.object(ofType: ReasonObject.self, forPrimaryKey: reason.id)
+                } else {
+                    let objectReason = ReasonObject()
+                    objectReason.id = "no-reason"
+                    objectReason.title = "No Reason"
+                    
+                    if let o = realm.object(ofType: ReasonObject.self, forPrimaryKey: "no-reason") {
+                        object.reason = o
+                    } else {
+                        object.reason = objectReason
+                    }
+                }
                 
                 meditation.sections.forEach { section in
                     let meditationSectionObject = SectionObject()
@@ -78,7 +91,20 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                 let object = MeditationObject()
                 
                 object.title = meditation.title
-                object.reason = realm.object(ofType: ReasonObject.self, forPrimaryKey: meditation.reason?.id)
+                
+                if let reason = meditation.reason {
+                    object.reason = realm.object(ofType: ReasonObject.self, forPrimaryKey: reason.id)
+                } else {
+                    let objectReason = ReasonObject()
+                    objectReason.id = "no-reason"
+                    objectReason.title = "No Reason"
+                    
+                    if let o = realm.object(ofType: ReasonObject.self, forPrimaryKey: "no-reason") {
+                        object.reason = o
+                    } else {
+                        object.reason = objectReason
+                    }
+                }
 
                 for section in meditation.sections {
                     let sectionObject = SectionObject()

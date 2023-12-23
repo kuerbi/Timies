@@ -58,7 +58,7 @@
                                         <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="16"/>
                                         <color key="tintColor" name="AccentColor"/>
                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                        <state key="normal" title=" Better Focus">
+                                        <state key="normal" title="No Reason">
                                             <color key="titleColor" name="MyBlack"/>
                                         </state>
                                         <connections>

@@ -8,7 +8,7 @@
 import Foundation
 
 class MeditationReasonRepositoryImpl: RealmRepository, MeditationReasonRepository {
-    let meditationReasonList: [MeditationReason] = [
+    let meditationReasonList: [MeditationReason] = [        
         MeditationReason(id: "0-en", lang: "en", title: "Stress Reduction", description: "Meditation helps me relax and reduces the impact of stress on my mind and body. It allows me to unwind, release tension, and find a sense of inner calm."),
         
         MeditationReason(id: "1-en", lang: "en", title: "Improved Focus and Clarity", description: "Regular meditation sharpens my focus and enhances mental clarity. It helps me filter out distractions and stay present, leading to increased productivity and efficiency."),
