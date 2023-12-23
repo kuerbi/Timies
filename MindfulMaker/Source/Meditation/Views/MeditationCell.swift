@@ -19,6 +19,8 @@ final class MeditationCell: UITableViewCell {
     
     var deleteButtonWasPressed: (() -> Void) = {}
     var unarchiveButtonWasPressed: (() -> Void) = {}
+    var didTapOnMeditateNow: (() -> Void)?
+    
     
     var longPressedAction: ((MeditationCell) -> Void)? = nil
 
@@ -69,7 +71,12 @@ final class MeditationCell: UITableViewCell {
     @IBAction private func deleteButtonPressed(_ sender: UIButton) {
         deleteButtonWasPressed()
     }
-
+    
+    
+    @IBAction func meditateNowButtonTapped(_ sender: UIButton) {
+        didTapOnMeditateNow?()
+    }
+    
     override func layoutSubviews() {
         super.layoutSubviews()
         

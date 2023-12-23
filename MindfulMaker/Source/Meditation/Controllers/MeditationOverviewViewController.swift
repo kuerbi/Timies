@@ -61,7 +61,7 @@ final class MeditationOverviewViewController: UIViewController {
         UITableViewCell.appearance().selectedBackgroundView = UIView()
     }
     
-    func longPressedOnCell(cell: MeditationCell) {
+    func startMeditation(cell: MeditationCell) {
         selectedMeditation = cell.meditation
         
         if !cell.meditation.sections.isEmpty {
@@ -113,7 +113,9 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
         let cell = tableView.dequeueReusableCell(withIdentifier: MeditationCell.identifier, for: indexPath) as! MeditationCell
         
         cell.setMeditation(meditations[indexPath.row])
-        cell.longPressedAction = longPressedOnCell
+        cell.didTapOnMeditateNow = {
+            self.startMeditation(cell: cell)
+        }
         
         return cell
     }
