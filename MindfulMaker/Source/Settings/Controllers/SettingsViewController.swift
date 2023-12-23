@@ -79,6 +79,17 @@ final class SettingsViewController: UIViewController {
                         self.performSegue(withIdentifier: K.Segues.goToArchive, sender: self)
                     })
                 ]
+            ),
+            Section(
+                title: "Feedback",
+                options: [
+                    .linkCell(model: SettingsLinkOption(title: "Rate the App") {
+                        self.performSegue(withIdentifier: K.Segues.goToArchive, sender: self)
+                    }),
+                    .linkCell(model: SettingsLinkOption(title: "Share the app") {
+                        self.performSegue(withIdentifier: K.Segues.goToArchive, sender: self)
+                    })
+                ]
             )
         ]
     }
