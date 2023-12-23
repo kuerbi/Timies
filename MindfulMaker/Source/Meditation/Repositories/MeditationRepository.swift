@@ -54,6 +54,7 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                 
                 object.title = meditation.title
                 // object.reason = meditation.reason?.toObject()
+                object.reasonId = meditation.reason?.id
                 
                 meditation.sections.forEach { section in
                     let meditationSectionObject = SectionObject()
@@ -79,6 +80,7 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                 
                 object.title = meditation.title
                // object.reason = meditation.reason!.toObject()
+                object.reasonId = meditation.reason?.id
                 
                 for section in meditation.sections {
                     let sectionObject = SectionObject()

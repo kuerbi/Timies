@@ -18,6 +18,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         UNUserNotificationCenter.current().delegate = self
         
         setUserDefaults()
+        
+//        DevelopHelpers.resetRealm()
+//        DevelopHelpers.createRandomMeditations(num: 30)
+
     
         if let realmURL = Realm.Configuration.defaultConfiguration.fileURL {
             print("Realm-Datenbankpfad: \(realmURL.path)")
