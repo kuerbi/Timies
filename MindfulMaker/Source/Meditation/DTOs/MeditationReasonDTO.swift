@@ -48,4 +48,15 @@ struct MeditationReasonDTO: DTO {
         
         return nil
     }
+    
+    func toObject() -> ReasonObject? {
+        let object = ReasonObject()
+        
+        object.id = id
+        object.descr = description
+        object.lang = lang
+        object.title = title
+        
+        return object
+    }
 }

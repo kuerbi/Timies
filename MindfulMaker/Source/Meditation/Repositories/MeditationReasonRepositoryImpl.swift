@@ -31,7 +31,15 @@ class MeditationReasonRepositoryImpl: RealmRepository, MeditationReasonRepositor
     ]
     
     func initReasons() {
-        
+        meditationReasonList.forEach { meditationReason in
+            if let object = realm.object(ofType: ReasonObject.self, forPrimaryKey: meditationReason.id) {
+                
+            } else {
+                try! realm.write {
+                    realm.add(MeditationReasonDTO.fromDomain(meditationReason)!.toObject()!)
+                }
+            }
+        }
     }
 
     func getReasons() -> [MeditationReason] {

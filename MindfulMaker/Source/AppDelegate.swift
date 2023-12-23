@@ -20,8 +20,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         setUserDefaults()
         
         DevelopHelpers.resetRealm()
-        DevelopHelpers.createRandomMeditations(num: 30)
-
+        MeditationReasonRepositoryImpl().initReasons()
     
         if let realmURL = Realm.Configuration.defaultConfiguration.fileURL {
             print("Realm-Datenbankpfad: \(realmURL.path)")
