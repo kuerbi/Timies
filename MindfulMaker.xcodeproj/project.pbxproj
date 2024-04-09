@@ -441,7 +441,6 @@
 		4C991E632A37169000C0102A = {
 			isa = PBXGroup;
 			children = (
-				4CC8EA822BC57AA500FCA3FF /* PrivacyInfo.xcprivacy */,
 				4C991E6E2A37169000C0102A /* MindfulMaker */,
 				4C2279D12A516C750014FCE6 /* MindfulMakerTests */,
 				4CA33C762A547BD50095A53F /* MindfulMakerUITests */,
@@ -467,6 +466,7 @@
 				4CE9FC052A3F9020001775D5 /* Source */,
 				4CAE0A352BBFF2FB00B1E968 /* Audios */,
 				4C991E782A37169300C0102A /* Assets.xcassets */,
+				4CC8EA822BC57AA500FCA3FF /* PrivacyInfo.xcprivacy */,
 				4C991E7D2A37169300C0102A /* Info.plist */,
 				4CFF8D732BC1A011003ABD3D /* Database */,
 				4CFF8D692BC17EAF003ABD3D /* licenses.html */,
