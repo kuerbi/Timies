@@ -116,6 +116,7 @@
 		4CAE0A962BC00D8100B1E968 /* perfect-beauty-191271.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 4CAE0A852BC00D8100B1E968 /* perfect-beauty-191271.mp3 */; };
 		4CAE0A972BC00D8100B1E968 /* please-calm-my-mind-125566.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 4CAE0A862BC00D8100B1E968 /* please-calm-my-mind-125566.mp3 */; };
 		4CAE0A982BC00D8100B1E968 /* rainy-day-in-town-with-birds-singing-194011.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 4CAE0A872BC00D8100B1E968 /* rainy-day-in-town-with-birds-singing-194011.mp3 */; };
+		4CC8EA832BC57AA500FCA3FF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4CC8EA822BC57AA500FCA3FF /* PrivacyInfo.xcprivacy */; };
 		4CDE3ABE2A4B00490041F228 /* MeditationReason.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDE3ABD2A4B00490041F228 /* MeditationReason.swift */; };
 		4CDFB5462A3B3004006BEDC2 /* BorderedButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDFB5452A3B3004006BEDC2 /* BorderedButton.swift */; };
 		4CEFD0BF2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */; };
@@ -288,6 +289,7 @@
 		4CAE0A852BC00D8100B1E968 /* perfect-beauty-191271.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "perfect-beauty-191271.mp3"; sourceTree = "<group>"; };
 		4CAE0A862BC00D8100B1E968 /* please-calm-my-mind-125566.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "please-calm-my-mind-125566.mp3"; sourceTree = "<group>"; };
 		4CAE0A872BC00D8100B1E968 /* rainy-day-in-town-with-birds-singing-194011.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "rainy-day-in-town-with-birds-singing-194011.mp3"; sourceTree = "<group>"; };
+		4CC8EA822BC57AA500FCA3FF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		4CDE3ABD2A4B00490041F228 /* MeditationReason.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationReason.swift; sourceTree = "<group>"; };
 		4CDFB5452A3B3004006BEDC2 /* BorderedButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BorderedButton.swift; sourceTree = "<group>"; };
 		4CEFD0BD2A405F8F00A02FB2 /* DisruptMeditationAlertViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisruptMeditationAlertViewController.swift; sourceTree = "<group>"; };
@@ -439,6 +441,7 @@
 		4C991E632A37169000C0102A = {
 			isa = PBXGroup;
 			children = (
+				4CC8EA822BC57AA500FCA3FF /* PrivacyInfo.xcprivacy */,
 				4C991E6E2A37169000C0102A /* MindfulMaker */,
 				4C2279D12A516C750014FCE6 /* MindfulMakerTests */,
 				4CA33C762A547BD50095A53F /* MindfulMakerUITests */,
@@ -990,6 +993,7 @@
 				4C5CEED92A3F41E300B8CD98 /* MeditationCell.xib in Resources */,
 				4CAE0A882BC00D8100B1E968 /* impulse-perfect-beauty-191271-license.txt in Resources */,
 				4C99ECBA2A55AF22002FC0AC /* SectionChangerSheetViewController.xib in Resources */,
+				4CC8EA832BC57AA500FCA3FF /* PrivacyInfo.xcprivacy in Resources */,
 				4CAE0A902BC00D8100B1E968 /* deep-meditation-bell-hit-root-chakra-1-174455.mp3 in Resources */,
 				4CAE0A8B2BC00D8100B1E968 /* singingbowl-78817.mp3 in Resources */,
 				4CA1B8092A46F9EF007061A5 /* SectionItemPreviewCell.xib in Resources */,
