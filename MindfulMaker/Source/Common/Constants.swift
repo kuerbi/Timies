@@ -9,6 +9,7 @@ import UIKit
 
 struct K {
     static let appName = "Mindful Maker"
+    static let appID = "6474789246"
     
     struct Colors {
         static let editableColor = UIColor.systemPurple
@@ -30,6 +31,8 @@ struct K {
         static let goToMeditationDetail = "GoToMeditationDetail"
         static let goToMeditationCreate = "GoToMeditationCreate"
         static let goToArchive = "GoToArchive"
+        static let goToLicenses = "GoToLicenses"
+        static let goToAuthor = "GoToAuthor"
     }
     
     struct Notifications {

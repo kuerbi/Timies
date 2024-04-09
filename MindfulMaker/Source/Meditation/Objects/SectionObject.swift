@@ -36,7 +36,7 @@ final class SectionObject : Object {
     @objc dynamic var duration = 0
     
     // the path to the resource. this can be a local asset or a url
-    @objc dynamic var path = ""
+    @objc dynamic var ressource = ""
     
     // The source of of the soundPath
     @objc dynamic var source = Source.local

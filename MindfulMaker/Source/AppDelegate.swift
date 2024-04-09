@@ -13,15 +13,9 @@ import SwinjectStoryboard
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {  
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        //MARK: - Authorization
-        NotificationManager().requestAuthorization()
-        UNUserNotificationCenter.current().delegate = self
-        
+ 
         setUserDefaults()
-        
-       // DevelopHelpers.resetRealm()
-        MeditationReasonRepositoryImpl().initReasons()
-    
+            
         if let realmURL = Realm.Configuration.defaultConfiguration.fileURL {
             print("Realm-Datenbankpfad: \(realmURL.path)")
         }
@@ -30,16 +24,13 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let launchArguments = processInfo.arguments
                 
         if launchArguments.contains("no-meditations") {
-            DevelopHelpers.resetRealm()
+          //  DevelopHelpers.resetRealm()
         }
         
         if launchArguments.contains("3-meditations") {
-            DevelopHelpers.resetRealm()
+          //  DevelopHelpers.resetRealm()
             DevelopHelpers.createRandomMeditations(num: 30)
         }
-        
-        // DevelopHelpers.resetRealm()
-        // DevelopHelpers.createRandomMeditations(num: 5)
         
         return true
     }
@@ -81,15 +72,3 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 }
 
-extension AppDelegate: UNUserNotificationCenterDelegate {
-    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
-         // Handle the notification response here
-         let notification = response.notification
-         // Extract relevant information from the notification and perform the desired action
-        
-        print("YEAH NOTIFICATION")
-        
-         // Call the completion handler when you're finished handling the notification
-         completionHandler()
-     }
-}

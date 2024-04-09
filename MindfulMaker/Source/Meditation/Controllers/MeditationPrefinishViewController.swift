@@ -21,7 +21,7 @@ final class MeditationPrefinishViewController: UIViewController {
     @IBOutlet weak var feelLabel: UILabel!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var pointsLabel: UILabel!
-    @IBOutlet weak var cancelButton: SpecialButton!
+    @IBOutlet weak var cancelButton: UIButton!
     
     var mood: Mood = .unknown
     
@@ -48,22 +48,6 @@ final class MeditationPrefinishViewController: UIViewController {
         
         // Do any additional setup after loading the view.
        deselectAll()
-       cancelButton.touchesEndedFinished = cancelTouchesEndedFinished
-    }
-    
-    
-    func cancelTouchesEndedFinished() {
-        if let navigationController = self.navigationController {
-            
-            if let targetViewController = navigationController.viewControllers.dropLast(2).last {
-                navigationController.popToViewController(targetViewController, animated: false)
-            } else {
-                navigationController.popToRootViewController(animated: false)
-            }
-            
-        }
-        
-        meditationService.cancel()
     }
     
     func deselectAll() {
@@ -113,7 +97,7 @@ final class MeditationPrefinishViewController: UIViewController {
         if lightPoints > 3 {
             titleLabel.text = titleWords.randomElement()
         } else {
-            titleLabel.text = "Oh".localized()
+            titleLabel.text = "Thank You".localized()
         }
         
         // setPointsLabelFrom(points: lightPoints)
@@ -165,7 +149,22 @@ final class MeditationPrefinishViewController: UIViewController {
         
         sender.isSelected = select
     }
+    
+    
+    @IBAction func cancelButtonPressed(_ sender: UIButton) {
+        if let navigationController = self.navigationController {
+            
+            if let targetViewController = navigationController.viewControllers.dropLast(2).last {
+                navigationController.popToViewController(targetViewController, animated: false)
+            } else {
+                navigationController.popToRootViewController(animated: false)
+            }
+            
+        }
         
+        meditationService.cancel()
+    }
+    
     @IBAction func finishButtonPressed(_ sender: UIButton) {
         // Navigate to Stats/History
         if let navigationController = navigationController {

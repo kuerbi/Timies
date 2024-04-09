@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21678"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -17,7 +17,7 @@
                 <outlet property="titleLabel" destination="bYW-J2-7Rq" id="Vq3-Dd-5oO"/>
                 <outlet property="updateHistorySwitch" destination="mJd-RM-08h" id="Th8-bY-k7g"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
-                <outlet property="yesButton" destination="CBR-dh-qob" id="jq3-wz-tc8"/>
+                <outlet property="yesButton" destination="CBR-dh-qob" id="tzf-Tc-fHX"/>
             </connections>
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
@@ -57,8 +57,22 @@
                                 <stackView opaque="NO" contentMode="scaleToFill" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="8CM-k7-CkZ">
                                     <rect key="frame" x="0.0" y="113.66666666666669" width="329" height="56"/>
                                     <subviews>
-                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nY0-9G-iyi">
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CBR-dh-qob">
                                             <rect key="frame" x="0.0" y="0.0" width="156.66666666666666" height="56"/>
+                                            <color key="tintColor" name="Positive"/>
+                                            <state key="normal" title="Button"/>
+                                            <buttonConfiguration key="configuration" style="plain" title="Yes">
+                                                <backgroundConfiguration key="background" cornerRadius="16">
+                                                    <color key="backgroundColor" name="Positive"/>
+                                                </backgroundConfiguration>
+                                                <color key="baseForegroundColor" name="MyWhite"/>
+                                            </buttonConfiguration>
+                                            <connections>
+                                                <action selector="yesButtonPressed:" destination="-1" eventType="touchUpInside" id="RTb-QH-hYx"/>
+                                            </connections>
+                                        </button>
+                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nY0-9G-iyi">
+                                            <rect key="frame" x="172.66666666666663" y="0.0" width="156.33333333333337" height="56"/>
                                             <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="No" cornerStyle="fixed">
@@ -68,15 +82,6 @@
                                             </buttonConfiguration>
                                             <connections>
                                                 <action selector="noButtonPressed:" destination="-1" eventType="touchUpInside" id="99q-Io-CuQ"/>
-                                            </connections>
-                                        </button>
-                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CBR-dh-qob" customClass="SpecialButton" customModule="MindfulMaker" customModuleProvider="target">
-                                            <rect key="frame" x="172.66666666666663" y="0.0" width="156.33333333333337" height="56"/>
-                                            <color key="tintColor" name="Positive"/>
-                                            <state key="normal" title="Button"/>
-                                            <buttonConfiguration key="configuration" style="plain" title="Yes"/>
-                                            <connections>
-                                                <action selector="yesButtonPressed:" destination="-1" eventType="touchUpInside" id="RTb-QH-hYx"/>
                                             </connections>
                                         </button>
                                     </subviews>
@@ -122,6 +127,9 @@
         </namedColor>
         <namedColor name="MyBlack">
             <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
+        <namedColor name="MyWhite">
+            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
         <namedColor name="Positive">
             <color red="0.45899999141693115" green="0.98400002717971802" blue="0.58399999141693115" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>

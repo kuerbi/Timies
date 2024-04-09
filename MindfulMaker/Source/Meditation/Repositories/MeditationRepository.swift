@@ -72,7 +72,7 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                     let meditationSectionObject = SectionObject()
         
                     meditationSectionObject.type = section.type
-                    meditationSectionObject.path = section.path
+                    meditationSectionObject.ressource = section.ressource
                     meditationSectionObject.source = section.source
                     meditationSectionObject.duration = section.duration
                     
@@ -110,7 +110,7 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                     let sectionObject = SectionObject()
                     
                     sectionObject.duration = section.duration
-                    sectionObject.path = section.path
+                    sectionObject.ressource = section.ressource
                     sectionObject.type = section.type
         
                     object.sectionObjects.append(sectionObject)
@@ -129,7 +129,7 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                 if let sectionObject = realm.object(ofType: SectionObject.self, forPrimaryKey: section.id) {
                     realm.delete(sectionObject)
                 } else {
-                    print("Ups i have nothing deleted")
+                   // print("Ups i have nothing deleted")
                 }
                         
                 meditation.sections.removeAll { s in

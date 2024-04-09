@@ -13,7 +13,22 @@ class RealmRepository {
     
     init() {
         do {
-            realm = try Realm()
+            guard let realmFilePath = Bundle.main.path(forResource: "seed.realm", ofType: nil) else {
+                fatalError("Pre-populated Realm database file not found")
+            }
+                        
+            guard let documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else {
+                fatalError("Documents directory not found")
+            }
+            
+            let realmURL = documentsURL.appendingPathComponent("mindfulmaker.realm")
+            
+            let config = Realm.Configuration(
+                fileURL: realmURL,
+                seedFilePath: URL(fileURLWithPath: realmFilePath)
+            )
+                        
+            realm = try Realm(configuration: config)
         } catch {
             fatalError("Failed to initialize Realm: \(error)")
         }

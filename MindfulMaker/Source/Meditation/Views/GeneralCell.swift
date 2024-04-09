@@ -9,7 +9,7 @@ import UIKit
 
 class GeneralCell: UITableViewCell {    
     @IBOutlet weak var titleTextField: UITextField!
-    @IBOutlet weak var reasonButton: UIButton!
+    // @IBOutlet weak var reasonButton: UIButton!
     
     var defaultTextColor: UIColor!
     
@@ -41,41 +41,46 @@ class GeneralCell: UITableViewCell {
     }
     
     override func setEditing(_ editing: Bool, animated: Bool) {
+        print(#function)
+        
         let color = editing ? K.Colors.editableColor : defaultTextColor!
         
         myIsEditing = editing
         
         titleTextField.isUserInteractionEnabled = editing
-        reasonButton.setTitleColor(color, for: .normal)
+        titleTextField.clearsOnBeginEditing = true
         titleTextField.textColor = color
         titleTextField.setPlaceholder(string: titleTextField.placeholder ?? "", color: color.withAlphaComponent(0.6))
+        
+        // reasonButton.setTitleColor(color, for: .normal)
+
     }
     
-    @IBAction func reasonButtonPressed(_ sender: UIButton) {
-        if myIsEditing {
-            showReasonsBox()
-        }
-    }
-    
+//    @IBAction func reasonButtonPressed(_ sender: UIButton) {
+//        if myIsEditing {
+//            showReasonsBox()
+//        }
+//    }
+ 
     func configure(with meditation: Meditation) {
         self.meditation = meditation
                 
         titleTextField.text = meditation.title
         titleTextField.placeholder = meditation.title
-        reasonButton.setText(meditation.reason?.title)
+       // reasonButton.setText(meditation.reason?.title)
     }
     
-    private func showReasonsBox() {
-        let reasonsBoxViewController = ReasonsBoxViewController()
-        
-        reasonsBoxViewController.show(animated: false) { reason in
-            let reasonText = reason?.title ?? "No Reason"
-            
-            self.reasonButton.setText(reasonText)
-            
-            self.meditation?.reason = reason
-        }
-    }
+//    private func showReasonsBox() {
+//        let reasonsBoxViewController = ReasonsBoxViewController()
+//        
+//        reasonsBoxViewController.show(animated: false) { reason in
+//        let reasonText = reason?.title ?? "No Reason"
+//            
+//           self.reasonButton.setText(reasonText)
+//            
+//            self.meditation?.reason = reason
+//        }
+//    }
     
     private func setupTextFields() {
         titleTextField.textColor = defaultTextColor
@@ -93,9 +98,10 @@ extension GeneralCell: UITextFieldDelegate {
         return true
     }
     
-    func textFieldDidBeginEditing(_ textField: UITextField) {
+    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
         storedText = textField.text
         textField.text = ""
+        return true
     }
     
     func textFieldDidEndEditing(_ textField: UITextField) {
@@ -103,9 +109,15 @@ extension GeneralCell: UITextFieldDelegate {
         
         if (text.isEmpty) {
             textField.text = storedText
+        } else {
+            storedText = text
         }
         
+        // Update Meditation Title
         meditation?.title = text
+        
+        // Update the placeholder
+        textField.placeholder = text
         
         textField.resignFirstResponder()
     }

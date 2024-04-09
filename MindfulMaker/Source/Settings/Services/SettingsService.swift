@@ -38,8 +38,8 @@ struct SettingsService {
             let vc = storyboard.instantiateInitialViewController() as! MyTabBarController
             
             vc.selectedIndex = 2
-        
-            UIApplication.shared.windows.filter {$0.isKeyWindow}.first?.rootViewController = vc
+            
+            UIApplication.shared.keyWindow?.rootViewController = vc
              
             NotificationCenter.default.post(name: K.Notifications.changeLanguageNotification, object: nil, userInfo: ["language": language.identifier])
         }

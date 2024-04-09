@@ -23,12 +23,13 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
     @IBOutlet weak var deleteSectionButton: BorderedButton!
     @IBOutlet weak var containerView: UIView!
     @IBOutlet weak var tableContainerView: UIView!
+
+    @IBOutlet weak var playPreviewButton: UIButton!
     
     var tableView: UITableView!
     var sectionChangerView: SectionChangerView!
     var meditationService: MeditationService
     var selectedIndexPath: IndexPath?
-    
     
     let animationDuration = 0.25
     
@@ -46,6 +47,8 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
     
     var possibleSections: [MeditationSection]!
     
+    var isPreviewPlaying: Bool = false
+    
     init(section: MeditationSection, meditationService: MeditationService, action: MeditationAction, sectionNumber: Int, numSections: Int) {
         self.inputSection = section
         self.action = action
@@ -59,8 +62,8 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
         possibleSections = [
             MeditationSection.timer(duration: inputSection.duration),
             MeditationSection.pause(duration: inputSection.duration),
-            MeditationSection.sound(path: inputSection.path, source: inputSection.source),
-            MeditationSection.music(path: inputSection.path, source: inputSection.source),
+            MeditationSection.sound(ressource: inputSection.ressource, source: inputSection.source),
+            MeditationSection.music(ressource: inputSection.ressource, source: inputSection.source),
         ]
     }
     
@@ -104,6 +107,9 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
     private func setupView() {
         containerView.backgroundColor = .clear
         
+        // Zeige den Vorschau button an
+        playPreviewButton.isHidden = !(self.inputSection.type == .music || self.inputSection.type == .sound || self.inputSection.type == .affirmation)
+        
         sectionLabel.text = String(format: "section_x/x".localized(), (sectionNumber + 1), (numSections + (action == .new ? 1 : 0)))
         commandButton.imageView?.transform = CGAffineTransform(rotationAngle: .pi / 2)
 
@@ -117,6 +123,12 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
     private func sectionChangerChangedValue(_ section: MeditationSection) {
         outputSection = section
         possibleSections[outputSection.type.rawValue] = section
+        
+        // Spiele Audio wenn der Benutzer es aus der Liste ausgewählt hat.
+        if section.isAudio() && isPreviewPlaying {
+            meditationService.audioService.stopAll()
+            playAudioFrom(section: outputSection)
+        }
     }
     
     private func changeSectionChangerView(_ section: MeditationSection) {
@@ -134,6 +146,12 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
             default:
                 sectionChangerView = SectionChangerView(section: section)
         }
+        
+        if !section.isAudio() {
+            meditationService.audioService.stopAll()
+        }
+        
+        playPreviewButton.isHidden = !section.isAudio()
         
         sectionChangerView.changedValue = sectionChangerChangedValue
         
@@ -168,6 +186,34 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
         toggleTableView()
     }
     
+    
+    @IBAction func playPreviewButtonPressed(_ sender: UIButton) {
+        if !isPreviewPlaying {
+            // Change Button Value
+            sender.setTitle("Stop Preview".localized(), for: .normal)
+            
+            // Play the Audio
+            playAudioFrom(section: outputSection)
+    
+            isPreviewPlaying = true
+        } else {
+            sender.setTitle("Play Preview".localized(), for: .normal)
+
+            meditationService.audioService.stopAudio(playerType: .sound)
+            
+            isPreviewPlaying = false
+        }
+    }
+    
+    private func playAudioFrom(section: MeditationSection) {
+        if section.ressource != "Silence" {
+            meditationService.audioService.loadAudio(ressource: section.ressource, playerType: .sound, isLocal: true)
+            meditationService.audioService.playAudio(playerType: .sound, useFade: false)
+        } else {
+            meditationService.audioService.stopAll()
+        }
+    }
+    
     func showSheet(animated: Bool, completion: @escaping (_ section: MeditationSection?)->Void) {
         self.completion = completion
         
@@ -180,13 +226,15 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
     
     @IBAction func saveButtonPressed(_ sender: UIButton) {
         dismiss(animated: true)
+        meditationService.audioService.stopAll()
         completion!(outputSection)
     }
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
         dismiss(animated: true)
         
-        // TODO: RETURN THE SAME SECTION
+        meditationService.audioService.stopAll()
+        
         completion!(nil)
     }
 }

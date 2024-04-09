@@ -1,33 +1,36 @@
 
-/* Class = "UILabel"; text = "Get Ready!"; ObjectID = "5mB-uO-8dI"; */
-"5mB-uO-8dI.text" = "Mach die bereit";
+/* Klasse = "UINavigationItem"; Titel = "Lizenzen"; ObjectID = "5a8-rA-HDt"; */
+"5a8-rA-HDt.title" = "Lizenzen";
 
-/* Class = "UINavigationItem"; title = "Meditations"; ObjectID = "6RH-AK-xD8"; */
+/* Klasse = "UILabel"; text = "Mach dich bereit!"; ObjectID = "5mB-uO-8dI"; */
+"5mB-uO-8dI.text" = "Mach dich bereit!";
+
+/* Klasse = "UINavigationItem"; Titel = "Meditationen"; ObjectID = "6RH-AK-xD8"; */
 "6RH-AK-xD8.title" = "Meditationen";
 
-/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "6yh-mP-EoP"; */
-"6yh-mP-EoP.normalTitle" = "Button";
+/* Klasse = "UIButton"; normalTitle = "Button"; ObjectID = "6yh-mP-EoP"; */
+"6yh-mP-EoP.normalTitle" = "Schaltfläche";
 
-/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "BF7-Qy-vpU"; */
-"BF7-Qy-vpU.normalTitle" = "Button";
+/* Klasse = "UIButton"; normalTitle = "Button"; ObjectID = "BF7-Qy-vpU"; */
+"BF7-Qy-vpU.normalTitle" = "Schaltfläche";
 
-/* Class = "UITabBarItem"; title = "Meditation"; ObjectID = "HSD-6J-X7o"; */
+/* Klasse = "UITabBarItem"; title = "Meditation"; ObjectID = "HSD-6J-X7o"; */
 "HSD-6J-X7o.title" = "Meditation";
 
-/* Class = "UIButton"; configuration.title = "Finish"; ObjectID = "K6w-2r-scy"; */
-"K6w-2r-scy.configuration.title" = "Fertig";
+/* Klasse = "UIButton"; configuration.title = "Fertigstellen"; ObjectID = "K6w-2r-scy"; */
+"K6w-2r-scy.configuration.title" = "Beenden";
 
-/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "K6w-2r-scy"; */
-"K6w-2r-scy.normalTitle" = "Button";
+/* Klasse = "UIButton"; normalTitle = "Button"; ObjectID = "K6w-2r-scy"; */
+"K6w-2r-scy.normalTitle" = "Schaltfläche";
 
-/* Class = "UILabel"; text = "Relaxation"; ObjectID = "MYe-EF-TCY"; */
+/* Klasse = "UILabel"; text = "Entspannung"; ObjectID = "MYe-EF-TCY"; */
 "MYe-EF-TCY.text" = "Entspannung";
 
-/* Class = "UIButton"; configuration.title = "Start"; ObjectID = "OHD-FH-gHt"; */
+/* Klasse = "UIButton"; configuration.title = "Start"; ObjectID = "OHD-FH-gHt"; */
 "OHD-FH-gHt.configuration.title" = "Start";
 
-/* Class = "UIButton"; normalTitle = "Button"; ObjectID = "OHD-FH-gHt"; */
-"OHD-FH-gHt.normalTitle" = "Button";
+/* Klasse = "UIButton"; normalTitle = "Button"; ObjectID = "OHD-FH-gHt"; */
+"OHD-FH-gHt.normalTitle" = "Schaltfläche";
 
 /* Class = "UILabel"; text = "You got 5 light points"; ObjectID = "ObE-Rh-JFR"; */
 "ObE-Rh-JFR.text" = "Du hast 5 Lichtpunkte bekommen";
@@ -47,11 +50,11 @@
 /* Class = "UIButton"; normalTitle = "Button"; ObjectID = "Xyj-7s-pMM"; */
 "Xyj-7s-pMM.normalTitle" = "Button";
 
-/* Class = "UILabel"; text = "Hallo,\n\nschön das du dich dazu entschieden hast mit Light Rose zu meditieren.\n\nDu verwendest die App scheinbar zum ersten mal. Daher wollen wir\n"; ObjectID = "Y3y-2M-ieL"; */
-"Y3y-2M-ieL.text" = "Hallo,\n\nschön das du dich dazu entschieden hast mit Light Rose zu meditieren.\n\nDu verwendest die App scheinbar zum ersten mal. Daher wollen wir\n";
-
 /* Class = "UIButton"; normalTitle = "Button"; ObjectID = "YXU-Kt-WyE"; */
 "YXU-Kt-WyE.normalTitle" = "Button";
+
+/* Class = "UIViewController"; title = "Licenses"; ObjectID = "Ydi-nM-wd6"; */
+"Ydi-nM-wd6.title" = "Lizenzen";
 
 /* Class = "UILabel"; text = "Marvelous"; ObjectID = "Zcq-0y-q27"; */
 "Zcq-0y-q27.text" = "Wunderbar";
@@ -63,19 +66,13 @@
 "cHW-Mk-X3z.text" = "Wie fühlst du dich?";
 
 /* Class = "UILabel"; text = "Ocean Sound"; ObjectID = "fUT-P1-X72"; */
-"fUT-P1-X72.text" = "Ozean Klänge";
-
-/* Class = "UILabel"; text = "Relaxation"; ObjectID = "fbk-CD-bfz"; */
-"fbk-CD-bfz.text" = "Entspannung";
-
-/* Class = "UILabel"; text = "Ocean Sound"; ObjectID = "iKO-mZ-Vj0"; */
-"iKO-mZ-Vj0.text" = "Ozean Klänge";
+"fUT-P1-X72.text" = "Ocean Sound";
 
 /* Class = "UILabel"; text = "okay"; ObjectID = "ljL-DJ-kKT"; */
-"ljL-DJ-kKT.text" = "Okay";
+"ljL-DJ-kKT.text" = "okay";
 
 /* Class = "UINavigationItem"; title = "Stats"; ObjectID = "lv5-To-mUv"; */
-"lv5-To-mUv.title" = "Statistik";
+"lv5-To-mUv.title" = "Stats";
 
 /* Class = "UINavigationItem"; title = "Prepare Meditation"; ObjectID = "mKb-MY-pwt"; */
 "mKb-MY-pwt.title" = "Meditation vorbereiten";
@@ -90,7 +87,7 @@
 "qSL-jH-egp.normalTitle" = "Button";
 
 /* Class = "UITabBarItem"; title = "Stats"; ObjectID = "r5M-yZ-qLL"; */
-"r5M-yZ-qLL.title" = "Statistik";
+"r5M-yZ-qLL.title" = "Stats";
 
 /* Class = "UIButton"; configuration.title = "Cancel"; ObjectID = "sNP-er-5ue"; */
 "sNP-er-5ue.configuration.title" = "Abbrechen";
@@ -99,19 +96,16 @@
 "sNP-er-5ue.normalTitle" = "Button";
 
 /* Class = "UIButton"; configuration.title = "Finish"; ObjectID = "tjZ-cO-acy"; */
-"tjZ-cO-acy.configuration.title" = "Fertig";
+"tjZ-cO-acy.configuration.title" = "Finish";
 
 /* Class = "UIButton"; normalTitle = "Button"; ObjectID = "tjZ-cO-acy"; */
 "tjZ-cO-acy.normalTitle" = "Button";
 
-/* Class = "UITabBarItem"; title = "Garden"; ObjectID = "vhK-0R-fnf"; */
-"vhK-0R-fnf.title" = "Garten";
+/* Class = "UINavigationItem"; title = "Author"; ObjectID = "u3o-Nl-Esp"; */
+"u3o-Nl-Esp.title" = "Autor";
 
 /* Class = "UIButton"; normalTitle = "Button"; ObjectID = "vqM-IN-7Rk"; */
 "vqM-IN-7Rk.normalTitle" = "Button";
 
-/* Class = "UINavigationItem"; title = "Garden"; ObjectID = "xHy-NR-GgC"; */
-"xHy-NR-GgC.title" = "Garten";
-
-/* Class = "UINavigationItem"; title = "Archiv"; ObjectID = "xld-P4-8fm"; */
+/* Class = "UINavigationItem"; title = "Archive"; ObjectID = "xld-P4-8fm"; */
 "xld-P4-8fm.title" = "Archiv";

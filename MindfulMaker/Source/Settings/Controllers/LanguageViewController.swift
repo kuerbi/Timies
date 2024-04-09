@@ -59,13 +59,15 @@ class LanguageViewController: UIViewController, UITableViewDelegate, UITableView
         
         cell.accessoryType = model.identifier == settingsService?.language?.identifier ? .checkmark : .none
     
+        let localStr = Locale.current.localizedString(forIdentifier: model.identifier)
+        
         if #available(iOS 14.0, *) {
             var content = cell.defaultContentConfiguration()
-            content.text = Locale.current.localizedString(forIdentifier: model.identifier)
+            content.text = localStr
             cell.contentConfiguration = content
         } else {
             cell.textLabel?.textColor = K.Colors.myWhite
-            cell.textLabel?.text = Locale.current.localizedString(forIdentifier: model.identifier)
+            cell.textLabel?.text = localStr
         }
         
         return cell

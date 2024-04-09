@@ -14,9 +14,9 @@ final class SectionChangerSoundView: SectionChangerView {
     
     var selectedItem: String = ""
     
-    var repository: SoundRepository
+    var repository: AudioRepository
     
-    init(section: MeditationSection, repository: SoundRepository) {
+    init(section: MeditationSection, repository: AudioRepository) {
         pickerView = UIPickerView()
         
         self.repository = repository
@@ -35,11 +35,12 @@ final class SectionChangerSoundView: SectionChangerView {
     override func layoutSubviews() {
         super.layoutSubviews()
             
-        let row = soundNames.firstIndex(of: section.path) ?? 0
+        // TODO:
+        let row = soundNames.firstIndex(of: section.ressource) ?? 0
         
         pickerView.selectRow(row, inComponent: 0, animated: false)
 
-        section = MeditationSection.sound(path: soundNames[row], source: .local)
+        section = MeditationSection.sound(ressource: soundNames[row], source: .local)
         
         changedValue(section)
     }
@@ -64,7 +65,7 @@ extension SectionChangerSoundView: UIPickerViewDelegate {
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
         selectedItem = soundNames[row]
         
-        section = MeditationSection.sound(path: selectedItem, source: .local)
+        section = MeditationSection.sound(ressource: selectedItem, source: .local)
         changedValue(section)
      }
 }

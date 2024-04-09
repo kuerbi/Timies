@@ -8,16 +8,8 @@
 import RealmSwift
 
 final class MeditationSessionRepositoryImpl: RealmRepository, MeditationSessionRepository {
-    var cachedObjects: Results<SessionObject>?
-    
     private func loadObjects() -> Results<SessionObject> {
-        if cachedObjects != nil {
-           return cachedObjects!
-        } else {
-            cachedObjects = realm.objects(SessionObject.self).sorted(byKeyPath: "startDate", ascending: false)
-        }
-        
-        return cachedObjects!
+        return realm.objects(SessionObject.self).sorted(byKeyPath: "startDate", ascending: false)
     }
     
     func loadStats() -> MeditationStats {
@@ -26,7 +18,6 @@ final class MeditationSessionRepositoryImpl: RealmRepository, MeditationSessionR
         if objects.count == 0 {
             return MeditationStats.empty()
         } else {
-            // TODO: We could cache this data too
             let lastMeditated = objects.first!.startDate
             let sessions = objects.count
             let totalMeditationTime = objects.reduce(0) { $0 + $1.duration }
@@ -54,10 +45,10 @@ final class MeditationSessionRepositoryImpl: RealmRepository, MeditationSessionR
         meditationSessionObject.meditationId = meditationSession.meditationId
         meditationSessionObject.duration = meditationSession.duration
         meditationSessionObject.mood = meditationSession.mood
+        meditationSessionObject.name = meditationSession.name
  
         try! realm.write {
             realm.add(meditationSessionObject)
-            cachedObjects = nil
         }
     }
 }

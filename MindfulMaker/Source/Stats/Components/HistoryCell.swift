@@ -8,11 +8,12 @@
 import UIKit
 
 class HistoryCell: UITableViewCell {
-    static let height: CGFloat = 90
+    static let height: CGFloat = 112
     
     @IBOutlet weak var moodImage: UIImageView!
     @IBOutlet weak var dateLabel: UILabel!
     @IBOutlet weak var durationLabel: UILabel!
+    @IBOutlet weak var titleLabel: UILabel!
     
     override var frame: CGRect {
         get {
@@ -46,6 +47,7 @@ class HistoryCell: UITableViewCell {
     public func configure(with session: MeditationSession, dateFormatter: DateFormatter) {
         dateLabel.text = dateFormatter.string(from: session.startDate)
         durationLabel.text = Utils.toMinuteOrSecondsString(session.duration)
+        titleLabel.text = session.name
         
         switch session.mood {
             case .unknown:

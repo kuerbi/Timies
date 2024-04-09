@@ -10,9 +10,9 @@ import SwinjectStoryboard
 
 final class MeditationSectionCommandSound: MeditationSectionCommandAudio {        
     override func execute(_ meditationService: MeditationService, completionHandler: @escaping ()->Void) {
-        audioService?.loadAudio(path: section.path, playerType: .sound, isLocal: section.source == .local)
+        audioService?.loadAudio(ressource: section.ressource, playerType: .sound, isLocal: section.source == .local)
         audioService?.setCorrectVolumeForAll()
-        audioService?.playAudio(playerType: .sound)
+        audioService?.playAudio(playerType: .sound, useFade: false)
         completionHandler()
     }
 }

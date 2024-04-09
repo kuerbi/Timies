@@ -15,7 +15,8 @@ final class DisruptMeditationAlertViewController: UIViewController {
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var bodyLabel: UILabel!
     @IBOutlet weak var updateHistorySwitch: UISwitch!
-    @IBOutlet weak var yesButton: SpecialButton!
+    @IBOutlet weak var yesButton: UIButton!
+    
     
     var meditationService: MeditationService!
     
@@ -57,7 +58,6 @@ final class DisruptMeditationAlertViewController: UIViewController {
         updateHistorySwitch.isOn = isFinishMeditation
         
         // Reset the fill width from yes button
-        yesButton.touchesEndedFinished = yesTouchesEnds
         
         setTexts(finish: isFinishMeditation)
     }
@@ -69,17 +69,7 @@ final class DisruptMeditationAlertViewController: UIViewController {
         isFinishMeditation = updateHistorySwitch.isOn
     }
     
-    func yesTouchesEnds() {
-        if isFinishMeditation {
-            meditationService.prefinish()
-        } else {
-            meditationService.cancel()
-        }
-    
-        self.dismiss(animated: true, completion: nil)
-        meditationService.isInterrupted = false
-    }
-    
+ 
     func show() {
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
            let window = windowScene.windows.first,
@@ -93,7 +83,14 @@ final class DisruptMeditationAlertViewController: UIViewController {
     
         
     @IBAction func yesButtonPressed(_ sender: UIButton) {
-       // self.dismiss(animated: true, completion: nil)
+        if isFinishMeditation {
+            meditationService.prefinish()
+        } else {
+            meditationService.cancel()
+        }
+    
+        self.dismiss(animated: true, completion: nil)
+        meditationService.isInterrupted = false
     }
     
     @IBAction func noButtonPressed(_ sender: UIButton) {

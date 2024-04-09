@@ -108,7 +108,6 @@ final class MeditationViewController: UIViewController {
     
     //MARK: - App States
     @objc func appWillResignActive() {
-        print(#function)
         UIScreen.main.wantsSoftwareDimming = true
         UIScreen.main.brightness = lastBrightness
         
@@ -145,6 +144,7 @@ final class MeditationViewController: UIViewController {
             }
         }
     }
+    
  
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
@@ -159,6 +159,8 @@ final class MeditationViewController: UIViewController {
         
         navigationController?.navigationBar.isHidden = false
         navigationController?.tabBarController?.tabBar.isHidden = false
+        
+        self.meditationService.audioService.stopAll()
     }
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {

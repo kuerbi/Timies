@@ -13,7 +13,6 @@ final class MeditationDetailViewController: UIViewController {
 
     enum TableViewSections: Int {
         case general
-        case reminder
         case sections
     }
         
@@ -22,9 +21,7 @@ final class MeditationDetailViewController: UIViewController {
     @IBOutlet weak var previewPauseButton: UIButton!
         
     weak var generalCell: GeneralCell?
-    weak var reminderCell: ReminderCell?
     
-    var reminderHeader: UIView!
     var sectionsHeader: UIView!
     var generalHeader: UIView!
     
@@ -47,10 +44,7 @@ final class MeditationDetailViewController: UIViewController {
         addEditButton()
         
         generalHeader = Helpers.sectionHeader("General".localized(), view: view)
-        reminderHeader = Helpers.sectionHeader("Reminder".localized(), view: view)
         sectionsHeader = Helpers.sectionHeader("Sections".localized(), view: view)
-        
-        startMeditationButton.tintColor = UIColor(named: "MyGreen")
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -63,9 +57,9 @@ final class MeditationDetailViewController: UIViewController {
                 
         isPreviewMusicPaused = UserDefaults.standard.bool(forKey: K.UserDefaults.previewMusicPaused)
         
-        if !isPreviewMusicPaused {
-            meditationService.playPreviewMusic()
-        }
+//        if !isPreviewMusicPaused {
+//            meditationService.playPreviewMusic()
+//        }
         
         if isCreatingNew {
             setEditing(true)
@@ -90,8 +84,6 @@ final class MeditationDetailViewController: UIViewController {
             sectionItemAdd.showWithAnimation()
             startMeditationButton.hideWithAnimation()
             previewPauseButton.hideWithAnimation()
-            reminderCell?.editButton.showWithAnimation()
-            
             SectionItemPreviewCell.lastCell?.stopPreview()
         } else {
             navigationItem.leftBarButtonItems = nil
@@ -99,8 +91,6 @@ final class MeditationDetailViewController: UIViewController {
             sectionItemAdd.hideWithAnimation()
             startMeditationButton.showWithAnimation()
             previewPauseButton.showWithAnimation()
-            reminderCell?.editButton.hideWithAnimation()
-
             
             playOrPausePreviewMusic()
             
@@ -119,7 +109,6 @@ final class MeditationDetailViewController: UIViewController {
     func setupTableView() {
         tableView.register(UINib(nibName: SectionItemPreviewCell.identifier, bundle: nil), forCellReuseIdentifier: SectionItemPreviewCell.identifier)
         tableView.register(UINib(nibName: StatsCell.identifier, bundle: nil), forCellReuseIdentifier: StatsCell.identifier)
-        tableView.register(UINib(nibName: ReminderCell.identifier, bundle: nil), forCellReuseIdentifier: ReminderCell.identifier)
         tableView.register(UINib(nibName: SectionItemAdd.identifier, bundle: nil), forCellReuseIdentifier: SectionItemAdd.identifier)
         tableView.register(UINib(nibName: GeneralCell.identifier, bundle: nil), forCellReuseIdentifier: GeneralCell.identifier)
         
@@ -156,9 +145,9 @@ final class MeditationDetailViewController: UIViewController {
     }
     
     private func playOrPausePreviewMusic() {
-        isPreviewMusicPaused ? meditationService.stopPreviewMusic() : meditationService.playPreviewMusic()
+//        print(#function)
+//        isPreviewMusicPaused ? meditationService.stopPreviewMusic() : meditationService.playPreviewMusic()
     }
-    
     
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {
         performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
@@ -261,14 +250,12 @@ final class MeditationDetailViewController: UIViewController {
 //MARK: - TableViewDelegates
 extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSource  {
     func numberOfSections(in tableView: UITableView) -> Int {
-        return 3
+        return 2
     }
     
     func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
         if section == TableViewSections.general.rawValue {
             return generalHeader
-        } else if section == TableViewSections.reminder.rawValue {
-            return reminderHeader
         } else {
             return sectionsHeader
         }
@@ -279,18 +266,16 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             return sectionsHeader?.frame.height ?? 0
         } else if section == TableViewSections.general.rawValue {
             return generalHeader?.frame.height ?? 0
-        } else {
-            return reminderHeader?.frame.height ?? 0
         }
+        
+        return 0.0
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         let sections = meditationService.meditation.sections
                 
         if indexPath.section == TableViewSections.general.rawValue {
-            return 90
-        } else if indexPath.section == TableViewSections.reminder.rawValue {
-            return 111
+            return 44.0
         } else {
             return indexPath.row == sections.count ? 72 : 53
         }
@@ -315,7 +300,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     }
     
     func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
-        guard destinationIndexPath.section == 2 else {  return  }
+        guard destinationIndexPath.section == 1 else {  return  }
         
         let sections = meditationService.meditation.sections
         
@@ -388,15 +373,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        if section <= 1 {
-            return 1
-        }
-        
-        if section == TableViewSections.sections.rawValue {
-            return meditationService.meditation.sections.count + 1
-        }
-        
-        return 1
+        return section <= 0 ? 1 : meditationService.meditation.sections.count + 1
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -405,11 +382,11 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             
             generalCell?.configure(with: meditationService.meditation)
             
+            if isCreatingNew && meditationService.meditation.sections.count == 0 {
+                generalCell?.titleTextField.becomeFirstResponder()
+            }
+            
             return generalCell!
-        } else if indexPath.section == TableViewSections.reminder.rawValue {
-            reminderCell = tableView.dequeueReusableCell(withIdentifier: ReminderCell.identifier, for: indexPath) as? ReminderCell
-                        
-            return reminderCell!
         } else if indexPath.section == TableViewSections.sections.rawValue {
             let sections = meditationService.meditation.sections
             
@@ -445,8 +422,6 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             } else {
                 cell?.applyDesignForOnlyOneCell()
             }
-            
-         
         }
     }
 }

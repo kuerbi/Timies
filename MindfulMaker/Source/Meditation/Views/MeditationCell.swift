@@ -16,12 +16,17 @@ final class MeditationCell: UITableViewCell {
     
     @IBOutlet weak var deleteButton: UIButton!
     @IBOutlet weak var unarchiveButton: UIButton!
+    @IBOutlet weak var meditateNowButton: UIButton!
     
     var deleteButtonWasPressed: (() -> Void) = {}
     var unarchiveButtonWasPressed: (() -> Void) = {}
     var didTapOnMeditateNow: (() -> Void)?
     
-    var isArchivItem: Bool = false
+    var isArchivItem: Bool = false {
+        didSet {
+            self.meditateNowButton.isHidden = isArchivItem
+        }
+    }
     
     private var _meditation: Meditation!
     

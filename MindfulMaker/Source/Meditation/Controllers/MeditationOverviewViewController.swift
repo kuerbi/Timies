@@ -29,8 +29,7 @@ final class MeditationOverviewViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        
+    
         setupTableView()
         
         createMeditationButton.tintColor = UIColor(named: "MyGreen")
@@ -106,7 +105,7 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 115.0
+        return 100.0
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {

@@ -19,31 +19,37 @@
                 <rect key="frame" x="0.0" y="0.0" width="390" height="243"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Gx4-jL-2Qv">
+                    <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Gx4-jL-2Qv" userLabel="Stack View 1">
                         <rect key="frame" x="16" y="16" width="358" height="211"/>
                         <subviews>
-                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="CrF-wY-TXw">
-                                <rect key="frame" x="0.0" y="70.333333333333314" width="98" height="70.666666666666686"/>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="CrF-wY-TXw" userLabel="Stack View 2">
+                                <rect key="frame" x="0.0" y="80" width="96" height="51.333333333333343"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillProportionally" translatesAutoresizingMaskIntoConstraints="NO" id="s9Q-ca-Kic">
-                                        <rect key="frame" x="0.0" y="0.0" width="98" height="43.333333333333336"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="96" height="24"/>
                                         <subviews>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="241" verticalCompressionResistancePriority="745" text="Relaxation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BXR-gO-SPt">
-                                                <rect key="frame" x="0.0" y="0.0" width="98" height="24"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="96" height="24"/>
                                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
                                                 <color key="textColor" name="MyBlack"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ocean Sound" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="AwE-95-pj7">
                                                 <rect key="frame" x="0.0" y="24" width="98" height="19.333333333333329"/>
+                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                                 <color key="textColor" name="MyBlack"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
                                         </subviews>
+                                        <variation key="default">
+                                            <mask key="subviews">
+                                                <exclude reference="AwE-95-pj7"/>
+                                            </mask>
+                                        </variation>
                                     </stackView>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="15 Minutes" lineBreakMode="tailTruncation" baselineAdjustment="none" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rYT-lT-ELA">
-                                        <rect key="frame" x="0.0" y="51.333333333333329" width="98" height="19.333333333333329"/>
+                                        <rect key="frame" x="0.0" y="32" width="96" height="19.333333333333329"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                         <color key="textColor" name="MyBlack"/>
                                         <nil key="highlightedColor"/>
@@ -51,11 +57,11 @@
                                 </subviews>
                             </stackView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="S2M-vf-J1v" userLabel="meditateNowButton">
-                                <rect key="frame" x="148" y="81.333333333333329" width="48.333333333333343" height="48.333333333333329"/>
+                                <rect key="frame" x="135.66666666666666" y="81.333333333333329" width="48.333333333333343" height="48.333333333333329"/>
                                 <color key="tintColor" name="TintColor"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain">
-                                    <imageReference key="image" image="sun.max.circle" catalog="system" symbolScale="large"/>
+                                    <imageReference key="image" image="play.circle" catalog="system" symbolScale="large"/>
                                     <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="32" scale="large"/>
                                     <directionalEdgeInsets key="contentInsets" top="0.0" leading="0.0" bottom="0.0" trailing="0.0"/>
                                 </buttonConfiguration>
@@ -63,15 +69,11 @@
                                     <action selector="meditateNowButtonTapped:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="fQd-RB-Fnb"/>
                                 </connections>
                             </button>
-                            <stackView opaque="NO" contentMode="scaleToFill" spacing="-16" translatesAutoresizingMaskIntoConstraints="NO" id="RTs-6o-dv8" userLabel="ArchiveOptions">
-                                <rect key="frame" x="246" y="73.666666666666671" width="112" height="64.000000000000014"/>
+                            <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="RTs-6o-dv8" userLabel="ArchiveOptions">
+                                <rect key="frame" x="223.33333333333337" y="81.333333333333329" width="134.66666666666663" height="48.666666666666671"/>
                                 <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="o3h-6S-rBa" userLabel="UnarchiveButton">
-                                        <rect key="frame" x="0.0" y="0.0" width="64" height="64"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" constant="64" id="TYy-Cq-mhD"/>
-                                            <constraint firstAttribute="width" constant="64" id="eXc-ux-ecp"/>
-                                        </constraints>
+                                    <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="25" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="o3h-6S-rBa" userLabel="UnarchiveButton">
+                                        <rect key="frame" x="0.0" y="0.0" width="67.333333333333329" height="48.666666666666664"/>
                                         <state key="normal" title="Button"/>
                                         <buttonConfiguration key="configuration" style="plain" imagePadding="4">
                                             <imageReference key="image" image="archivebox.circle" catalog="system" symbolScale="large" variableValue="1"/>
@@ -82,16 +84,13 @@
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8FI-3a-SCZ" userLabel="DeleteButton">
-                                        <rect key="frame" x="48" y="0.0" width="64" height="64"/>
-                                        <constraints>
-                                            <constraint firstAttribute="width" constant="64" id="ckd-l1-DUf"/>
-                                            <constraint firstAttribute="height" constant="64" id="zOT-vI-nlL"/>
-                                        </constraints>
+                                        <rect key="frame" x="67.333333333333343" y="0.0" width="67.333333333333343" height="48.666666666666664"/>
                                         <color key="tintColor" red="0.55686277149999996" green="0.1607843041" blue="0.14509806040000001" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                         <state key="normal" title="Button"/>
                                         <buttonConfiguration key="configuration" style="plain" imagePadding="4">
                                             <imageReference key="image" image="trash.circle" catalog="system" symbolScale="large" variableValue="1"/>
                                             <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="29" scale="large" weight="light"/>
+                                            <directionalEdgeInsets key="contentInsets" top="0.0" leading="0.0" bottom="0.0" trailing="0.0"/>
                                         </buttonConfiguration>
                                         <connections>
                                             <action selector="deleteButtonPressed:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="seu-MB-mxW"/>
@@ -130,6 +129,7 @@
                 <outlet property="deleteButton" destination="8FI-3a-SCZ" id="Lfp-qy-S3G"/>
                 <outlet property="durationLabel" destination="rYT-lT-ELA" id="Urv-VN-QF2"/>
                 <outlet property="indicatorImage" destination="5My-FC-Xt9" id="QIS-wI-VZY"/>
+                <outlet property="meditateNowButton" destination="S2M-vf-J1v" id="1J7-1D-cZq"/>
                 <outlet property="subtitleLabel" destination="AwE-95-pj7" id="VmP-sl-2mP"/>
                 <outlet property="titleLabel" destination="BXR-gO-SPt" id="zFr-rb-EhB"/>
                 <outlet property="unarchiveButton" destination="o3h-6S-rBa" id="QW8-WZ-3BJ"/>
@@ -140,7 +140,7 @@
     <resources>
         <image name="archivebox.circle" catalog="system" width="128" height="123"/>
         <image name="chevron.right" catalog="system" width="97" height="128"/>
-        <image name="sun.max.circle" catalog="system" width="128" height="123"/>
+        <image name="play.circle" catalog="system" width="128" height="123"/>
         <image name="trash.circle" catalog="system" width="128" height="123"/>
         <namedColor name="MyBlack">
             <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>

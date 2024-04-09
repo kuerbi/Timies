@@ -30,8 +30,7 @@ final class StatsViewController: UIViewController {
         
         setupTableView()
                 
-        dateFormatter.dateFormat = "date_format".localized()
-        
+        dateFormatter.dateFormat = "date_time_format".localized()
         statsHeader = UIView()
         historyHeader = Helpers.sectionHeader("History".localized(), view: view)
     }

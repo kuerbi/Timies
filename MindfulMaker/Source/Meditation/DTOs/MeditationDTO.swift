@@ -39,7 +39,7 @@ struct MeditationDTO {
     func toDomain() -> Meditation {
         return Meditation(
             id: id,
-            title: title,
+            title: title.localized(),
             reason: reason?.toDomain(),
             sections: sectionsDTO.map({ sectionDTO in
                 return sectionDTO.toDomain()

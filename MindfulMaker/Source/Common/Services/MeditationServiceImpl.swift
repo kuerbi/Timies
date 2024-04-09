@@ -22,7 +22,6 @@ class MeditationServiceImpl: MeditationService {
     var delegate: MeditationServiceDelegate?
     
     var copyOfMeditation: Meditation = Meditation.empty()
-    
 
     internal var isActive: Bool = false
     internal var currentSectionNumber: Int = 0
@@ -160,6 +159,7 @@ class MeditationServiceImpl: MeditationService {
         
         let session = MeditationSession(
             meditationId: self.meditation.id,
+            name: self.meditation.title,
             startDate: startDate!,
             duration: totalDuration,
             mood: mood,
@@ -168,20 +168,19 @@ class MeditationServiceImpl: MeditationService {
         
         sessionRepository.save(meditationSession: session)
         
-        audioService.setVolumeForAll(0)
+        audioService.stopAll()
 
         changeState(.finished)
     }
     
-    func playPreviewMusic() {
+    func playPreviewMusic() {        
         for section in meditation.sections {
             if (section.type == .music) {
                 DispatchQueue.global(qos: .userInteractive).async { [unowned self] in
-                    audioService.loadAudio(path: section.path, playerType: .previewMusic, isLocal: section.source == .local)
-                    audioService.setVolume(0.25, playerType: .previewMusic, fadeDuration: 0.0)
-                    audioService.playAudio(playerType: .previewMusic)
+                    audioService.loadAudio(ressource: section.ressource, playerType: .previewMusic, isLocal: section.source == .local)
+                    audioService.setVolume(1.0, playerType: .previewMusic, fadeDuration: 0.0)
+                    audioService.playAudio(playerType: .previewMusic, useFade: false)
                 }
-
                 break
             }
         }
@@ -274,12 +273,15 @@ class MeditationServiceImpl: MeditationService {
     }
     
     func updateMeditation() {
+        print("updateMeditation")
         if meditation != copyOfMeditation {
+            print("updateMeditation")
             repository.update(meditation: meditation)
         }
     }
     
     func createMeditation() {
+        print("createMeditation")
         repository.create(meditation: meditation)
     }
 

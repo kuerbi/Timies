@@ -10,14 +10,12 @@ import RealmSwift
 import LoremSwiftum
 
 final class DevelopHelpers {
-#if DEBUG
     static let realm = try! Realm()
     static let meditationRepository = MeditationRepositoryImpl()
-    static let soundRepository = SoundRepositoryImpl()
-#endif
+    static let soundRepository = AudioRepositoryImpl()
+
     
     static func resetRealm() {
-#if DEBUG
         let defaultPath = Realm.Configuration.defaultConfiguration.fileURL?.path
         
         do {
@@ -29,7 +27,6 @@ final class DevelopHelpers {
         try! realm.write {
             realm.deleteAll()
         }
-#endif
     }
     
     static func createRandomSection() -> MeditationSection {
@@ -37,7 +34,7 @@ final class DevelopHelpers {
             type: .timer,
             duration: Int.random(in: 0...300),
             source: .local,
-            path: ""
+            ressource: ""
         )
         
         return section

@@ -7,6 +7,7 @@
 
 import UIKit
 import BottomSheet
+import StoreKit
 
 enum SettingsOptionType {
     case valueCell(model: SettingsValueOption)
@@ -62,35 +63,56 @@ final class SettingsViewController: UIViewController {
                             value: settingsService.interfaceStyle.stringValue(),
                             handler: interfaceHandler)
                     ),
-                    .switchCell(
-                        model: SettingsSwitchOption(
-                            title: "Notifications",
-                            isOn: settingsService.notificationOn,
-                            handler: notificationHandler)
-                    )
+//                    .switchCell(
+//                        model: SettingsSwitchOption(
+//                            title: "Notifications",
+//                            isOn: settingsService.notificationOn,
+//                            handler: notificationHandler)
+//                    )
             ]),
             Section(
                 title: "Meditation",
                 options: [
-                    .linkCell(model: SettingsLinkOption(title: "Archived Meditations") {
+                    .linkCell(model: SettingsLinkOption(title: "Archived Meditations".localized()) {
                         self.performSegue(withIdentifier: K.Segues.goToArchive, sender: self)
                     }),
-                    .linkCell(model: SettingsLinkOption(title: "How To Meditate") {
-                        self.performSegue(withIdentifier: K.Segues.goToArchive, sender: self)
-                    })
+//                    .linkCell(model: SettingsLinkOption(title: "How To Meditate") {
+//                        self.performSegue(withIdentifier: K.Segues.goToArchive, sender: self)
+//                    })
                 ]
             ),
             Section(
-                title: "Feedback",
+                title: "Feedback".localized(),
                 options: [
-                    .linkCell(model: SettingsLinkOption(title: "Rate the App") {
-                        self.performSegue(withIdentifier: K.Segues.goToArchive, sender: self)
+                    .linkCell(model: SettingsLinkOption(title: "Rate the App".localized()) {
+                        // Rate the App
+                        if let url = URL(string: "itms-apps://itunes.apple.com/app/id\(K.appID)?action=write-review") {
+                              UIApplication.shared.open(url)
+                          }
                     }),
-                    .linkCell(model: SettingsLinkOption(title: "Share the app") {
-                        self.performSegue(withIdentifier: K.Segues.goToArchive, sender: self)
-                    })
+                    .linkCell(model: SettingsLinkOption(title: "Share the App".localized()) {
+                        // Share the App
+                        let textToShare = "Check out this great meditation app\n\nhttps://apps.apple.com/app/id\(K.appID)".localized()
+                        let activityViewController = UIActivityViewController(activityItems: [textToShare], applicationActivities: nil)
+                        
+                        self.present(activityViewController, animated: true, completion: nil)
+                    }),
+                    .linkCell(model: SettingsLinkOption(title: "Donate".localized()) {
+                        // Donate 
+                        if let url = URL(string: "https://www.paypal.com/paypalme/herzglaube") {
+                            UIApplication.shared.open(url)
+                        }
+                    }),
                 ]
-            )
+            ),
+            Section(title: "Info".localized(), options: [
+                .linkCell(model: SettingsLinkOption(title: "Author".localized()) {
+                    self.performSegue(withIdentifier: K.Segues.goToAuthor, sender: self)
+                }),
+                .linkCell(model: SettingsLinkOption(title: "Licenses".localized()) {
+                    self.performSegue(withIdentifier: K.Segues.goToLicenses, sender: self)
+                }),
+            ])
         ]
     }
     
@@ -116,7 +138,6 @@ final class SettingsViewController: UIViewController {
             settingsService.language = language
             
             configureModel()
-            tableView.reloadRows(at: [IndexPath(row: 0, section: 0)], with: .none)
         }
         
         tabBarController?.presentBottomSheet(viewController: vc, configuration: .default)

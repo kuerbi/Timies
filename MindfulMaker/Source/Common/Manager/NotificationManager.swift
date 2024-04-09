@@ -21,7 +21,7 @@ final class NotificationManager {
         }
     }
     
-    func scheduleNotification(timeInterval: TimeInterval?, title: String, body: String, identifier: String) {        
+    func scheduleNotification(timeInterval: TimeInterval?, title: String, body: String, identifier: String) {
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body

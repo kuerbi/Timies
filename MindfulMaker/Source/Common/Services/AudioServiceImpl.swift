@@ -10,9 +10,12 @@ import AVFoundation
 import UIKit
 
 final class AudioServiceImpl: AudioService {
+    
     internal static var fadeDuration: TimeInterval = 2
     
     var players: [String: AVAudioPlayer?] = [:]
+    
+    var audioRepository: AudioRepository?
     
     internal var allHasStopped = false
     
@@ -44,33 +47,51 @@ final class AudioServiceImpl: AudioService {
         }
     }
     
-    func loadAudio(path: String?, playerType: AudioPlayerType, isLocal: Bool = true) {
-        guard let path = path else { return }
+    func loadAudio(ressource: String?, playerType: AudioPlayerType, isLocal: Bool = true) {
+        let path = audioRepository?.getAudioFilenameFor(name: ressource)
+        
+        guard let url = Bundle.main.url(forResource: path, withExtension: "mp3") else {
+            print("Audio file not found")
+            return
+        }
         
         do {
-            if let audioData = NSDataAsset(name: path)?.data {
-                var audioPlayer: AVAudioPlayer?
-                
-                audioPlayer = try AVAudioPlayer(data: audioData)
-                audioPlayer?.prepareToPlay()
-                
-                if playerType == .music || playerType == .previewMusic {
-                    audioPlayer?.numberOfLoops = -1
-                }
-                
-                players[playerType.rawValue] = audioPlayer
-            } else {
-                print("Error in loadAudio maybe the path: \(path) is incorrect")
+            var audioPlayer: AVAudioPlayer?
+            
+            audioPlayer = try AVAudioPlayer(contentsOf: url)
+            audioPlayer?.prepareToPlay()
+            
+            if playerType == .music || playerType == .previewMusic {
+                audioPlayer?.numberOfLoops = -1
             }
+            
+            players[playerType.rawValue] = audioPlayer
         } catch {
             print("Error loadAudio \(error)")
         }
     }
     
-    func playAudio(playerType: AudioPlayerType) {
+    func playAudio(playerType: AudioPlayerType, useFade: Bool? = nil) {
         guard let player = players[playerType.rawValue] else { return }
-
+        
         player?.play()
+        
+        if let useFade = useFade {
+            if useFade {
+                player?.volume = 0.0
+                
+                // Allmähliches Erhöhen der Lautstärke
+                Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { timer in
+                    if let player = player {
+                        if player.volume < 1.0 {
+                            player.volume += 0.01
+                        } else {
+                            timer.invalidate()
+                        }
+                    }
+                }
+            }
+        }
     }
     
     func setVolume(_ volume: Float, playerType: AudioPlayerType, fadeDuration: TimeInterval = AudioServiceImpl.fadeDuration) {

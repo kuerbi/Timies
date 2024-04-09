@@ -18,68 +18,59 @@
                 <rect key="frame" x="0.0" y="0.0" width="320" height="144"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
-                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="7" translatesAutoresizingMaskIntoConstraints="NO" id="AO2-D6-E5C">
-                        <rect key="frame" x="16" y="16" width="288" height="110"/>
+                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="7" translatesAutoresizingMaskIntoConstraints="NO" id="AO2-D6-E5C">
+                        <rect key="frame" x="16" y="16" width="288" height="112"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="a5r-Kn-q1P">
-                                <rect key="frame" x="0.0" y="0.0" width="288" height="32"/>
+                                <rect key="frame" x="0.0" y="0.0" width="288" height="32.666666666666664"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Last meditated" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="IRk-qr-Ngd" userLabel="title">
-                                        <rect key="frame" x="0.0" y="0.0" width="208.66666666666666" height="32"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="208.66666666666666" height="32.666666666666664"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                         <color key="textColor" name="MyBlack"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="3 days ago" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Usw-F4-dCD" userLabel="value">
-                                        <rect key="frame" x="208.66666666666666" y="0.0" width="79.333333333333343" height="32"/>
+                                        <rect key="frame" x="208.66666666666666" y="0.0" width="79.333333333333343" height="32.666666666666664"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                         <color key="textColor" name="MyBlack"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                 </subviews>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="32" id="9sy-ia-P1f"/>
-                                </constraints>
                             </stackView>
                             <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="LMs-c1-8Cd">
-                                <rect key="frame" x="0.0" y="39" width="288" height="32"/>
+                                <rect key="frame" x="0.0" y="39.666666666666671" width="288" height="32.666666666666671"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Sessions" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="T3D-Nm-uiz" userLabel="title">
-                                        <rect key="frame" x="0.0" y="0.0" width="268.66666666666669" height="32"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="268.66666666666669" height="32.666666666666664"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                         <color key="textColor" name="MyBlack"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="23" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="j12-4i-RoK" userLabel="value">
-                                        <rect key="frame" x="268.66666666666669" y="0.0" width="19.333333333333314" height="32"/>
+                                        <rect key="frame" x="268.66666666666669" y="0.0" width="19.333333333333314" height="32.666666666666664"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                         <color key="textColor" name="MyBlack"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                 </subviews>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="32" id="M4J-4V-dwe"/>
-                                </constraints>
                             </stackView>
                             <stackView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="jmp-8z-lkX">
-                                <rect key="frame" x="0.0" y="78" width="288" height="32"/>
+                                <rect key="frame" x="0.0" y="79.333333333333329" width="288" height="32.666666666666671"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" verticalHuggingPriority="251" text="Total Meditationtime" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="DBA-k7-wor" userLabel="title">
-                                        <rect key="frame" x="0.0" y="0.0" width="206.33333333333334" height="32"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="206.33333333333334" height="32.666666666666664"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                         <color key="textColor" name="MyBlack"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="40 minutes" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="NS5-Ur-alc" userLabel="value">
-                                        <rect key="frame" x="206.33333333333334" y="0.0" width="81.666666666666657" height="32"/>
+                                        <rect key="frame" x="206.33333333333334" y="0.0" width="81.666666666666657" height="32.666666666666664"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                         <color key="textColor" name="MyBlack"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                 </subviews>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="32" id="Mw6-Jj-wHR"/>
-                                </constraints>
                             </stackView>
                         </subviews>
                         <constraints>

@@ -21,6 +21,8 @@ enum AudioPlayerType: String {
     
     // This is the player for when we tap in the sectionpreviewcell
     case previewInSection
+    
+    case none
 }
 
 protocol AudioService: AnyObject {
@@ -28,13 +30,15 @@ protocol AudioService: AnyObject {
     
     var players: [String: AVAudioPlayer?] { get }
     
+    var audioRepository: AudioRepository? { get }
+    
     var allHasStopped: Bool { get }
     
     func stopAll()
     func pauseAll()
     func deleteAll()
-    func loadAudio(path: String?, playerType: AudioPlayerType, isLocal: Bool)
-    func playAudio(playerType: AudioPlayerType)
+    func loadAudio(ressource: String?, playerType: AudioPlayerType, isLocal: Bool)
+    func playAudio(playerType: AudioPlayerType, useFade: Bool?)
     
     func setVolume(_ volume: Float, playerType: AudioPlayerType, fadeDuration: TimeInterval)
     func stopAudio(playerType: AudioPlayerType)

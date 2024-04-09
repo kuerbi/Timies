@@ -34,6 +34,7 @@
 "Yesterday" = "Gestern";
 "days_ago_format" = "vor %1$ld Tagen";
 "date_format" = "dd.MM.yyyy";
+"date_time_format" = "dd.MM.yyyy HH:mm";
 "Not Yet" = "Noch nicht";
 
 "Settings" = "Einstellungen";
@@ -96,3 +97,22 @@
 "System" = "System";
 "Dark" = "Dunkel";
 "Light" = "Hell";
+
+"Rate the App" = "Bewerte die App";
+"Share the app" = "App Teilen";
+"Archived Meditations" = "Archivierte Meditationen";
+"Feedback" = "Feedback";
+"Check out this great meditation app." = "Probiere diese tolle Meditations-App aus.";
+
+"AUTHOR_INFO" = "Sehr geehrte Damen und Herren,\n\nmein Name ist Michael, und ich bin der Entwickler dieser Anwendung. Ich möchte Ihnen meinen herzlichen Dank aussprechen, dass Sie sich für die Nutzung dieser App entschieden haben. Sollten Sie Interesse an der Entwicklung einer eigenen App haben, stehe ich Ihnen gerne zur Verfügung. Sie können mich unter der E-Mail-Adresse michael.golenia2@gmail.com kontaktieren\n\nMit freundlichen Grüßen,\nMichael";
+
+"Good Start" = "Guter Start";
+"Good Morning" = "Guten Morgen";
+"Good Night" = "Gute Nacht";
+"Licenses" = "Lizenzen";
+"Share the App" = "Teile die App";
+"Author" = "Autor";
+"Donate" = "Spenden";
+"Play Preview" = "Vorschau abspielen";
+"Stop Preview" = "Vorschau stoppen";
+"Thank You" = "Vielen Dank";

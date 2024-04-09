@@ -6,21 +6,26 @@
 //
 
 import UIKit
+import SwinjectStoryboard
 
 // This class is fast so wie SectionChangerSoundView
 final class SectionChangerMusicView: SectionChangerView {
+    let container = SwinjectStoryboard.defaultContainer
+    
     var pickerView: UIPickerView
     
     var soundNames: [String]
     
     var selectedItem: String = ""
     
-    var repository = MusicRepository()
+    var repository: AudioRepository?
     
     override init(section: MeditationSection) {
         pickerView = UIPickerView()
         
-        soundNames = repository.getSoundNames()
+        repository = container.resolve(AudioRepository.self)
+        
+        soundNames = repository!.getMusicNames()
 
         super.init(section: section)
         
@@ -34,11 +39,11 @@ final class SectionChangerMusicView: SectionChangerView {
     override func layoutSubviews() {
         super.layoutSubviews()
         
-        let row = soundNames.firstIndex(of: section.path) ?? 0
+        let row = soundNames.firstIndex(of: section.ressource) ?? 0
 
         pickerView.selectRow(row, inComponent: 0, animated: false)
         
-        section = MeditationSection.music(path: soundNames[row], source: .local)
+        section = MeditationSection.music(ressource: soundNames[row], source: .local)
         
         changedValue(section)
     }
@@ -63,7 +68,7 @@ extension SectionChangerMusicView: UIPickerViewDelegate {
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
         selectedItem = soundNames[row]
         
-        section = MeditationSection.music(path: selectedItem, source: .local)
+        section = MeditationSection.music(ressource: selectedItem, source: .local)
         changedValue(section)
      }
 }

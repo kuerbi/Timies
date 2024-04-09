@@ -27,11 +27,12 @@ class MeditationSectionCommandAudio: MeditationSectionCommand {
             audioService = container.resolve(AudioService.self)
         }
         
-        if section.path == "silent" {
+        if section.ressource == "Silence" {
             audioService?.stopAudio(playerType: .previewInSection)
         } else {
-            audioService?.loadAudio(path: section.path, playerType: .previewInSection, isLocal: section.source == .local)
-            audioService?.playAudio(playerType: .previewInSection)
+            audioService?.loadAudio(ressource: section.ressource, playerType: .previewInSection, isLocal: section.source == .local)
+            audioService?.stopAudio(playerType: .previewInSection)
+            audioService?.playAudio(playerType: .previewInSection, useFade: false)
         }
     }
     

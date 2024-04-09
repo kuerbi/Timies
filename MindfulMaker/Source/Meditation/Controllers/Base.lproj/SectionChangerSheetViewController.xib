@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22155" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21678"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22131"/>
         <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
@@ -15,7 +15,8 @@
             <connections>
                 <outlet property="commandButton" destination="lux-kt-fbE" id="52S-Jh-GBa"/>
                 <outlet property="containerView" destination="Vlo-MU-QWl" id="pka-aE-LFl"/>
-                <outlet property="deleteSectionButton" destination="q0o-G8-n43" id="eKy-U7-dFI"/>
+                <outlet property="deleteSectionButton" destination="NQF-I9-Yb2" id="ZU4-xd-nVK"/>
+                <outlet property="playPreviewButton" destination="Hj6-Zg-CNd" id="3Ha-I7-Bni"/>
                 <outlet property="sectionLabel" destination="jUS-5x-9Qk" id="gXT-l9-BFL"/>
                 <outlet property="tableContainerView" destination="iKc-4f-aVd" id="CwH-0u-sl9"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
@@ -27,7 +28,7 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8M9-0a-xEr">
-                    <rect key="frame" x="8" y="67" width="76.666666666666671" height="35"/>
+                    <rect key="frame" x="8" y="67" width="76.666666666666671" height="34.333333333333343"/>
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" title="Cancel"/>
                     <connections>
@@ -35,7 +36,7 @@
                     </connections>
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5iw-xh-G7q">
-                    <rect key="frame" x="324" y="67" width="61" height="35"/>
+                    <rect key="frame" x="324" y="67" width="61" height="34.333333333333343"/>
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" title="Save"/>
                     <connections>
@@ -43,7 +44,7 @@
                     </connections>
                 </button>
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="lux-kt-fbE" userLabel="Command Button" customClass="BorderedButton" customModule="MindfulMaker" customModuleProvider="target">
-                    <rect key="frame" x="106.66666666666669" y="103" width="180" height="42"/>
+                    <rect key="frame" x="106.66666666666669" y="102.33333333333333" width="180" height="41.999999999999986"/>
                     <constraints>
                         <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="180" id="RPR-uh-KPz"/>
                         <constraint firstAttribute="height" constant="42" id="ta3-RU-q6T"/>
@@ -57,31 +58,44 @@
                         <action selector="commandButtonPressed:" destination="-1" eventType="touchUpInside" id="dQU-Xo-zRV"/>
                     </connections>
                 </button>
-                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="q0o-G8-n43" customClass="BorderedButton" customModule="MindfulMaker" customModuleProvider="target">
-                    <rect key="frame" x="16" y="760" width="361" height="42"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="42" id="N35-xk-s6N"/>
-                    </constraints>
-                    <color key="tintColor" name="Destructive"/>
-                    <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" title="Delete Section"/>
-                    <connections>
-                        <action selector="deleteSectionButtonPressed:" destination="-1" eventType="touchUpInside" id="Frm-4C-aCl"/>
-                    </connections>
-                </button>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="krz-xS-ki5">
+                    <rect key="frame" x="16" y="713.66666666666663" width="361" height="88.333333333333371"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Hj6-Zg-CNd">
+                            <rect key="frame" x="0.0" y="0.0" width="361" height="34.333333333333336"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" title="Play Preview"/>
+                            <connections>
+                                <action selector="playPreviewButtonPressed:" destination="-1" eventType="touchUpInside" id="Bva-tl-9of"/>
+                            </connections>
+                        </button>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NQF-I9-Yb2" customClass="BorderedButton" customModule="MindfulMaker" customModuleProvider="target">
+                            <rect key="frame" x="0.0" y="46.333333333333371" width="361" height="42"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="42" id="JiD-fZ-Zw9"/>
+                            </constraints>
+                            <color key="tintColor" name="Destructive"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" title="Delete Section"/>
+                            <connections>
+                                <action selector="deleteSectionButtonPressed:" destination="-1" eventType="touchUpInside" id="Fx2-lx-Otl"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                </stackView>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Vlo-MU-QWl" userLabel="Container">
-                    <rect key="frame" x="16" y="161" width="361" height="583"/>
+                    <rect key="frame" x="16" y="160.33333333333331" width="361" height="537.33333333333348"/>
                     <color key="backgroundColor" systemColor="systemBlueColor"/>
                 </view>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="iKc-4f-aVd" userLabel="TableViewContainer">
-                    <rect key="frame" x="106.66666666666669" y="148" width="180" height="176"/>
+                    <rect key="frame" x="106.66666666666669" y="147.33333333333334" width="180" height="176.00000000000003"/>
                     <color key="backgroundColor" systemColor="systemBrownColor"/>
                     <constraints>
                         <constraint firstAttribute="height" constant="176" id="u1T-Vx-fbm"/>
                     </constraints>
                 </view>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Section 1" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jUS-5x-9Qk">
-                    <rect key="frame" x="161.66666666666666" y="74.333333333333329" width="70" height="20.666666666666671"/>
+                    <rect key="frame" x="161.66666666666666" y="74" width="69.666666666666657" height="20.333333333333329"/>
                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                     <nil key="textColor"/>
                     <nil key="highlightedColor"/>
@@ -91,22 +105,22 @@
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
                 <constraint firstItem="jUS-5x-9Qk" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="1AT-0g-n3x"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="krz-xS-ki5" secondAttribute="bottom" constant="16" id="1WR-bP-FW6"/>
                 <constraint firstItem="Vlo-MU-QWl" firstAttribute="top" secondItem="lux-kt-fbE" secondAttribute="bottom" constant="16" id="3Mw-RW-gTS"/>
-                <constraint firstItem="q0o-G8-n43" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="4e7-eu-sDU"/>
-                <constraint firstItem="q0o-G8-n43" firstAttribute="top" secondItem="Vlo-MU-QWl" secondAttribute="bottom" constant="16" id="Bdd-oB-80n"/>
+                <constraint firstItem="krz-xS-ki5" firstAttribute="top" secondItem="Vlo-MU-QWl" secondAttribute="bottom" constant="16" id="8ah-s7-2bc"/>
                 <constraint firstItem="5iw-xh-G7q" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="8" id="CVT-XK-zHT"/>
                 <constraint firstItem="Vlo-MU-QWl" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="CtH-wY-0k7"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="q0o-G8-n43" secondAttribute="bottom" priority="900" constant="16" id="Dxh-Wu-OPb"/>
-                <constraint firstItem="q0o-G8-n43" firstAttribute="width" secondItem="Vlo-MU-QWl" secondAttribute="width" id="HuL-tZ-ks6"/>
                 <constraint firstItem="8M9-0a-xEr" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="8" id="MQ4-ur-Lcq"/>
                 <constraint firstItem="8M9-0a-xEr" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" constant="8" id="WIN-cD-IH5"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="5iw-xh-G7q" secondAttribute="trailing" constant="8" id="YPM-h7-l9z"/>
                 <constraint firstItem="iKc-4f-aVd" firstAttribute="width" secondItem="lux-kt-fbE" secondAttribute="width" id="Ze3-jH-xVb"/>
                 <constraint firstItem="Vlo-MU-QWl" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="Zzz-tN-E9k"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="krz-xS-ki5" secondAttribute="trailing" constant="16" id="aoY-up-T3U"/>
                 <constraint firstItem="iKc-4f-aVd" firstAttribute="top" secondItem="lux-kt-fbE" secondAttribute="bottom" constant="3" id="eqh-BU-RyU"/>
                 <constraint firstItem="jUS-5x-9Qk" firstAttribute="centerY" secondItem="5iw-xh-G7q" secondAttribute="centerY" id="hWt-iW-OvK"/>
                 <constraint firstItem="iKc-4f-aVd" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="kvb-ru-Sln"/>
                 <constraint firstItem="lux-kt-fbE" firstAttribute="top" secondItem="jUS-5x-9Qk" secondAttribute="bottom" constant="8" id="ndz-8A-ypf"/>
+                <constraint firstItem="krz-xS-ki5" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="16" id="xfb-2B-6sR"/>
                 <constraint firstItem="lux-kt-fbE" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="z2m-fK-JqI"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="Vlo-MU-QWl" secondAttribute="trailing" constant="16" id="zsu-yX-dvN"/>
             </constraints>
@@ -122,10 +136,10 @@
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemBlueColor">
-            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
         <systemColor name="systemBrownColor">
-            <color red="0.63529411764705879" green="0.51764705882352946" blue="0.36862745098039218" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.63529411759999999" green="0.51764705879999995" blue="0.36862745099999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

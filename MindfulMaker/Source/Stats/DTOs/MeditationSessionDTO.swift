@@ -10,6 +10,7 @@ import Foundation
 struct MeditationSessionDTO {
     let id: String
     let meditationId: String
+    let name: String
     let startDate: Date
     let duration: Seconds
     let mood: Mood
@@ -19,6 +20,7 @@ struct MeditationSessionDTO {
         return MeditationSessionDTO(
             id: meditationSession.id,
             meditationId: meditationSession.id,
+            name: meditationSession.name,
             startDate: meditationSession.startDate,
             duration: meditationSession.duration,
             mood: meditationSession.mood,
@@ -30,6 +32,7 @@ struct MeditationSessionDTO {
         return MeditationSessionDTO(
             id: meditationSession.id,
             meditationId: meditationSession.id,
+            name: meditationSession.name,
             startDate: meditationSession.startDate,
             duration: meditationSession.duration,
             mood: meditationSession.mood,
@@ -41,6 +44,7 @@ struct MeditationSessionDTO {
         return MeditationSession(
             id: id,
             meditationId: meditationId,
+            name: name,
             startDate: startDate,
             duration: duration,
             mood: mood,
