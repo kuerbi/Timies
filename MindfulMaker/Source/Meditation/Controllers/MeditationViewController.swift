@@ -75,13 +75,18 @@ final class MeditationViewController: MasterViewController {
         // Set Labels
         titleLabel.text = meditationService.meditation.title
         subtitleLabel.text = meditationService.meditation.reason?.title
+        skipButton.isEnabled = meditationService.currentDurationSectionNumber != meditationService.lastDurationSectionNumber()
+        sectionLabel.text = String(format: "section_x/x".localized(), (meditationService.currentDurationSectionNumber + 1), (meditationService.lastDurationSectionNumber() + 1))
+        instructionLabel.text = meditationService.currentSection.instruction
+        timerView.text = Utils.secondsToClockFormat(meditationService.currentSection.duration)
         
         meditationService.delegate = self
-        meditationService.start()
+        
+        // Set Labels
+        
         
         finishButton.touchesEndedFinished = finishTouchesEndedFinished
         
-    
         // Deactivate the swipe back gesture
         navigationController?.interactivePopGestureRecognizer?.isEnabled = false
         
@@ -104,6 +109,12 @@ final class MeditationViewController: MasterViewController {
         
         navigationController?.navigationBar.isHidden = true
         navigationController?.tabBarController?.tabBar.isHidden = true
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+        meditationService.start()
     }
     
     //MARK: - App States

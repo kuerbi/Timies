@@ -52,7 +52,7 @@ final class TimerView: UIView {
     }
     
     private func setupLabel() {
-        titleLabel.text = "15"
+        titleLabel.text = ""
         titleLabel.textAlignment = .center
         titleLabel.textColor = .white
         titleLabel.translatesAutoresizingMaskIntoConstraints = false

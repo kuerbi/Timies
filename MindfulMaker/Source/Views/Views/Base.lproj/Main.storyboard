@@ -39,7 +39,7 @@
                     </tabBarItem>
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="32d-da-PKG">
-                        <rect key="frame" x="0.0" y="20" width="414" height="96"/>
+                        <rect key="frame" x="0.0" y="20" width="414" height="102"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <textAttributes key="titleTextAttributes">
                             <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
@@ -215,8 +215,8 @@
                                     <constraint firstAttribute="width" constant="200" id="cBQ-h4-5Wf"/>
                                 </constraints>
                             </view>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Get Ready!" textAlignment="center" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5mB-uO-8dI" userLabel="Instruction">
-                                <rect key="frame" x="32" y="468" width="350" height="31.333333333333314"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5mB-uO-8dI" userLabel="Instruction">
+                                <rect key="frame" x="32" y="468" width="350" height="0.0"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="26"/>
                                 <color key="textColor" name="MyBlack"/>
                                 <nil key="highlightedColor"/>
@@ -245,8 +245,8 @@
                                     <action selector="finishButtonPressed:" destination="Nvx-3O-cOz" eventType="touchUpInside" id="ax1-hU-TQV"/>
                                 </connections>
                             </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Preparation" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vd7-a5-WGa" userLabel="Section">
-                                <rect key="frame" x="99.666666666666686" y="188.66666666666666" width="215" height="31.333333333333343"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vd7-a5-WGa" userLabel="Section">
+                                <rect key="frame" x="99.666666666666686" y="220" width="215" height="0.0"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="215" id="9sH-we-Irw"/>
                                 </constraints>
@@ -265,7 +265,7 @@
                                 </connections>
                             </button>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="S8v-s9-fYW" userLabel="Header Stack View">
-                                <rect key="frame" x="114.66666666666669" y="103.66666666666667" width="185" height="43.000000000000014"/>
+                                <rect key="frame" x="114.66666666666669" y="135" width="185" height="43"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Relaxation" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MYe-EF-TCY" userLabel="Title">
                                         <rect key="frame" x="0.0" y="0.0" width="185" height="43"/>
@@ -494,7 +494,7 @@
                 <navigationController id="I4T-yj-5dC" customClass="MyNavigationController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Stats" image="book.pages" catalog="system" id="r5M-yZ-qLL"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="9iT-4L-IOZ">
-                        <rect key="frame" x="0.0" y="20" width="414" height="96"/>
+                        <rect key="frame" x="0.0" y="20" width="414" height="102"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <textAttributes key="titleTextAttributes">
                             <color key="textColor" name="MyBlack"/>
@@ -520,7 +520,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" style="grouped" separatorStyle="none" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="JK8-YU-zj2">
-                                <rect key="frame" x="16" y="64" width="382" height="623"/>
+                                <rect key="frame" x="16" y="116" width="382" height="571"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <inset key="separatorInset" minX="15" minY="0.0" maxX="0.0" maxY="0.0"/>
                                 <sections/>
@@ -704,7 +704,7 @@ Michael</string>
     <inferredMetricsTieBreakers>
         <segue reference="v4i-gN-TKf"/>
         <segue reference="Lwu-CO-ZR3"/>
-        <segue reference="LI7-LZ-7PA"/>
+        <segue reference="btH-NJ-kTQ"/>
     </inferredMetricsTieBreakers>
     <color key="tintColor" name="TintColor"/>
     <resources>
