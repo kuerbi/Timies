@@ -159,8 +159,6 @@ final class MeditationViewController: UIViewController {
         
         navigationController?.navigationBar.isHidden = false
         navigationController?.tabBarController?.tabBar.isHidden = false
-        
-        self.meditationService.audioService.stopAll()
     }
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
