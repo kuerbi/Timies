@@ -78,6 +78,9 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
         setupTableView()
         changeSectionChangerView(inputSection)
         setupView()
+        
+        // Set Interface Style
+        self.overrideUserInterfaceStyle = UIUserInterfaceStyle(safeRawValue: UserDefaults.standard.integer(forKey: K.UserDefaults.interfaceStyle))
     }
     
     private func setupSheetPresentationController() {
