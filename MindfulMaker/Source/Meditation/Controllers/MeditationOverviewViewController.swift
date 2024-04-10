@@ -11,7 +11,7 @@ import SwinjectStoryboard
 import Swinject
 import Toast
 
-final class MeditationOverviewViewController: UIViewController {
+final class MeditationOverviewViewController: MasterViewController {
     static let storyboardID = "MeditationOverview"
     
     let container = SwinjectStoryboard.defaultContainer

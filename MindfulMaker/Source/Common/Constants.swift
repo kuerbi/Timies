@@ -24,6 +24,7 @@ struct K {
         static let language = "language"
         static let notification = "notificationOn"
         static let interfaceStyle = "InterfaceStyle"
+        static let firstStart = "FirstStart"
     }
     
     struct Segues {

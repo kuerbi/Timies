@@ -25,7 +25,7 @@ struct SettingsOption {
     let handler: ((() -> Void))
 }
 
-final class SettingsViewController: UIViewController {
+final class SettingsViewController: MasterViewController {
     static let storyboardID = "SettingsView"
     
     var settingsService = SettingsService()

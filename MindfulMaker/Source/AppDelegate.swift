@@ -53,7 +53,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let defaultValues: [String: Any] = [
             K.UserDefaults.language: locale?.identifier ?? "en",
             K.UserDefaults.notification: false,
-            K.UserDefaults.interfaceStyle: 0
+            K.UserDefaults.interfaceStyle: 0,
+            K.UserDefaults.firstStart: false,
         ]
         
         defaults.register(defaults: defaultValues)

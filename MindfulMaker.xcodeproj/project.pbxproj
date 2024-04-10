@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4C0484B92BC6846A00B57B1B /* MasterViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0484B82BC6846A00B57B1B /* MasterViewController.swift */; };
 		4C17A3312A5317A8009B6936 /* AudioRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C17A3302A5317A8009B6936 /* AudioRepository.swift */; };
 		4C17A3372A531C95009B6936 /* SectionChangerMusicView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C17A3362A531C95009B6936 /* SectionChangerMusicView.swift */; };
 		4C17A3392A531FD3009B6936 /* DevelopHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C17A3382A531FD3009B6936 /* DevelopHelpers.swift */; };
@@ -170,6 +171,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		4C0484B82BC6846A00B57B1B /* MasterViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasterViewController.swift; sourceTree = "<group>"; };
 		4C17A3302A5317A8009B6936 /* AudioRepository.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AudioRepository.swift; sourceTree = "<group>"; };
 		4C17A3362A531C95009B6936 /* SectionChangerMusicView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionChangerMusicView.swift; sourceTree = "<group>"; };
 		4C17A3382A531FD3009B6936 /* DevelopHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevelopHelpers.swift; sourceTree = "<group>"; };
@@ -755,6 +757,7 @@
 			children = (
 				4CA1B80A2A4744C1007061A5 /* MyTabBarController.swift */,
 				4CF859F12A586F81009AD481 /* MyNavigationController.swift */,
+				4C0484B82BC6846A00B57B1B /* MasterViewController.swift */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -1083,6 +1086,7 @@
 				4C6CC2932A56F8A800FF689B /* GeneralCell.swift in Sources */,
 				4CFFC03A2A508C9100872DE7 /* UIView+Extension.swift in Sources */,
 				4CFD7E762A4D76F500DC230D /* MeditationSectionDTO.swift in Sources */,
+				4C0484B92BC6846A00B57B1B /* MasterViewController.swift in Sources */,
 				4CA33C6C2A543C530095A53F /* SwinjectStoryboard-Extension.swift in Sources */,
 				4CEFD0C22A40748D00A02FB2 /* SpecialButton.swift in Sources */,
 				4CFD7E7B2A4D7AF000DC230D /* MeditationSectionCommand.swift in Sources */,

@@ -22,7 +22,7 @@ class ReasonsWithSelectable {
     }
 }
 
-final class ReasonsBoxViewController: UIViewController {
+final class ReasonsBoxViewController: MasterViewController {
     let container = SwinjectStoryboard.defaultContainer
         
     @IBOutlet weak var containerView: UIView!

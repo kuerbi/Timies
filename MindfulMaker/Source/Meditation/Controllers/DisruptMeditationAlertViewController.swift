@@ -8,7 +8,7 @@
 import UIKit
 import SwinjectStoryboard
 
-final class DisruptMeditationAlertViewController: UIViewController {
+final class DisruptMeditationAlertViewController: MasterViewController {
     static let nibName = "DisruptMeditationAlertViewController"
     
     @IBOutlet weak var bodyView: UIView!
@@ -16,7 +16,6 @@ final class DisruptMeditationAlertViewController: UIViewController {
     @IBOutlet weak var bodyLabel: UILabel!
     @IBOutlet weak var updateHistorySwitch: UISwitch!
     @IBOutlet weak var yesButton: UIButton!
-    
     
     var meditationService: MeditationService!
     
@@ -60,9 +59,6 @@ final class DisruptMeditationAlertViewController: UIViewController {
         // Reset the fill width from yes button
         
         setTexts(finish: isFinishMeditation)
-        
-        // Set Interface Style
-        self.overrideUserInterfaceStyle = UIUserInterfaceStyle(safeRawValue: UserDefaults.standard.integer(forKey: K.UserDefaults.interfaceStyle))
     }
     
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {

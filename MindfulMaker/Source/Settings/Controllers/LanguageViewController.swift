@@ -7,7 +7,7 @@
 
 import UIKit
 
-class LanguageViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
+class LanguageViewController: MasterViewController, UITableViewDelegate, UITableViewDataSource {
     var settingsService: SettingsService?
 
     var models: [Locale] = [

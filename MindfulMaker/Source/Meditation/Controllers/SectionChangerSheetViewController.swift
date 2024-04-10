@@ -13,7 +13,7 @@ enum MeditationAction {
     case new
 }
 
-final class SectionChangerSheetViewController: UIViewController, UISheetPresentationControllerDelegate {
+final class SectionChangerSheetViewController: MasterViewController, UISheetPresentationControllerDelegate {
     typealias CompletionSection = ((_ section: MeditationSection?) -> Void)?
     
     let container = SwinjectStoryboard.defaultContainer
@@ -78,9 +78,6 @@ final class SectionChangerSheetViewController: UIViewController, UISheetPresenta
         setupTableView()
         changeSectionChangerView(inputSection)
         setupView()
-        
-        // Set Interface Style
-        self.overrideUserInterfaceStyle = UIUserInterfaceStyle(safeRawValue: UserDefaults.standard.integer(forKey: K.UserDefaults.interfaceStyle))
     }
     
     private func setupSheetPresentationController() {

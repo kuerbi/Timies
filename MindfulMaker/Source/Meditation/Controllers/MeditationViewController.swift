@@ -8,9 +8,9 @@
 import UIKit
 import SwinjectStoryboard
 
-final class MeditationViewController: UIViewController {
+final class MeditationViewController: MasterViewController {
     static let storyboardID = "MeditationView"
-        
+    
     // Outlets
     @IBOutlet weak var timerView: TimerView!
     @IBOutlet weak var cancelButton: UIButton!
@@ -94,9 +94,6 @@ final class MeditationViewController: UIViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(appWillEnterForeground), name: UIApplication.willEnterForegroundNotification, object: nil)
         
         NotificationCenter.default.addObserver(self, selector: #selector(screenBrightnessDidChange(_:)), name: UIScreen.brightnessDidChangeNotification, object: nil)
-        
-        // Set UserStyle
-        self.overrideUserInterfaceStyle = UIUserInterfaceStyle(safeRawValue: UserDefaults.standard.integer(forKey: K.UserDefaults.interfaceStyle))
     }
         
     override func viewWillAppear(_ animated: Bool) {

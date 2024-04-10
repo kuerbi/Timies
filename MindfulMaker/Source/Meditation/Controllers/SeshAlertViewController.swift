@@ -7,7 +7,7 @@
 
 import UIKit
 
-final class SeshAlertViewController: UIViewController {
+final class SeshAlertViewController: MasterViewController {
     static let nibName = "SeshAlertViewController"
     
     @IBOutlet weak var bodyView: UIView!
@@ -44,9 +44,6 @@ final class SeshAlertViewController: UIViewController {
 
         // Do any additional setup after loading the view.
         bodyView.layer.cornerRadius = 16.0
-        
-        // Set Interface Style
-        self.overrideUserInterfaceStyle = UIUserInterfaceStyle(safeRawValue: UserDefaults.standard.integer(forKey: K.UserDefaults.interfaceStyle))
     }
         
     func show() {

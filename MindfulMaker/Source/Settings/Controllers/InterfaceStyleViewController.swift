@@ -12,7 +12,7 @@ struct AppeareanceModel {
     let interfaceStyle: UIUserInterfaceStyle
 }
 
-class InterfaceStyleViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
+class InterfaceStyleViewController: MasterViewController, UITableViewDelegate, UITableViewDataSource {
     var settingsService: SettingsService?
     
     var models: [AppeareanceModel] = [
