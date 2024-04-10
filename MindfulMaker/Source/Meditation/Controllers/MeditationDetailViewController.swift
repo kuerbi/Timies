@@ -45,6 +45,8 @@ final class MeditationDetailViewController: UIViewController {
         
         generalHeader = Helpers.sectionHeader("General".localized(), view: view)
         sectionsHeader = Helpers.sectionHeader("Sections".localized(), view: view)
+        
+        self.meditationService.audioService.stopAll()
     }
     
     override func viewWillAppear(_ animated: Bool) {
