@@ -13,7 +13,9 @@ struct K {
     
     struct Colors {
         static let editableColor = UIColor.systemPurple
-        static let myWhite = UIColor(named: "MyWhite")
+        static let myWhite = UIColor(named: "MyWhite")!
+        static let myBlack = UIColor(named: "MyBlack")!
+
         static let tintColor = UIColor(named: "TintColor")
     }
     

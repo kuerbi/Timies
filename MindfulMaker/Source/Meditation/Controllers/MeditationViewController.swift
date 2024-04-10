@@ -78,7 +78,10 @@ final class MeditationViewController: MasterViewController {
         skipButton.isEnabled = meditationService.currentDurationSectionNumber != meditationService.lastDurationSectionNumber()
         sectionLabel.text = String(format: "section_x/x".localized(), (meditationService.currentDurationSectionNumber + 1), (meditationService.lastDurationSectionNumber() + 1))
         instructionLabel.text = meditationService.currentSection.instruction
-        timerView.text = Utils.secondsToClockFormat(meditationService.currentSection.duration)
+        timerView.timeLeft = meditationService.currentSection.duration
+        timerView.duration = meditationService.currentSection.duration
+        
+        print("FOO \(meditationService.currentSection.duration)")
         
         meditationService.delegate = self
         
@@ -214,7 +217,7 @@ final class MeditationViewController: MasterViewController {
 extension MeditationViewController: MeditationServiceDelegate {
     func meditationService(_ meditation: MeditationService, timeLeftInSeconds: Int) {
         if lightOn {
-            timerView.text = Utils.secondsToClockFormat(timeLeftInSeconds)
+            timerView.timeLeft = timeLeftInSeconds
         }
     }
     
@@ -222,6 +225,8 @@ extension MeditationViewController: MeditationServiceDelegate {
         skipButton.isEnabled = meditation.currentDurationSectionNumber != meditation.lastDurationSectionNumber()
         
         sectionLabel.text = String(format: "section_x/x".localized(), (meditation.currentDurationSectionNumber + 1), (meditation.lastDurationSectionNumber() + 1))
+        
+        timerView.duration = sectionChanged.duration
         
         instructionLabel.text = sectionChanged.instruction
     }

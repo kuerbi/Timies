@@ -19,6 +19,10 @@ class MeditationSectionCommandTimer: MeditationSectionCommand {
     
     func execute(_ meditationService: MeditationService, completionHandler: @escaping ()->Void) {
         if timer == nil {
+            self.timeLeftInSeconds = self.section.duration - self.currentSeconds
+        
+            meditationService.delegate?.meditationService(meditationService, timeLeftInSeconds: self.timeLeftInSeconds)
+            
             timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
                 if !meditationService.isActive {
                     timer.invalidate()
@@ -30,7 +34,7 @@ class MeditationSectionCommandTimer: MeditationSectionCommand {
                     meditationService.hasSkippedCurrentSection = false
                     self.timer?.invalidate()
                     self.timer = nil
-// AppNames: Timeflex, Flexytime
+
                     // TODO: Kategorien hinzufügen
                     completionHandler()
                 } else {

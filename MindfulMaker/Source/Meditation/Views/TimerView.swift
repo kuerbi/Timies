@@ -8,48 +8,52 @@
 import UIKit
 
 final class TimerView: UIView {
-    private let lineWidth = 3.0
-    private let progressLayer = CAShapeLayer()
-    private let progressBgLayer = CAShapeLayer()
+    private let lineWidth = 5.0
     private let titleLabel = UILabel()
     
-    var text: String = "0" {
+    var duration: Int = 0 {
         didSet {
-            titleLabel.text = text
+            setNeedsDisplay()
         }
     }
     
-    var progress: CGFloat = 1.0 {
+    var timeLeft: Int = 0 {
         didSet {
-            progressLayer.strokeEnd = progress
+            setNeedsDisplay()
+            titleLabel.text = Utils.secondsToClockFormat(timeLeft)
         }
     }
-    
+        
     var color: UIColor? = K.Colors.myWhite {
         didSet {
             titleLabel.textColor = color
-            progressLayer.strokeColor = color?.cgColor
         }
     }
+    
+    // Farbe des Kreises
+    var circleColor: UIColor = K.Colors.myBlack {
+        didSet {
+            setNeedsDisplay()
+        }
+    }
+    
+    // Farbe des Stroke
+    var strokeColor: UIColor = K.Colors.tintColor! {
+        didSet {
+            setNeedsDisplay()
+        }
+    }
+
     
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupLabel()
-        setupProgressLayer()
      }
      
      required init?(coder: NSCoder) {
          super.init(coder: coder)
          setupLabel()
-         setupProgressLayer()
      }
-    
-    func resetProgress() {
-        CATransaction.begin()
-        CATransaction.setDisableActions(true)
-        progress = 1.0
-        CATransaction.commit()
-    }
     
     private func setupLabel() {
         titleLabel.text = ""
@@ -67,45 +71,40 @@ final class TimerView: UIView {
         ])
     }
     
-    private func setupProgressLayer() {
-        let center = CGPoint(x: bounds.midX, y: bounds.midY)
-        let radius = min(bounds.width, bounds.height) / 2
-        let startAngle = -CGFloat.pi / 2
-        let endAngle = startAngle + (2 * CGFloat.pi)
+    override func draw(_ rect: CGRect) {
+        super.draw(rect)
         
-        let circularPath = UIBezierPath(arcCenter: center, radius: radius, startAngle: startAngle, endAngle: endAngle, clockwise: true)
-        
-        progressBgLayer.path = circularPath.cgPath
-        progressBgLayer.strokeColor = UIColor(named: "MyBlue2")?.cgColor
-        progressBgLayer.fillColor = UIColor.clear.cgColor
-        progressBgLayer.lineWidth = lineWidth
-        progressBgLayer.lineCap = .round
-        progressBgLayer.strokeEnd = 1.0
-        
-        layer.addSublayer(progressBgLayer)
-        
-        progressLayer.path = circularPath.cgPath
-        progressLayer.strokeColor = UIColor.white.cgColor
-        progressLayer.fillColor = UIColor.clear.cgColor
-        progressLayer.lineWidth = lineWidth
-        progressLayer.lineCap = .round
-        progressLayer.strokeEnd = progress
+        // Mittelpunkt des Kreises
+        let center = CGPoint(x: bounds.width / 2, y: bounds.height / 2)
+        let radius = min(bounds.width, bounds.height) / 2 - lineWidth / 2 // Radius des Kreises
 
-        layer.addSublayer(progressLayer)
-    }
-    
-    func pauseAnimation() {
-        progressLayer.removeAllAnimations()
-    }
-    
-    func doAnimationProgress(duration: CGFloat) {
-        let animation = CABasicAnimation(keyPath: "strokeEnd")
+        // Der gesamte Kreis zeichnen
+        let fullCirclePath = UIBezierPath(arcCenter: center,
+                                          radius: radius,
+                                          startAngle: -CGFloat.pi / 2,
+                                          endAngle: 2 * CGFloat.pi - CGFloat.pi / 2,
+                                          clockwise: true)
+        circleColor.setStroke()
+        fullCirclePath.lineWidth = lineWidth // Breite der Kreislinie
+        fullCirclePath.stroke()
 
-        animation.fromValue = progressLayer.strokeEnd
-        animation.toValue = 0.0
-        animation.duration = duration
-        animation.fillMode = .forwards
+        // Calculate percentage
+        let percentage = -CGFloat(timeLeft) / CGFloat(duration)
         
-        progressLayer.add(animation, forKey: "progressAnimation")
+        let endAngle = -CGFloat.pi / 2 + 2 * CGFloat.pi * percentage
+
+        // Der Kreis zeichnen
+        let percentagePath = UIBezierPath(arcCenter: center,
+                                          radius: radius,
+                                          startAngle: -CGFloat.pi / 2,
+                                          endAngle: endAngle,
+                                          clockwise: true)
+        
+        strokeColor.setStroke() // Farbe der Prozentlinie
+        
+        percentagePath.lineWidth = lineWidth // Breite der Prozentlinie
+        percentagePath.lineCapStyle = .round
+        percentagePath.stroke()
     }
+
 }
