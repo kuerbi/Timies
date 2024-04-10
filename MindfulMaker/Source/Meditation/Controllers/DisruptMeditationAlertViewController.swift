@@ -60,6 +60,9 @@ final class DisruptMeditationAlertViewController: UIViewController {
         // Reset the fill width from yes button
         
         setTexts(finish: isFinishMeditation)
+        
+        // Set UserStyle
+        self.overrideUserInterfaceStyle = UIUserInterfaceStyle(safeRawValue: UserDefaults.standard.integer(forKey: K.UserDefaults.interfaceStyle))
     }
     
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {

@@ -47,6 +47,9 @@ final class MeditationDetailViewController: UIViewController {
         sectionsHeader = Helpers.sectionHeader("Sections".localized(), view: view)
         
         self.meditationService.audioService.stopAll()
+        
+        // Set UserStyle
+        self.overrideUserInterfaceStyle = UIUserInterfaceStyle(safeRawValue: UserDefaults.standard.integer(forKey: K.UserDefaults.interfaceStyle))
     }
     
     override func viewWillAppear(_ animated: Bool) {

@@ -20,18 +20,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             print("Realm-Datenbankpfad: \(realmURL.path)")
         }
         
-        let processInfo = ProcessInfo.processInfo
-        let launchArguments = processInfo.arguments
-                
-        if launchArguments.contains("no-meditations") {
-          //  DevelopHelpers.resetRealm()
-        }
-        
-        if launchArguments.contains("3-meditations") {
-          //  DevelopHelpers.resetRealm()
-            DevelopHelpers.createRandomMeditations(num: 30)
-        }
-        
         return true
     }
     
