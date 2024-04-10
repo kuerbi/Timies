@@ -154,6 +154,7 @@ class MeditationServiceImpl: MeditationService {
     
     
     func finish(withMood mood: Mood) {
+        print(#function)
         // Save Session
         let sessionRepository = container.resolve(MeditationSessionRepository.self)!
         
@@ -196,6 +197,7 @@ class MeditationServiceImpl: MeditationService {
     }
     
     func prefinish() {
+        print(#function)
         endMeditation()
         changeState(.prefinished)
     }
@@ -205,6 +207,8 @@ class MeditationServiceImpl: MeditationService {
         
         changeState(.canceled)
         changeState(.none)
+        
+        audioService.stopAll()
     }
     
     private func hasNextSection() -> Bool {
