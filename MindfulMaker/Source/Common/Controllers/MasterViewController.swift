@@ -12,5 +12,12 @@ class MasterViewController: UIViewController {
         super.viewDidLoad()
         
         self.overrideUserInterfaceStyle = UIUserInterfaceStyle(safeRawValue: UserDefaults.standard.integer(forKey: K.UserDefaults.interfaceStyle))
+        
+        NotificationCenter.default.addObserver(forName: K.Notifications.changeInterfaceNotification, object: nil, queue: nil) { notification in
+
+            let interfaceStyle = notification.userInfo?["interfaceStyle"] as! UIUserInterfaceStyle
+            
+            self.overrideUserInterfaceStyle = interfaceStyle
+        }
     }
 }
