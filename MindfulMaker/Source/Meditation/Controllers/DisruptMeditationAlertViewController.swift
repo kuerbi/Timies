@@ -61,7 +61,7 @@ final class DisruptMeditationAlertViewController: UIViewController {
         
         setTexts(finish: isFinishMeditation)
         
-        // Set UserStyle
+        // Set Interface Style
         self.overrideUserInterfaceStyle = UIUserInterfaceStyle(safeRawValue: UserDefaults.standard.integer(forKey: K.UserDefaults.interfaceStyle))
     }
     
