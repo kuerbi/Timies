@@ -176,12 +176,7 @@ final class MeditationViewController: MasterViewController {
     }
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
-        if meditationService.currentSectionNumber == 0 {
-            meditationService.cancel()
-        } else {
-            disruptMeditationAlert.show()
-            disruptMeditationAlert.isFinishMeditation = false
-        }
+        meditationService.cancel()
     }
     
     @IBAction func skipButtonPressed(_ sender: UIButton) {
