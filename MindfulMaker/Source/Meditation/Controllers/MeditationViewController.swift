@@ -187,7 +187,6 @@ final class MeditationViewController: MasterViewController {
     @IBAction func finishButtonPressed(_ sender: BorderedButton) {
         if !hasFinishTouchesEndedFinished {
             disruptMeditationAlert.show()
-            disruptMeditationAlert.isFinishMeditation = true
         }
     }
     

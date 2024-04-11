@@ -14,17 +14,9 @@ final class DisruptMeditationAlertViewController: MasterViewController {
     @IBOutlet weak var bodyView: UIView!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var bodyLabel: UILabel!
-    @IBOutlet weak var updateHistorySwitch: UISwitch!
     @IBOutlet weak var yesButton: UIButton!
     
     var meditationService: MeditationService!
-    
-    var isFinishMeditation: Bool = true {
-        didSet {
-            updateHistorySwitch.isOn = isFinishMeditation
-            setTexts(finish: isFinishMeditation)
-        }
-    }
     
     var titleText: String = "" {
         didSet {
@@ -54,18 +46,6 @@ final class DisruptMeditationAlertViewController: MasterViewController {
 
         // Do any additional setup after loading the view.
         bodyView.layer.cornerRadius = 16.0
-        updateHistorySwitch.isOn = isFinishMeditation
-        
-        // Reset the fill width from yes button
-        
-        setTexts(finish: isFinishMeditation)
-    }
-    
-    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
-        super.touchesEnded(touches, with: event)
-        
-        updateHistorySwitch.isOn = !updateHistorySwitch.isOn
-        isFinishMeditation = updateHistorySwitch.isOn
     }
     
  
@@ -82,12 +62,8 @@ final class DisruptMeditationAlertViewController: MasterViewController {
     
         
     @IBAction func yesButtonPressed(_ sender: UIButton) {
-        if isFinishMeditation {
-            meditationService.prefinish()
-        } else {
-            meditationService.cancel()
-        }
-    
+        meditationService.prefinish()
+   
         self.dismiss(animated: true, completion: nil)
         meditationService.isInterrupted = false
     }
@@ -98,30 +74,11 @@ final class DisruptMeditationAlertViewController: MasterViewController {
         meditationService.isInterrupted = false
     }
     
-    private func setTexts(finish: Bool) {
+    private func setTexts() {
         let meditationDuration = Utils.toMinuteOrSecondsString(meditationService.totalDuration)
     
-        if finish {
             titleText = "meditation_finish_title".localized()
             bodyText = String(format: "meditation_finish_body_format".localized(), meditationDuration)
-        } else {
-            titleText = "meditation_cancel_title".localized()
-            bodyText = String(format: "meditation_cancel_body_format".localized(), meditationDuration)
-        }
+        
     }
-    
-    @IBAction func switchHistoryValueChanged(_ sender: UISwitch) {
-        isFinishMeditation = sender.isOn
-    }
-    
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
-    }
-    */
-
 }

@@ -15,7 +15,6 @@
                 <outlet property="bodyLabel" destination="nkh-vy-9to" id="F1p-6I-HFx"/>
                 <outlet property="bodyView" destination="fcN-lV-i5H" id="iP5-7V-al4"/>
                 <outlet property="titleLabel" destination="bYW-J2-7Rq" id="Vq3-Dd-5oO"/>
-                <outlet property="updateHistorySwitch" destination="mJd-RM-08h" id="Th8-bY-k7g"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
                 <outlet property="yesButton" destination="CBR-dh-qob" id="tzf-Tc-fHX"/>
             </connections>
@@ -34,14 +33,8 @@
                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="9kA-pE-rzr">
                                     <rect key="frame" x="0.0" y="0.0" width="329" height="32.333333333333336"/>
                                     <subviews>
-                                        <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="mJd-RM-08h">
-                                            <rect key="frame" x="0.0" y="0.66666666666668561" width="51" height="31"/>
-                                            <connections>
-                                                <action selector="switchHistoryValueChanged:" destination="-1" eventType="valueChanged" id="HKf-oD-xOM"/>
-                                            </connections>
-                                        </switch>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Finish Session" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bYW-J2-7Rq" userLabel="title">
-                                            <rect key="frame" x="61" y="0.0" width="268" height="32.333333333333336"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Finish Meditation" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bYW-J2-7Rq" userLabel="title">
+                                            <rect key="frame" x="0.0" y="0.0" width="329" height="32.333333333333336"/>
                                             <fontDescription key="fontDescription" type="system" pointSize="27"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
