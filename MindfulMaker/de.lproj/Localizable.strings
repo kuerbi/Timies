@@ -78,7 +78,7 @@
 "Sections" = "Abschnitte";
 
 "meditation_finish_title" = "Meditation Beenden";
-"meditation_finish_body_format" = "Deine Meditation wurde pausiert. Du hast bereits %@ lang meditiert. Möchtest du die Meditation jetzt beenden?";
+"meditation_finish_body_format" = "Deine Meditation wurde unterbrochen. Sie meditieren schon seit %@. Möchten Sie die Sitzung jetzt beenden?";
 
 "meditation_cancel_title" = "Meditation Abbrechen";
 "meditation_cancel_body_format" = "Deine Meditation wurde pausiert. Du hast %@ lang meditiert. Möchtest du die Meditation jetzt wirklich abbrechen?";

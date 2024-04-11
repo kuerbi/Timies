@@ -32,7 +32,7 @@
 "archive_meditation_body" = "Do you want to archive this meditation? You will then no longer see it under Meditation but in the settings. There you can delete it permanently if you want to.";
 
 "meditation_finish_title" = "Finish Meditation";
-"meditation_finish_body_format" = "Your meditation has been paused. You have been meditating for %@ long. Do you want to finish the meditation now?";
+"meditation_finish_body_format" = "Your meditation has been paused. You have been meditating for %@. Would you like to conclude the session now?";
 
 "meditation_cancel_title" = "Cancel Meditation";
 "meditation_cancel_body_format" = "Your meditation has been paused. You have been meditating for %@. Do you really want to cancel the meditation now?";
