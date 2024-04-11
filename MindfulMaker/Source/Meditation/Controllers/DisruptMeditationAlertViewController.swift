@@ -46,6 +46,11 @@ final class DisruptMeditationAlertViewController: MasterViewController {
 
         // Do any additional setup after loading the view.
         bodyView.layer.cornerRadius = 16.0
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
         setTexts()
     }
     
@@ -77,6 +82,7 @@ final class DisruptMeditationAlertViewController: MasterViewController {
     
     private func setTexts() {
         let meditationDuration = Utils.toMinuteOrSecondsString(meditationService.totalDuration)
+                
         titleText = "meditation_finish_title".localized()
         bodyText = String(format: "meditation_finish_body_format".localized(), meditationDuration)
     }

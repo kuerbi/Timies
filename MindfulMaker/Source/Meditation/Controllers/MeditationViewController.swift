@@ -79,14 +79,10 @@ final class MeditationViewController: MasterViewController {
         instructionLabel.text = meditationService.currentSection.instruction
         timerView.timeLeft = meditationService.currentSection.duration
         timerView.duration = meditationService.currentSection.duration
-        
-        print("FOO \(meditationService.currentSection.duration)")
-        
+                
         meditationService.delegate = self
         
         // Set Labels
-        
-        
         finishButton.touchesEndedFinished = finishTouchesEndedFinished
         
         // Deactivate the swipe back gesture
@@ -255,11 +251,9 @@ extension MeditationViewController: MeditationServiceDelegate {
     
     func meditationService(_ meditation: MeditationService, oldState: MeditationState, newState: MeditationState) {
         if newState == .pause {
-            print("PAUSE")
             instructionLabel.text = "Timer Paused".localized()
         } else
         if newState == .resume {
-            print("RESUME")
             instructionLabel.text = meditation.currentSection.instruction
         } else
         if newState == .prefinished {

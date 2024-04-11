@@ -83,7 +83,6 @@ class SpecialButton: BorderedButton {
     }
         
     @objc func touchUpInside(_ sender: UIButton) {
-        print("TOUCH UP INSIDE")
         timer?.invalidate()
         
         if fillLevel >= bounds.width {
