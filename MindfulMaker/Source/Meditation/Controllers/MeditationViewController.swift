@@ -75,7 +75,6 @@ final class MeditationViewController: MasterViewController {
         // Set Labels
         titleLabel.text = meditationService.meditation.title
         subtitleLabel.text = meditationService.meditation.reason?.title
-        skipButton.isHidden = meditationService.currentDurationSectionNumber == meditationService.lastDurationSectionNumber()
         sectionLabel.text = String(format: "section_x/x".localized(), (meditationService.currentDurationSectionNumber + 1), (meditationService.lastDurationSectionNumber() + 1))
         instructionLabel.text = meditationService.currentSection.instruction
         timerView.timeLeft = meditationService.currentSection.duration
@@ -109,6 +108,8 @@ final class MeditationViewController: MasterViewController {
         UIApplication.shared.isIdleTimerDisabled = true
         
         hasFinishTouchesEndedFinished = false
+        
+        skipButton.isHidden = meditationService.currentDurationSectionNumber == meditationService.lastDurationSectionNumber()
         
         navigationController?.navigationBar.isHidden = true
         navigationController?.tabBarController?.tabBar.isHidden = true
