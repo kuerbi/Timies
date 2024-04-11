@@ -128,6 +128,7 @@ class MeditationServiceImpl: MeditationService {
                         
             currentSection.command.pause()
             
+            changeState(.resume)
             changeState(.runs)
             
             startSections()

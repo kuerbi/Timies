@@ -200,8 +200,14 @@ final class MeditationViewController: MasterViewController {
         
         if (!lightOn) {
             lightOn = true
+        } else {
+            if (meditationService.state != .pause) {
+                meditationService.pause()
+            } else {
+                meditationService.resume()
+            }
         }
-                        
+        
         if meditationService.currentSection.command is MeditationSectionCommandTimer {
             let currentSection = meditationService.currentSection.command as! MeditationSectionCommandTimer
             
@@ -248,6 +254,14 @@ extension MeditationViewController: MeditationServiceDelegate {
     }
     
     func meditationService(_ meditation: MeditationService, oldState: MeditationState, newState: MeditationState) {
+        if newState == .pause {
+            print("PAUSE")
+            instructionLabel.text = "Timer Paused".localized()
+        } else
+        if newState == .resume {
+            print("RESUME")
+            instructionLabel.text = meditation.currentSection.instruction
+        } else
         if newState == .prefinished {
             UIScreen.main.brightness = lastBrightness
             performSegue(withIdentifier: "GoToFinishMeditation", sender: self)
