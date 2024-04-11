@@ -11,6 +11,8 @@ struct K {
     static let appName = "Mindful Maker"
     static let appID = "6474789246"
     
+    static let animationDuration = 0.25
+
     struct Colors {
         static let editableColor = UIColor.systemPurple
         static let myWhite = UIColor(named: "MyWhite")!

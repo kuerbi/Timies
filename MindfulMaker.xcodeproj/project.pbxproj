@@ -424,13 +424,6 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
-		4C7BD75B2B35C7A1009316B6 /* Models */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Models;
-			sourceTree = "<group>";
-		};
 		4C8FAE0E2A39C2DE000FBFE0 /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -592,7 +585,6 @@
 				4CEFD0CA2A4198FE00A02FB2 /* Constants.swift */,
 				4CFD7E6E2A4D713C00DC230D /* DTOs */,
 				4CE9FC042A3F8FF5001775D5 /* Extensions */,
-				4C7BD75B2B35C7A1009316B6 /* Models */,
 				4CF859FC2A587D2A009AD481 /* Repositories */,
 				4CF859F82A587C89009AD481 /* Components */,
 				4CEFD0DA2A4229F500A02FB2 /* Manager */,
