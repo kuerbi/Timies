@@ -197,9 +197,7 @@ final class MeditationViewController: MasterViewController {
     
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesBegan(touches, with: event)
-        
-        lightOn = !lightOn
-                
+                        
         if meditationService.currentSection.command is MeditationSectionCommandTimer {
             let currentSection = meditationService.currentSection.command as! MeditationSectionCommandTimer
             
