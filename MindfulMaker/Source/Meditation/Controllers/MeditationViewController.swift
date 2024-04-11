@@ -197,6 +197,10 @@ final class MeditationViewController: MasterViewController {
     
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesBegan(touches, with: event)
+        
+        if (!lightOn) {
+            lightOn = true
+        }
                         
         if meditationService.currentSection.command is MeditationSectionCommandTimer {
             let currentSection = meditationService.currentSection.command as! MeditationSectionCommandTimer
@@ -204,6 +208,11 @@ final class MeditationViewController: MasterViewController {
             meditationService(meditationService, timeLeftInSeconds: currentSection.timeLeftInSeconds)
         }
         
+    }
+    
+    
+    @IBAction func lightBulbPressed(_ sender: UIButton) {
+        lightOn = !lightOn
     }
 }
 
