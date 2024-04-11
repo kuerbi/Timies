@@ -60,6 +60,19 @@ class MeditationServiceImpl: MeditationService {
         audioService.deleteAll()
     }
     
+    func currentTimerSection() -> MeditationSection {
+        var section = currentSection
+        
+        var c = 0
+        
+        while (section.type != .timer || c < meditation.sections.count) {
+            section = meditation.sections[(currentSectionNumber + c) % meditation.sections.count]
+            c+=1;
+        }
+        
+        return section
+    }
+    
     func changeState(_ meditationState: MeditationState) {
         let lastState = state
         state = meditationState

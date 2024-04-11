@@ -107,6 +107,9 @@ final class MeditationViewController: MasterViewController {
         
         skipButton.isHidden = meditationService.currentDurationSectionNumber == meditationService.lastDurationSectionNumber()
         
+        // Set the value of the timer
+        timerView.timeLeft = meditationService.currentTimerSection().duration
+        
         navigationController?.navigationBar.isHidden = true
         navigationController?.tabBarController?.tabBar.isHidden = true
     }

@@ -43,6 +43,7 @@ protocol MeditationService: AnyObject {
     
     init(audioService: AudioService, repository: MeditationRepository)
     
+    func currentTimerSection() -> MeditationSection
     func changeState(_ meditationState: MeditationState)
     func lastDurationSectionNumber() -> Int
     func interrupted()
