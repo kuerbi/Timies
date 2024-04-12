@@ -1,0 +1,13 @@
+//
+//  HistoryRepository.swift
+//  MindfulMaker
+//
+//  Created by Michael Golenia on 12.04.24.
+//
+
+import Foundation
+
+protocol SessionRepository: AnyObject {
+    func loadAllSessions() -> [MeditationSession]
+    func save(meditationSession: MeditationSession)
+}

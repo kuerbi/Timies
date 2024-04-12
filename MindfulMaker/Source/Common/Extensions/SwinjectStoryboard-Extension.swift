@@ -18,6 +18,10 @@ extension SwinjectStoryboard {
             MeditationRepositoryImpl()
         }.inObjectScope(.container)
         
+        defaultContainer.register(StatsRepository.self) { _ in
+            StatsRepositoryImpl()
+        }.inObjectScope(.container)
+        
         defaultContainer.register(AudioRepository.self) { r in
             return AudioRepositoryImpl()
         }
@@ -50,8 +54,8 @@ extension SwinjectStoryboard {
             return v
         }
         
-        defaultContainer.register(MeditationSessionRepository.self) { _ in
-            MeditationSessionRepositoryImpl()
+        defaultContainer.register(SessionRepository.self) { _ in
+            SessionRepositoryImpl()
         }
         
         
@@ -80,13 +84,16 @@ extension SwinjectStoryboard {
             vc.disruptMeditationAlert = r.resolve(DisruptMeditationAlertViewController.self)
         }
         
-        
-        defaultContainer.storyboardInitCompleted(StatsViewController.self) { r, vc in
-            vc.sessionRepository = r.resolve(MeditationSessionRepository.self)
+        defaultContainer.storyboardInitCompleted(HistoryViewController.self) { r, vc in
+            vc.sessionRepository = r.resolve(SessionRepository.self)
             vc.meditationService = r.resolve(MeditationService.self)
         }
-        
-        
+
+        defaultContainer.storyboardInitCompleted(StatsViewController.self) { r, vc in
+            vc.statsRepository = r.resolve(StatsRepository.self)
+            vc.meditationService = r.resolve(MeditationService.self)
+        }
+    
         defaultContainer.storyboardInitCompleted(MeditationPrefinishViewController.self) { r, vc in
             vc.meditationService = r.resolve(MeditationService.self)
         }
