@@ -200,10 +200,16 @@ final class MeditationViewController: MasterViewController {
         if (!lightOn) {
             lightOn = true
         } else {
-            if (meditationService.state != .pause) {
-                meditationService.pause()
-            } else {
-                meditationService.resume()
+            guard let touch = touches.first else { return }
+            
+            let touchPoint = touch.location(in: self.view)
+            
+            if timerView.frame.contains(touchPoint) {
+                if (meditationService.state != .pause) {
+                    meditationService.pause()
+                } else {
+                    meditationService.resume()
+                }
             }
         }
         
@@ -254,10 +260,11 @@ extension MeditationViewController: MeditationServiceDelegate {
     
     func meditationService(_ meditation: MeditationService, oldState: MeditationState, newState: MeditationState) {
         if newState == .pause {
-            instructionLabel.text = "Timer Paused".localized()
+            timerView.isPaused = true
         } else
         if newState == .resume {
             instructionLabel.text = meditation.currentSection.instruction
+            timerView.isPaused = false
         } else
         if newState == .prefinished {
             UIScreen.main.brightness = lastBrightness

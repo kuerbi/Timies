@@ -10,6 +10,7 @@ import UIKit
 final class TimerView: UIView {
     private let lineWidth = 5.0
     private let titleLabel = UILabel()
+    private let pauseIcon = UIImageView()
     
     var duration: Int = 0 {
         didSet {
@@ -27,6 +28,7 @@ final class TimerView: UIView {
     var color: UIColor? = K.Colors.myWhite {
         didSet {
             titleLabel.textColor = color
+            pauseIcon.tintColor = color
         }
     }
     
@@ -43,19 +45,24 @@ final class TimerView: UIView {
             setNeedsDisplay()
         }
     }
-
+    
+    var isPaused: Bool = false {
+        didSet {
+            pauseIcon.image = isPaused ? UIImage(systemName: "play.fill") : UIImage(systemName: "pause.fill")
+        }
+    }
     
     override init(frame: CGRect) {
         super.init(frame: frame)
-        setupLabel()
+        setupViews()
      }
      
      required init?(coder: NSCoder) {
          super.init(coder: coder)
-         setupLabel()
+         setupViews()
      }
     
-    private func setupLabel() {
+    private func setupViews() {
         titleLabel.text = ""
         titleLabel.textAlignment = .center
         titleLabel.textColor = .white
@@ -63,13 +70,26 @@ final class TimerView: UIView {
         titleLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 42, weight: .regular)
         
         addSubview(titleLabel)
-
-        // Set up Auto Layout constraints to center the label
+        
+        pauseIcon.image = UIImage(systemName: "pause.fill")
+        pauseIcon.translatesAutoresizingMaskIntoConstraints = false
+        
+        // Set up Auto Layout constraints to center the label and icon
         NSLayoutConstraint.activate([
             titleLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
             titleLabel.centerYAnchor.constraint(equalTo: centerYAnchor)
         ])
+        
+        addSubview(pauseIcon)
+        
+        NSLayoutConstraint.activate([
+            pauseIcon.centerXAnchor.constraint(equalTo: centerXAnchor),
+            pauseIcon.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 8),
+            pauseIcon.widthAnchor.constraint(equalToConstant: 24.0),
+            pauseIcon.heightAnchor.constraint(equalToConstant: 24.0),
+        ])
     }
+
     
     override func draw(_ rect: CGRect) {
         super.draw(rect)
@@ -106,5 +126,4 @@ final class TimerView: UIView {
         percentagePath.lineCapStyle = .round
         percentagePath.stroke()
     }
-
 }

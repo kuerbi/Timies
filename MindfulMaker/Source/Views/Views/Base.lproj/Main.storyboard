@@ -539,6 +539,7 @@
                 <navigationController id="I4T-yj-5dC" customClass="MyNavigationController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Stats" image="book.pages" catalog="system" id="r5M-yZ-qLL"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="9iT-4L-IOZ">
+                        <rect key="frame" x="0.0" y="20" width="414" height="96"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <textAttributes key="titleTextAttributes">
                             <color key="textColor" name="MyBlack"/>
@@ -727,6 +728,7 @@ Michael</string>
                 <navigationController id="qhU-MM-kXG" customClass="MyNavigationController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Settings" image="gearshape" catalog="system" id="a6f-17-Y0R"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="Wuu-XS-xl3">
+                        <rect key="frame" x="0.0" y="20" width="414" height="96"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <textAttributes key="titleTextAttributes">
                             <color key="textColor" name="MyBlack"/>
@@ -749,6 +751,7 @@ Michael</string>
                 <navigationController id="RgO-qQ-Di6" customClass="MyNavigationController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="History" image="clock" catalog="system" id="F7J-T3-5hl"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="qcL-o7-Air">
+                        <rect key="frame" x="0.0" y="20" width="414" height="96"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <textAttributes key="titleTextAttributes">
                             <color key="textColor" name="MyBlack"/>
