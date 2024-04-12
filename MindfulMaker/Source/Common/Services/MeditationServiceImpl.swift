@@ -46,9 +46,10 @@ class MeditationServiceImpl: MeditationService {
     var isInterrupted: Bool = false
         
     var currentSection: MeditationSection {
+        //
         return meditation.sections[currentSectionNumber]
     }
-        
+    
         
     required init(audioService: AudioService, repository: MeditationRepository) {
         self.audioService = audioService
@@ -221,8 +222,6 @@ class MeditationServiceImpl: MeditationService {
         
         changeState(.canceled)
         changeState(.none)
-        
-        audioService.stopAll()
     }
     
     private func hasNextSection() -> Bool {

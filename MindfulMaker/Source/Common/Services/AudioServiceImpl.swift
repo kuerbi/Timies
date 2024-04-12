@@ -132,9 +132,9 @@ final class AudioServiceImpl: AudioService {
     }
     
     func endMeditation() {
-        setVolume(0.0, playerType: .music, fadeDuration: 5)
+        setVolume(0.0, playerType: .music, fadeDuration: 2)
         
-        Timer.scheduledTimer(withTimeInterval: 5.0, repeats: false) { Timer in
+        Timer.scheduledTimer(withTimeInterval: 2.0, repeats: false) { Timer in
             self.stopAudio(playerType: .music)
         }
     }
