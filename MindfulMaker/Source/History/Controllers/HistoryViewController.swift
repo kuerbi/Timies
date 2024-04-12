@@ -35,6 +35,7 @@ class HistoryViewController: UIViewController {
         tableView.register(UINib(nibName: HistoryCell.identifier, bundle: nil), forCellReuseIdentifier: HistoryCell.identifier)
         tableView.register(UINib(nibName: StatsCell.identifier, bundle: nil), forCellReuseIdentifier: StatsCell.identifier)
         tableView.separatorColor = .none
+        tableView.separatorStyle = .none
     }
     
     override func viewWillAppear(_ animated: Bool) {

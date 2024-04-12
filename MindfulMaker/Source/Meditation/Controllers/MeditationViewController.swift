@@ -263,7 +263,6 @@ extension MeditationViewController: MeditationServiceDelegate {
             timerView.isPaused = true
         } else
         if newState == .resume {
-            instructionLabel.text = meditation.currentSection.instruction
             timerView.isPaused = false
         } else
         if newState == .prefinished {
