@@ -96,13 +96,7 @@ final class SettingsViewController: MasterViewController {
                         let activityViewController = UIActivityViewController(activityItems: [textToShare], applicationActivities: nil)
                         
                         self.present(activityViewController, animated: true, completion: nil)
-                    }),
-                    .linkCell(model: SettingsLinkOption(title: "Donate".localized()) {
-                        // Donate 
-                        if let url = URL(string: "https://www.paypal.com/paypalme/herzglaube") {
-                            UIApplication.shared.open(url)
-                        }
-                    }),
+                    })
                 ]
             ),
             Section(title: "Info".localized(), options: [
