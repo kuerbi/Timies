@@ -25,6 +25,7 @@ class RealmRepository {
             
             let config = Realm.Configuration(
                 fileURL: realmURL,
+                schemaVersion: 2,
                 seedFilePath: URL(fileURLWithPath: realmFilePath)
             )
                         

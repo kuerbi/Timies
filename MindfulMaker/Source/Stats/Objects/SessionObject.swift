@@ -22,6 +22,7 @@ final class SessionObject: Object {
     @objc dynamic var meditationId: String = ""
     @objc dynamic var name: String = ""
     @objc dynamic var mood: Mood = .unknown
+    @objc dynamic var note: String = ""
     @objc dynamic var duration: Seconds = 0
     @objc dynamic var startDate: Date = Date()
     @objc dynamic var endDate: Date = Date()
