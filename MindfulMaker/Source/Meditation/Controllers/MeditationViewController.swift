@@ -104,7 +104,7 @@ final class MeditationViewController: MasterViewController {
         UIApplication.shared.isIdleTimerDisabled = true
         
         hasFinishTouchesEndedFinished = false
-        
+  
         skipButton.isHidden = meditationService.currentDurationSectionNumber == meditationService.lastDurationSectionNumber()
         
         // Set the value of the timer

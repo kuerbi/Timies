@@ -117,14 +117,7 @@ class MeditationServiceImpl: MeditationService {
         audioService.stopAll()
         audioService.deleteAll()
         
-        // TODO:
-        // audioService.loadAll()
-        
         isActive = true
-        isInterrupted = false
-        currentSectionNumber = 0
-        currentDurationSectionNumber = 0
-        totalDuration = 0
         
         startDate = Date()
         
@@ -158,13 +151,20 @@ class MeditationServiceImpl: MeditationService {
     }
     
     private func endMeditation() {
-        audioService.endMeditation()
-        
+        // Stop Audio
+        audioService.stopAll()
+        audioService.deleteAll()
+  
+        // Reset Values
+        isActive = false
+        isInterrupted = false
+        currentSectionNumber = 0
+        currentDurationSectionNumber = 0
+        totalDuration = 0
+                
         for section in meditation.sections {
             section.command.clean()
         }
-        
-        isActive = false
     }
     
     
