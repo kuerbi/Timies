@@ -9,7 +9,7 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="WhatsNewViewController" customModule="MindfulMaker" customModuleProvider="target">
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="AuthorViewController" customModule="MindfulMaker" customModuleProvider="target">
             <connections>
                 <outlet property="bodyView" destination="CW8-Vd-wbr" id="ycN-qZ-UwZ"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
@@ -21,21 +21,21 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CW8-Vd-wbr" userLabel="Body">
-                    <rect key="frame" x="32" y="263.66666666666663" width="329" height="324.66666666666663"/>
+                    <rect key="frame" x="32" y="254" width="329" height="344"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="5ps-KS-szq">
-                            <rect key="frame" x="16" y="16" width="297" height="292.66666666666669"/>
+                            <rect key="frame" x="16" y="16" width="297" height="312"/>
                             <subviews>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Developer" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FwK-rZ-Igd">
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Thank You" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FwK-rZ-Igd">
                                     <rect key="frame" x="0.0" y="0.0" width="297" height="33.666666666666664"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="28"/>
                                     <color key="textColor" name="MyBlack"/>
                                     <nil key="highlightedColor"/>
                                 </label>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="justified" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ezg-Wq-2US" userLabel="Text">
-                                    <rect key="frame" x="0.0" y="41.666666666666629" width="297" height="191"/>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ezg-Wq-2US" userLabel="Text">
+                                    <rect key="frame" x="0.0" y="41.6666666666667" width="297" height="210.33333333333337"/>
                                     <string key="text">Hello, it's Michael, the developer behind this app, extending my heartfelt gratitude for choosing to use it. I'm dedicated to enhancing your experience by tirelessly crafting new features and improvements.
-Stay tuned every Friday for the latest updates.
+Stay tuned every Wednesday for the latest updates.
 
 Have a specific feature in mind? Reach out to us at feature@baumapps.com</string>
                                     <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="16"/>
@@ -43,7 +43,7 @@ Have a specific feature in mind? Reach out to us at feature@baumapps.com</string
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XvE-K4-CtF">
-                                    <rect key="frame" x="0.0" y="240.66666666666669" width="297" height="52"/>
+                                    <rect key="frame" x="0.0" y="260" width="297" height="52"/>
                                     <constraints>
                                         <constraint firstAttribute="height" constant="52" id="i4s-Un-RR4"/>
                                     </constraints>
