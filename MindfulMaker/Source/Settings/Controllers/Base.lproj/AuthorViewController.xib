@@ -23,36 +23,25 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CW8-Vd-wbr" userLabel="Body">
-                    <rect key="frame" x="32" y="223" width="329" height="406"/>
+                    <rect key="frame" x="32" y="347.66666666666669" width="329" height="156.66666666666669"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="5ps-KS-szq">
-                            <rect key="frame" x="16" y="16" width="297" height="374"/>
+                            <rect key="frame" x="16" y="16.000000000000007" width="297" height="124.66666666666669"/>
                             <subviews>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="What's New" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FwK-rZ-Igd" userLabel="Title">
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FwK-rZ-Igd" userLabel="Title">
                                     <rect key="frame" x="0.0" y="0.0" width="297" height="33.666666666666664"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="28"/>
                                     <color key="textColor" name="MyBlack"/>
                                     <nil key="highlightedColor"/>
                                 </label>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ezg-Wq-2US" userLabel="Body">
-                                    <rect key="frame" x="0.0" y="41.666666666666686" width="297" height="272.33333333333331"/>
-                                    <string key="text">- New feature: create Notes during and at the end 
-
-- More feelings to choose from
-
-- Fixed a few bugs
-
-- Meditation screen improved
-
-- End screen improved.
-
-- Stats and history screen split</string>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Body" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ezg-Wq-2US" userLabel="Body">
+                                    <rect key="frame" x="0.0" y="41.666666666666629" width="297" height="23"/>
                                     <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="19"/>
                                     <color key="textColor" name="MyBlack"/>
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XvE-K4-CtF">
-                                    <rect key="frame" x="0.0" y="322" width="297" height="52"/>
+                                    <rect key="frame" x="0.0" y="72.666666666666629" width="297" height="52"/>
                                     <constraints>
                                         <constraint firstAttribute="height" constant="52" id="i4s-Un-RR4"/>
                                     </constraints>
