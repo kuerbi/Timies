@@ -23,25 +23,38 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CW8-Vd-wbr" userLabel="Body">
-                    <rect key="frame" x="32" y="347.66666666666669" width="329" height="156.66666666666669"/>
+                    <rect key="frame" x="32" y="154" width="329" height="544"/>
                     <subviews>
-                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="5ps-KS-szq">
-                            <rect key="frame" x="16" y="16.000000000000007" width="297" height="124.66666666666669"/>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillProportionally" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="5ps-KS-szq">
+                            <rect key="frame" x="16" y="16" width="297" height="512"/>
                             <subviews>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FwK-rZ-Igd" userLabel="Title">
-                                    <rect key="frame" x="0.0" y="0.0" width="297" height="33.666666666666664"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="297" height="45.333333333333336"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="28"/>
                                     <color key="textColor" name="MyBlack"/>
                                     <nil key="highlightedColor"/>
                                 </label>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Body" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ezg-Wq-2US" userLabel="Body">
-                                    <rect key="frame" x="0.0" y="41.666666666666629" width="297" height="23"/>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ezg-Wq-2US" userLabel="Body">
+                                    <rect key="frame" x="0.0" y="53.333333333333343" width="297" height="398.66666666666663"/>
+                                    <string key="text">* Take notes during or after your meditation to capture fleeting insights.
+
+Data Sanctuary: 
+* Your data is now encrypted, ensuring only you have access to your meditation journey.
+
+Expanded Emotions:
+* Express yourself with a wider range of emotions to track your post-meditation state.
+
+Enhanced Calm:
+* We've squashed bugs and improved the meditation and end screens for a more peaceful experience.
+
+Clearer Progress:
+* Your stats and history are now separate for easier tracking of your mindfulness journey.</string>
                                     <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="19"/>
                                     <color key="textColor" name="MyBlack"/>
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XvE-K4-CtF">
-                                    <rect key="frame" x="0.0" y="72.666666666666629" width="297" height="52"/>
+                                    <rect key="frame" x="0.0" y="460" width="297" height="52"/>
                                     <constraints>
                                         <constraint firstAttribute="height" constant="52" id="i4s-Un-RR4"/>
                                     </constraints>
