@@ -141,12 +141,12 @@ final class SettingsViewController: MasterViewController {
         let vc = InterfaceStyleViewController()
         
         vc.settingsService = settingsService
-                
+        
         vc.didChangeInterfaceStyle = { [self] appeareance in
             settingsService.interfaceStyle = appeareance
             
             self.overrideUserInterfaceStyle = appeareance
-            
+                        
             configureModel()
             
             tableView.reloadRows(at: [IndexPath(row: 1, section: 0)], with: .none)

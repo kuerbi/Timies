@@ -20,7 +20,7 @@ class MeditationSectionCommandTimer: MeditationSectionCommand {
     func execute(_ meditationService: MeditationService, completionHandler: @escaping ()->Void) {
         if timer == nil {
             self.timeLeftInSeconds = self.section.duration - self.currentSeconds
-        
+                    
             meditationService.delegate?.meditationService(meditationService, timeLeftInSeconds: self.timeLeftInSeconds)
             
             timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { timer in
@@ -39,7 +39,7 @@ class MeditationSectionCommandTimer: MeditationSectionCommand {
                     completionHandler()
                 } else {
                     self.timeLeftInSeconds = self.section.duration - self.currentSeconds
-                
+                                    
                     meditationService.delegate?.meditationService(meditationService, timeLeftInSeconds: self.timeLeftInSeconds)
                     
                     if meditationService.state == .runs {

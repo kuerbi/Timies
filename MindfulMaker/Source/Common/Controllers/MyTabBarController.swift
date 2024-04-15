@@ -15,13 +15,5 @@ class MyTabBarController: UITabBarController {
         super.viewDidLoad()
 
         tabBar.tintColor = K.Colors.tintColor
-        overrideUserInterfaceStyle = settingsService.interfaceStyle
-        
-        NotificationCenter.default.addObserver(forName: K.Notifications.changeInterfaceNotification, object: nil, queue: nil) { notification in
-
-            let interfaceStyle = notification.userInfo?["interfaceStyle"] as! UIUserInterfaceStyle
-            
-            self.overrideUserInterfaceStyle = interfaceStyle
-        }
     }
 }

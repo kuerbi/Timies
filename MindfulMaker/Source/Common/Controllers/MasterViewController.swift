@@ -17,6 +17,8 @@ class MasterViewController: UIViewController {
 
             let interfaceStyle = notification.userInfo?["interfaceStyle"] as! UIUserInterfaceStyle
             
+            print("HOOO???")
+            
             self.overrideUserInterfaceStyle = interfaceStyle
         }
     }

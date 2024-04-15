@@ -52,7 +52,6 @@ class MeditationServiceImpl: MeditationService {
         
     var currentSection: MeditationSection? {
         if meditation.sections.isEmpty {
-            print("currentSection: NO SECTIONS")
             return nil
         }
         
@@ -156,7 +155,6 @@ class MeditationServiceImpl: MeditationService {
         if let currentSection = currentSection {
             self.delegate?.meditationService(self, sectionChanged: currentSection)
         }
-        
         
         resume()
     }
@@ -309,7 +307,7 @@ class MeditationServiceImpl: MeditationService {
             currentSection?.command.execute(self) {
                 self.prefinish(endedEarly: false)
             }
-        } else {
+         } else {
             currentSection?.command.execute(self) {
                 self.nextSection()
                 self.executeSections()

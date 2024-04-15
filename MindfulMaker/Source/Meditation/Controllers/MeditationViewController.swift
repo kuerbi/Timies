@@ -87,8 +87,10 @@ final class MeditationViewController: MasterViewController {
  
         sectionLabel.text = String(format: "section_x/x".localized(), (meditationService.currentDurationSectionNumber + 1), (meditationService.lastDurationSectionNumber() + 1))
  
-        timerView.timeLeft = meditationService.currentSection?.duration
-        timerView.duration = meditationService.currentSection?.duration
+        
+        print(meditationService.currentTimerSection())
+        timerView.timeLeft = 0
+        timerView.duration = meditationService.currentTimerSection().duration
         
         meditationService.delegate = self
         
@@ -296,6 +298,8 @@ final class MeditationViewController: MasterViewController {
         let vc = SwinjectStoryboard.defaultContainer.resolve(NoteViewController.self)!
         
         vc.meditationService = meditationService
+        vc.modalPresentationStyle = .formSheet
+        
         meditationService.pause()
         
         vc.showSheet(animated: true) {
@@ -322,9 +326,10 @@ extension MeditationViewController: MeditationServiceDelegate {
         }
 
         sectionLabel.text = String(format: "section_x/x".localized(), (meditation.currentDurationSectionNumber + 1), (meditation.lastDurationSectionNumber() + 1))
-        
-        timerView.duration = sectionChanged.duration
-
+                
+        if sectionChanged.type == .timer || sectionChanged.type == .pause {
+            timerView.duration = sectionChanged.duration
+        }
     }
     
     func meditationService(_ meditation: MeditationService, oldState: MeditationState, newState: MeditationState) {

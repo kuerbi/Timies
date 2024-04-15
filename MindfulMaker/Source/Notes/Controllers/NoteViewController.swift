@@ -72,7 +72,7 @@ class NoteViewController: UIViewController {
         // Setup NoteService
         noteService.session = meditationService.meditationSession
         noteService.meditation = meditationService.meditation
-        
+                
         // Setup TableView
         view.addSubview(tableView)
         

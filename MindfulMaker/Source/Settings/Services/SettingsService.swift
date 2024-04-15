@@ -14,11 +14,7 @@ struct SettingsService {
     var interfaceStyle: UIUserInterfaceStyle {
         didSet {
             UserDefaults.standard.set(interfaceStyle.rawValue, forKey: K.UserDefaults.interfaceStyle)
-            if let scene = UIApplication.shared.connectedScenes.first,
-                let sceneDelegate = scene.delegate as? SceneDelegate,
-                let rootViewController = sceneDelegate.window?.rootViewController {
-                rootViewController.overrideUserInterfaceStyle = interfaceStyle
-            }
+            NotificationCenter.default.post(name: K.Notifications.changeInterfaceNotification, object: nil, userInfo: ["interfaceStyle": interfaceStyle])
         }
     }
     

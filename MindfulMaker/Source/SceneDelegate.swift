@@ -26,6 +26,23 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         self.window = window
         
         window.makeKeyAndVisible()
+                
+        // Interface Style
+        NotificationCenter.default.addObserver(forName: K.Notifications.changeInterfaceNotification, object: nil, queue: nil) { notification in
+            if #available(iOS 13.0, *) {
+                let interfaceStyle = notification.userInfo?["interfaceStyle"] as! UIUserInterfaceStyle
+                
+                window.overrideUserInterfaceStyle = interfaceStyle
+            }
+        }
+
+        if #available(iOS 13.0, *) {
+            // Set the default appearance style for the entire app
+            let interfaceStyle =  UIUserInterfaceStyle(safeRawValue: UserDefaults.standard.integer(forKey: K.UserDefaults.interfaceStyle))
+            
+            window.overrideUserInterfaceStyle = interfaceStyle
+        }
+        
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
