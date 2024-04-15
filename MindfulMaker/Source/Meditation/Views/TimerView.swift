@@ -112,8 +112,6 @@ final class TimerView: UIView {
         fullCirclePath.stroke()
 
         // Calculate percentage
-       
-    
         let percentage = -CGFloat(timeLeft!) / CGFloat(duration!)
       
         

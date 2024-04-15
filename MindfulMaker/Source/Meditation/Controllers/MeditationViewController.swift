@@ -89,7 +89,7 @@ final class MeditationViewController: MasterViewController {
  
         timerView.timeLeft = meditationService.currentSection?.duration
         timerView.duration = meditationService.currentSection?.duration
-                
+        
         meditationService.delegate = self
         
         // Deactivate the swipe back gesture

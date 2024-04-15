@@ -163,9 +163,9 @@ class MeditationServiceImpl: MeditationService {
     
     func resume() {
         if state != .runs {
-            audioService.playAllAudios()
+            audioService.playAllBackgrounds()
             audioService.setCorrectVolumeForAll()
-                        
+            
             currentSection?.command.pause()
             
             changeState(.resume)

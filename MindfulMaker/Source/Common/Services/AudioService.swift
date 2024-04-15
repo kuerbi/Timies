@@ -45,6 +45,7 @@ protocol AudioService: AnyObject {
     func pause(playerType: AudioPlayerType)
     func setVolumeForAll(_ volume: Float)
     func playAllAudios()
+    func playAllBackgrounds()
     func setCorrectVolumeForAll()
     func endMeditation()
 }

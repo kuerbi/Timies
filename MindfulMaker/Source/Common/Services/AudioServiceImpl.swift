@@ -10,6 +10,7 @@ import AVFoundation
 import UIKit
 
 final class AudioServiceImpl: AudioService {
+  
     
     internal static var fadeDuration: TimeInterval = 2
     
@@ -124,6 +125,15 @@ final class AudioServiceImpl: AudioService {
             player?.play()
         }
     }
+    
+    func playAllBackgrounds() {
+        players.forEach { key, player in
+            if player?.numberOfLoops == -1 {
+                player?.play()
+            }
+        }
+    }
+    
     
     func setCorrectVolumeForAll() {
         // TODO: Depending on what types are played the volume is different. For Example: if we have guide + music at the same time. the music volume is less than 1
