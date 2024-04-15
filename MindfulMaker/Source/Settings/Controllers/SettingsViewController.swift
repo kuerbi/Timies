@@ -102,6 +102,7 @@ final class SettingsViewController: MasterViewController {
             Section(title: "Info".localized(), options: [
                 .linkCell(model: SettingsLinkOption(title: "Author".localized()) {
                     let vc = AuthorViewController()
+                    vc.configure(title: "author_title".localized(), body: "author_body".localized())
                     vc.show()
                 }),
                 .linkCell(model: SettingsLinkOption(title: "Licenses".localized()) {

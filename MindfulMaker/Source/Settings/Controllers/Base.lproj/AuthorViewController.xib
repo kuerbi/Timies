@@ -11,7 +11,9 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="AuthorViewController" customModule="MindfulMaker" customModuleProvider="target">
             <connections>
+                <outlet property="bodyLabel" destination="Ezg-Wq-2US" id="wcM-sL-n6u"/>
                 <outlet property="bodyView" destination="CW8-Vd-wbr" id="ycN-qZ-UwZ"/>
+                <outlet property="titleLabel" destination="FwK-rZ-Igd" id="F7E-va-S9g"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -26,13 +28,13 @@
                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="5ps-KS-szq">
                             <rect key="frame" x="16" y="16" width="297" height="312"/>
                             <subviews>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Thank You" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FwK-rZ-Igd">
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Thank You" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FwK-rZ-Igd" userLabel="Title">
                                     <rect key="frame" x="0.0" y="0.0" width="297" height="33.666666666666664"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="28"/>
                                     <color key="textColor" name="MyBlack"/>
                                     <nil key="highlightedColor"/>
                                 </label>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ezg-Wq-2US" userLabel="Text">
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ezg-Wq-2US" userLabel="Body">
                                     <rect key="frame" x="0.0" y="41.6666666666667" width="297" height="210.33333333333337"/>
                                     <string key="text">Hello, it's Michael, the developer behind this app, extending my heartfelt gratitude for choosing to use it. I'm dedicated to enhancing your experience by tirelessly crafting new features and improvements.
 Stay tuned every Wednesday for the latest updates.

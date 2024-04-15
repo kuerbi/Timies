@@ -53,3 +53,6 @@
 "cancel_tipp" = "Tipp: If you hold the cancel button for a short time, you can cancel the meditation immidiately.";
 
 "x_times" = "%1d times";
+
+"author_title" = "Developer";
+"author_body" = "Hello, it's Michael, the developer behind this app, extending my heartfelt gratitude for choosing to use it. I'm dedicated to enhancing your experience by tirelessly crafting new features and improvements. Stay tuned every Wednesday for the latest updates.\n\nHave a specific feature in mind? Reach out to us at feature@baumapps.com";

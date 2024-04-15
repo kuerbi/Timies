@@ -9,14 +9,12 @@ import UIKit
 
 class AuthorViewController: UIViewController {
     @IBOutlet weak var bodyView: UIView!
+    @IBOutlet weak var titleLabel: UILabel!
+    @IBOutlet weak var bodyLabel: UILabel!
     
-    override func viewDidLoad() {
-        super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
-        bodyView.layer.cornerRadius = 16.0
-    }
-
+    var titleText: String?
+    var bodyText: String?
+    
     init() {
         super.init(nibName: Self.identifier, bundle: Bundle(for: AuthorViewController.self))
        
@@ -24,10 +22,24 @@ class AuthorViewController: UIViewController {
         self.modalTransitionStyle = .crossDissolve
     }
     
+    func configure(title: String, body: String) {
+        self.titleText = title
+        self.bodyText = body
+    }
+    
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
     
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        bodyView.layer.cornerRadius = 16.0
+        
+        titleLabel.text = titleText
+        bodyLabel.text = bodyText
+    }
+
     func show(completion: (() -> Void)? = nil) {
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
            let window = windowScene.windows.first,
@@ -36,7 +48,6 @@ class AuthorViewController: UIViewController {
             view.alpha = 0.5
         }
     }
-    
     
     @IBAction func okayTouchUpInside(_ sender: Any) {
         dismiss(animated: true)

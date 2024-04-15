@@ -14,6 +14,7 @@ class MasterViewController: UIViewController {
         // Show WhatsNew one time (if user hadn't see it)
         if UserDefaults.standard.integer(forKey: K.UserDefaults.releaseNumber) < K.releaseNumber {
             let vc = AuthorViewController()
+            vc.configure(title: "author_title".localized(), body: "author_body".localized())
             vc.show() {
                 UserDefaults.standard.setValue(K.releaseNumber, forKey: K.UserDefaults.releaseNumber)
             }
