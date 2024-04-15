@@ -8,15 +8,19 @@
 import UIKit
 import SwinjectStoryboard
 
-final class DisruptMeditationAlertViewController: MasterViewController {
-    static let nibName = "DisruptMeditationAlertViewController"
-    
+enum YesNoAction {
+    case yes
+    case no
+}
+
+final class YesNoDialogViewController: MasterViewController {
     @IBOutlet weak var bodyView: UIView!
     @IBOutlet weak var titleLabel: UILabel!
+    @IBOutlet weak var tippLabel: UILabel!
     @IBOutlet weak var bodyLabel: UILabel!
     @IBOutlet weak var yesButton: UIButton!
-    
-    var meditationService: MeditationService!
+        
+    var actionPressed: ((_ action: YesNoAction) -> Void)?
     
     var titleText: String = "" {
         didSet {
@@ -29,9 +33,15 @@ final class DisruptMeditationAlertViewController: MasterViewController {
             bodyLabel.text = bodyText
         }
     }
+    
+    var tippText: String = "" {
+        didSet {
+            tippLabel.text = tippText
+        }
+    }
         
     init() {
-        super.init(nibName: Self.nibName, bundle: Bundle(for: DisruptMeditationAlertViewController.self))
+        super.init(nibName: Self.identifier, bundle: Bundle(for: YesNoDialogViewController.self))
        
         self.modalPresentationStyle = .overCurrentContext
         self.modalTransitionStyle = .crossDissolve
@@ -48,12 +58,11 @@ final class DisruptMeditationAlertViewController: MasterViewController {
         bodyView.layer.cornerRadius = 16.0
     }
     
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        
-        setTexts()
+    func configure(title: String, body: String, tipp: String) {
+        titleText = title
+        bodyText = body
+        tippText = tipp
     }
-    
  
     func show() {
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
@@ -62,28 +71,16 @@ final class DisruptMeditationAlertViewController: MasterViewController {
            rootViewController.present(self, animated: true, completion: nil)
             view.alpha = 0.5
         }
-        
-        meditationService.interrupted()
     }
     
         
     @IBAction func yesButtonPressed(_ sender: UIButton) {
-        meditationService.prefinish()
-   
         self.dismiss(animated: true, completion: nil)
-        meditationService.isInterrupted = false
+        actionPressed?(.yes)
     }
     
     @IBAction func noButtonPressed(_ sender: UIButton) {
-        meditationService.resume()
         self.dismiss(animated: true, completion: nil)
-        meditationService.isInterrupted = false
-    }
-    
-    private func setTexts() {
-        let meditationDuration = Utils.toMinuteOrSecondsString(meditationService.totalDuration)
-                
-        titleText = "meditation_finish_title".localized()
-        bodyText = String(format: "meditation_finish_body_format".localized(), meditationDuration)
+        actionPressed?(.no)
     }
 }

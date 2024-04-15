@@ -26,6 +26,14 @@ extension SwinjectStoryboard {
             return AudioRepositoryImpl()
         }
         
+        defaultContainer.register(RealmRepository.self) { r in
+            return RealmRepository()
+        }
+        
+        defaultContainer.register(NoteRepository.self) { r in
+            return NoteRepositoryImpl(realmRepository: r.resolve(RealmRepository.self)!)
+        }
+        
         defaultContainer.register(AudioService.self) { r in
             let service = AudioServiceImpl()
             service.audioRepository = r.resolve(AudioRepository.self)
@@ -40,6 +48,12 @@ extension SwinjectStoryboard {
         
             return vc
         }.inObjectScope(.container)
+        
+        defaultContainer.register(NoteService.self) { r in
+            return NoteServiceImpl(
+                repository: r.resolve(NoteRepository.self)!
+            )
+        }
         
         defaultContainer.register(MeditationReasonRepository.self) { _ in
             MeditationReasonRepositoryImpl()
@@ -59,14 +73,31 @@ extension SwinjectStoryboard {
         }
         
         
-        defaultContainer.register(DisruptMeditationAlertViewController.self) { r in
-            let vc = DisruptMeditationAlertViewController()
-
-            vc.meditationService = r.resolve(MeditationService.self)
+        defaultContainer.register(YesNoDialogViewController.self) { r in
+            let vc = YesNoDialogViewController()
 
             return vc
         }
+        
+        defaultContainer.register(SummaryService.self) { r in
+            let vc = SummaryServiceImpl(
+                meditationService: r.resolve(MeditationService.self)!,
+                sessionRepository: r.resolve(SessionRepository.self)!,
+                noteRepository: r.resolve(NoteRepository.self)!
+            )
+            return vc
+        }
                 
+                
+        
+        defaultContainer.register(NoteViewController.self) { r in
+            let vc = NoteViewController()
+            
+            vc.noteService = r.resolve(NoteService.self)
+            vc.meditationService = r.resolve(MeditationService.self)
+            
+            return vc
+        }
         
         defaultContainer.storyboardInitCompleted(MeditationOverviewViewController.self) { r, vc in
             vc.repository = r.resolve(MeditationRepository.self)
@@ -81,14 +112,14 @@ extension SwinjectStoryboard {
         
         defaultContainer.storyboardInitCompleted(MeditationViewController.self) { r, vc in
             vc.meditationService = r.resolve(MeditationService.self)
-            vc.disruptMeditationAlert = r.resolve(DisruptMeditationAlertViewController.self)
+            vc.disruptMeditationAlert = r.resolve(YesNoDialogViewController.self)
         }
         
         defaultContainer.storyboardInitCompleted(HistoryViewController.self) { r, vc in
             vc.sessionRepository = r.resolve(SessionRepository.self)
             vc.meditationService = r.resolve(MeditationService.self)
         }
-
+        
         defaultContainer.storyboardInitCompleted(StatsViewController.self) { r, vc in
             vc.statsRepository = r.resolve(StatsRepository.self)
             vc.meditationService = r.resolve(MeditationService.self)
@@ -96,8 +127,9 @@ extension SwinjectStoryboard {
     
         defaultContainer.storyboardInitCompleted(MeditationPrefinishViewController.self) { r, vc in
             vc.meditationService = r.resolve(MeditationService.self)
+            vc.summaryService = r.resolve(SummaryService.self)
+            vc.noteService = r.resolve(NoteService.self)
         }
-        
         
         defaultContainer.storyboardInitCompleted(ArchivedMeditationsViewController.self) { r, vc in
             vc.repository = r.resolve(MeditationRepository.self)

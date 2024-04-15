@@ -13,9 +13,12 @@ struct SettingsService {
 
     var interfaceStyle: UIUserInterfaceStyle {
         didSet {
-            UserDefaults.standard.setValue(interfaceStyle.rawValue, forKey: K.UserDefaults.interfaceStyle)
-            
-            NotificationCenter.default.post(name: K.Notifications.changeInterfaceNotification, object: nil, userInfo: ["interfaceStyle": interfaceStyle])
+            UserDefaults.standard.set(interfaceStyle.rawValue, forKey: K.UserDefaults.interfaceStyle)
+            if let scene = UIApplication.shared.connectedScenes.first,
+                let sceneDelegate = scene.delegate as? SceneDelegate,
+                let rootViewController = sceneDelegate.window?.rootViewController {
+                rootViewController.overrideUserInterfaceStyle = interfaceStyle
+            }
         }
     }
     
@@ -37,7 +40,7 @@ struct SettingsService {
             let storyboard = UIStoryboard.init(name: "Main", bundle: nil)
             let vc = storyboard.instantiateInitialViewController() as! MyTabBarController
             
-            vc.selectedIndex = 2
+            vc.selectedIndex = 3
             
             UIApplication.shared.keyWindow?.rootViewController = vc
              

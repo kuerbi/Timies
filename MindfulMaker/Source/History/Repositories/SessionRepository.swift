@@ -9,5 +9,8 @@ import Foundation
 
 protocol SessionRepository: AnyObject {
     func loadAllSessions() -> [MeditationSession]
-    func save(meditationSession: MeditationSession)
+    func save(meditationSession: MeditationSession?)
+    func update(meditationSession: MeditationSession?)
+    func count(byMeditation: Meditation) -> Int
+    func delete(byId: String)
 }

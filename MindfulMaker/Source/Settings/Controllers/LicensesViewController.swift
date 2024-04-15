@@ -19,7 +19,6 @@ class LicensesViewController: UIViewController {
         if let htmlPath = Bundle.main.path(forResource: "licenses", ofType: "html") {
            do {
                let htmlString = try String(contentsOfFile: htmlPath, encoding: .utf8)
-               print(htmlString)
                webView.loadHTMLString(htmlString, baseURL: nil)
            } catch {
                print("Error loading HTML file:", error)

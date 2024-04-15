@@ -17,7 +17,8 @@
 
 "days_ago_format" = "%1$ld days ago";
 "date_format" = "yyyy-MM-dd";
-"date_time_format" = "yyyy-MM-dd h:mm a";
+"date_time_format_at" = "dd. MMMM yyyy 'at' HH:mm";
+"date_time_format_from" = "dd.MM.yyyy 'from' HH:mm";
 
 "one_light_point" = "You got 1 Lightpoint";
 "more_light_points" = "You got %1d Lightpoints";
@@ -45,3 +46,10 @@
 "Interface Style" = "Appeareance";
 
 "AUTHOR_INFO" = "Dear Sir or Madam,\n\nMy name is Michael, and I am the developer of this application. I would like to thank you very much for choosing to use this app. If you are interested in developing your own app, I am at your disposal. You can contact me at the e-mail address michael.golenia2@gmail.com\n\nBest regards,\nMichael";
+
+"NOTE_PLACEHOLDER" = "Enter your thoughts, emotions and insights here...";
+
+"finish_tipp" = "Tipp: If you hold the finish button for a short time, you can finish the meditation immidiately.";
+"cancel_tipp" = "Tipp: If you hold the cancel button for a short time, you can cancel the meditation immidiately.";
+
+"x_times" = "%1d times";

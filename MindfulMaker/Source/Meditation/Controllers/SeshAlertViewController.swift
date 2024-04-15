@@ -29,7 +29,7 @@ final class SeshAlertViewController: MasterViewController {
     }
         
     init() {
-        super.init(nibName: Self.nibName, bundle: Bundle(for: DisruptMeditationAlertViewController.self))
+        super.init(nibName: Self.nibName, bundle: Bundle(for: YesNoDialogViewController.self))
        
         self.modalPresentationStyle = .overCurrentContext
         self.modalTransitionStyle = .crossDissolve

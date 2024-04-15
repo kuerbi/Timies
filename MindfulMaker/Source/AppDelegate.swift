@@ -9,16 +9,24 @@ import UIKit
 import RealmSwift
 import Swinject
 import SwinjectStoryboard
+import IQKeyboardManagerSwift
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {  
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
  
+        RealmRepository.initRealm()
+        
         setUserDefaults()
             
         if let realmURL = Realm.Configuration.defaultConfiguration.fileURL {
             print("Realm-Datenbankpfad: \(realmURL.path)")
         }
+        
+        // KeyboardManager Setup
+        let iqKeyboardManager = IQKeyboardManager.shared
+        
+        iqKeyboardManager.enable = true
         
         return true
     }

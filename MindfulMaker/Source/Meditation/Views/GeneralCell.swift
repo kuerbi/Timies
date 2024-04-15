@@ -40,9 +40,7 @@ class GeneralCell: UITableViewCell {
         setupTextFields()
     }
     
-    override func setEditing(_ editing: Bool, animated: Bool) {
-        print(#function)
-        
+    override func setEditing(_ editing: Bool, animated: Bool) {        
         let color = editing ? K.Colors.editableColor : defaultTextColor!
         
         myIsEditing = editing

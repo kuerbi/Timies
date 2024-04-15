@@ -25,7 +25,7 @@ class HistoryViewController: UIViewController {
         
         setupTableView()
         
-        dateFormatter.dateFormat = "date_time_format".localized()
+        dateFormatter.dateFormat = "date_time_format_from".localized()
     }
     
     private func setupTableView() {
@@ -33,9 +33,10 @@ class HistoryViewController: UIViewController {
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(UINib(nibName: HistoryCell.identifier, bundle: nil), forCellReuseIdentifier: HistoryCell.identifier)
-        tableView.register(UINib(nibName: StatsCell.identifier, bundle: nil), forCellReuseIdentifier: StatsCell.identifier)
         tableView.separatorColor = .none
         tableView.separatorStyle = .none
+        tableView.showsVerticalScrollIndicator = false
+        tableView.showsHorizontalScrollIndicator = false
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -58,15 +59,10 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return sessions.count
     }
-    
-    func numberOfSections(in tableView: UITableView) -> Int {
-        return 1
-    }
-    
+
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return HistoryCell.height
     }
-    
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: HistoryCell.identifier, for: indexPath) as! HistoryCell
@@ -76,8 +72,5 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
         cell.configure(with: session, dateFormatter: dateFormatter)
         
         return cell
-    
-        
-
     }
 }

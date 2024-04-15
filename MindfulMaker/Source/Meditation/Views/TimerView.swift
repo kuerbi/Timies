@@ -12,16 +12,18 @@ final class TimerView: UIView {
     private let titleLabel = UILabel()
     private let pauseIcon = UIImageView()
     
-    var duration: Int = 0 {
+    var duration: Int? = 0 {
         didSet {
             setNeedsDisplay()
         }
     }
     
-    var timeLeft: Int = 0 {
+    var timeLeft: Int? = 0 {
         didSet {
             setNeedsDisplay()
-            titleLabel.text = Utils.secondsToClockFormat(timeLeft)
+            if let timeLeft = timeLeft {
+                titleLabel.text = Utils.secondsToClockFormat(timeLeft)
+            }
         }
     }
         
@@ -73,6 +75,7 @@ final class TimerView: UIView {
         
         pauseIcon.image = UIImage(systemName: "pause.fill")
         pauseIcon.translatesAutoresizingMaskIntoConstraints = false
+        pauseIcon.isHidden = true
         
         // Set up Auto Layout constraints to center the label and icon
         NSLayoutConstraint.activate([
@@ -94,6 +97,9 @@ final class TimerView: UIView {
     override func draw(_ rect: CGRect) {
         super.draw(rect)
         
+        guard timeLeft == timeLeft else { return }
+        guard duration == duration else { return }
+
         // Mittelpunkt des Kreises
         let center = CGPoint(x: bounds.width / 2, y: bounds.height / 2)
         let radius = min(bounds.width, bounds.height) / 2 - lineWidth / 2 // Radius des Kreises
@@ -109,7 +115,10 @@ final class TimerView: UIView {
         fullCirclePath.stroke()
 
         // Calculate percentage
-        let percentage = -CGFloat(timeLeft) / CGFloat(duration)
+       
+    
+        let percentage = -CGFloat(timeLeft!) / CGFloat(duration!)
+      
         
         let endAngle = -CGFloat.pi / 2 + 2 * CGFloat.pi * percentage
 

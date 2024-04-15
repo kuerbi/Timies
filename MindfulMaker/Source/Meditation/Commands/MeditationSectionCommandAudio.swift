@@ -23,9 +23,7 @@ class MeditationSectionCommandAudio: MeditationSectionCommand {
     }
     
     func executePreview() {
-        if audioService == nil {
-            audioService = container.resolve(AudioService.self)
-        }
+        audioService = container.resolve(AudioService.self)
         
         if section.ressource == "Silence" {
             audioService?.stopAudio(playerType: .previewInSection)

@@ -29,10 +29,11 @@ protocol MeditationServiceDelegate {
 protocol MeditationService: AnyObject {    
     var delegate: MeditationServiceDelegate? { get set }
     var meditation: Meditation { get set }
+    var meditationSession: MeditationSession? { get }
     var totalDuration: Int { get set }
     var currentSectionNumber: Int { get }
     var currentDurationSectionNumber: Int { get }
-    var currentSection: MeditationSection { get }
+    var currentSection: MeditationSection? { get }
     var isActive: Bool { get }
     var state: MeditationState { get }
     var hasSkippedCurrentSection: Bool { get set }
@@ -40,6 +41,8 @@ protocol MeditationService: AnyObject {
     var repository: MeditationRepository! { get set }
     var audioService: AudioService { get set }
     var meditationHasChanges: Bool { get }
+    var pauseCounter: Int { get }
+    var endedEarly: Bool { get }
     
     init(audioService: AudioService, repository: MeditationRepository)
     
@@ -53,7 +56,7 @@ protocol MeditationService: AnyObject {
     func playPreviewMusic()
     func stopMusic()
     func stopPreviewMusic()
-    func prefinish()
+    func prefinish(endedEarly: Bool)
     func cancel()
     func nextSection()
     func skipSection()

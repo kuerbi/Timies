@@ -27,6 +27,7 @@ class MeditationServiceImpl: MeditationService {
     internal var currentSectionNumber: Int = 0
     internal var currentDurationSectionNumber: Int = 0
     internal var state: MeditationState = .none
+    internal var meditationSession: MeditationSession?
 
     var hasSkippedCurrentSection = false
     
@@ -44,9 +45,17 @@ class MeditationServiceImpl: MeditationService {
     var audioService: AudioService
     
     var isInterrupted: Bool = false
+    
+    var pauseCounter: Int = 0
+    
+    var endedEarly: Bool = false
         
-    var currentSection: MeditationSection {
-        //
+    var currentSection: MeditationSection? {
+        if meditation.sections.isEmpty {
+            print("currentSection: NO SECTIONS")
+            return nil
+        }
+        
         return meditation.sections[currentSectionNumber]
     }
     
@@ -62,16 +71,18 @@ class MeditationServiceImpl: MeditationService {
     }
     
     func currentTimerSection() -> MeditationSection {
-        var section = currentSection
-        
-        var c = 0
-        
-        while (section.type != .timer || c < meditation.sections.count) {
-            section = meditation.sections[(currentSectionNumber + c) % meditation.sections.count]
-            c+=1;
+        if var section = currentSection {
+            var c = 0
+            
+            while (section.type != .timer || c < meditation.sections.count) {
+                section = meditation.sections[(currentSectionNumber + c) % meditation.sections.count]
+                c+=1;
+            }
+            
+            return section
         }
         
-        return section
+        return MeditationSection.empty()
     }
     
     func changeState(_ meditationState: MeditationState) {
@@ -113,6 +124,10 @@ class MeditationServiceImpl: MeditationService {
             fatalError("Please set meditation first")
         }
         
+        pauseCounter = 0
+        totalDuration = 0
+        endedEarly = false
+        
         // Stop Audio
         audioService.stopAll()
         audioService.deleteAll()
@@ -121,9 +136,27 @@ class MeditationServiceImpl: MeditationService {
         
         startDate = Date()
         
+        // Create Session
+        let sessionRepository = container.resolve(SessionRepository.self)!
+                
+        meditationSession = MeditationSession(
+            meditationId: meditation.id,
+            name: meditation.title,
+            startDate: startDate!,
+            endDate: Date(),
+            duration: 10,
+            mood: .unknown,
+            notes: []
+        )
+                
+        sessionRepository.save(meditationSession: meditationSession)
+        
         changeState(.started)
         
-        self.delegate?.meditationService(self, sectionChanged: currentSection)
+        if let currentSection = currentSection {
+            self.delegate?.meditationService(self, sectionChanged: currentSection)
+        }
+        
         
         resume()
     }
@@ -133,7 +166,7 @@ class MeditationServiceImpl: MeditationService {
             audioService.playAllAudios()
             audioService.setCorrectVolumeForAll()
                         
-            currentSection.command.pause()
+            currentSection?.command.pause()
             
             changeState(.resume)
             changeState(.runs)
@@ -145,7 +178,9 @@ class MeditationServiceImpl: MeditationService {
     func pause() {
         audioService.pauseAll()
         
-        currentSection.command.pause()
+        currentSection?.command.pause()
+        
+        pauseCounter += 1
 
         changeState(.pause)
     }
@@ -154,14 +189,7 @@ class MeditationServiceImpl: MeditationService {
         // Stop Audio
         audioService.stopAll()
         audioService.deleteAll()
-  
-        // Reset Values
-        isActive = false
-        isInterrupted = false
-        currentSectionNumber = 0
-        currentDurationSectionNumber = 0
-        totalDuration = 0
-                
+                  
         for section in meditation.sections {
             section.command.clean()
         }
@@ -169,22 +197,22 @@ class MeditationServiceImpl: MeditationService {
     
     
     func finish(withMood mood: Mood) {
-        print(#function)
-        // Save Session
+        // Update Session
         let sessionRepository = container.resolve(SessionRepository.self)!
         
-        let session = MeditationSession(
-            meditationId: self.meditation.id,
-            name: self.meditation.title,
-            startDate: startDate!,
-            duration: totalDuration,
-            mood: mood,
-            endDate: Date()
-        )
-        
-        sessionRepository.save(meditationSession: session)
+        meditationSession?.mood = mood
+        meditationSession?.duration = totalDuration
+    
+        sessionRepository.update(meditationSession: meditationSession)
         
         audioService.stopAll()
+        
+        // Reset Values
+        totalDuration = 0
+        isActive = false
+        isInterrupted = false
+        currentSectionNumber = 0
+        currentDurationSectionNumber = 0
 
         changeState(.finished)
     }
@@ -211,14 +239,30 @@ class MeditationServiceImpl: MeditationService {
         audioService.stopAudio(playerType: .previewInSection)
     }
     
-    func prefinish() {
-        print(#function)
+    func prefinish(endedEarly: Bool = false) {
+        self.endedEarly = endedEarly
+
         endMeditation()
+        
+        meditationSession?.endDate = Date()
+        
         changeState(.prefinished)
     }
         
     func cancel() {
         endMeditation()
+        
+        if let meditationSession = meditationSession {
+            let sessionRepository = container.resolve(SessionRepository.self)!
+            sessionRepository.delete(byId: meditationSession.id)
+        }
+        
+        audioService.stopAll()
+        totalDuration = 0
+        isActive = false
+        isInterrupted = false
+        currentSectionNumber = 0
+        currentDurationSectionNumber = 0
         
         changeState(.canceled)
         changeState(.none)
@@ -230,13 +274,15 @@ class MeditationServiceImpl: MeditationService {
     
     func nextSection()  {
         if hasNextSection() {
-            if currentSection.type == .timer || currentSection.type == .pause {
-                currentDurationSectionNumber += 1
+            if let currentSection = currentSection {
+                if currentSection.type == .timer || currentSection.type == .pause {
+                    currentDurationSectionNumber += 1
+                }
+                
+                currentSectionNumber += 1
+                // TODO: ??
+                delegate?.meditationService(self, sectionChanged: currentSection)
             }
-            
-            currentSectionNumber += 1
-            
-            delegate?.meditationService(self, sectionChanged: self.currentSection)
         }
     }
             
@@ -245,7 +291,7 @@ class MeditationServiceImpl: MeditationService {
         if hasNextSection() && !hasSkippedCurrentSection {
             hasSkippedCurrentSection = true
             
-            (currentSection.command as? MeditationSectionCommandTimer)?.timer?.fire()
+            (currentSection?.command as? MeditationSectionCommandTimer)?.timer?.fire()
         }
     }
     
@@ -256,15 +302,15 @@ class MeditationServiceImpl: MeditationService {
             executeSections()
         }
         
-        let audioCommand = (self.currentSection.command as? MeditationSectionCommandAudio)
+        let audioCommand = (self.currentSection?.command as? MeditationSectionCommandAudio)
         audioCommand?.audioService = self.audioService
                 
         if !hasNextSection() || !isActive {
-            currentSection.command.execute(self) {
-                self.prefinish()
+            currentSection?.command.execute(self) {
+                self.prefinish(endedEarly: false)
             }
         } else {
-            currentSection.command.execute(self) {
+            currentSection?.command.execute(self) {
                 self.nextSection()
                 self.executeSections()
             }
@@ -290,15 +336,12 @@ class MeditationServiceImpl: MeditationService {
     }
     
     func updateMeditation() {
-        print("updateMeditation")
         if meditation != copyOfMeditation {
-            print("updateMeditation")
             repository.update(meditation: meditation)
         }
     }
     
     func createMeditation() {
-        print("createMeditation")
         repository.create(meditation: meditation)
     }
 

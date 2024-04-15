@@ -1,0 +1,528 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "2Jv-aQ-BG9.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Grateful\"; ObjectID = \"2Jv-aQ-BG9\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dankbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Grateful"
+          }
+        }
+      }
+    },
+    "2N0-KO-55X.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"🙏\"; ObjectID = \"2N0-KO-55X\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "🙏"
+          }
+        }
+      }
+    },
+    "2N0-KO-55X.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"2N0-KO-55X\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "6Gq-MQ-Xkd.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Connected\"; ObjectID = \"6Gq-MQ-Xkd\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Connected"
+          }
+        }
+      }
+    },
+    "38r-hf-ngb.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Inspired\"; ObjectID = \"38r-hf-ngb\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inspiriert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Inspired"
+          }
+        }
+      }
+    },
+    "aRD-rk-qpj.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Relaxed\"; ObjectID = \"aRD-rk-qpj\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entspannt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Relaxed"
+          }
+        }
+      }
+    },
+    "B2X-nP-5aC.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Happy\"; ObjectID = \"B2X-nP-5aC\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glücklich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Happy"
+          }
+        }
+      }
+    },
+    "ei9-lm-hdM.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"🎉\"; ObjectID = \"ei9-lm-hdM\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "🎉"
+          }
+        }
+      }
+    },
+    "ei9-lm-hdM.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"ei9-lm-hdM\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "GfI-A9-R8N.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Serene\"; ObjectID = \"GfI-A9-R8N\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gelassen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Serene"
+          }
+        }
+      }
+    },
+    "GX5-Fb-Gxd.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Reflective\"; ObjectID = \"GX5-Fb-Gxd\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reflektiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Reflective"
+          }
+        }
+      }
+    },
+    "IfN-sa-Lnr.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"☮️\"; ObjectID = \"IfN-sa-Lnr\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "☮️"
+          }
+        }
+      }
+    },
+    "IfN-sa-Lnr.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"IfN-sa-Lnr\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "iUM-mW-AAx.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"😇\"; ObjectID = \"iUM-mW-AAx\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "😇"
+          }
+        }
+      }
+    },
+    "iUM-mW-AAx.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"iUM-mW-AAx\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "kNG-m8-vUc.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Energized\"; ObjectID = \"kNG-m8-vUc\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiviert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Energized"
+          }
+        }
+      }
+    },
+    "MAR-us-IDS.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"🧘‍♂️\"; ObjectID = \"MAR-us-IDS\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "🧘‍♂️"
+          }
+        }
+      }
+    },
+    "MAR-us-IDS.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"MAR-us-IDS\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "mcW-S2-SEE.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"😌\"; ObjectID = \"mcW-S2-SEE\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "😌"
+          }
+        }
+      }
+    },
+    "mcW-S2-SEE.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"mcW-S2-SEE\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "obL-CB-Nv8.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"😊\"; ObjectID = \"obL-CB-Nv8\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "😊"
+          }
+        }
+      }
+    },
+    "obL-CB-Nv8.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"obL-CB-Nv8\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "oIS-s7-DAz.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"🌐\"; ObjectID = \"oIS-s7-DAz\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "🌐"
+          }
+        }
+      }
+    },
+    "oIS-s7-DAz.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"oIS-s7-DAz\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "OUo-KI-45f.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Calm\"; ObjectID = \"OUo-KI-45f\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruhig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Calm"
+          }
+        }
+      }
+    },
+    "p2K-Pv-3Zy.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Fulfilled\"; ObjectID = \"p2K-Pv-3Zy\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfüllt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Fulfilled"
+          }
+        }
+      }
+    },
+    "PE8-5q-ocn.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"🤔\"; ObjectID = \"PE8-5q-ocn\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "🤔"
+          }
+        }
+      }
+    },
+    "PE8-5q-ocn.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"PE8-5q-ocn\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "RAE-aJ-Iaq.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Excited\"; ObjectID = \"RAE-aJ-Iaq\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufgeregt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Excited"
+          }
+        }
+      }
+    },
+    "Rd0-XH-waP.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"💡\"; ObjectID = \"Rd0-XH-waP\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "💡"
+          }
+        }
+      }
+    },
+    "Rd0-XH-waP.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"Rd0-XH-waP\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "SBP-5J-XJU.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"💪\"; ObjectID = \"SBP-5J-XJU\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "💪"
+          }
+        }
+      }
+    },
+    "SBP-5J-XJU.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"SBP-5J-XJU\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "wvs-rM-WsO.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"How do you feel?\"; ObjectID = \"wvs-rM-WsO\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie fühlst du dich?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "How do you feel?"
+          }
+        }
+      }
+    },
+    "YmD-Bd-i0e.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Peaceful\"; ObjectID = \"YmD-Bd-i0e\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friedvoll"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Peaceful"
+          }
+        }
+      }
+    },
+    "zES-Ev-OSm.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"🌿\"; ObjectID = \"zES-Ev-OSm\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "🌿"
+          }
+        }
+      }
+    },
+    "zES-Ev-OSm.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"zES-Ev-OSm\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

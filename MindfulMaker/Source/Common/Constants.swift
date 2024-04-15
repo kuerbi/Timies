@@ -38,6 +38,7 @@ struct K {
         static let goToArchive = "GoToArchive"
         static let goToLicenses = "GoToLicenses"
         static let goToAuthor = "GoToAuthor"
+        static let embedNote = "embedNote"
     }
     
     struct Notifications {

@@ -34,7 +34,9 @@
 "Yesterday" = "Gestern";
 "days_ago_format" = "vor %1$ld Tagen";
 "date_format" = "dd.MM.yyyy";
-"date_time_format" = "dd.MM.yyyy HH:mm";
+"date_time_format_at" = "dd. MMMM yyyy 'um' HH:mm";
+"date_time_format_from" = "dd.MM.yyyy 'ab' HH:mm";
+
 "Not Yet" = "Noch nicht";
 
 "Settings" = "Einstellungen";
@@ -78,10 +80,10 @@
 "Sections" = "Abschnitte";
 
 "meditation_finish_title" = "Meditation Beenden";
-"meditation_finish_body_format" = "Deine Meditation wurde unterbrochen. Sie meditieren schon seit %@. Möchtest du die Sitzung jetzt beenden?";
+"meditation_finish_body_format" = "Deine Meditation wurde pausiert. Du meditierst bereits seit %@. Möchtest du die Meditation vorzeitig beenden?";
 
 "meditation_cancel_title" = "Meditation Abbrechen";
-"meditation_cancel_body_format" = "Deine Meditation wurde pausiert. Du hast %@ lang meditiert. Möchtest du die Meditation jetzt wirklich abbrechen?";
+"meditation_cancel_body_format" = "Deine Meditation wurde pausiert. Du meditierst bereits seit %@. Möchtest du die Meditation wirklich abbrechen?";
 
 "delete_meditation_title" = "Meditation Löschen";
 "delete_meditation_body" = "Möchtest du diese Meditation endgültig löschen? Du kannst das nicht rückgängig machen.";
@@ -115,3 +117,26 @@
 "Play Preview" = "Vorschau abspielen";
 "Stop Preview" = "Vorschau stoppen";
 "Thank You" = "Vielen Dank";
+
+"NOTE_PLACEHOLDER" = "Gib hier deine Gedanken, Emotionen und Erkenntnisse ein...";
+"Close" = "Schließen";
+
+"finish_tipp" = "Tipp: Wenn du die Beenden-Taste kurz gedrückt hältst, kannst du die Meditation sofort beenden.";
+"cancel_tipp" = "Tipp: Wenn du die Abbrechen-Taste kurz gedrückt hältst, kannst du die Meditation sofort abbrechen.";
+
+"x_times" = "%1d mal";
+
+"Calm" = "Ruhig";
+"Connected" = "Verbunden";
+"Energized" = "Aktiviert";
+"Excited" = "Aufgeregt";
+"Fulfilled" = "Erfüllt";
+"Grateful" = "Dankbar";
+"Happy" = "Glücklich";
+"Inspired" = "Inspriert";
+"Peaceful" = "Friedvoll";
+"Relaxed" = "Entspannt";
+"Reflective" = "Reflektiert";
+"Serene" = "Gelassen";
+"Yes" = "Ja";
+"No" = "Nein";

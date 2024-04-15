@@ -1,3 +1,4 @@
+
 # Xcode
 ## User-specific settings
 xcuserdata/
@@ -28,3 +29,4 @@ build/
 Pods/
 ## Specific files
 Podfile.lock
+.git*

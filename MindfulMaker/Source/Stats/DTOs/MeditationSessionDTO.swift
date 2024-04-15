@@ -15,6 +15,7 @@ struct MeditationSessionDTO {
     let duration: Seconds
     let mood: Mood
     let endDate: Date
+    let notes: [Note]
     
     static func fromDomain(_ meditationSession: MeditationSession) -> MeditationSessionDTO {
         return MeditationSessionDTO(
@@ -24,7 +25,8 @@ struct MeditationSessionDTO {
             startDate: meditationSession.startDate,
             duration: meditationSession.duration,
             mood: meditationSession.mood,
-            endDate: meditationSession.endDate
+            endDate: meditationSession.endDate,
+            notes: meditationSession.notes
         )
     }
     
@@ -36,7 +38,10 @@ struct MeditationSessionDTO {
             startDate: meditationSession.startDate,
             duration: meditationSession.duration,
             mood: meditationSession.mood,
-            endDate: meditationSession.endDate
+            endDate: meditationSession.endDate,
+            notes: meditationSession.notes.map({ noteObject in
+                Note(date: noteObject.date, text: noteObject.text)
+            })
         )
     }
     
@@ -46,9 +51,10 @@ struct MeditationSessionDTO {
             meditationId: meditationId,
             name: name,
             startDate: startDate,
+            endDate: endDate,
             duration: duration,
             mood: mood,
-            endDate: endDate
+            notes: notes
         )
     }
 }

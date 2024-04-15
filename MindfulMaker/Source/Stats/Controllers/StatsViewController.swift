@@ -26,7 +26,7 @@ final class StatsViewController: UIViewController {
         
         setupTableView()
         
-        dateFormatter.dateFormat = "date_time_format".localized()
+        dateFormatter.dateFormat = "date_time_format_at".localized()
     }
     
     private func setupTableView() {

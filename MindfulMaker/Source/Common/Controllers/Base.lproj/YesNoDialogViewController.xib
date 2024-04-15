@@ -10,10 +10,11 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
-        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="DisruptMeditationAlertViewController" customModule="MindfulMaker" customModuleProvider="target">
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="YesNoDialogViewController" customModule="MindfulMaker" customModuleProvider="target">
             <connections>
                 <outlet property="bodyLabel" destination="nkh-vy-9to" id="F1p-6I-HFx"/>
                 <outlet property="bodyView" destination="fcN-lV-i5H" id="iP5-7V-al4"/>
+                <outlet property="tippLabel" destination="exz-vH-wQz" id="eaE-u8-gmA"/>
                 <outlet property="titleLabel" destination="bYW-J2-7Rq" id="Vq3-Dd-5oO"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
                 <outlet property="yesButton" destination="CBR-dh-qob" id="tzf-Tc-fHX"/>
@@ -25,10 +26,10 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fcN-lV-i5H">
-                    <rect key="frame" x="16" y="325.33333333333331" width="361" height="201.66666666666669"/>
+                    <rect key="frame" x="16" y="300" width="361" height="252"/>
                     <subviews>
-                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="9WR-A6-nr9">
-                            <rect key="frame" x="16" y="16" width="329" height="169.66666666666666"/>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" alignment="top" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="9WR-A6-nr9">
+                            <rect key="frame" x="16" y="16" width="329" height="220"/>
                             <subviews>
                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="9kA-pE-rzr">
                                     <rect key="frame" x="0.0" y="0.0" width="329" height="32.333333333333336"/>
@@ -41,24 +42,29 @@
                                         </label>
                                     </subviews>
                                 </stackView>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your mediation was paused. You meditated for 15 minutes. Do you want to finish the meditation now?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nkh-vy-9to" userLabel="body">
-                                    <rect key="frame" x="0.0" y="44.333333333333371" width="329" height="57.333333333333343"/>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="You meditated for 15 minutes. Do you want to finish the meditation now?" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nkh-vy-9to" userLabel="body">
+                                    <rect key="frame" x="0.0" y="44.333333333333314" width="329" height="38.333333333333343"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                     <color key="textColor" name="MyBlack"/>
                                     <nil key="highlightedColor"/>
                                 </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tipp: If you hold the finish button for a short time you  can finish the meditaiton immidiately " lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="exz-vH-wQz" userLabel="tipp">
+                                    <rect key="frame" x="0.0" y="94.666666666666686" width="322" height="57.333333333333343"/>
+                                    <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="16"/>
+                                    <color key="textColor" name="MyBlack"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
                                 <stackView opaque="NO" contentMode="scaleToFill" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="8CM-k7-CkZ">
-                                    <rect key="frame" x="0.0" y="113.66666666666669" width="329" height="56"/>
+                                    <rect key="frame" x="0.0" y="164" width="329" height="56"/>
                                     <subviews>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CBR-dh-qob">
                                             <rect key="frame" x="0.0" y="0.0" width="156.66666666666666" height="56"/>
-                                            <color key="tintColor" name="Positive"/>
+                                            <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="Yes">
                                                 <backgroundConfiguration key="background" cornerRadius="16">
                                                     <color key="backgroundColor" name="Positive"/>
                                                 </backgroundConfiguration>
-                                                <color key="baseForegroundColor" name="MyWhite"/>
                                             </buttonConfiguration>
                                             <connections>
                                                 <action selector="yesButtonPressed:" destination="-1" eventType="touchUpInside" id="RTb-QH-hYx"/>
@@ -66,9 +72,9 @@
                                         </button>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nY0-9G-iyi">
                                             <rect key="frame" x="172.66666666666663" y="0.0" width="156.33333333333337" height="56"/>
-                                            <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
+                                            <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                             <state key="normal" title="Button"/>
-                                            <buttonConfiguration key="configuration" style="plain" title="No" cornerStyle="fixed">
+                                            <buttonConfiguration key="configuration" style="plain" title="No">
                                                 <backgroundConfiguration key="background" cornerRadius="16">
                                                     <color key="backgroundColor" name="Destructive"/>
                                                 </backgroundConfiguration>
@@ -120,9 +126,6 @@
         </namedColor>
         <namedColor name="MyBlack">
             <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
-        </namedColor>
-        <namedColor name="MyWhite">
-            <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
         <namedColor name="Positive">
             <color red="0.45899999141693115" green="0.98400002717971802" blue="0.58399999141693115" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>

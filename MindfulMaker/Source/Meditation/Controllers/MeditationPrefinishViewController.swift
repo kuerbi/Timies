@@ -6,24 +6,97 @@
 //
 
 import UIKit
+import SwinjectStoryboard
+import BottomSheet
 
 final class MeditationPrefinishViewController: MasterViewController {
     static let storyboardID = "MeditationPrefinishView"
 
     var meditationService: MeditationService!
-    
-    @IBOutlet weak var bigMood: UIImageView!
-    
-    @IBOutlet weak var okayMoodButton: UIButton!
-    @IBOutlet weak var goodMoodButton: UIButton!
-    @IBOutlet weak var happyMoodButton: UIButton!
-    @IBOutlet weak var veryHappyMoodButton: UIButton!
-    @IBOutlet weak var feelLabel: UILabel!
+    var summaryService: SummaryService?
+    var noteService: NoteService?
+
+    @IBOutlet weak var moodButton: UIButton!
     @IBOutlet weak var titleLabel: UILabel!
-    @IBOutlet weak var pointsLabel: UILabel!
-    @IBOutlet weak var cancelButton: UIButton!
+    @IBOutlet weak var moodValueLabel: UILabel!
     
-    var mood: Mood = .unknown
+    // Summary Labels
+    
+    @IBOutlet weak var summaryContainerView: UIView!
+    @IBOutlet weak var meditationNameLabel: UILabel!
+    @IBOutlet weak var numMeditatedLabel: UILabel!
+    @IBOutlet weak var durationLabel: UILabel!
+    @IBOutlet weak var numPausedLabel: UILabel!
+    @IBOutlet weak var terminatedLabel: UILabel!
+    @IBOutlet weak var numNotesLabel: UILabel!
+    
+    var mood: Mood = .unknown {
+        didSet {
+            switch mood {
+                case .unknown:
+                    moodButton.setTitle("🙈", for: .normal)
+                    moodValueLabel.text = "No".localized()
+                
+                case .newhappy:
+                    moodButton.setTitle("😊", for: .normal)
+                    moodValueLabel.text = "Happy".localized()
+
+                case .relaxed:
+                    moodButton.setTitle("😌", for: .normal)
+                    moodValueLabel.text = "Relaxed".localized()
+
+                case .calm:
+                    moodButton.setTitle("🧘‍♂️", for: .normal)
+                    moodValueLabel.text = "Calm".localized()
+
+                    
+                case .grateful:
+                    moodButton.setTitle("🙏", for: .normal)
+                    moodValueLabel.text = "Grateful".localized()
+
+               
+                case .connected:
+                    moodButton.setTitle("🌐", for: .normal)
+                    moodValueLabel.text = "Connected".localized()
+
+
+                case .energized:
+                    moodButton.setTitle("💪", for: .normal)
+                    moodValueLabel.text = "Energized".localized()
+
+
+                case .excited:
+                    moodButton.setTitle("🎉", for: .normal)
+                    moodValueLabel.text = "Excited".localized()
+
+
+                case .fulfilled:
+                    moodButton.setTitle("😇", for: .normal)
+                    moodValueLabel.text = "Fulfilled".localized()
+
+
+                case .inspired:
+                    moodButton.setTitle("💡", for: .normal)
+                    moodValueLabel.text = "Inspired".localized()
+
+
+                case .peaceful:
+                    moodButton.setTitle("☮️", for: .normal)
+                    moodValueLabel.text = "Peaceful".localized()
+
+                case .reflective:
+                    moodButton.setTitle("🤔", for: .normal)
+                    moodValueLabel.text = "Reflective".localized()
+
+                case .serene:
+                    moodButton.setTitle("🌿", for: .normal)
+                    moodValueLabel.text = "Serene".localized()
+
+                default:
+                    break
+            }
+        }
+    }
     
     let titleWords = ["Wonderful".localized(),
                       "Marvelous".localized(),
@@ -34,80 +107,34 @@ final class MeditationPrefinishViewController: MasterViewController {
                       "Nice".localized(),
                       "Beautiful".localized()]
     
-//    func setPointsLabelFrom(points: Int) {
-//        if points == 1 {
-//            pointsLabel.text = "one_light_point".localized()
-//        } else {
-//            pointsLabel.text = String(format: "more_light_points".localized(), points)
-//        }
-//        
-//    }
-        
     override func viewDidLoad() {
         super.viewDidLoad()
+        presentMoodViewController()
         
-        // Do any additional setup after loading the view.
-       deselectAll()
-    }
-    
-    func deselectAll() {
-        okayMoodButton.isSelected = false
-        goodMoodButton.isSelected = false
-        happyMoodButton.isSelected = false
-        veryHappyMoodButton.isSelected = false
-    }
-    
-    func updateMood() {
-        switch mood {
-            case .unknown:
-                feelLabel.text = "Unknown"
-                bigMood.image = nil
-            
-            case .okay:
-                feelLabel.text = "okay_mood".localized()
-                bigMood.image = UIImage(named: "mood-okay")
-                okayMoodButton.isSelected = true
-            
-            case .good:
-                feelLabel.text = "Good".localized()
-                bigMood.image = UIImage(named: "mood-good")
-                goodMoodButton.isSelected = true
-
-            case .happy:
-                feelLabel.text = "Happy".localized()
-                bigMood.image = UIImage(named: "mood-happy")
-                happyMoodButton.isSelected = true
-
-            case .veryhappy:
-                feelLabel.text = "Very Happy".localized()
-                bigMood.image = UIImage(named: "mood-very_happy")
-                veryHappyMoodButton.isSelected = true
+        noteService?.session = meditationService.meditationSession
+        noteService?.meditation = meditationService.meditation
+        
+        summaryContainerView.layer.cornerRadius = 16
+        
+        if let s = summaryService {
+            meditationNameLabel.text = s.meditationName()
+            numMeditatedLabel.text = String(format: "x_times".localized(), s.numMeditated())
+            durationLabel.text = Utils.toMinuteOrSecondsString(s.duration())
+            numPausedLabel.text = String(format: "x_times".localized(), s.numPaused())
+            terminatedLabel.text = (s.prematureTerminated() ? "Yes" : "No").localized()
+            numNotesLabel.text = String(s.numNotes())
         }
     }
-    
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
         navigationController?.navigationBar.isHidden = true
         navigationController?.tabBarController?.tabBar.isHidden = true
-        
-        // TODO: LightPoints berechnen?
-        let lightPoints = meditationService.totalDuration
-        
-        if lightPoints > 3 {
-            titleLabel.text = titleWords.randomElement()
-        } else {
-            titleLabel.text = "Thank You".localized()
-        }
-        
-        // setPointsLabelFrom(points: lightPoints)
-        
-        deselectAll()
-        
+                
         let lastMood = UserDefaults.standard.integer(forKey: K.UserDefaults.mood)
      
         mood = Mood(rawValue: lastMood)!
-        updateMood()
     }
     
     
@@ -118,38 +145,49 @@ final class MeditationPrefinishViewController: MasterViewController {
         navigationController?.tabBarController?.tabBar.isHidden = false
     }
     
-    
-    @IBAction func moodButtonDown(_ sender: UIButton) {
-        var select = true
-        
-        if sender == okayMoodButton {
-            mood = .okay
-            feelLabel.text = "okay_mood".localized()
-        } else if sender == goodMoodButton {
-            mood = .good
-            feelLabel.text = "Good".localized()
-        } else if sender == happyMoodButton {
-            mood = .happy
-            feelLabel.text = "Happy".localized()
-        } else if sender == veryHappyMoodButton {
-            mood = .veryhappy
-            feelLabel.text = "Very Happy".localized()
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == K.Segues.embedNote {
+            if let vc = segue.destination as? NoteViewController {
+                vc.segueIdentifier = segue.identifier
+                
+                vc.noteService = noteService
+                vc.meditationService = meditationService
+            }
         }
-        
-        if sender.isSelected {
-            select = false
-            bigMood.image = nil
-            feelLabel.text = "Unknown".localized()
-            mood = .unknown
-        } else {
-            bigMood.image = sender.imageView?.image
-        }
-        
-        deselectAll()
-        
-        sender.isSelected = select
     }
     
+    
+    @IBAction func moodButtonDown(_ sender: UIButton) {
+        presentMoodViewController()
+    }
+    
+    
+    @IBAction func noteButtonTouchUpInside(_ sender: UIButton) {
+        let vc = SwinjectStoryboard.defaultContainer.resolve(NoteViewController.self)!
+        
+        vc.showSheet(animated: true) {
+            if let s = self.summaryService {
+                self.numNotesLabel.text = String(s.numNotes())
+            }
+        }
+    }
+    
+    private func presentMoodViewController() {
+        let vc = MoodViewController()
+        
+        vc.changeMood = { mood in
+            self.mood = mood
+        }
+        
+        presentBottomSheet(
+            viewController: vc,
+            configuration: .init(
+                cornerRadius: 10.0,
+                pullBarConfiguration: .hidden,
+                shadowConfiguration: .default
+            )
+        )
+    }
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
         if let navigationController = self.navigationController {
