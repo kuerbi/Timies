@@ -77,6 +77,8 @@
 		4C7BF7692A4ACF57000034BC /* MeditationSectionCommandSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7BF7682A4ACF57000034BC /* MeditationSectionCommandSound.swift */; };
 		4C7BF76B2A4ACF74000034BC /* MeditationSectionCommandMusic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7BF76A2A4ACF74000034BC /* MeditationSectionCommandMusic.swift */; };
 		4C7BF76D2A4ACFA4000034BC /* MeditationSectionCommandAffirmation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7BF76C2A4ACFA4000034BC /* MeditationSectionCommandAffirmation.swift */; };
+		4C7DE9462BCD5BEE003F1363 /* WhatsNewViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C7DE9452BCD5BEE003F1363 /* WhatsNewViewController.xib */; };
+		4C7DE9472BCD5BEE003F1363 /* WhatsNewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7DE9442BCD5BEE003F1363 /* WhatsNewViewController.swift */; };
 		4C8FAE0C2A39C2C0000FBFE0 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4C8FAE082A39C2BF000FBFE0 /* LaunchScreen.storyboard */; };
 		4C90C7F62A46E58F00964C45 /* MeditationDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C90C7F52A46E58E00964C45 /* MeditationDetailViewController.swift */; };
 		4C9104EB2A3F94AE00C9DB46 /* MeditationObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C9104EA2A3F94AE00C9DB46 /* MeditationObject.swift */; };
@@ -257,6 +259,8 @@
 		4C7BF7682A4ACF57000034BC /* MeditationSectionCommandSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionCommandSound.swift; sourceTree = "<group>"; };
 		4C7BF76A2A4ACF74000034BC /* MeditationSectionCommandMusic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionCommandMusic.swift; sourceTree = "<group>"; };
 		4C7BF76C2A4ACFA4000034BC /* MeditationSectionCommandAffirmation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionCommandAffirmation.swift; sourceTree = "<group>"; };
+		4C7DE9442BCD5BEE003F1363 /* WhatsNewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatsNewViewController.swift; sourceTree = "<group>"; };
+		4C7DE9452BCD5BEE003F1363 /* WhatsNewViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = WhatsNewViewController.xib; sourceTree = "<group>"; };
 		4C8FAE092A39C2BF000FBFE0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Views/Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		4C90C7F52A46E58E00964C45 /* MeditationDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationDetailViewController.swift; sourceTree = "<group>"; };
 		4C9104EA2A3F94AE00C9DB46 /* MeditationObject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationObject.swift; sourceTree = "<group>"; };
@@ -500,6 +504,23 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
+		4C7DE9422BCD5BA8003F1363 /* WhatsNew */ = {
+			isa = PBXGroup;
+			children = (
+				4C7DE9432BCD5BB7003F1363 /* Controllers */,
+			);
+			path = WhatsNew;
+			sourceTree = "<group>";
+		};
+		4C7DE9432BCD5BB7003F1363 /* Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				4C7DE9442BCD5BEE003F1363 /* WhatsNewViewController.swift */,
+				4C7DE9452BCD5BEE003F1363 /* WhatsNewViewController.xib */,
+			);
+			path = Controllers;
+			sourceTree = "<group>";
+		};
 		4C8FAE0E2A39C2DE000FBFE0 /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -645,6 +666,7 @@
 				4C991E6F2A37169000C0102A /* AppDelegate.swift */,
 				4C991E712A37169000C0102A /* SceneDelegate.swift */,
 				4CF859F32A587BD3009AD481 /* Common */,
+				4C7DE9422BCD5BA8003F1363 /* WhatsNew */,
 				4CF859F42A587C4C009AD481 /* Meditation */,
 				4CC2621B2BC96B0000B3286A /* Notes */,
 				4CF859FF2A587DA5009AD481 /* Stats */,
@@ -1143,6 +1165,7 @@
 				4C5CEED92A3F41E300B8CD98 /* MeditationCell.xib in Resources */,
 				4CAE0A882BC00D8100B1E968 /* impulse-perfect-beauty-191271-license.txt in Resources */,
 				4C99ECBA2A55AF22002FC0AC /* SectionChangerSheetViewController.xib in Resources */,
+				4C7DE9462BCD5BEE003F1363 /* WhatsNewViewController.xib in Resources */,
 				4CC8EA832BC57AA500FCA3FF /* PrivacyInfo.xcprivacy in Resources */,
 				4CAE0A902BC00D8100B1E968 /* deep-meditation-bell-hit-root-chakra-1-174455.mp3 in Resources */,
 				4CAE0A8B2BC00D8100B1E968 /* singingbowl-78817.mp3 in Resources */,
@@ -1291,6 +1314,7 @@
 				4CDFB5462A3B3004006BEDC2 /* BorderedButton.swift in Sources */,
 				4C7BD7452B35AC2F009316B6 /* SettingsLinkViewCell.swift in Sources */,
 				4CA33C6E2A546B450095A53F /* AudioServiceImpl.swift in Sources */,
+				4C7DE9472BCD5BEE003F1363 /* WhatsNewViewController.swift in Sources */,
 				4C6CC28A2A56D37B00FF689B /* MeditationSectionCommandAudio.swift in Sources */,
 				4C991E722A37169000C0102A /* SceneDelegate.swift in Sources */,
 				4C6CC29B2A582DE000FF689B /* MeditationReasonDTO.swift in Sources */,

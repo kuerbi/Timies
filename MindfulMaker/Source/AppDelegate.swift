@@ -63,6 +63,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             K.UserDefaults.notification: false,
             K.UserDefaults.interfaceStyle: 0,
             K.UserDefaults.firstStart: false,
+            K.UserDefaults.releaseNumber: 2,
         ]
         
         defaults.register(defaults: defaultValues)

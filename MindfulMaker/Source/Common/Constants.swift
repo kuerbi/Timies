@@ -12,6 +12,7 @@ struct K {
     static let appID = "6474789246"
     
     static let animationDuration = 0.25
+    static let releaseNumber = 3
 
     struct Colors {
         static let editableColor = UIColor.systemPurple
@@ -29,6 +30,7 @@ struct K {
         static let notification = "notificationOn"
         static let interfaceStyle = "InterfaceStyle"
         static let firstStart = "FirstStart"
+        static let releaseNumber = "ReleaseNumber"
     }
     
     struct Segues {

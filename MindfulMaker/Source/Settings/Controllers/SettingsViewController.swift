@@ -101,7 +101,8 @@ final class SettingsViewController: MasterViewController {
             ),
             Section(title: "Info".localized(), options: [
                 .linkCell(model: SettingsLinkOption(title: "Author".localized()) {
-                    self.performSegue(withIdentifier: K.Segues.goToAuthor, sender: self)
+                    let vc = WhatsNewViewController()
+                    vc.show()
                 }),
                 .linkCell(model: SettingsLinkOption(title: "Licenses".localized()) {
                     self.performSegue(withIdentifier: K.Segues.goToLicenses, sender: self)
