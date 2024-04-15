@@ -43,6 +43,15 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             window.overrideUserInterfaceStyle = interfaceStyle
         }
         
+        // Show WhatsNew one time (if user hadn't see it)
+        if UserDefaults.standard.integer(forKey: K.UserDefaults.releaseNumber) < K.releaseNumber {
+            let vc = AuthorViewController()
+            vc.configure(title: "whats_new_title".localized(), body: "whats_new_body".localized())
+            window.rootViewController?.present(vc, animated: true) {
+                UserDefaults.standard.setValue(K.releaseNumber, forKey: K.UserDefaults.releaseNumber)
+            }
+
+        }
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {

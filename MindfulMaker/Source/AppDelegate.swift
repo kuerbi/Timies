@@ -68,7 +68,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         defaults.register(defaults: defaultValues)
         
-        UserDefaults.standard.setValue(2, forKey: K.UserDefaults.releaseNumber)
+        #if DEBUG
+            UserDefaults.standard.setValue(2, forKey: K.UserDefaults.releaseNumber)
+        #endif
+ 
     }
 }
 
