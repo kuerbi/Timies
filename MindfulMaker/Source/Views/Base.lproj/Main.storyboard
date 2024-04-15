@@ -247,12 +247,6 @@
                                     <constraint firstAttribute="width" constant="200" id="cBQ-h4-5Wf"/>
                                 </constraints>
                             </view>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="characterWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5mB-uO-8dI" userLabel="Instruction">
-                                <rect key="frame" x="32" y="468" width="350" height="0.0"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="26"/>
-                                <color key="textColor" name="MyBlack"/>
-                                <nil key="highlightedColor"/>
-                            </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vd7-a5-WGa" userLabel="Section">
                                 <rect key="frame" x="99.666666666666686" y="220" width="215" height="0.0"/>
                                 <constraints>
@@ -346,9 +340,6 @@
                         <color key="backgroundColor" name="Background"/>
                         <constraints>
                             <constraint firstItem="YXU-Kt-WyE" firstAttribute="top" secondItem="BNs-Ex-mmE" secondAttribute="top" constant="16" id="3tV-jK-Fu0"/>
-                            <constraint firstItem="5mB-uO-8dI" firstAttribute="top" secondItem="lzd-lh-jyc" secondAttribute="bottom" constant="32" id="6YA-Kf-B8X"/>
-                            <constraint firstItem="BNs-Ex-mmE" firstAttribute="trailing" secondItem="5mB-uO-8dI" secondAttribute="trailing" constant="32" id="BLV-kZ-LMY"/>
-                            <constraint firstItem="5mB-uO-8dI" firstAttribute="leading" secondItem="BNs-Ex-mmE" secondAttribute="leading" constant="32" id="Cuc-aU-9JV"/>
                             <constraint firstItem="lzd-lh-jyc" firstAttribute="top" secondItem="Vd7-a5-WGa" secondAttribute="bottom" constant="16" id="Dkh-in-HVZ"/>
                             <constraint firstItem="lzd-lh-jyc" firstAttribute="centerY" secondItem="cVz-Kg-ruK" secondAttribute="centerY" constant="-22" id="ERl-O5-RnA"/>
                             <constraint firstItem="lzd-lh-jyc" firstAttribute="centerX" secondItem="cVz-Kg-ruK" secondAttribute="centerX" id="FZd-27-XwT"/>
@@ -364,7 +355,6 @@
                     <connections>
                         <outlet property="cancelButton" destination="YXU-Kt-WyE" id="OAT-ks-SGV"/>
                         <outlet property="finishButton" destination="OZI-VH-3HJ" id="yvK-dg-1lW"/>
-                        <outlet property="instructionLabel" destination="5mB-uO-8dI" id="BFX-UZ-drW"/>
                         <outlet property="pauseButton" destination="rZ4-14-7T9" id="NbJ-Mm-71v"/>
                         <outlet property="sectionLabel" destination="Vd7-a5-WGa" id="cPA-vg-dA6"/>
                         <outlet property="skipButton" destination="01i-yv-UFc" id="zsE-HQ-bRM"/>
@@ -971,7 +961,7 @@ Michael</string>
     <inferredMetricsTieBreakers>
         <segue reference="v4i-gN-TKf"/>
         <segue reference="Lwu-CO-ZR3"/>
-        <segue reference="LI7-LZ-7PA"/>
+        <segue reference="btH-NJ-kTQ"/>
     </inferredMetricsTieBreakers>
     <color key="tintColor" name="TintColor"/>
     <resources>

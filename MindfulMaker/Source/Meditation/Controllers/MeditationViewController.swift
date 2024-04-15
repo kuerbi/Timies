@@ -15,7 +15,6 @@ final class MeditationViewController: MasterViewController {
     // Outlets
     @IBOutlet weak var timerView: TimerView!
     @IBOutlet weak var cancelButton: UIButton!
-    @IBOutlet weak var instructionLabel: UILabel!
     @IBOutlet weak var skipButton: UIButton!
     @IBOutlet weak var finishButton: UIButton!
     @IBOutlet weak var titleLabel: UILabel!
@@ -87,7 +86,7 @@ final class MeditationViewController: MasterViewController {
         titleLabel.text = meditationService.meditation.title
  
         sectionLabel.text = String(format: "section_x/x".localized(), (meditationService.currentDurationSectionNumber + 1), (meditationService.lastDurationSectionNumber() + 1))
-        instructionLabel.text = meditationService.currentSection?.instruction
+ 
         timerView.timeLeft = meditationService.currentSection?.duration
         timerView.duration = meditationService.currentSection?.duration
                 
@@ -325,8 +324,7 @@ extension MeditationViewController: MeditationServiceDelegate {
         sectionLabel.text = String(format: "section_x/x".localized(), (meditation.currentDurationSectionNumber + 1), (meditation.lastDurationSectionNumber() + 1))
         
         timerView.duration = sectionChanged.duration
-        
-        instructionLabel.text = sectionChanged.instruction
+
     }
     
     func meditationService(_ meditation: MeditationService, oldState: MeditationState, newState: MeditationState) {
