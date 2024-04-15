@@ -143,4 +143,29 @@
 
 
 "author_title" = "Entwickler";
-"author_body"="Hallo, hier ist Michael, der Entwickler dieser App, und ich möchte mich ganz herzlich dafür bedanken, dass du dich für diese App entschieden hast. Ich arbeite unermüdlich an neuen Funktionen und Verbesserungen, um deine Erfahrung zu verbessern.\n\nBleib jeden Mittwoch dran, um die neuesten Updates zu erhalten.\n\nHast du bestimmte Funktion im Sinn? Wende dich an feature@baumapps.com";
+"author_body"=
+"
+Hallo, hier ist Michael, der Entwickler dieser App, und ich möchte mich ganz herzlich dafür bedanken, dass du dich für diese App entschieden hast. Ich arbeite unermüdlich an neuen Funktionen und Verbesserungen, um deine Erfahrung zu verbessern.
+
+Bleib jeden Mittwoch dran, um die neuesten Updates zu erhalten.
+
+Hast du bestimmte Funktion im Sinn? Wende dich an feature@baumapps.com
+";
+
+"whats_new_title" = "What's New?";
+"whats_new_body" = 
+"Achtsame Notizen:
+* Machen dir während oder nach der Meditation Notizen, um flüchtige Erkenntnisse festzuhalten.
+
+Daten-Schutzraum:
+* Deine Daten sind jetzt verschlüsselt, so dass nur du Zugriff auf deine Meditationsreise hast.
+
+Erweiterte Emotionen:
+* Drücke dich mit einer breiteren Palette von Emotionen aus, um deinen Zustand nach der Meditation zu verfolgen.
+
+Verbessertes Calm:
+* Wir haben Bugs beseitigt und die Meditations- und Endbildschirme verbessert, um ein ruhigeres Erlebnis zu ermöglichen.
+
+Übersichtlicherer Fortschritt:
+* Deine Statistiken und der Verlauf sind jetzt getrennt, damit du deine Achtsamkeitsreise leichter verfolgen kannst.
+";

@@ -2,25 +2,25 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Ezg-Wq-2US.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"Hello, it's Michael, the developer behind this app, extending my heartfelt gratitude for choosing to use it. I'm dedicated to enhancing your experience by tirelessly crafting new features and improvements.\\nStay tuned every Wednesday for the latest updates.\\n\\nHave a specific feature in mind? Reach out to us at feature@baumapps.com\"; ObjectID = \"Ezg-Wq-2US\";",
+      "comment" : "Class = \"UILabel\"; text = \"- New feature: create Notes during and at the end \\n\\n- More feelings to choose from\\n\\n- Fixed a few bugs\\n\\n- Meditation screen improved\\n\\n- End screen improved.\\n\\n- Stats and history screen split\"; ObjectID = \"Ezg-Wq-2US\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Hey, ich bin's, Michael, der Entwickler dieser App, und ich wollte dir herzlich dafür danken, dass du dich für diese App entschieden hast. Ich arbeite ständig an neuen Funktionen und Verbesserungen, um deine Erfahrung zu optimieren.\nBleib dran, jeden Mittwoch gibt's die neuesten Updates.\n\nHast du eine bestimmte Funktion im Kopf? Schreib uns gerne an feature@baumapps.com."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Hello, it's Michael, the developer behind this app, extending my heartfelt gratitude for choosing to use it. I'm dedicated to enhancing your experience by tirelessly crafting new features and improvements.\nStay tuned every Wednesday for the latest updates.\n\nHave a specific feature in mind? Reach out to us at feature@baumapps.com"
+            "value" : "- New feature: create Notes during and at the end \n\n- More feelings to choose from\n\n- Fixed a few bugs\n\n- Meditation screen improved\n\n- End screen improved.\n\n- Stats and history screen split"
           }
         }
       }
     },
     "FwK-rZ-Igd.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"Thank You\"; ObjectID = \"FwK-rZ-Igd\";",
+      "comment" : "Class = \"UILabel\"; text = \"What's New\"; ObjectID = \"FwK-rZ-Igd\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
@@ -32,7 +32,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Thank You"
+            "value" : "What's New"
           }
         }
       }

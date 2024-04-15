@@ -56,3 +56,22 @@
 
 "author_title" = "Developer";
 "author_body" = "Hello, it's Michael, the developer behind this app, extending my heartfelt gratitude for choosing to use it. I'm dedicated to enhancing your experience by tirelessly crafting new features and improvements. Stay tuned every Wednesday for the latest updates.\n\nHave a specific feature in mind? Reach out to us at feature@baumapps.com";
+
+
+"whats_new_title" = "What's New?";
+"whats_new_body" =
+"Mindful Notes:
+* Take notes during or after your meditation to capture fleeting insights.
+
+Data Sanctuary: 
+* Your data is now encrypted, ensuring only you have access to your meditation journey.
+
+Expanded Emotions:
+* Express yourself with a wider range of emotions to track your post-meditation state.
+
+Enhanced Calm:
+* We've squashed bugs and improved the meditation and end screens for a more peaceful experience.
+
+Clearer Progress:
+* Your stats and history are now separate for easier tracking of your mindfulness journey.
+";
