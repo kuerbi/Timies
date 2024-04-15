@@ -2,7 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Ezg-Wq-2US.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"- New feature: create Notes during and at the end \\n\\n- More feelings to choose from\\n\\n- Fixed a few bugs\\n\\n- Meditation screen improved\\n\\n- End screen improved.\\n\\n- Stats and history screen split\"; ObjectID = \"Ezg-Wq-2US\";",
+      "comment" : "Class = \"UILabel\"; text = \"Body\"; ObjectID = \"Ezg-Wq-2US\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
@@ -14,13 +14,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "- New feature: create Notes during and at the end \n\n- More feelings to choose from\n\n- Fixed a few bugs\n\n- Meditation screen improved\n\n- End screen improved.\n\n- Stats and history screen split"
+            "value" : "Body"
           }
         }
       }
     },
     "FwK-rZ-Igd.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"What's New\"; ObjectID = \"FwK-rZ-Igd\";",
+      "comment" : "Class = \"UILabel\"; text = \"Title\"; ObjectID = \"FwK-rZ-Igd\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
@@ -32,7 +32,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "What's New"
+            "value" : "Title"
           }
         }
       }

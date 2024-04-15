@@ -72,6 +72,7 @@
             <color key="backgroundColor" red="0.67000000000000004" green="0.65814550559807261" blue="0.59887303358843547" alpha="0.5" colorSpace="custom" customColorSpace="sRGB"/>
             <constraints>
                 <constraint firstItem="CW8-Vd-wbr" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="32" id="2t1-5N-GHr"/>
+                <constraint firstItem="CW8-Vd-wbr" firstAttribute="height" relation="lessThanOrEqual" secondItem="i5M-Pr-FkT" secondAttribute="height" multiplier="0.75" id="M82-jr-sGA"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="CW8-Vd-wbr" secondAttribute="trailing" constant="32" id="btR-P5-2DX"/>
                 <constraint firstItem="CW8-Vd-wbr" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="hOl-ck-fL1"/>
                 <constraint firstItem="CW8-Vd-wbr" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" id="wef-jK-OCJ"/>
