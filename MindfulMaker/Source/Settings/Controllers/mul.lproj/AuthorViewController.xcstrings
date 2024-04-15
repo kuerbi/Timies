@@ -2,8 +2,8 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Ezg-Wq-2US.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"Body\"; ObjectID = \"Ezg-Wq-2US\";",
-      "extractionState" : "extracted_with_value",
+      "comment" : "Class = \"UILabel\"; text = \"* Take notes during or after your meditation to capture fleeting insights.\\n\\nData Sanctuary: \\n* Your data is now encrypted, ensuring only you have access to your meditation journey.\\n\\nExpanded Emotions:\\n* Express yourself with a wider range of emotions to track your post-meditation state.\\n\\nEnhanced Calm:\\n* We've squashed bugs and improved the meditation and end screens for a more peaceful experience.\\n\\nClearer Progress:\\n* Your stats and history are now separate for easier tracking of your mindfulness journey.\"; ObjectID = \"Ezg-Wq-2US\";",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -14,7 +14,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Body"
+            "value" : "* Take notes during or after your meditation to capture fleeting insights.\n\nData Sanctuary: \n* Your data is now encrypted, ensuring only you have access to your meditation journey.\n\nExpanded Emotions:\n* Express yourself with a wider range of emotions to track your post-meditation state.\n\nEnhanced Calm:\n* We've squashed bugs and improved the meditation and end screens for a more peaceful experience.\n\nClearer Progress:\n* Your stats and history are now separate for easier tracking of your mindfulness journey."
           }
         }
       }
@@ -33,6 +33,18 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Title"
+          }
+        }
+      }
+    },
+    "TQe-hr-oi0.text" : {
+      "comment" : "Class = \"UITextView\"; text = \"* Take notes during or after your meditation to capture fleeting insights.\\n\\nData Sanctuary: \\n* Your data is now encrypted, ensuring only you have access to your meditation journey.\\n\\nExpanded Emotions:\\n* Express yourself with a wider range of emotions to track your post-meditation state.\\n\\nEnhanced Calm:\\n* We've squashed bugs and improved the meditation and end screens for a more peaceful experience.\\n\\nClearer Progress:\\n* Your stats and history are now separate for easier tracking of your mindfulness journey.\\nf\"; ObjectID = \"TQe-hr-oi0\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "* Take notes during or after your meditation to capture fleeting insights.\n\nData Sanctuary: \n* Your data is now encrypted, ensuring only you have access to your meditation journey.\n\nExpanded Emotions:\n* Express yourself with a wider range of emotions to track your post-meditation state.\n\nEnhanced Calm:\n* We've squashed bugs and improved the meditation and end screens for a more peaceful experience.\n\nClearer Progress:\n* Your stats and history are now separate for easier tracking of your mindfulness journey.\nf"
           }
         }
       }

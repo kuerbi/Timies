@@ -6,13 +6,14 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="AuthorViewController" customModule="MindfulMaker" customModuleProvider="target">
             <connections>
-                <outlet property="bodyLabel" destination="Ezg-Wq-2US" id="wcM-sL-n6u"/>
                 <outlet property="bodyView" destination="CW8-Vd-wbr" id="ycN-qZ-UwZ"/>
+                <outlet property="textView" destination="TQe-hr-oi0" id="3qJ-l1-6l9"/>
                 <outlet property="titleLabel" destination="FwK-rZ-Igd" id="F7E-va-S9g"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
@@ -23,20 +24,28 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CW8-Vd-wbr" userLabel="Body">
-                    <rect key="frame" x="32" y="154" width="329" height="544"/>
+                    <rect key="frame" x="32" y="160" width="329" height="532"/>
                     <subviews>
-                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillProportionally" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="5ps-KS-szq">
-                            <rect key="frame" x="16" y="16" width="297" height="512"/>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="5ps-KS-szq">
+                            <rect key="frame" x="16" y="16" width="297" height="500"/>
                             <subviews>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FwK-rZ-Igd" userLabel="Title">
-                                    <rect key="frame" x="0.0" y="0.0" width="297" height="45.333333333333336"/>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Title" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FwK-rZ-Igd" userLabel="Title">
+                                    <rect key="frame" x="0.0" y="0.0" width="297" height="32"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="32" id="FSL-qE-EIe"/>
+                                    </constraints>
                                     <fontDescription key="fontDescription" type="system" pointSize="28"/>
                                     <color key="textColor" name="MyBlack"/>
                                     <nil key="highlightedColor"/>
                                 </label>
-                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ezg-Wq-2US" userLabel="Body">
-                                    <rect key="frame" x="0.0" y="53.333333333333343" width="297" height="398.66666666666663"/>
-                                    <string key="text">* Take notes during or after your meditation to capture fleeting insights.
+                                <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" editable="NO" selectable="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TQe-hr-oi0">
+                                    <rect key="frame" x="0.0" y="40" width="297" height="400"/>
+                                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="400" id="aLi-3z-jkI"/>
+                                        <constraint firstAttribute="width" constant="297" id="hYt-eC-WKo"/>
+                                    </constraints>
+                                    <mutableString key="text">* Take notes during or after your meditation to capture fleeting insights.
 
 Data Sanctuary: 
 * Your data is now encrypted, ensuring only you have access to your meditation journey.
@@ -48,15 +57,17 @@ Enhanced Calm:
 * We've squashed bugs and improved the meditation and end screens for a more peaceful experience.
 
 Clearer Progress:
-* Your stats and history are now separate for easier tracking of your mindfulness journey.</string>
-                                    <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="19"/>
+* Your stats and history are now separate for easier tracking of your mindfulness journey.
+f</mutableString>
                                     <color key="textColor" name="MyBlack"/>
-                                    <nil key="highlightedColor"/>
-                                </label>
+                                    <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="17"/>
+                                    <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
+                                </textView>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XvE-K4-CtF">
-                                    <rect key="frame" x="0.0" y="460" width="297" height="52"/>
+                                    <rect key="frame" x="0.0" y="448" width="297" height="52"/>
                                     <constraints>
                                         <constraint firstAttribute="height" constant="52" id="i4s-Un-RR4"/>
+                                        <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="52" id="mYr-lC-dz1"/>
                                     </constraints>
                                     <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     <state key="normal" title="Button"/>
@@ -103,5 +114,8 @@ Clearer Progress:
         <namedColor name="MyWhite">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
     </resources>
 </document>

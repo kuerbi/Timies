@@ -10,7 +10,8 @@ import UIKit
 class AuthorViewController: UIViewController {
     @IBOutlet weak var bodyView: UIView!
     @IBOutlet weak var titleLabel: UILabel!
-    @IBOutlet weak var bodyLabel: UILabel!
+    @IBOutlet weak var textView: UITextView!
+    
     
     var titleText: String?
     var bodyText: String?
@@ -37,7 +38,8 @@ class AuthorViewController: UIViewController {
         bodyView.layer.cornerRadius = 16.0
         
         titleLabel.text = titleText
-        bodyLabel.text = bodyText
+        textView.text = bodyText
+        textView.frame = bodyView.frame
     }
 
     func show(completion: (() -> Void)? = nil) {
