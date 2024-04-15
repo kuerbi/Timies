@@ -14,6 +14,7 @@
             <connections>
                 <outlet property="bodyView" destination="CW8-Vd-wbr" id="ycN-qZ-UwZ"/>
                 <outlet property="textView" destination="TQe-hr-oi0" id="3qJ-l1-6l9"/>
+                <outlet property="textViewHeightConstraint" destination="8i9-AN-VYM" id="Oht-hu-e3e"/>
                 <outlet property="titleLabel" destination="FwK-rZ-Igd" id="F7E-va-S9g"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
@@ -24,10 +25,10 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CW8-Vd-wbr" userLabel="Body">
-                    <rect key="frame" x="32" y="160" width="329" height="532"/>
+                    <rect key="frame" x="32" y="360" width="329" height="132"/>
                     <subviews>
-                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="5ps-KS-szq">
-                            <rect key="frame" x="16" y="16" width="297" height="500"/>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="5ps-KS-szq">
+                            <rect key="frame" x="16" y="16" width="297" height="100"/>
                             <subviews>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Title" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="FwK-rZ-Igd" userLabel="Title">
                                     <rect key="frame" x="0.0" y="0.0" width="297" height="32"/>
@@ -39,13 +40,12 @@
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" editable="NO" selectable="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TQe-hr-oi0">
-                                    <rect key="frame" x="0.0" y="40" width="297" height="400"/>
+                                    <rect key="frame" x="0.0" y="40" width="297" height="0.0"/>
                                     <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                     <constraints>
-                                        <constraint firstAttribute="height" constant="400" id="aLi-3z-jkI"/>
-                                        <constraint firstAttribute="width" constant="297" id="hYt-eC-WKo"/>
+                                        <constraint firstAttribute="height" id="8i9-AN-VYM"/>
                                     </constraints>
-                                    <mutableString key="text">* Take notes during or after your meditation to capture fleeting insights.
+                                    <string key="text">* Take notes during or after your meditation to capture fleeting insights.
 
 Data Sanctuary: 
 * Your data is now encrypted, ensuring only you have access to your meditation journey.
@@ -58,13 +58,13 @@ Enhanced Calm:
 
 Clearer Progress:
 * Your stats and history are now separate for easier tracking of your mindfulness journey.
-f</mutableString>
+f</string>
                                     <color key="textColor" name="MyBlack"/>
                                     <fontDescription key="fontDescription" name=".AppleSystemUIFont" family=".AppleSystemUIFont" pointSize="17"/>
                                     <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
                                 </textView>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XvE-K4-CtF">
-                                    <rect key="frame" x="0.0" y="448" width="297" height="52"/>
+                                    <rect key="frame" x="0.0" y="48" width="297" height="52"/>
                                     <constraints>
                                         <constraint firstAttribute="height" constant="52" id="i4s-Un-RR4"/>
                                         <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="52" id="mYr-lC-dz1"/>

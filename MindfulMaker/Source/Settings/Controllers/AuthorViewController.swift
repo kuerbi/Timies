@@ -12,6 +12,7 @@ class AuthorViewController: UIViewController {
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var textView: UITextView!
     
+    @IBOutlet weak var textViewHeightConstraint: NSLayoutConstraint!
     
     var titleText: String?
     var bodyText: String?
@@ -40,6 +41,12 @@ class AuthorViewController: UIViewController {
         titleLabel.text = titleText
         textView.text = bodyText
         textView.frame = bodyView.frame
+        
+        print("VH \(textView.visibleSize.height)")
+        print("CH \(textView.contentSize.height)")
+        print("BH \( view.bounds.height)")
+
+        textViewHeightConstraint.constant = min(textView.contentSize.height,   view.bounds.height * 0.75)
     }
 
     func show(completion: (() -> Void)? = nil) {
