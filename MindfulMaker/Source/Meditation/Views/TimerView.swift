@@ -97,9 +97,6 @@ final class TimerView: UIView {
     override func draw(_ rect: CGRect) {
         super.draw(rect)
         
-        guard timeLeft == timeLeft else { return }
-        guard duration == duration else { return }
-
         // Mittelpunkt des Kreises
         let center = CGPoint(x: bounds.width / 2, y: bounds.height / 2)
         let radius = min(bounds.width, bounds.height) / 2 - lineWidth / 2 // Radius des Kreises
