@@ -10,7 +10,10 @@ import Foundation
 
 class RealmRepository {
     static var isTesting = false
-    static let keychainIdentifier = "com.baumapps.mindfulmaker.encryption64.key"
+    
+    // important: don't change the keychainIdentifier
+    static let keychainIdentifier = "com.baumapps.mindfulmaker.encryption.key"
+    
     static var encryptionKey: Data?
     static var seedFilePath: String = ""
     static var documentsURL: URL? = nil
@@ -27,7 +30,7 @@ class RealmRepository {
  
         Self.unencryptedRealmURL = Self.documentsURL?.appendingPathComponent("mindfulmaker.realm")
         
-        let encryptedRealmURL = Self.documentsURL?.appendingPathComponent("mindfulmaker_encrypted.realm")
+        Self.encryptedRealmURL = Self.documentsURL?.appendingPathComponent("mindfulmaker_encrypted.realm")
         
         // Generate Encryption key
         Self.encryptionKey = Self.loadKeyFromKeychain()
@@ -52,7 +55,7 @@ class RealmRepository {
             )
         #else
             let newConfig = Realm.Configuration(
-                fileURL: encryptedRealmURL,
+                fileURL: Self.encryptedRealmURL,
                 encryptionKey: Self.encryptionKey,
                 schemaVersion: Self.schemaVersion
             )
@@ -61,7 +64,7 @@ class RealmRepository {
         Self.encryptedRealmURL = Self.documentsURL?.appendingPathComponent("mindfulmaker_encrypted.realm")
         
         #if RELEASE
-        if !Realm.fileExists(for: newConfig) {
+        if !Realm.fileExists(for: newConfig) && Realm.fileExists(for: oldConfig) {
             print("Setup encrypted Database")
             
             autoreleasepool {
@@ -117,10 +120,11 @@ class RealmRepository {
     }
     
     // Funktion zum Speichern des Schlüssels im Schlüsselbund
-    private static func saveKeyToKeychain(key: Data) {
+    private static func saveKeyToKeychain(key: Data, serviceName: String = "\(K.appName) Key") {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrAccount as String: Self.keychainIdentifier,
+            kSecAttrService as String: serviceName, // Set the service name
             kSecValueData as String: key
         ]
         
