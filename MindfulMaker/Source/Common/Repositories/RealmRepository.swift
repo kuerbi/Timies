@@ -53,13 +53,14 @@ class RealmRepository {
         #else
             let newConfig = Realm.Configuration(
                 fileURL: encryptedRealmURL,
-                encryptionKey: encryptionKey,
+                encryptionKey: Self.encryptionKey,
                 schemaVersion: Self.schemaVersion
             )
         #endif
         
         Self.encryptedRealmURL = Self.documentsURL?.appendingPathComponent("mindfulmaker_encrypted.realm")
         
+        #if RELEASE
         if !Realm.fileExists(for: newConfig) {
             print("Setup encrypted Database")
             
@@ -67,6 +68,7 @@ class RealmRepository {
                 do {
                     let oldRealm = try Realm(configuration: oldConfig)
                     try oldRealm.writeCopy(configuration: newConfig)
+                    oldRealm.deleteAll()
                     oldRealm.invalidate()
                 } catch {
                     fatalError(error.localizedDescription)
@@ -76,6 +78,7 @@ class RealmRepository {
             try! _ = Realm.deleteFiles(for: oldConfig)
             print("Delete old database")
         }
+        #endif
    
     }
     
