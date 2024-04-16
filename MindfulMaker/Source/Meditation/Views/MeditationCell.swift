@@ -8,6 +8,8 @@
 import UIKit
 
 final class MeditationCell: UITableViewCell {
+    static let height: CGFloat = 100
+    
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var subtitleLabel: UILabel!
     @IBOutlet weak var durationLabel: UILabel!

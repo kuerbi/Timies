@@ -105,13 +105,14 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 100.0
+        return MeditationCell.height
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: MeditationCell.identifier, for: indexPath) as! MeditationCell
         
         cell.setMeditation(meditations[indexPath.row])
+        
         cell.didTapOnMeditateNow = {
             self.startMeditation(cell: cell)
         }
