@@ -722,11 +722,11 @@
             </objects>
             <point key="canvasLocation" x="-2775.36231884058" y="3990.489130434783"/>
         </scene>
-        <!--Stats-->
+        <!--Statistic-->
         <scene sceneID="9g4-hW-1Ze">
             <objects>
                 <navigationController id="I4T-yj-5dC" customClass="MyNavigationController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Stats" image="book.pages" catalog="system" id="r5M-yZ-qLL"/>
+                    <tabBarItem key="tabBarItem" title="Statistic" image="book.pages" catalog="system" id="r5M-yZ-qLL"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="9iT-4L-IOZ">
                         <rect key="frame" x="0.0" y="20" width="414" height="96"/>
                         <autoresizingMask key="autoresizingMask"/>

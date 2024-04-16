@@ -236,7 +236,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "History"
+            "value" : "Verlauf"
           }
         },
         "en" : {
@@ -272,7 +272,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "History"
+            "value" : "Verlauf"
           }
         },
         "en" : {
@@ -290,7 +290,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "History"
+            "value" : "Verlauf"
           }
         },
         "en" : {
@@ -644,19 +644,19 @@
       }
     },
     "r5M-yZ-qLL.title" : {
-      "comment" : "Class = \"UITabBarItem\"; title = \"Stats\"; ObjectID = \"r5M-yZ-qLL\";",
+      "comment" : "Class = \"UITabBarItem\"; title = \"Statistic\"; ObjectID = \"r5M-yZ-qLL\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stats"
+            "state" : "needs_review",
+            "value" : "Statistik"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Stats"
+            "value" : "Statistic"
           }
         }
       }

@@ -45,7 +45,7 @@ class RealmRepository {
                 
         #if DEBUG
             let newConfig = Realm.Configuration(
-                fileURL: encryptedRealmURL,
+                fileURL: realmURL,
                 schemaVersion: Self.schemaVersion
             )
         #else
