@@ -46,10 +46,6 @@ class SessionRepositoryImpl: RealmRepository, SessionRepository {
         try! realm.write {
             object?.mood = meditationSession.mood
             object?.duration = meditationSession.duration
-            
-            // TODO: UPDATE NOTES
-            print("UPDATE SESSION: \(meditationSession.endDate)")
-            
             object?.endDate = meditationSession.endDate
         }
     }

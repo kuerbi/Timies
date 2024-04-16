@@ -21,7 +21,7 @@ enum MeditationState {
 }
 
 protocol MeditationServiceDelegate {
-    func meditationService(_ meditationService: MeditationService, timeLeftInSeconds: Int)
+    func meditationService(_ meditationService: MeditationService, currentTimeLeft: Int, totalTimeLeft: Int)
     func meditationService(_ meditationService: MeditationService, sectionChanged: MeditationSection)
     func meditationService(_ meditationService: MeditationService, oldState: MeditationState, newState: MeditationState)
 }
@@ -30,10 +30,11 @@ protocol MeditationService: AnyObject {
     var delegate: MeditationServiceDelegate? { get set }
     var meditation: Meditation { get set }
     var meditationSession: MeditationSession? { get }
-    var totalDuration: Int { get set }
+    var meditationDuration: Int { get set }
+    var totalMeditationDuration: Int { get set }
+    var totalMeditationTimePassed: Int { get set }
     var currentSectionNumber: Int { get }
     var currentDurationSectionNumber: Int { get }
-    var currentSection: MeditationSection? { get }
     var isActive: Bool { get }
     var state: MeditationState { get }
     var hasSkippedCurrentSection: Bool { get set }
@@ -44,12 +45,17 @@ protocol MeditationService: AnyObject {
     var pauseCounter: Int { get }
     var endedEarly: Bool { get }
     
+    var currentTimeLeft: Int { get set }
+    var totalTimeLeft: Int { get set }
+
+    
     init(audioService: AudioService, repository: MeditationRepository)
     
     func currentTimerSection() -> MeditationSection
     func changeState(_ meditationState: MeditationState)
     func lastDurationSectionNumber() -> Int
     func interrupted()
+    func prestart()
     func start()
     func resume()
     func pause()

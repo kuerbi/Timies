@@ -476,19 +476,19 @@
       }
     },
     "lv5-To-mUv.title" : {
-      "comment" : "Class = \"UINavigationItem\"; title = \"Stats\"; ObjectID = \"lv5-To-mUv\";",
+      "comment" : "Class = \"UINavigationItem\"; title = \"Statistics\"; ObjectID = \"lv5-To-mUv\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Statistiken"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Stats"
+            "value" : "Statistics"
           }
         }
       }

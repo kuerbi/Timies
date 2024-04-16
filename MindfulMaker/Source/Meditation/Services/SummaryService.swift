@@ -45,7 +45,7 @@ class SummaryServiceImpl: SummaryService {
     }
     
     func duration() -> Int {
-        return meditationService.totalDuration
+        return meditationService.meditationDuration
     }
     
     func numPaused() -> Int {

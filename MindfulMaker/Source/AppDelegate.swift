@@ -64,6 +64,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             K.UserDefaults.interfaceStyle: 0,
             K.UserDefaults.firstStart: false,
             K.UserDefaults.releaseNumber: 2,
+            K.UserDefaults.timerType: TimerType.total.rawValue,
         ]
         
         defaults.register(defaults: defaultValues)

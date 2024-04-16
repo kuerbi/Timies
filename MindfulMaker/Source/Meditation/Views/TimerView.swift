@@ -7,30 +7,51 @@
 
 import UIKit
 
+enum TimerType: Int {
+    case total = 0
+    case section = 1
+}
+
 final class TimerView: UIView {
     private let lineWidth = 5.0
     private let titleLabel = UILabel()
-    private let pauseIcon = UIImageView()
+    private let timerTypeLabel = UILabel()
     
-    var duration: Int? = 0 {
+    public var isPaused = false
+    
+    public private(set) var timerType: TimerType? {
+        set {
+            UserDefaults.standard.setValue(newValue?.rawValue, forKey: K.UserDefaults.timerType)
+        }
+        
+        get {
+            return TimerType(rawValue: UserDefaults.standard.integer(forKey: K.UserDefaults.timerType))
+        }
+    }
+    
+    var sectionDuration: Int = 0 {
         didSet {
             setNeedsDisplay()
         }
     }
     
-    var timeLeft: Int? = 0 {
+    var totalDuration: Int = 0 {
         didSet {
             setNeedsDisplay()
-            if let timeLeft = timeLeft {
-                titleLabel.text = Utils.secondsToClockFormat(timeLeft)
-            }
+        }
+    }
+    
+    var timeLeft: Int = 0 {
+        didSet {
+            setNeedsDisplay()
+            titleLabel.text = Utils.secondsToClockFormat(timeLeft)
         }
     }
         
     var color: UIColor? = K.Colors.myWhite {
         didSet {
             titleLabel.textColor = color
-            pauseIcon.tintColor = color
+            timerTypeLabel.textColor = color
         }
     }
     
@@ -48,12 +69,6 @@ final class TimerView: UIView {
         }
     }
     
-    var isPaused: Bool = false {
-        didSet {
-            pauseIcon.image = isPaused ? UIImage(systemName: "play.fill") : UIImage(systemName: "pause.fill")
-        }
-    }
-    
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupViews()
@@ -64,6 +79,21 @@ final class TimerView: UIView {
          setupViews()
      }
     
+    func toggleTimerType() {
+        timerType = timerType == .section ? .total : .section
+        
+        updateTypeLabel()
+        setNeedsDisplay()
+    }
+    
+    func updateTypeLabel() {
+        if timerType == .section {
+            timerTypeLabel.text = "Section".localized()
+        } else {
+            timerTypeLabel.text = "Total".localized()
+        }
+    }
+    
     private func setupViews() {
         titleLabel.text = ""
         titleLabel.textAlignment = .center
@@ -71,11 +101,14 @@ final class TimerView: UIView {
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
         titleLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 42, weight: .regular)
         
-        addSubview(titleLabel)
+     
+        timerTypeLabel.textAlignment = .center
+        timerTypeLabel.textColor = titleLabel.textColor
+        timerTypeLabel.translatesAutoresizingMaskIntoConstraints = false
+        updateTypeLabel()
         
-        pauseIcon.image = UIImage(systemName: "pause.fill")
-        pauseIcon.translatesAutoresizingMaskIntoConstraints = false
-        pauseIcon.isHidden = true
+        addSubview(timerTypeLabel)
+        addSubview(titleLabel)
         
         // Set up Auto Layout constraints to center the label and icon
         NSLayoutConstraint.activate([
@@ -83,13 +116,11 @@ final class TimerView: UIView {
             titleLabel.centerYAnchor.constraint(equalTo: centerYAnchor)
         ])
         
-        addSubview(pauseIcon)
+        addSubview(timerTypeLabel)
         
         NSLayoutConstraint.activate([
-            pauseIcon.centerXAnchor.constraint(equalTo: centerXAnchor),
-            pauseIcon.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 8),
-            pauseIcon.widthAnchor.constraint(equalToConstant: 24.0),
-            pauseIcon.heightAnchor.constraint(equalToConstant: 24.0),
+            timerTypeLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
+            timerTypeLabel.bottomAnchor.constraint(equalTo: titleLabel.topAnchor, constant: -12),
         ])
     }
 
@@ -112,8 +143,10 @@ final class TimerView: UIView {
         fullCirclePath.stroke()
 
         // Calculate percentage
-        let percentage = -CGFloat(timeLeft!) / CGFloat(duration!)
-      
+        
+        let duration = timerType == .total ? totalDuration : sectionDuration
+                
+        let percentage = -CGFloat(timeLeft) / CGFloat(duration)
         
         let endAngle = -CGFloat.pi / 2 + 2 * CGFloat.pi * percentage
 

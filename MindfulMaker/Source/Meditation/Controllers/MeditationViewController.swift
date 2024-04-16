@@ -70,6 +70,8 @@ final class MeditationViewController: MasterViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        meditationService.prestart()
+        
         // Finish Button
         let finishLongGesture = UILongPressGestureRecognizer(target: self, action: #selector(finishButtonLongPressed))
         finishButton.addGestureRecognizer(finishLongGesture)
@@ -87,12 +89,17 @@ final class MeditationViewController: MasterViewController {
  
         sectionLabel.text = String(format: "section_x/x".localized(), (meditationService.currentDurationSectionNumber + 1), (meditationService.lastDurationSectionNumber() + 1))
  
-        
-        print(meditationService.currentTimerSection())
-        timerView.timeLeft = 0
-        timerView.duration = meditationService.currentTimerSection().duration
-        
+                      
         meditationService.delegate = self
+        
+        timerView.totalDuration = meditationService.totalMeditationDuration
+        timerView.sectionDuration = meditationService.currentTimerSection().duration
+        
+        if timerView.timerType == .total {
+            timerView.timeLeft = meditationService.totalTimeLeft
+        } else {
+            timerView.timeLeft = meditationService.currentTimeLeft
+        }
         
         // Deactivate the swipe back gesture
         navigationController?.interactivePopGestureRecognizer?.isEnabled = false
@@ -121,9 +128,6 @@ final class MeditationViewController: MasterViewController {
             skipButton.isEnabled = false
         }
           
-        // Set the value of the timer
-        timerView.timeLeft = meditationService.currentTimerSection().duration
-        
         navigationController?.navigationBar.isHidden = true
         navigationController?.tabBarController?.tabBar.isHidden = true
     }
@@ -190,7 +194,7 @@ final class MeditationViewController: MasterViewController {
     }
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
-        let meditationDuration = Utils.toMinuteOrSecondsString(meditationService.totalDuration)
+        let meditationDuration = Utils.toMinuteOrSecondsString(meditationService.meditationDuration)
         disruptMeditationAlert.show()
         disruptMeditationAlert.configure(
             title: "meditation_cancel_title".localized(),
@@ -221,7 +225,7 @@ final class MeditationViewController: MasterViewController {
     }
     
     @IBAction func finishButtonPressed(_ sender: BorderedButton) {
-        let meditationDuration = Utils.toMinuteOrSecondsString(meditationService.totalDuration)
+        let meditationDuration = Utils.toMinuteOrSecondsString(meditationService.meditationDuration)
         disruptMeditationAlert.show()
         disruptMeditationAlert.configure(
             title: "meditation_finish_title".localized(),
@@ -267,24 +271,25 @@ final class MeditationViewController: MasterViewController {
         if (!lightOn) {
             lightOn = true
         } else {
-//            guard let touch = touches.first else { return }
-//            
-//            let touchPoint = touch.location(in: self.view)
-//            
-//            if timerView.frame.contains(touchPoint) {
-//                if (meditationService.state != .pause) {
-//                    meditationService.pause()
-//                } else {
-//                    meditationService.resume()
-//                }
-//            }
+            guard let touch = touches.first else { return }
+            
+            let touchPoint = touch.location(in: self.view)
+            
+            if timerView.frame.contains(touchPoint) {
+                timerView.toggleTimerType()
+                if timerView.timerType == .total {
+                    timerView.timeLeft = meditationService.totalTimeLeft
+                } else {
+                    timerView.timeLeft = meditationService.currentTimeLeft
+                }
+            }
         }
         
-        if meditationService.currentSection?.command is MeditationSectionCommandTimer {
-            let currentSection = meditationService.currentSection?.command as! MeditationSectionCommandTimer
-            
-            meditationService(meditationService, timeLeftInSeconds: currentSection.timeLeftInSeconds)
-        }
+//        if meditationService.currentSection?.command is MeditationSectionCommandTimer {
+//            let currentSection = meditationService.currentSection?.command as! MeditationSectionCommandTimer
+//            
+//            meditationService(meditationService, currentTimeLeft: currentSection.currentTime, totalTimeLeft: meditationService.totalMeditationDuration)
+//        }
         
     }
     
@@ -313,22 +318,27 @@ final class MeditationViewController: MasterViewController {
 }
 
 extension MeditationViewController: MeditationServiceDelegate {
-    func meditationService(_ meditation: MeditationService, timeLeftInSeconds: Int) {
+    func meditationService(_ meditationService: any MeditationService, currentTimeLeft: Int, totalTimeLeft: Int) {
         if lightOn {
-            timerView.timeLeft = timeLeftInSeconds
+            if timerView.timerType == .total {
+                timerView.timeLeft = totalTimeLeft
+            } else {
+                timerView.timeLeft = currentTimeLeft
+            }
         }
     }
     
     func meditationService(_ meditation: MeditationService, sectionChanged: MeditationSection) {
+        print(#function)
         if meditation.currentDurationSectionNumber == meditation.lastDurationSectionNumber() {
             skipButton.alpha = 0.5
             skipButton.isEnabled = false
         }
 
         sectionLabel.text = String(format: "section_x/x".localized(), (meditation.currentDurationSectionNumber + 1), (meditation.lastDurationSectionNumber() + 1))
-                
+        
         if sectionChanged.type == .timer || sectionChanged.type == .pause {
-            timerView.duration = sectionChanged.duration
+            timerView.sectionDuration = sectionChanged.duration
         }
     }
     

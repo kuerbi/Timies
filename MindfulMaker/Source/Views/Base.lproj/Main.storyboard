@@ -745,7 +745,7 @@
             </objects>
             <point key="canvasLocation" x="710" y="2005"/>
         </scene>
-        <!--Stats-->
+        <!--Statistics-->
         <scene sceneID="gES-M8-8WU">
             <objects>
                 <viewController storyboardIdentifier="StatsView" id="Vfe-zv-ayt" customClass="StatsViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
@@ -769,7 +769,7 @@
                             <constraint firstItem="JK8-YU-zj2" firstAttribute="leading" secondItem="cwN-S6-Xo9" secondAttribute="leading" constant="16" id="wUs-So-oJ2"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" title="Stats" id="lv5-To-mUv"/>
+                    <navigationItem key="navigationItem" title="Statistics" id="lv5-To-mUv"/>
                     <connections>
                         <outlet property="tableView" destination="JK8-YU-zj2" id="RCl-JP-Fjd"/>
                     </connections>
