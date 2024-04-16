@@ -18,6 +18,16 @@ extension String {
         )
     }
     
+    func localizedFeature() -> String {
+        return NSLocalizedString(
+            self,
+            tableName: "Localizable-Features",
+            bundle: .main,
+            value: self,
+            comment: self
+        )
+    }
+    
     var htmlToAttributedString: NSAttributedString? {
         guard let data = data(using: .utf8) else { return nil }
         do {

@@ -86,7 +86,7 @@ class RealmRepository {
         #else
             let newConfig = Realm.Configuration(
                 fileURL: Self.encryptedRealmURL,
-                encryptionKey: encryptionKey,
+                encryptionKey: Self.encryptionKey,
                 schemaVersion: Self.schemaVersion,
                 seedFilePath: URL(fileURLWithPath: Self.seedFilePath)
             )

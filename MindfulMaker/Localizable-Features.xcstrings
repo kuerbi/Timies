@@ -1,0 +1,176 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "clearer_progress_body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Statistiken und der Verlauf sind jetzt getrennt, damit du deine Achtsamkeitsreise leichter verfolgen kannst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your stats and history are now separate for easier tracking of your mindfulness journey."
+          }
+        }
+      }
+    },
+    "clearer_progress_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klarerer Fortschritt 🎯"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clearer Progress 🎯"
+          }
+        }
+      }
+    },
+    "data_sanctuary_body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Daten sind jetzt verschlüsselt, so dass nur du Zugriff auf deine Meditationsreise hast."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your data is now encrypted, ensuring only you have access to your meditation journey."
+          }
+        }
+      }
+    },
+    "data_sanctuary_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz 🔐"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data Sanctuary 🔐"
+          }
+        }
+      }
+    },
+    "enhanced_calm_body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wir haben Bugs beseitigt und die Meditations- und Endbildschirme verbessert, um ein friedlicheres Erlebnis zu ermöglichen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We've squashed bugs and improved the meditation and end screens for a more peaceful experience."
+          }
+        }
+      }
+    },
+    "enhanced_calm_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbesserte Gelassenheit 😌"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enhanced Calm 😌"
+          }
+        }
+      }
+    },
+    "expanded_emotions_body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drücke dich mit einer größeren Bandbreite an Emotionen aus, um deinen Zustand nach der Meditation zu erfassen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Express yourself with a wider range of emotions to track your post-meditation state."
+          }
+        }
+      }
+    },
+    "expanded_emotions_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erweiterte Emotionen 😊"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expanded Emotions 😊"
+          }
+        }
+      }
+    },
+    "mindful_notes_body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mache dir während oder nach deiner Meditation Notizen, um flüchtige Erkenntnisse festzuhalten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take notes during or after your meditation to capture fleeting insights."
+          }
+        }
+      }
+    },
+    "mindful_notes_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achtsame Notizen 🗒️"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mindful Notes 🗒️"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

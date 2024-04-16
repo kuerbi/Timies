@@ -13,6 +13,8 @@ struct K {
     
     static let animationDuration = 0.25
     static let releaseNumber = 3
+    
+    static let cornerRadius = 12.0
 
     struct Colors {
         static let editableColor = UIColor.systemPurple

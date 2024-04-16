@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>releases</key>
+	<dict>
+		<key>3</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>data_sanctuary_title</string>
+				<key>body</key>
+				<string>data_sanctuary_body</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>mindful_notes_title</string>
+				<key>body</key>
+				<string>mindful_notes_body</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>expanded_emotions_title</string>
+				<key>body</key>
+				<string>expanded_emotions_body</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>enhanced_calm_title</string>
+				<key>body</key>
+				<string>enhanced_calm_body</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>clearer_progress_title</string>
+				<key>body</key>
+				<string>clearer_progress_body</string>
+			</dict>
+		</array>
+	</dict>
+</dict>
+</plist>

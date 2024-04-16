@@ -1,0 +1,60 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "6JK-We-nKF.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"Nice 👍\"; ObjectID = \"6JK-We-nKF\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toll 👍"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Nice 👍"
+          }
+        }
+      }
+    },
+    "6JK-We-nKF.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"6JK-We-nKF\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Button"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "23r-9O-XTD.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"What's New?\"; ObjectID = \"23r-9O-XTD\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was ist Neu?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "What's New?"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
