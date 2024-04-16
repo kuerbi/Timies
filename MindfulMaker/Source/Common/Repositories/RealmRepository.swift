@@ -15,6 +15,7 @@ class RealmRepository {
     static var seedFilePath: String = ""
     static var documentsURL: URL? = nil
     static var encryptedRealmURL: URL? = nil
+    static var unencryptedRealmURL: URL? = nil
     static let schemaVersion: UInt64 = 5
     
     var realm: Realm!
@@ -24,7 +25,8 @@ class RealmRepository {
         Self.seedFilePath = Bundle.main.path(forResource: "seed.realm", ofType: nil)!
         Self.documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
  
-        let realmURL = Self.documentsURL?.appendingPathComponent("mindfulmaker.realm")
+        Self.unencryptedRealmURL = Self.documentsURL?.appendingPathComponent("mindfulmaker.realm")
+        
         let encryptedRealmURL = Self.documentsURL?.appendingPathComponent("mindfulmaker_encrypted.realm")
         
         // Generate Encryption key
@@ -38,14 +40,14 @@ class RealmRepository {
         }
         
         let oldConfig = Realm.Configuration(
-            fileURL: realmURL,
+            fileURL: Self.unencryptedRealmURL,
             schemaVersion: 2,
             seedFilePath: URL(fileURLWithPath: Self.seedFilePath)
         )
                 
         #if DEBUG
             let newConfig = Realm.Configuration(
-                fileURL: realmURL,
+                fileURL: Self.unencryptedRealmURL,
                 schemaVersion: Self.schemaVersion
             )
         #else
@@ -74,12 +76,13 @@ class RealmRepository {
             try! _ = Realm.deleteFiles(for: oldConfig)
             print("Delete old database")
         }
+   
     }
     
     init() {
         #if DEBUG
             let newConfig = Realm.Configuration(
-                fileURL: Self.encryptedRealmURL,
+                fileURL: Self.unencryptedRealmURL,
                 schemaVersion: Self.schemaVersion,
                 seedFilePath: URL(fileURLWithPath: Self.seedFilePath)
             )
