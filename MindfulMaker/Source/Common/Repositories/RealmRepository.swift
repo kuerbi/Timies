@@ -23,15 +23,21 @@ class RealmRepository {
     
     var realm: Realm!
     
+    static var newRealmConfig: Realm.Configuration {
+        return Realm.Configuration(
+            fileURL: Self.encryptedRealmURL,
+            encryptionKey: Self.encryptionKey,
+            schemaVersion: Self.schemaVersion
+        )
+    }
+    
     /// Initialize the new realm
     static func initRealm() {
         Self.seedFilePath = Bundle.main.path(forResource: "seed.realm", ofType: nil)!
         Self.documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
- 
         Self.unencryptedRealmURL = Self.documentsURL?.appendingPathComponent("mindfulmaker.realm")
-        
         Self.encryptedRealmURL = Self.documentsURL?.appendingPathComponent("mindfulmaker_encrypted.realm")
-        
+
         // Generate Encryption key
         Self.encryptionKey = Self.loadKeyFromKeychain()
 
@@ -44,65 +50,35 @@ class RealmRepository {
         
         let oldConfig = Realm.Configuration(
             fileURL: Self.unencryptedRealmURL,
-            schemaVersion: 2,
+            schemaVersion: 4,
             seedFilePath: URL(fileURLWithPath: Self.seedFilePath)
         )
-                
-        #if DEBUG
-            let newConfig = Realm.Configuration(
-                fileURL: Self.unencryptedRealmURL,
-                schemaVersion: Self.schemaVersion
-            )
-        #else
-            let newConfig = Realm.Configuration(
-                fileURL: Self.encryptedRealmURL,
-                encryptionKey: Self.encryptionKey,
-                schemaVersion: Self.schemaVersion
-            )
-        #endif
         
-        Self.encryptedRealmURL = Self.documentsURL?.appendingPathComponent("mindfulmaker_encrypted.realm")
+        if !Realm.fileExists(for: oldConfig) {
+            let _ = try! Realm(configuration: oldConfig)
+        }
         
-        #if RELEASE
-        if !Realm.fileExists(for: newConfig) && Realm.fileExists(for: oldConfig) {
+        if !Realm.fileExists(for: Self.newRealmConfig) {
             print("Setup encrypted Database")
             
             autoreleasepool {
                 do {
                     let oldRealm = try Realm(configuration: oldConfig)
-                    try oldRealm.writeCopy(configuration: newConfig)
-                    oldRealm.deleteAll()
+                    try oldRealm.writeCopy(configuration: Self.newRealmConfig)
+                    try oldRealm.write {
+                        oldRealm.deleteAll()
+                    }
                     oldRealm.invalidate()
                 } catch {
                     fatalError(error.localizedDescription)
                 }
             }
-        } else {
-            try! _ = Realm.deleteFiles(for: oldConfig)
-            print("Delete old database")
         }
-        #endif
-   
     }
-    
-    init() {
-        #if DEBUG
-            let newConfig = Realm.Configuration(
-                fileURL: Self.unencryptedRealmURL,
-                schemaVersion: Self.schemaVersion,
-                seedFilePath: URL(fileURLWithPath: Self.seedFilePath)
-            )
-        #else
-            let newConfig = Realm.Configuration(
-                fileURL: Self.encryptedRealmURL,
-                encryptionKey: Self.encryptionKey,
-                schemaVersion: Self.schemaVersion,
-                seedFilePath: URL(fileURLWithPath: Self.seedFilePath)
-            )
-        #endif
         
+    init() {
         do {
-            realm = try Realm(configuration: newConfig)
+            realm = try Realm(configuration: Self.newRealmConfig)
         } catch {
             fatalError("Failed to initialize Realm: \(error)")
         }
