@@ -31,48 +31,54 @@ class RealmRepository {
         )
     }
     
-    /// Initialize the new realm
-    static func initRealm() {
+    
+    static var oldRealmConfig: Realm.Configuration {
+        return Realm.Configuration(
+            fileURL: Self.unencryptedRealmURL,
+            schemaVersion: Self.schemaVersion
+        )
+    }
+    
+    static func setVariables() {
         Self.seedFilePath = Bundle.main.path(forResource: "seed.realm", ofType: nil)!
         Self.documentsURL = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first
         Self.unencryptedRealmURL = Self.documentsURL?.appendingPathComponent("mindfulmaker.realm")
         Self.encryptedRealmURL = Self.documentsURL?.appendingPathComponent("mindfulmaker_encrypted.realm")
-
-        // Generate Encryption key
         Self.encryptionKey = Self.loadKeyFromKeychain()
-
         if Self.encryptionKey == nil {
             if let key = Self.generateRealmEncryptionKey() {
                 Self.saveKeyToKeychain(key: key)
                 Self.encryptionKey = Self.loadKeyFromKeychain()
             }
         }
-        
+    }
+    
+    /// Initialize the new realm
+    static func initRealm() {
         let oldConfig = Realm.Configuration(
             fileURL: Self.unencryptedRealmURL,
-            schemaVersion: 4,
+            schemaVersion: Self.schemaVersion,
             seedFilePath: URL(fileURLWithPath: Self.seedFilePath)
         )
         
-        if !Realm.fileExists(for: oldConfig) {
-            let _ = try! Realm(configuration: oldConfig)
-        }
+        let newFileExists = Realm.fileExists(for: Self.newRealmConfig)
         
-        if !Realm.fileExists(for: Self.newRealmConfig) {
-            print("Setup encrypted Database")
+        if !newFileExists {
+            let _ = try! Realm(configuration: oldConfig)
             
             autoreleasepool {
                 do {
                     let oldRealm = try Realm(configuration: oldConfig)
                     try oldRealm.writeCopy(configuration: Self.newRealmConfig)
-                    try oldRealm.write {
-                        oldRealm.deleteAll()
-                    }
-                    oldRealm.invalidate()
+                    
+                    print("Copied old realm to new realm.")
                 } catch {
                     fatalError(error.localizedDescription)
                 }
             }
+        } else {
+            _ = try! Realm.deleteFiles(for: oldConfig)
+            print("delete old")
         }
     }
         
