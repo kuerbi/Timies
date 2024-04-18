@@ -373,7 +373,7 @@
             <objects>
                 <viewController storyboardIdentifier="MeditationPrefinishView" modalTransitionStyle="crossDissolve" id="vVO-As-tjC" customClass="MeditationPrefinishViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="kp6-mm-TaV">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="647"/>
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="cancel" translatesAutoresizingMaskIntoConstraints="NO" id="qkG-1N-oiD">

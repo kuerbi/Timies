@@ -17,6 +17,7 @@
 
 "days_ago_format" = "%1$ld days ago";
 "date_format" = "yyyy-MM-dd";
+"date_history_format" = "dd. MMMM yyyy 'at' HH:mm";
 "date_time_format_at" = "dd. MMMM yyyy 'at' HH:mm";
 "date_time_format_from" = "dd.MM.yyyy 'from' HH:mm";
 

@@ -34,6 +34,7 @@
 "Yesterday" = "Gestern";
 "days_ago_format" = "vor %1$ld Tagen";
 "date_format" = "dd.MM.yyyy";
+"date_history_format" = "dd. MMMM yyyy 'um' HH:mm";
 "date_time_format_at" = "dd. MMMM yyyy 'um' HH:mm";
 "date_time_format_from" = "dd.MM.yyyy 'ab' HH:mm";
 

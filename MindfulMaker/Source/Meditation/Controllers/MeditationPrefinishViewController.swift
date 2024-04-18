@@ -56,14 +56,12 @@ final class MeditationPrefinishViewController: MasterViewController {
         summaryContainerView.layer.cornerRadius = 16
         
         if let s = summaryService {
-            #if RELEASE
             meditationNameLabel.text = s.meditationName()
             numMeditatedLabel.text = String(format: "x_times".localized(), s.numMeditated())
             durationLabel.text = Utils.toMinuteOrSecondsString(s.duration())
             numPausedLabel.text = String(format: "x_times".localized(), s.numPaused())
             terminatedLabel.text = (s.prematureTerminated() ? "Yes" : "No").localized()
             numNotesLabel.text = String(s.numNotes())
-            #endif
         }
     }
 

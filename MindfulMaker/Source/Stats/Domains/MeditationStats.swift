@@ -43,7 +43,7 @@ struct MeditationStats {
                     return String(format: "days_ago_format".localized(), daysDifference)
                 } else {
                     let dateFormatter = DateFormatter()
-                    dateFormatter.dateFormat = "date_format".localized()
+                    dateFormatter.dateFormat = "date_history_format".localized()
                     return dateFormatter.string(from: lastMeditated)
                 }
             }
