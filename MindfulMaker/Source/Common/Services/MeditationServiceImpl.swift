@@ -274,8 +274,9 @@ class MeditationServiceImpl: MeditationService {
             
             meditationSession.canceled = true
             meditationSession.canceledReason = "Foo"
-            
-            sessionRepository.delete(byId: meditationSession.id)
+           
+            // sessionRepository.update(meditationSession: meditationSession)
+           sessionRepository.delete(byId: meditationSession.id)
         }
         
         audioService.stopAll()
