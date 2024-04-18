@@ -74,19 +74,19 @@
       }
     },
     "SYU-kt-VCZ.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"What you will get\\n- All Moods 😃\\n- Full History 🕒\\n- All Future Features* 😎\"; ObjectID = \"SYU-kt-VCZ\";",
+      "comment" : "Class = \"UILabel\"; text = \"- Meditate for as long as you like. 😍\\n- All Moods 😃\\n- Full Meditation History 🕒\\n- All Future Features* 😎\"; ObjectID = \"SYU-kt-VCZ\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Was du bekommst\n- Alle Stimmungen 😃\n- Vollständiger Verlauf 🕒\n- Alle zukünftigen Funktionen* 😎"
+            "state" : "needs_review",
+            "value" : "- Meditieren so lange, wie du möchtest. 😍\n- Alle Stimmungen 😃\n- Vollständiger Meditationsverlauf 🕒\n- Alle zukünftigen Funktionen* 😎"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "What you will get\n- All Moods 😃\n- Full History 🕒\n- All Future Features* 😎"
+            "value" : "- Meditate for as long as you like. 😍\n- All Moods 😃\n- Full Meditation History 🕒\n- All Future Features* 😎"
           }
         }
       }
