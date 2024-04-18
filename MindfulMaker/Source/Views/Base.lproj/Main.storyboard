@@ -373,7 +373,7 @@
             <objects>
                 <viewController storyboardIdentifier="MeditationPrefinishView" modalTransitionStyle="crossDissolve" id="vVO-As-tjC" customClass="MeditationPrefinishViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="kp6-mm-TaV">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="647"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="cancel" translatesAutoresizingMaskIntoConstraints="NO" id="qkG-1N-oiD">
@@ -400,25 +400,25 @@
                                         <rect key="frame" x="16" y="16" width="311" height="291.5"/>
                                         <subviews>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" translatesAutoresizingMaskIntoConstraints="NO" id="XfB-kC-gIm">
-                                                <rect key="frame" x="0.0" y="0.0" width="311" height="27.5"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="311" height="35"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Meditation" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ipj-k8-DUg" userLabel="Text">
-                                                        <rect key="frame" x="0.0" y="0.0" width="85.5" height="27.5"/>
+                                                        <rect key="frame" x="0.0" y="0.0" width="85.5" height="35"/>
                                                         <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                         <color key="textColor" name="MyBlack"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <stackView opaque="NO" contentMode="scaleToFill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="D2I-sn-177">
-                                                        <rect key="frame" x="157" y="0.0" width="154" height="27.5"/>
+                                                        <rect key="frame" x="157" y="0.0" width="154" height="35"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Good Morning" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GXt-8U-YOk" userLabel="Text">
-                                                                <rect key="frame" x="0.0" y="0.0" width="115" height="27.5"/>
+                                                                <rect key="frame" x="0.0" y="0.0" width="115" height="35"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                                 <color key="textColor" name="MyBlack"/>
                                                                 <nil key="highlightedColor"/>
                                                             </label>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="🧘" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="i4z-4F-nFY" userLabel="Text">
-                                                                <rect key="frame" x="121" y="0.0" width="33" height="27.5"/>
+                                                                <rect key="frame" x="121" y="0.0" width="33" height="35"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="29"/>
                                                                 <color key="textColor" name="MyBlack"/>
                                                                 <nil key="highlightedColor"/>
@@ -456,25 +456,25 @@
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" translatesAutoresizingMaskIntoConstraints="NO" id="xXA-QD-j53">
-                                                <rect key="frame" x="0.0" y="87.5" width="311" height="28"/>
+                                                <rect key="frame" x="0.0" y="51" width="311" height="35.5"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Duration" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WIh-2e-F9H" userLabel="Text">
-                                                        <rect key="frame" x="0.0" y="0.0" width="69" height="28"/>
+                                                        <rect key="frame" x="0.0" y="0.0" width="69" height="35.5"/>
                                                         <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                         <color key="textColor" name="MyBlack"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <stackView opaque="NO" contentMode="scaleToFill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="v7y-yB-fKH">
-                                                        <rect key="frame" x="184.5" y="0.0" width="126.5" height="28"/>
+                                                        <rect key="frame" x="184.5" y="0.0" width="126.5" height="35.5"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="10 Minutes" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Eln-B0-1D8" userLabel="Text">
-                                                                <rect key="frame" x="0.0" y="0.0" width="87.5" height="28"/>
+                                                                <rect key="frame" x="0.0" y="0.0" width="87.5" height="35.5"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                                 <color key="textColor" name="MyBlack"/>
                                                                 <nil key="highlightedColor"/>
                                                             </label>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="⏱️" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0oW-0b-OrW" userLabel="Text">
-                                                                <rect key="frame" x="93.5" y="0.0" width="33" height="28"/>
+                                                                <rect key="frame" x="93.5" y="0.0" width="33" height="35.5"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="29"/>
                                                                 <color key="textColor" name="MyBlack"/>
                                                                 <nil key="highlightedColor"/>
@@ -501,25 +501,25 @@
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" translatesAutoresizingMaskIntoConstraints="NO" id="WDV-Bn-nEU">
-                                                <rect key="frame" x="0.0" y="131.5" width="311" height="28"/>
+                                                <rect key="frame" x="0.0" y="102.5" width="311" height="35"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Paused" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dsd-8Z-Hlt" userLabel="Text">
-                                                        <rect key="frame" x="0.0" y="0.0" width="59.5" height="28"/>
+                                                        <rect key="frame" x="0.0" y="0.0" width="59.5" height="35"/>
                                                         <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                         <color key="textColor" name="MyBlack"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <stackView opaque="NO" contentMode="scaleToFill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Eyy-lh-Kbf">
-                                                        <rect key="frame" x="212.5" y="0.0" width="98.5" height="28"/>
+                                                        <rect key="frame" x="212.5" y="0.0" width="98.5" height="35"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0 times" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Z5t-02-SQE" userLabel="Text">
-                                                                <rect key="frame" x="0.0" y="0.0" width="59.5" height="28"/>
+                                                                <rect key="frame" x="0.0" y="0.0" width="59.5" height="35"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                                 <color key="textColor" name="MyBlack"/>
                                                                 <nil key="highlightedColor"/>
                                                             </label>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="⏸️" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CPv-Xb-QgO" userLabel="Text">
-                                                                <rect key="frame" x="65.5" y="0.0" width="33" height="28"/>
+                                                                <rect key="frame" x="65.5" y="0.0" width="33" height="35"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="29"/>
                                                                 <color key="textColor" name="MyBlack"/>
                                                                 <nil key="highlightedColor"/>
@@ -529,25 +529,25 @@
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" translatesAutoresizingMaskIntoConstraints="NO" id="aO1-e3-cD6">
-                                                <rect key="frame" x="0.0" y="175.5" width="311" height="28"/>
+                                                <rect key="frame" x="0.0" y="153.5" width="311" height="35.5"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ended early" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1NF-De-Qhx" userLabel="Text">
-                                                        <rect key="frame" x="0.0" y="0.0" width="95" height="28"/>
+                                                        <rect key="frame" x="0.0" y="0.0" width="95" height="35.5"/>
                                                         <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                         <color key="textColor" name="MyBlack"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <stackView opaque="NO" contentMode="scaleToFill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Ggo-fU-HGh">
-                                                        <rect key="frame" x="248.5" y="0.0" width="62.5" height="28"/>
+                                                        <rect key="frame" x="248.5" y="0.0" width="62.5" height="35.5"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="E3D-OV-RST" userLabel="Text">
-                                                                <rect key="frame" x="0.0" y="0.0" width="23.5" height="28"/>
+                                                                <rect key="frame" x="0.0" y="0.0" width="23.5" height="35.5"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                                 <color key="textColor" name="MyBlack"/>
                                                                 <nil key="highlightedColor"/>
                                                             </label>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="⏹️" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lln-CD-1MI" userLabel="Text">
-                                                                <rect key="frame" x="29.5" y="0.0" width="33" height="28"/>
+                                                                <rect key="frame" x="29.5" y="0.0" width="33" height="35.5"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="29"/>
                                                                 <color key="textColor" name="MyBlack"/>
                                                                 <nil key="highlightedColor"/>
@@ -557,25 +557,25 @@
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" translatesAutoresizingMaskIntoConstraints="NO" id="KcT-Fr-Egt">
-                                                <rect key="frame" x="0.0" y="219.5" width="311" height="28"/>
+                                                <rect key="frame" x="0.0" y="205" width="311" height="35"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Notes" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6N4-yG-Ymf" userLabel="Text">
-                                                        <rect key="frame" x="0.0" y="0.0" width="48" height="28"/>
+                                                        <rect key="frame" x="0.0" y="0.0" width="48" height="35"/>
                                                         <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                         <color key="textColor" name="MyBlack"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <stackView opaque="NO" contentMode="scaleToFill" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="shG-dP-MDk">
-                                                        <rect key="frame" x="264" y="0.0" width="47" height="28"/>
+                                                        <rect key="frame" x="264" y="0.0" width="47" height="35"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wAL-Zm-g4t" userLabel="Text">
-                                                                <rect key="frame" x="0.0" y="0.0" width="8" height="28"/>
+                                                                <rect key="frame" x="0.0" y="0.0" width="8" height="35"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                                 <color key="textColor" name="MyBlack"/>
                                                                 <nil key="highlightedColor"/>
                                                             </label>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="📝" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Guv-jp-9Cv" userLabel="Text">
-                                                                <rect key="frame" x="14" y="0.0" width="33" height="28"/>
+                                                                <rect key="frame" x="14" y="0.0" width="33" height="35"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="29"/>
                                                                 <color key="textColor" name="MyBlack"/>
                                                                 <nil key="highlightedColor"/>
@@ -585,25 +585,25 @@
                                                 </subviews>
                                             </stackView>
                                             <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" translatesAutoresizingMaskIntoConstraints="NO" id="Qis-TN-1oc">
-                                                <rect key="frame" x="0.0" y="263.5" width="311" height="28"/>
+                                                <rect key="frame" x="0.0" y="256" width="311" height="35.5"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Feeling" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8IJ-7z-bVk" userLabel="Text">
-                                                        <rect key="frame" x="0.0" y="0.0" width="58" height="28"/>
+                                                        <rect key="frame" x="0.0" y="0.0" width="58" height="35.5"/>
                                                         <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                         <color key="textColor" name="MyBlack"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" alignment="center" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Y3d-h0-k07">
-                                                        <rect key="frame" x="219.5" y="0.0" width="91.5" height="28"/>
+                                                        <rect key="frame" x="219.5" y="0.0" width="91.5" height="35.5"/>
                                                         <subviews>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Happy" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="l2x-7g-L2R" userLabel="Text">
-                                                                <rect key="frame" x="0.0" y="3" width="52.5" height="21.5"/>
+                                                                <rect key="frame" x="0.0" y="7" width="52.5" height="21.5"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                                 <color key="textColor" name="MyBlack"/>
                                                                 <nil key="highlightedColor"/>
                                                             </label>
                                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="1ar-yY-XeM" userLabel="MoodButton">
-                                                                <rect key="frame" x="58.5" y="0.0" width="33" height="28"/>
+                                                                <rect key="frame" x="58.5" y="0.0" width="33" height="35.5"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="29"/>
                                                                 <color key="tintColor" name="MyBlack"/>
                                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
@@ -619,6 +619,7 @@
                                         </subviews>
                                         <variation key="default">
                                             <mask key="subviews">
+                                                <exclude reference="cWG-69-dXC"/>
                                                 <exclude reference="Wtc-ei-8V7"/>
                                             </mask>
                                         </variation>
