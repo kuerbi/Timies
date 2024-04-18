@@ -154,7 +154,7 @@ Hast du bestimmte Funktionen im Sinn? Wende dich an feature@baumapps.com
 "history_premium_title" = "Vielen Dank 💜";
 "history_premium_body" = "Für die Verwendung von %@. Du kannst %1d von %1d Sitzungen sehen. Upgrade auf Premium, um deinen gesamten Verlauf zu sehen.";
 
-"restore_purchases" = "Käufe wiederherstellen";
+"restore_purchase" = "Kauf wiederherstellen";
 
 "inform_update_title" = "Neues Update";
 "inform_update_body" = "%@ Version %@ ist im AppStore verfügbar.";
@@ -167,3 +167,8 @@ Hast du bestimmte Funktionen im Sinn? Wende dich an feature@baumapps.com
 "restored_purchasement" = "Premium wurde wiederhergestellt 👍";
 
 "meditation_length_premium_body" = "Die Gesamtlänge der Meditation beträgt über 30 Minuten. Um längere Meditationen erstellen zu können, kauf dir bitte die Premium Version.\n\nVielen Dank ♥️";
+
+
+"prefinish_cancel_title" = "Meditation Abbrechen";
+"prefinish_cancel_body" = "Möchtest du die Meditation doch noch abbrechen und deine Sitzung verlieren?";
+"prefinish_cancel_tipp" = "Tipp: Wenn du den Beenden-Button kurz gedrückt hältst, brichst du die Meditation sofort ab.";

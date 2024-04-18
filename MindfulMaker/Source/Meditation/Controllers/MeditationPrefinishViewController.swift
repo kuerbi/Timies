@@ -25,6 +25,8 @@ final class MeditationPrefinishViewController: MasterViewController {
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var moodValueLabel: UILabel!
     
+    @IBOutlet weak var cancelButton: UIButton!
+    
     // Summary Labels
     
     @IBOutlet weak var summaryContainerView: UIView!
@@ -54,6 +56,9 @@ final class MeditationPrefinishViewController: MasterViewController {
         noteService?.meditation = meditationService.meditation
         
         summaryContainerView.layer.cornerRadius = 16
+        
+        let cancelLongGesture = UILongPressGestureRecognizer(target: self, action: #selector(cancelButtonLongPressed))
+        cancelButton.addGestureRecognizer(cancelLongGesture)
         
         if let s = summaryService {
             meditationNameLabel.text = s.meditationName()
@@ -136,7 +141,27 @@ final class MeditationPrefinishViewController: MasterViewController {
         )
     }
     
+    @objc func cancelButtonLongPressed() {
+       cancelMeditation()
+    }
+    
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
+        let vc = YesNoDialogViewController()
+                
+        vc.show()
+        
+        vc.configure(title: "prefinish_cancel_title", body: "prefinish_cancel_body", tipp: "prefinish_cancel_tipp")
+
+        vc.actionPressed = { action in
+            if action == .yes {
+                self.cancelMeditation()
+            }
+        }
+        
+ 
+    }
+    
+    private func cancelMeditation() {
         if let navigationController = self.navigationController {
             
             if let targetViewController = navigationController.viewControllers.dropLast(2).last {

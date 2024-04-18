@@ -81,7 +81,7 @@ final class SettingsViewController: MasterViewController {
                             value: settingsService.interfaceStyle.stringValue(),
                             handler: interfaceHandler)
                     ),
-                    .linkCell(model: SettingsLinkOption(title: "restore_purchases".localized(), handler: {
+                    .linkCell(model: SettingsLinkOption(title: "restore_purchase".localized(), handler: {
                         InAppPurchaseManager.shared.restorePurchases()
                     }))
 //                    .switchCell(

@@ -61,7 +61,7 @@
 "history_premium_title" = "Thank You 💜";
 "history_premium_body" = "For using %@. You can see %1d out of %1d sessions. Upgrade to Premium to see your full history.";
 
-"restore_purchases" = "Restore Purchases";
+"restore_purchase" = "Restore Purchase";
 
 "inform_update_title" = "New Version";
 "inform_update_body" = "%@ Version %@ is available on AppStore.";
@@ -69,3 +69,7 @@
 "restored_purchasement" = "Premium has been restored 👍";
 
 "meditation_length_premium_body" = "The total length of the meditation is over 30 minutes. To create longer meditations, please buy the premium version.\n\nThank you ♥️";
+
+"prefinish_cancel_title" = "Finish Cancel";
+"prefinish_cancel_body" = "Do you still want to stop the meditation and lose your session?";
+"prefinish_cancel_tipp" = "Tip: If you briefly press and hold the end button, you will stop the meditation immediately.";

@@ -383,8 +383,7 @@
                                     <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="26"/>
                                 </buttonConfiguration>
                                 <connections>
-                                    <action selector="cancelButtonPressed:" destination="Nvx-3O-cOz" eventType="touchUpInside" id="3O0-26-KhH"/>
-                                    <action selector="cancelButtonPressed:" destination="vVO-As-tjC" eventType="touchUpInside" id="x8u-qE-ZFp"/>
+                                    <action selector="cancelButtonPressed:" destination="vVO-As-tjC" eventType="touchUpInside" id="CkJ-y2-AvK"/>
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Summary" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="20" translatesAutoresizingMaskIntoConstraints="NO" id="Zcq-0y-q27" userLabel="Title">
@@ -709,6 +708,7 @@
                     </view>
                     <navigationItem key="navigationItem" id="2O8-xP-cbW"/>
                     <connections>
+                        <outlet property="cancelButton" destination="qkG-1N-oiD" id="pq2-t1-nss"/>
                         <outlet property="durationLabel" destination="Eln-B0-1D8" id="3A4-Wm-3vL"/>
                         <outlet property="meditationNameLabel" destination="GXt-8U-YOk" id="QGi-wZ-nKb"/>
                         <outlet property="moodBottomButton" destination="j7D-IK-2kt" id="04N-dn-w5c"/>
