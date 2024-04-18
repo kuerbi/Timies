@@ -110,19 +110,19 @@
       }
     },
     "8Ii-jh-iJz.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"3 times\"; ObjectID = \"8Ii-jh-iJz\";",
+      "comment" : "Class = \"UILabel\"; text = \"7 times\"; ObjectID = \"8Ii-jh-iJz\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "3 mal"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "3 times"
+            "value" : "7 times"
           }
         }
       }
@@ -177,7 +177,7 @@
     },
     "Dd0-iD-eU7.text" : {
       "comment" : "Class = \"UILabel\"; text = \"Summary\"; ObjectID = \"Dd0-iD-eU7\";",
-      "extractionState" : "extracted_with_value",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -332,19 +332,19 @@
       }
     },
     "GXt-8U-YOk.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"Good Start\"; ObjectID = \"GXt-8U-YOk\";",
+      "comment" : "Class = \"UILabel\"; text = \"Good Morning\"; ObjectID = \"GXt-8U-YOk\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Guter Start"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Good Start"
+            "value" : "Good Morning"
           }
         }
       }
@@ -728,13 +728,13 @@
       }
     },
     "wAL-Zm-g4t.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"3\"; ObjectID = \"wAL-Zm-g4t\";",
+      "comment" : "Class = \"UILabel\"; text = \"1\"; ObjectID = \"wAL-Zm-g4t\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "3"
+            "value" : "1"
           }
         }
       }
@@ -806,37 +806,37 @@
       }
     },
     "Z5t-02-SQE.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"3 times\"; ObjectID = \"Z5t-02-SQE\";",
+      "comment" : "Class = \"UILabel\"; text = \"0 times\"; ObjectID = \"Z5t-02-SQE\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "3 mal"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "3 times"
+            "value" : "0 times"
           }
         }
       }
     },
     "Zcq-0y-q27.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"Thank You\"; ObjectID = \"Zcq-0y-q27\";",
+      "comment" : "Class = \"UILabel\"; text = \"Summary\"; ObjectID = \"Zcq-0y-q27\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Vielen Dank"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Thank You"
+            "value" : "Summary"
           }
         }
       }

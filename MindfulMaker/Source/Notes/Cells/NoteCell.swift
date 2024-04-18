@@ -55,7 +55,7 @@ class NoteCell: UITableViewCell {
         
         textView.delegate = self
         textView.inputAccessoryView = keyboardToolBar
-        textView.textContainerInset = UIEdgeInsets(top: 50, left: 12, bottom: 0, right: 0)
+        textView.textContainerInset = UIEdgeInsets(top: 50, left: 12, bottom: 0, right: 12)
         textView.contentInset = .zero
         textView.addSubview(dateLabel)
     }

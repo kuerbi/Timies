@@ -13,6 +13,7 @@ protocol SessionRepository: AnyObject {
     func update(meditationSession: MeditationSession?)
     func count(byMeditation: Meditation) -> Int
     func delete(byId: String)
+    func deleteAll()
     
     var count: Int { get }
 }

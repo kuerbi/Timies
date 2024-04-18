@@ -147,6 +147,7 @@
 		4CD63D3F2BD0E015006E2616 /* MoodService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CD63D3E2BD0E015006E2616 /* MoodService.swift */; };
 		4CD63D452BD0E939006E2616 /* BuyPremiumCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CD63D422BD0E939006E2616 /* BuyPremiumCell.swift */; };
 		4CDE3ABE2A4B00490041F228 /* MeditationReason.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDE3ABD2A4B00490041F228 /* MeditationReason.swift */; };
+		4CDE62A22BD139E90073778D /* Date+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDE62A12BD139E90073778D /* Date+Extension.swift */; };
 		4CDFB5462A3B3004006BEDC2 /* BorderedButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDFB5452A3B3004006BEDC2 /* BorderedButton.swift */; };
 		4CE040112BD019C9004B15C0 /* BuyPremiumDialogViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CE0400F2BD019C9004B15C0 /* BuyPremiumDialogViewController.swift */; };
 		4CE6C2902BCC18500033F0B1 /* MoodViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CE6C28E2BCC18500033F0B1 /* MoodViewController.swift */; };
@@ -366,6 +367,7 @@
 		4CD63D3E2BD0E015006E2616 /* MoodService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodService.swift; sourceTree = "<group>"; };
 		4CD63D422BD0E939006E2616 /* BuyPremiumCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuyPremiumCell.swift; sourceTree = "<group>"; };
 		4CDE3ABD2A4B00490041F228 /* MeditationReason.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationReason.swift; sourceTree = "<group>"; };
+		4CDE62A12BD139E90073778D /* Date+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Extension.swift"; sourceTree = "<group>"; };
 		4CDFB5452A3B3004006BEDC2 /* BorderedButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BorderedButton.swift; sourceTree = "<group>"; };
 		4CE0400F2BD019C9004B15C0 /* BuyPremiumDialogViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuyPremiumDialogViewController.swift; sourceTree = "<group>"; };
 		4CE6C28E2BCC18500033F0B1 /* MoodViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodViewController.swift; sourceTree = "<group>"; };
@@ -770,6 +772,7 @@
 				4C4D27612BC99E690027DA26 /* UITextView-Extension.swift */,
 				4C7B8A092BCC39440040E075 /* UIImage-Extension.swift */,
 				4C7DE94C2BCD75C8003F1363 /* UILabel+Extension.swift */,
+				4CDE62A12BD139E90073778D /* Date+Extension.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -1380,6 +1383,7 @@
 				4CF85A152A589974009AD481 /* SessionObject.swift in Sources */,
 				4CA3E21E2A3CBD8F00BE9E2F /* TimerView.swift in Sources */,
 				4CFD7E642A4D6C1500DC230D /* MeditationRepository.swift in Sources */,
+				4CDE62A22BD139E90073778D /* Date+Extension.swift in Sources */,
 				4C47140C2A5200800005428B /* Helpers.swift in Sources */,
 				4CA33C642A5419FC0095A53F /* MeditationServiceImpl.swift in Sources */,
 				4C6E50D52BCFAD48003B0FE4 /* HistoryPurchaseHeaderView.swift in Sources */,

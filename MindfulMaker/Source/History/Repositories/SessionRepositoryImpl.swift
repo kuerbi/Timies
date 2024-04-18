@@ -62,6 +62,16 @@ class SessionRepositoryImpl: RealmRepository, SessionRepository {
         }
     }
     
+    func deleteAll() {
+        try! realm.write {
+            let objects = realm.objects(SessionObject.self)
+            
+            objects.forEach({
+                realm.delete($0)
+            })
+        }
+    }
+    
     func count(byMeditation meditation: Meditation) -> Int {
         let objects = realm.objects(SessionObject.self).filter { $0.meditationId == meditation.id }
         
