@@ -11,18 +11,18 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
-        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="112" id="KGk-i7-Jjw" customClass="HistoryCell" customModule="MindfulMaker" customModuleProvider="target">
-            <rect key="frame" x="0.0" y="0.0" width="320" height="112"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="138" id="KGk-i7-Jjw" customClass="HistoryCell" customModule="MindfulMaker" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="138"/>
             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
             <tableViewCellContentView key="contentView" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
-                <rect key="frame" x="0.0" y="0.0" width="320" height="112"/>
+                <rect key="frame" x="0.0" y="0.0" width="320" height="138"/>
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="nDy-kJ-8ef">
-                        <rect key="frame" x="16" y="12" width="304" height="88"/>
+                        <rect key="frame" x="16" y="12" width="296" height="114"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" alignment="top" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Tvv-a1-Kdd">
-                                <rect key="frame" x="0.0" y="11.333333333333336" width="130.33333333333334" height="65.666666666666657"/>
+                                <rect key="frame" x="0.0" y="24.333333333333336" width="130.33333333333334" height="65.666666666666657"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" translatesAutoresizingMaskIntoConstraints="NO" id="Xr9-dy-2wa">
                                         <rect key="frame" x="0.0" y="0.0" width="130.33333333333334" height="43.333333333333336"/>
@@ -34,7 +34,7 @@
                                                 <nil key="highlightedColor"/>
                                             </label>
                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="751" text="20 Minutes" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZD9-If-NFE">
-                                                <rect key="frame" x="0.0" y="24.000000000000007" width="81" height="19.333333333333336"/>
+                                                <rect key="frame" x="0.0" y="24" width="81" height="19.333333333333329"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                                 <color key="textColor" name="MyBlack"/>
                                                 <nil key="highlightedColor"/>
@@ -42,7 +42,7 @@
                                         </subviews>
                                     </stackView>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="23.06.2023 20:00" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="maI-Tg-FaK">
-                                        <rect key="frame" x="0.0" y="51.333333333333343" width="102" height="14.333333333333329"/>
+                                        <rect key="frame" x="0.0" y="51.333333333333336" width="102" height="14.333333333333336"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="12"/>
                                         <color key="textColor" name="MyBlack"/>
                                         <nil key="highlightedColor"/>
@@ -50,18 +50,21 @@
                                 </subviews>
                             </stackView>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Cmd-Pe-37g">
-                                <rect key="frame" x="208" y="13.333333333333332" width="96" height="61.333333333333343"/>
+                                <rect key="frame" x="196" y="17" width="100" height="80.333333333333329"/>
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="mood-very_happy" translatesAutoresizingMaskIntoConstraints="NO" id="kbj-CW-OEo">
-                                        <rect key="frame" x="30" y="0.0" width="36" height="36"/>
+                                        <rect key="frame" x="32" y="0.0" width="36" height="36"/>
                                         <color key="tintColor" name="MyBlack"/>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="36" id="JwU-7o-cST"/>
                                             <constraint firstAttribute="width" constant="36" id="ToM-r0-AoD"/>
                                         </constraints>
                                     </imageView>
-                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="MoodLabel" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iRB-V3-F0c">
-                                        <rect key="frame" x="7.6666666666666572" y="42" width="81" height="19.333333333333329"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="adsfadfasdfasdf" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iRB-V3-F0c">
+                                        <rect key="frame" x="0.0" y="42" width="100" height="38.333333333333343"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="100" id="I8V-dK-T5e"/>
+                                        </constraints>
                                         <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                         <color key="textColor" name="MyBlack"/>
                                         <nil key="highlightedColor"/>
@@ -74,7 +77,7 @@
                 <color key="backgroundColor" name="MyWhite"/>
                 <constraints>
                     <constraint firstItem="nDy-kJ-8ef" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="12" id="4Pd-ph-z6L"/>
-                    <constraint firstAttribute="trailing" secondItem="nDy-kJ-8ef" secondAttribute="trailing" id="DSW-XR-V9g"/>
+                    <constraint firstAttribute="trailing" secondItem="nDy-kJ-8ef" secondAttribute="trailing" constant="8" id="DSW-XR-V9g"/>
                     <constraint firstItem="nDy-kJ-8ef" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="16" id="VbB-Cf-Ypy"/>
                     <constraint firstAttribute="bottom" secondItem="nDy-kJ-8ef" secondAttribute="bottom" constant="12" id="cH0-NX-5Oc"/>
                     <constraint firstItem="Cmd-Pe-37g" firstAttribute="width" relation="greaterThanOrEqual" secondItem="H2p-sc-9uM" secondAttribute="width" multiplier="0.3" id="zwd-dH-oTh"/>
@@ -89,7 +92,7 @@
                 <outlet property="moodLabel" destination="iRB-V3-F0c" id="rgT-zw-pTg"/>
                 <outlet property="titleLabel" destination="sGe-aD-pRg" id="w2E-Yd-M5N"/>
             </connections>
-            <point key="canvasLocation" x="-24.427480916030532" y="23.943661971830988"/>
+            <point key="canvasLocation" x="-24.427480916030532" y="33.098591549295776"/>
         </tableViewCell>
     </objects>
     <resources>

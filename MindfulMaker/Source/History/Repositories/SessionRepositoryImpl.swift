@@ -11,6 +11,10 @@ class SessionRepositoryImpl: RealmRepository, SessionRepository {
     private func loadObjects() -> Results<SessionObject> {
         return realm.objects(SessionObject.self).sorted(byKeyPath: "startDate", ascending: false)
     }
+    
+    var count: Int {
+        realm.objects(SessionObject.self).count
+    }
         
     func loadAllSessions() -> [MeditationSession] {
         let objects = loadObjects()

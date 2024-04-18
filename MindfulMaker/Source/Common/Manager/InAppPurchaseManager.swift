@@ -1,0 +1,146 @@
+//
+//  InAppPurchaseManager.swift
+//  MindfulMaker
+//
+//  Created by Michael Golenia on 16.04.24.
+//
+
+import Foundation
+import StoreKit
+
+enum Product: String, CaseIterable {
+    case premium = "com.baumapps.timies.premium"
+}
+
+final class InAppPurchaseManager: NSObject, SKProductsRequestDelegate, SKPaymentTransactionObserver, SKRequestDelegate {
+    static let shared = InAppPurchaseManager()
+
+    var products = [SKProduct]()
+    var completion: (() -> Void)?
+    
+    func verifyPurchases() {
+        Product.allCases.forEach({
+            UserDefaults.standard.removeObject(forKey: $0.rawValue)
+        })
+        
+        Task {
+            let currentEntitlements = Transaction.currentEntitlements
+    
+            for await result in currentEntitlements {
+                switch result {
+                case .unverified(_, _):
+                        break
+                    case .verified(let transaction):
+                        if let product = Product(rawValue: transaction.productID) {
+                            UserDefaults.standard.setValue(true, forKey: product.rawValue)
+                            print("Verify Premium purchase")
+                        }
+                }
+            }
+        }
+    }
+    
+    public func fetchProducts(completion: (() -> Void)? = nil) {
+        print(#function)
+        
+        let request = SKProductsRequest(productIdentifiers:
+           Set(Product.allCases.compactMap({ $0.rawValue }))
+        )
+        
+        self.completion = completion
+        
+        request.delegate = self
+        request.start()
+    }
+    
+    public func restorePurchases() {
+        print(#function)
+        SKPaymentQueue.default().add(self)
+        SKPaymentQueue.default().restoreCompletedTransactions()
+    }
+        
+    public func hasPurchased(product: Product) -> Bool {
+        return UserDefaults.standard.bool(forKey: product.rawValue)
+    }
+    
+    public func purchase(product: Product, completion: (() -> Void)? = nil) {
+        // Check if user can make payments
+        guard SKPaymentQueue.canMakePayments() else {
+            print("Cannot make payments")
+            return
+        }
+        
+        guard let storeKitProduct = products.first(where: { $0.productIdentifier == product.rawValue }) else {
+            print("Product \(product.rawValue) not found")
+            return
+        }
+        
+        self.completion = completion
+        
+        // Start Payment request
+        let paymentRequest = SKPayment(product: storeKitProduct)
+        
+        SKPaymentQueue.default().add(self)
+        SKPaymentQueue.default().add(paymentRequest)
+    }
+        
+    func productsRequest(_ request: SKProductsRequest, didReceive response: SKProductsResponse) {
+        print(#function)
+        self.products = response.products
+    }
+    
+    func paymentQueue(_ queue: SKPaymentQueue, updatedTransactions transactions: [SKPaymentTransaction]) {
+        print(#function)
+        transactions.forEach {
+            switch $0.transactionState {
+                case .purchased:
+                    handlePurchasedProduct($0)
+                case .failed:
+                    handleFailedTransaction($0)
+                case .restored:
+                    handleRestoredTransaction($0)
+                case .deferred, .purchasing:
+                    break
+                @unknown default:
+                    break
+                }
+        }
+    }
+    
+    private func handlePurchasedProduct(_ transaction: SKPaymentTransaction) {
+        print(#function)
+        let productIdentifier = transaction.payment.productIdentifier
+        
+        if let product = Product(rawValue: productIdentifier) {
+            UserDefaults.standard.set(true, forKey: product.rawValue)
+            completion?()
+            deliverPurchaseNotificationFor(product: product)
+        }
+        
+        // Finish the transaction
+        SKPaymentQueue.default().finishTransaction(transaction)
+    }
+    
+    private func handleFailedTransaction(_ transaction: SKPaymentTransaction) {
+        print(#function)
+        SKPaymentQueue.default().finishTransaction(transaction)
+    }
+    
+    private func handleRestoredTransaction(_ transaction: SKPaymentTransaction) {
+        print(#function)
+        
+        let productIdentifier = transaction.payment.productIdentifier
+        
+        if let product = Product(rawValue: productIdentifier) {
+            UserDefaults.standard.set(true, forKey: product.rawValue)
+        }
+        
+        SKPaymentQueue.default().finishTransaction(transaction)
+    }
+    
+    private func deliverPurchaseNotificationFor(product: Product?) {
+        guard let product = product else { return }
+            
+        NotificationCenter.default.post(name: K.Notifications.inAppPurchasedNotification, object: product)
+    }
+}

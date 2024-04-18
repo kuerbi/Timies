@@ -15,10 +15,10 @@ struct MeditationSession {
     let startDate: Date
     var duration: Seconds
     var endDate: Date
-    var mood: Mood
+    var mood: Int
     var notes: [Note]
     
-    init(id: String = UUID().uuidString, meditationId: String, name: String, startDate: Date, endDate: Date, duration: Seconds, mood: Mood, notes: [Note]) {
+    init(id: String = UUID().uuidString, meditationId: String, name: String, startDate: Date, endDate: Date, duration: Seconds, mood: Int, notes: [Note]) {
         self.id = id
         self.meditationId = meditationId
         self.name = name

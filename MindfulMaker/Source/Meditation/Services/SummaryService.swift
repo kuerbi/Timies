@@ -18,7 +18,7 @@ protocol SummaryService {
     func numPaused() -> Int
     func prematureTerminated() -> Bool
     func numNotes() -> Int
-    func mood() -> Mood
+//    func mood() -> Mood2
 }
 
 class SummaryServiceImpl: SummaryService {
@@ -60,7 +60,7 @@ class SummaryServiceImpl: SummaryService {
         return noteRepository.countNotes(byMeditationId: meditationService.meditation.id)
     }
     
-    func mood() -> Mood {
-        .calm
-    }
+//    func mood() -> Mood2 {
+//        .calm
+//    }
 }

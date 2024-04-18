@@ -409,6 +409,18 @@
         }
       }
     },
+    "j7D-IK-2kt.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"😊\"; ObjectID = \"j7D-IK-2kt\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "😊"
+          }
+        }
+      }
+    },
     "K6w-2r-scy.configuration.title" : {
       "comment" : "Class = \"UIButton\"; configuration.title = \"Finish\"; ObjectID = \"K6w-2r-scy\";",
       "extractionState" : "extracted_with_value",

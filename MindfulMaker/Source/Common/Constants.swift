@@ -8,20 +8,41 @@
 import UIKit
 
 struct K {
-    static let appName = "Mindful Maker"
+    static let appName = "Timies"
     static let appID = "6474789246"
+    static let bundleIdentifier = "de.goleniamichael.mindfulmaker"
     
     static let animationDuration = 0.25
     static let releaseNumber = 3
-    
     static let cornerRadius = 12.0
+    
+    static var appVersion: String? {
+        if let infoDictionary = Bundle.main.infoDictionary {
+            if let version = infoDictionary["CFBundleShortVersionString"] as? String {
+                return version
+            }
+        }
+        
+        return nil
+    }
+    
+    struct Features {
+        #if RELEASE
+            static let maxHistory = 7
+            static let minSessionsBeforeSeePremium = 7
+        #else
+            static let maxHistory = 7
+            static let minSessionsBeforeSeePremium = 3
+        #endif
+    }
 
     struct Colors {
         static let editableColor = UIColor.systemPurple
         static let myWhite = UIColor(named: "MyWhite")!
         static let myBlack = UIColor(named: "MyBlack")!
-
+        static let premium = UIColor(named: "Premium")!
         static let tintColor = UIColor(named: "TintColor")
+        static let premiumButton = UIColor(named: "PremiumButton")!
     }
     
     struct UserDefaults {
@@ -49,5 +70,6 @@ struct K {
     struct Notifications {
         static let changeInterfaceNotification = NSNotification.Name("changeInterface")
         static let changeLanguageNotification = NSNotification.Name("changeLanguage")
+        static let inAppPurchasedNotification = NSNotification.Name("inAppPurchased")
     }
 }

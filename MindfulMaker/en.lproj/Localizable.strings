@@ -45,7 +45,7 @@
 "Archived Meditations" = "Archive";
 "Interface Style" = "Appeareance";
 
-"AUTHOR_INFO" = "Dear Sir or Madam,\n\nMy name is Michael, and I am the developer of this application. I would like to thank you very much for choosing to use this app. If you are interested in developing your own app, I am at your disposal. You can contact me at the e-mail address michael.golenia2@gmail.com\n\nBest regards,\nMichael";
+"AUTHOR_INFO" = "Dear Sir or Madam,\n\nMy name is Michael, and I am the developer of this application. I would like to thank you very much for choosing to use this app. If you are interested in developing your own app, I am at your disposal. You can contact me at the e-mail address michael@baumapps.com \n\nBest regards,\nMichael";
 
 "NOTE_PLACEHOLDER" = "Enter your thoughts, emotions and insights here...";
 
@@ -57,21 +57,10 @@
 "author_title" = "Developer";
 "author_body" = "Hello, it's Michael, the developer behind this app, extending my heartfelt gratitude for choosing to use it. I'm dedicated to enhancing your experience by tirelessly crafting new features and improvements. Stay tuned every Wednesday for the latest updates.\n\nHave a specific feature in mind? Reach out to us at feature@baumapps.com";
 
+"history_premium_title" = "Thank You 💜";
+"history_premium_body" = "For using %@. You can see %1d out of %1d sessions. Upgrade to Premium to see your full history.";
 
-"whats_new_title" = "What's New?";
-"whats_new_body" =
-"Mindful Notes:
-* Take notes during or after your meditation to capture fleeting insights.
+"restore_purchases" = "Restore Purchases";
 
-Data Sanctuary: 
-* Your data is now encrypted, ensuring only you have access to your meditation journey.
-
-Expanded Emotions:
-* Express yourself with a wider range of emotions to track your post-meditation state.
-
-Enhanced Calm:
-* We've squashed bugs and improved the meditation and end screens for a more peaceful experience.
-
-Clearer Progress:
-* Your stats and history are now separate for easier tracking of your mindfulness journey.
-";
+"inform_update_title" = "New Version";
+"inform_update_body" = "%@ Version %@ is available on AppStore.";

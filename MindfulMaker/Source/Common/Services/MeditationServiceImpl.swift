@@ -149,7 +149,7 @@ class MeditationServiceImpl: MeditationService {
             startDate: startDate!,
             endDate: Date(),
             duration: 10,
-            mood: .unknown,
+            mood: 0,
             notes: []
         )
         
@@ -205,11 +205,11 @@ class MeditationServiceImpl: MeditationService {
     }
     
     
-    func finish(withMood mood: Mood) {
+    func finish(withMood mood: Mood2) {
         // Update Session
         let sessionRepository = container.resolve(SessionRepository.self)!
         
-        meditationSession?.mood = mood
+        meditationSession?.mood = mood.id
         meditationSession?.duration = meditationDuration
     
         sessionRepository.update(meditationSession: meditationSession)

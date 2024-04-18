@@ -61,6 +61,30 @@
         }
       }
     },
+    "8vs-ml-jXZ.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"😐\"; ObjectID = \"8vs-ml-jXZ\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "😐"
+          }
+        }
+      }
+    },
+    "8vs-ml-jXZ.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"8vs-ml-jXZ\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
     "38r-hf-ngb.text" : {
       "comment" : "Class = \"UILabel\"; text = \"Inspired\"; ObjectID = \"38r-hf-ngb\";",
       "extractionState" : "extracted_with_value",
@@ -103,7 +127,7 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Glücklich"
           }
         },
@@ -111,6 +135,18 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Happy"
+          }
+        }
+      }
+    },
+    "dUO-PW-Xac.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Good\"; ObjectID = \"dUO-PW-Xac\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Good"
           }
         }
       }
@@ -129,6 +165,30 @@
     },
     "ei9-lm-hdM.normalTitle" : {
       "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"ei9-lm-hdM\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "FDg-z7-TQH.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"😃\"; ObjectID = \"FDg-z7-TQH\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "😃"
+          }
+        }
+      }
+    },
+    "FDg-z7-TQH.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"FDg-z7-TQH\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
@@ -213,6 +273,30 @@
     },
     "iUM-mW-AAx.normalTitle" : {
       "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"iUM-mW-AAx\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "Kh6-NL-DAl.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"🙂\"; ObjectID = \"Kh6-NL-DAl\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "🙂"
+          }
+        }
+      }
+    },
+    "Kh6-NL-DAl.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"Kh6-NL-DAl\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
@@ -439,6 +523,18 @@
         }
       }
     },
+    "RGL-Bc-K9F.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Overjoyed\"; ObjectID = \"RGL-Bc-K9F\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Overjoyed"
+          }
+        }
+      }
+    },
     "SBP-5J-XJU.configuration.title" : {
       "comment" : "Class = \"UIButton\"; configuration.title = \"💪\"; ObjectID = \"SBP-5J-XJU\";",
       "extractionState" : "extracted_with_value",
@@ -463,6 +559,18 @@
         }
       }
     },
+    "UnW-dG-iBf.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Joyful\"; ObjectID = \"UnW-dG-iBf\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Joyful"
+          }
+        }
+      }
+    },
     "wvs-rM-WsO.text" : {
       "comment" : "Class = \"UILabel\"; text = \"How do you feel?\"; ObjectID = \"wvs-rM-WsO\";",
       "extractionState" : "extracted_with_value",
@@ -477,6 +585,42 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "How do you feel?"
+          }
+        }
+      }
+    },
+    "Xcb-iT-eXg.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Okay\"; ObjectID = \"Xcb-iT-eXg\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Okay"
+          }
+        }
+      }
+    },
+    "ya0-jX-VN5.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"😄\"; ObjectID = \"ya0-jX-VN5\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "😄"
+          }
+        }
+      }
+    },
+    "ya0-jX-VN5.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"ya0-jX-VN5\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
           }
         }
       }

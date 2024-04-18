@@ -50,7 +50,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             window.rootViewController?.present(vc, animated: true) {
                 UserDefaults.standard.setValue(K.releaseNumber, forKey: K.UserDefaults.releaseNumber)
             }
-
         }
     }
 

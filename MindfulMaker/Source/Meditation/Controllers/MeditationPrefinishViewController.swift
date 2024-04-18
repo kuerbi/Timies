@@ -15,8 +15,13 @@ final class MeditationPrefinishViewController: MasterViewController {
     var meditationService: MeditationService!
     var summaryService: SummaryService?
     var noteService: NoteService?
+    var moodService: MoodService?
+    
+    var hasPremium: Bool = false
 
     @IBOutlet weak var moodButton: UIButton!
+    
+    @IBOutlet weak var moodBottomButton: UIButton!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var moodValueLabel: UILabel!
     
@@ -29,75 +34,7 @@ final class MeditationPrefinishViewController: MasterViewController {
     @IBOutlet weak var numPausedLabel: UILabel!
     @IBOutlet weak var terminatedLabel: UILabel!
     @IBOutlet weak var numNotesLabel: UILabel!
-    
-    var mood: Mood = .unknown {
-        didSet {
-            switch mood {
-                case .unknown:
-                    moodButton.setTitle("🙈", for: .normal)
-                    moodValueLabel.text = "No".localized()
-                
-                case .newhappy:
-                    moodButton.setTitle("😊", for: .normal)
-                    moodValueLabel.text = "Happy".localized()
-
-                case .relaxed:
-                    moodButton.setTitle("😌", for: .normal)
-                    moodValueLabel.text = "Relaxed".localized()
-
-                case .calm:
-                    moodButton.setTitle("🧘‍♂️", for: .normal)
-                    moodValueLabel.text = "Calm".localized()
-
-                    
-                case .grateful:
-                    moodButton.setTitle("🙏", for: .normal)
-                    moodValueLabel.text = "Grateful".localized()
-
-               
-                case .connected:
-                    moodButton.setTitle("🌐", for: .normal)
-                    moodValueLabel.text = "Connected".localized()
-
-
-                case .energized:
-                    moodButton.setTitle("💪", for: .normal)
-                    moodValueLabel.text = "Energized".localized()
-
-
-                case .excited:
-                    moodButton.setTitle("🎉", for: .normal)
-                    moodValueLabel.text = "Excited".localized()
-
-
-                case .fulfilled:
-                    moodButton.setTitle("😇", for: .normal)
-                    moodValueLabel.text = "Fulfilled".localized()
-
-
-                case .inspired:
-                    moodButton.setTitle("💡", for: .normal)
-                    moodValueLabel.text = "Inspired".localized()
-
-
-                case .peaceful:
-                    moodButton.setTitle("☮️", for: .normal)
-                    moodValueLabel.text = "Peaceful".localized()
-
-                case .reflective:
-                    moodButton.setTitle("🤔", for: .normal)
-                    moodValueLabel.text = "Reflective".localized()
-
-                case .serene:
-                    moodButton.setTitle("🌿", for: .normal)
-                    moodValueLabel.text = "Serene".localized()
-
-                default:
-                    break
-            }
-        }
-    }
-    
+        
     let titleWords = ["Wonderful".localized(),
                       "Marvelous".localized(),
                       "Fantastic".localized(),
@@ -110,6 +47,8 @@ final class MeditationPrefinishViewController: MasterViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         presentMoodViewController()
+        
+        hasPremium = InAppPurchaseManager.shared.hasPurchased(product: .premium)
         
         noteService?.session = meditationService.meditationSession
         noteService?.meditation = meditationService.meditation
@@ -133,8 +72,8 @@ final class MeditationPrefinishViewController: MasterViewController {
         navigationController?.tabBarController?.tabBar.isHidden = true
                 
         let lastMood = UserDefaults.standard.integer(forKey: K.UserDefaults.mood)
-     
-        mood = Mood(rawValue: lastMood)!
+        
+        changeMood(mood: moodService?.getMoodById(id: lastMood))
     }
     
     
@@ -172,11 +111,19 @@ final class MeditationPrefinishViewController: MasterViewController {
         }
     }
     
-    private func presentMoodViewController() {
-        let vc = MoodViewController()
+    private func changeMood(mood: Mood2?) {
+        guard let mood = mood else { return }
         
-        vc.changeMood = { mood in
-            self.mood = mood
+        moodButton.setTitle(mood.emoticon, for: .normal)
+        moodBottomButton.setTitle(mood.emoticon, for: .normal)
+        moodValueLabel.text = mood.name.localized()
+    }
+    
+    private func presentMoodViewController() {
+        guard let vc = MoodViewController.instance() else { return }
+        
+        vc.changeMood = { moodId in
+            self.changeMood(mood: self.moodService?.getMoodById(id: moodId))
         }
         
         presentBottomSheet(
@@ -210,8 +157,12 @@ final class MeditationPrefinishViewController: MasterViewController {
             navigationController.tabBarController?.selectedIndex = 1
         }
         
-        UserDefaults.standard.set(mood.rawValue, forKey: K.UserDefaults.mood)
+        if let currentMood = moodService?.currentMood {
+            UserDefaults.standard.set(currentMood.id, forKey: K.UserDefaults.mood)
+            
+            meditationService.finish(withMood: currentMood)
+        }
         
-        meditationService.finish(withMood: mood)
+
     }
 }

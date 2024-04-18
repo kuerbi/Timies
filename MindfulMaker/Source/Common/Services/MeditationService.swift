@@ -69,7 +69,7 @@ protocol MeditationService: AnyObject {
     func makeCopyOfMeditation()
     func resetMeditation()
     
-    func finish(withMood mood: Mood)
+    func finish(withMood mood: Mood2)
     func updateMeditation()
     func createMeditation()
     func delete(section: MeditationSection)

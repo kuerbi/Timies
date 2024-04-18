@@ -10,6 +10,7 @@ import RealmSwift
 import Swinject
 import SwinjectStoryboard
 import IQKeyboardManagerSwift
+import StoreKit
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {  
@@ -29,10 +30,19 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         iqKeyboardManager.enable = true
         
+        // In-App Purchases
+        let iap = InAppPurchaseManager.shared
+        
+        SKPaymentQueue.default().add(iap)
+
+        iap.fetchProducts()
+        iap.verifyPurchases()
+        
+        
+                
         return true
     }
     
-
     // MARK: UISceneSession Lifecycle
 
     func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
@@ -46,6 +56,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // If any sessions were discarded while the application was not running, this will be called shortly after application:didFinishLaunchingWithOptions.
         // Use this method to release any resources that were specific to the discarded scenes, as they will not return.
        
+    }
+    func applicationWillTerminate(_ application: UIApplication) {
+       // Remove the observer.
+        SKPaymentQueue.default().remove(InAppPurchaseManager.shared)
     }
     
     private func setUserDefaults() {
@@ -70,10 +84,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         defaults.register(defaults: defaultValues)
         
-        #if DEBUG
-            UserDefaults.standard.setValue(2, forKey: K.UserDefaults.releaseNumber)
-        #endif
- 
+//        #if DEBUG
+//            UserDefaults.standard.setValue(2, forKey: K.UserDefaults.releaseNumber)
+//        #endif
     }
 }
 

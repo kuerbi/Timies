@@ -13,7 +13,7 @@ struct MeditationSessionDTO {
     let name: String
     let startDate: Date
     let duration: Seconds
-    let mood: Mood
+    let mood: Int
     let endDate: Date
     let notes: [Note]
     

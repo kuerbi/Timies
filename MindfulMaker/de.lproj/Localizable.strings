@@ -106,7 +106,7 @@
 "Feedback" = "Feedback";
 "Check out this great meditation app." = "Probiere diese tolle Meditations-App aus.";
 
-"AUTHOR_INFO" = "Sehr geehrte Damen und Herren,\n\nmein Name ist Michael, und ich bin der Entwickler dieser Anwendung. Ich möchte Ihnen meinen herzlichen Dank aussprechen, dass Sie sich für die Nutzung dieser App entschieden haben. Sollten Sie Interesse an der Entwicklung einer eigenen App haben, stehe ich Ihnen gerne zur Verfügung. Sie können mich unter der E-Mail-Adresse michael.golenia2@gmail.com kontaktieren\n\nMit freundlichen Grüßen,\nMichael";
+"AUTHOR_INFO" = "Sehr geehrte Damen und Herren,\n\nmein Name ist Michael, und ich bin der Entwickler dieser Anwendung. Ich möchte Ihnen meinen herzlichen Dank aussprechen, dass Sie sich für die Nutzung dieser App entschieden haben. Sollten Sie Interesse an der Entwicklung einer eigenen App haben, stehe ich Ihnen gerne zur Verfügung. Sie können mich unter der E-Mail-Adresse michael@baumapps.com kontaktieren\n\nMit freundlichen Grüßen,\nMichael";
 
 "Good Start" = "Guter Start";
 "Good Morning" = "Guten Morgen";
@@ -131,6 +131,7 @@
 "Energized" = "Aktiviert";
 "Excited" = "Aufgeregt";
 "Fulfilled" = "Erfüllt";
+"Overjoyed" = "Überglücklich";
 "Grateful" = "Dankbar";
 "Happy" = "Glücklich";
 "Inspired" = "Inspriert";
@@ -140,7 +141,6 @@
 "Serene" = "Gelassen";
 "Yes" = "Ja";
 "No" = "Nein";
-
 
 "author_title" = "Entwickler";
 "author_body"=
@@ -152,20 +152,15 @@ Bleib jeden Mittwoch dran, um die neuesten Updates zu erhalten.
 Hast du bestimmte Funktion im Sinn? Wende dich an feature@baumapps.com
 ";
 
-"whats_new_title" = "What's New?";
-"whats_new_body" = 
-"Achtsame Notizen:
-* Machen dir während oder nach der Meditation Notizen, um flüchtige Erkenntnisse festzuhalten.
+"history_premium_title" = "Vielen Dank 💜";
+"history_premium_body" = "Für die Verwendung von %@. Du kannst %1d von %1d Sitzungen sehen. Upgrade auf Premium, um deinen gesamten Verlauf zu sehen.";
 
-Daten-Schutzraum:
-* Deine Daten sind jetzt verschlüsselt, so dass nur du Zugriff auf deine Meditationsreise hast.
+"restore_purchases" = "Käufe wiederherstellen";
 
-Erweiterte Emotionen:
-* Drücke dich mit einer breiteren Palette von Emotionen aus, um deinen Zustand nach der Meditation zu verfolgen.
+"inform_update_title" = "Neues Update";
+"inform_update_body" = "%@ Version %@ ist im AppStore verfügbar.";
 
-Verbessertes Calm:
-* Wir haben Bugs beseitigt und die Meditations- und Endbildschirme verbessert, um ein ruhigeres Erlebnis zu ermöglichen.
+"Not Now" = "Nicht Jetzt";
+"Update" = "Aktualisieren";
 
-Übersichtlicherer Fortschritt:
-* Deine Statistiken und der Verlauf sind jetzt getrennt, damit du deine Achtsamkeitsreise leichter verfolgen kannst.
-";
+"Buy Premium" = "Premium Kaufen";

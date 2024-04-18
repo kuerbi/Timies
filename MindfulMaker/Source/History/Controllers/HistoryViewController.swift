@@ -16,20 +16,39 @@ class HistoryViewController: UIViewController {
     
     var sessionRepository: SessionRepository!
     var meditationService: MeditationService!
+    var moodService: MoodService!
+    var premiumHeaderClosed: Bool = false
     
     var sessions: [MeditationSession] = []
     let dateFormatter = DateFormatter()
+    
+    private var hasPremium: Bool {
+        InAppPurchaseManager.shared.hasPurchased(product: .premium)
+    }
+    
+    private var shouldSeePremiumHeader: Bool {
+        return !premiumHeaderClosed && !hasPremium && sessions.count >= K.Features.minSessionsBeforeSeePremium
+    }
         
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+    
         setupTableView()
         
+        NotificationCenter.default.addObserver(forName: K.Notifications.inAppPurchasedNotification, object: nil, queue: nil) { notification in
+            self.tableView.reloadData()
+        }
+    
         dateFormatter.dateFormat = "date_time_format_from".localized()
+    }
+    
+    deinit {
+        NotificationCenter.default.removeObserver(self)
     }
     
     private func setupTableView() {
         tableView.backgroundColor = UIColor.clear
+        tableView.contentInsetAdjustmentBehavior = .never
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(UINib(nibName: HistoryCell.identifier, bundle: nil), forCellReuseIdentifier: HistoryCell.identifier)
@@ -37,6 +56,10 @@ class HistoryViewController: UIViewController {
         tableView.separatorStyle = .none
         tableView.showsVerticalScrollIndicator = false
         tableView.showsHorizontalScrollIndicator = false
+        
+        if #available(iOS 15.0, *) {
+            tableView.sectionHeaderTopPadding = 0
+        }
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -50,14 +73,36 @@ class HistoryViewController: UIViewController {
             self.tableView.reloadData()
         }
         
+        
         // so that we don't go back to history again
         meditationService.changeState(.none)
     }
 }
 
 extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        if shouldSeePremiumHeader && !premiumHeaderClosed {
+            let headerView = Bundle.main.loadNibNamed("HistoryPurchaseHeaderView", owner: nil, options: nil)?.first as! HistoryPurchaseHeaderView
+            
+            headerView.configure(numSessions: min(sessions.count, K.Features.maxHistory), numMaxSessions: sessions.count)
+            
+            headerView.closeView = {
+                self.premiumHeaderClosed = true
+                tableView.reloadData()
+            }
+             
+            return headerView
+        }
+        
+        return nil
+    }
+    
+    func tableView(_ tableView: UITableView, estimatedHeightForHeaderInSection section: Int) -> CGFloat {
+        return shouldSeePremiumHeader ? HistoryPurchaseHeaderView.height : 0
+    }
+    
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return sessions.count
+        return hasPremium ? sessions.count : min(sessions.count, K.Features.maxHistory)
     }
 
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
@@ -69,7 +114,7 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
         
         let session = sessions[indexPath.row]
         
-        cell.configure(with: session, dateFormatter: dateFormatter)
+        cell.configure(with: session, mood: moodService.getMoodById(id: session.mood)!, dateFormatter: dateFormatter)
         
         return cell
     }

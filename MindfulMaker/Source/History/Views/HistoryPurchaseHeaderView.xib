@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB" customClass="HistoryPurchaseHeaderView" customModule="MindfulMaker" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Y5r-0G-1Wr" userLabel="Body">
+                    <rect key="frame" x="0.0" y="16" width="393" height="820"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalCentering" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="eSH-He-BCp">
+                            <rect key="frame" x="16" y="24" width="361" height="772"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Thank You ♥️" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wh5-Z1-RB3" userLabel="Title">
+                                    <rect key="frame" x="0.0" y="0.0" width="361" height="33.666666666666664"/>
+                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="28"/>
+                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Für die Verwendung von %@. Du kannst %1d von %1d Sitzungen sehen. Upgrade auf Premium, um deinen gesamten Verlauf zu sehen." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xkD-kU-JIe" userLabel="Body">
+                                    <rect key="frame" x="0.0" y="340.66666666666669" width="361" height="81.333333333333314"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dgz-07-HRJ">
+                                    <rect key="frame" x="0.0" y="720" width="361" height="52"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="52" id="HT9-l4-Pat"/>
+                                    </constraints>
+                                    <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <state key="normal" title="Button"/>
+                                    <buttonConfiguration key="configuration" style="plain" title="Buy Premium">
+                                        <backgroundConfiguration key="background" cornerRadius="16">
+                                            <color key="backgroundColor" name="PremiumButton"/>
+                                        </backgroundConfiguration>
+                                    </buttonConfiguration>
+                                    <connections>
+                                        <action selector="buyPremiumButtonTouchUpInside:" destination="iN0-l3-epB" eventType="touchUpInside" id="hi9-8I-3fh"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                        </stackView>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="bottom" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MvH-p1-hvN">
+                            <rect key="frame" x="335.33333333333331" y="0.0" width="57.666666666666686" height="52.333333333333336"/>
+                            <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" image="xmark.circle" catalog="system">
+                                <directionalEdgeInsets key="contentInsets" top="16" leading="16" bottom="16" trailing="16"/>
+                            </buttonConfiguration>
+                            <connections>
+                                <action selector="closeButtonTouchUpInside:" destination="iN0-l3-epB" eventType="touchUpInside" id="e0b-YH-ihH"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" name="Premium"/>
+                    <constraints>
+                        <constraint firstItem="MvH-p1-hvN" firstAttribute="top" secondItem="Y5r-0G-1Wr" secondAttribute="top" id="Gyf-Y4-loH"/>
+                        <constraint firstAttribute="trailing" secondItem="MvH-p1-hvN" secondAttribute="trailing" id="HlT-g4-ENs"/>
+                        <constraint firstItem="eSH-He-BCp" firstAttribute="leading" secondItem="Y5r-0G-1Wr" secondAttribute="leading" constant="16" id="W01-de-3ZO"/>
+                        <constraint firstItem="eSH-He-BCp" firstAttribute="top" secondItem="Y5r-0G-1Wr" secondAttribute="top" constant="24" id="fLu-8r-Bux"/>
+                        <constraint firstAttribute="trailing" secondItem="eSH-He-BCp" secondAttribute="trailing" constant="16" id="feF-Me-p29"/>
+                        <constraint firstAttribute="bottom" secondItem="eSH-He-BCp" secondAttribute="bottom" constant="24" id="yCn-CY-aHI"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <constraints>
+                <constraint firstItem="Y5r-0G-1Wr" firstAttribute="width" secondItem="iN0-l3-epB" secondAttribute="width" id="1gD-F0-BKM"/>
+                <constraint firstAttribute="bottom" secondItem="Y5r-0G-1Wr" secondAttribute="bottom" constant="16" id="Pof-65-ywG"/>
+                <constraint firstItem="Y5r-0G-1Wr" firstAttribute="centerX" secondItem="iN0-l3-epB" secondAttribute="centerX" id="QK6-hY-pxm"/>
+                <constraint firstItem="Y5r-0G-1Wr" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" constant="16" id="aYz-M5-061"/>
+                <constraint firstItem="Y5r-0G-1Wr" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="fPd-nK-UP1"/>
+            </constraints>
+            <connections>
+                <outlet property="bodyLabel" destination="xkD-kU-JIe" id="72u-kY-JB4"/>
+                <outlet property="bodyView" destination="Y5r-0G-1Wr" id="qgQ-9S-crU"/>
+                <outlet property="buyPremiumButton" destination="Dgz-07-HRJ" id="Ebi-6W-MoD"/>
+                <outlet property="titleLabel" destination="wh5-Z1-RB3" id="Wh0-sX-IzJ"/>
+            </connections>
+            <point key="canvasLocation" x="-22.137404580152669" y="-115.49295774647888"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="xmark.circle" catalog="system" width="128" height="123"/>
+        <namedColor name="Premium">
+            <color red="0.62000000476837158" green="0.84299999475479126" blue="0.84700000286102295" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <namedColor name="PremiumButton">
+            <color red="0.0" green="0.80800002813339233" blue="0.81999999284744263" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+    </resources>
+</document>

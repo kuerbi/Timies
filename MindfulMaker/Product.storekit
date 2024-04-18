@@ -1,0 +1,161 @@
+{
+  "identifier" : "94FEA03E",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "6498791578",
+      "localizations" : [
+        {
+          "description" : "This unlocks all premium features",
+          "displayName" : "Premium",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Schaltet alle Premium Features frei.",
+          "displayName" : "Premium Features",
+          "locale" : "de"
+        }
+      ],
+      "productID" : "com.baumapps.timies.premium",
+      "referenceName" : "Premium Features",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6474789246",
+    "_developerTeamID" : "7CA8C4HRX4",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 735071098.39172995,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Subscription Status"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Transaction"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Manage Subscriptions Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Refund Request Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Offer Code Redeem Sheet"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "21477576",
+      "localizations" : [
+
+      ],
+      "name" : "Premium",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "3.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6498720602",
+          "introductoryOffer" : null,
+          "localizations" : [
+
+          ],
+          "productID" : "timies.premium.month",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Premium Month",
+          "subscriptionGroupID" : "21477576",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "0.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6498720561",
+          "introductoryOffer" : null,
+          "localizations" : [
+
+          ],
+          "productID" : "timies.premium.week",
+          "recurringSubscriptionPeriod" : "P1W",
+          "referenceName" : "Premium Week",
+          "subscriptionGroupID" : "21477576",
+          "type" : "RecurringSubscription"
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "24.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6498720701",
+          "introductoryOffer" : null,
+          "localizations" : [
+
+          ],
+          "productID" : "timies.premium.year",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Premium Year",
+          "subscriptionGroupID" : "21477576",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

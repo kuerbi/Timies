@@ -10,6 +10,7 @@ import BottomSheet
 import StoreKit
 
 enum SettingsOptionType {
+    case premiumCell
     case valueCell(model: SettingsValueOption)
     case switchCell(model: SettingsSwitchOption)
     case linkCell(model: SettingsLinkOption)
@@ -34,6 +35,10 @@ final class SettingsViewController: MasterViewController {
         
     var models: [Section] = []
     
+    var hasPremium: Bool = false
+    
+    var observer: Any?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -41,8 +46,21 @@ final class SettingsViewController: MasterViewController {
         
         setupTableView()
         configureModel()
-    }
         
+        hasPremium = InAppPurchaseManager.shared.hasPurchased(product: .premium)
+        
+        observer = NotificationCenter.default.addObserver(forName: K.Notifications.inAppPurchasedNotification, object: nil, queue: nil) { notification in
+            self.hasPremium = InAppPurchaseManager.shared.hasPurchased(product: .premium)
+            self.tableView.reloadData()
+        }
+    }
+    
+    deinit {
+        if let observer = observer {
+            NotificationCenter.default.removeObserver(observer)
+        }
+    }
+    
     private func configureModel() {
         let langValue = Locale.current.localizedString(forIdentifier: settingsService.language!.identifier)
         
@@ -63,6 +81,9 @@ final class SettingsViewController: MasterViewController {
                             value: settingsService.interfaceStyle.stringValue(),
                             handler: interfaceHandler)
                     ),
+                    .linkCell(model: SettingsLinkOption(title: "restore_purchases".localized(), handler: {
+                        InAppPurchaseManager.shared.restorePurchases()
+                    }))
 //                    .switchCell(
 //                        model: SettingsSwitchOption(
 //                            title: "Notifications",
@@ -102,13 +123,23 @@ final class SettingsViewController: MasterViewController {
             Section(title: "Info".localized(), options: [
                 .linkCell(model: SettingsLinkOption(title: "Author".localized()) {
                     let vc = AuthorViewController()
-                    vc.configure(title: "author_title".localized(), body: "author_body".localized())
+                                        
+                    vc.configure(
+                        title: "author_title".localized(),
+                        body: "author_body".localized()
+                    )
+                    
                     vc.show()
                 }),
                 .linkCell(model: SettingsLinkOption(title: "Licenses".localized()) {
                     self.performSegue(withIdentifier: K.Segues.goToLicenses, sender: self)
                 }),
-            ])
+            ]),
+            Section(
+                title: "", options: [
+                    .premiumCell
+                ]
+            )
         ]
     }
     
@@ -116,6 +147,7 @@ final class SettingsViewController: MasterViewController {
         view.addSubview(tableView)
         
         tableView.register(UINib(nibName: SettingsLinkViewCell.identifier, bundle: nil), forCellReuseIdentifier: SettingsLinkViewCell.identifier)
+        tableView.register(UINib(nibName: BuyPremiumCell.identifier, bundle: nil), forCellReuseIdentifier: BuyPremiumCell.identifier)
         tableView.register(UINib(nibName: SettingsValueViewCell.identifier, bundle: nil), forCellReuseIdentifier: SettingsValueViewCell.identifier)
         tableView.register(UINib(nibName: SettingsSwitchViewCell.identifier, bundle: nil), forCellReuseIdentifier: SettingsSwitchViewCell.identifier)
         
@@ -175,7 +207,7 @@ extension SettingsViewController: UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 52.0
+        return indexPath.section != models.count - 1 ? 52 : (hasPremium ? 0 : BuyPremiumCell.height)
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -209,7 +241,12 @@ extension SettingsViewController: UITableViewDataSource {
                 cell.configure(with: model)
                 
                 return cell
-        }
+            
+            case .premiumCell:
+                let cell = tableView.dequeueReusableCell(withIdentifier: BuyPremiumCell.identifier, for: indexPath) as! BuyPremiumCell
+                    cell.isHidden = hasPremium
+                return cell
+            }
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
@@ -224,6 +261,8 @@ extension SettingsViewController: UITableViewDataSource {
                 _ = model.handler(model.isOn)
             case .linkCell(model: let model):
                 _ = model.handler()
+            default:
+                break
         }
     }
 }

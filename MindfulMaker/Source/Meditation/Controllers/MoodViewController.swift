@@ -6,14 +6,44 @@
 //
 
 import UIKit
+import SwinjectStoryboard
 
 class MoodViewController: UIViewController {
-    var changeMood: ((_: Mood) -> Void)?
+    var changeMood: ((_: Int) -> Void)?
+    
+    @IBOutlet var premiumButtons: [UIButton]!
+    
+    var hasPremium: Bool = false
+    
+    private var observer: Any?
+    var moodService: MoodService!
+    
 
+    static func instance() -> MoodViewController? {
+        return SwinjectStoryboard.defaultContainer.resolve(self)
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        preferredContentSize.height = 365
+        preferredContentSize.height = 476
+        
+        hasPremium = InAppPurchaseManager.shared.hasPurchased(product: .premium)
+        
+        if !hasPremium {
+            premiumButtons.forEach { $0.alpha = 0.5 }
+        }
+                
+        observer = NotificationCenter.default.addObserver(forName: K.Notifications.inAppPurchasedNotification, object: nil, queue: nil) { notification in
+            self.hasPremium = InAppPurchaseManager.shared.hasPurchased(product: .premium)
+            self.premiumButtons.forEach { $0.alpha = 1.0 }
+        }
+    }
+    
+    deinit {
+        if let observer = observer {
+            NotificationCenter.default.removeObserver(observer)
+        }
     }
     
     init() {
@@ -24,13 +54,27 @@ class MoodViewController: UIViewController {
         fatalError("Not implemented")
     }
     
-    
     @IBAction func moodButtonTouchUpInside(_ sender: UIButton) {
-        if let mood = Mood(rawValue: sender.tag) {
-            changeMood?(mood)
-        }
+        let moodId = sender.tag
         
-        dismiss(animated: true)
+        guard let mood = moodService.getMoodById(id: moodId) else { return }
+        
+            if hasPremium {
+                changeMood?(moodId)
+                dismiss(animated: true)
+                return
+            }
+            
+            if !mood.isPremium && !hasPremium {
+                changeMood?(moodId)
+                dismiss(animated: true)
+                return
+            }
+            
+            if mood.isPremium && !hasPremium {
+                let vc = EmotionBuyPremiumViewController()
+                present(vc, animated: true)
+            }
     }
     
     

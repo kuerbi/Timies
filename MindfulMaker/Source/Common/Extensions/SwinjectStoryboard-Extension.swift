@@ -89,6 +89,17 @@ extension SwinjectStoryboard {
         }
                 
                 
+        defaultContainer.register(MoodService.self) { r in
+            let vc = MoodServiceImpl()
+            
+            return vc
+        }
+        
+        defaultContainer.register(InformerService.self) { r in
+            let vc = InformerServiceImpl()
+            
+            return vc
+        }
         
         defaultContainer.register(NoteViewController.self) { r in
             let vc = NoteViewController()
@@ -99,16 +110,27 @@ extension SwinjectStoryboard {
             return vc
         }
         
+        defaultContainer.register(MoodViewController.self) { r in
+            let vc = MoodViewController()
+            
+            vc.moodService = r.resolve(MoodService.self)
+            
+            return vc
+        }
+        
+        defaultContainer.storyboardInitCompleted(MyTabBarController.self) { r, vc in
+            vc.informerService = r.resolve(InformerService.self)
+            vc.settingsService = r.resolve(SettingsService.self)
+        }
+        
         defaultContainer.storyboardInitCompleted(MeditationOverviewViewController.self) { r, vc in
             vc.repository = r.resolve(MeditationRepository.self)
             vc.meditationService = r.resolve(MeditationService.self)
         }
         
-        
         defaultContainer.storyboardInitCompleted(MeditationDetailViewController.self) { r, vc in
             vc.meditationService = r.resolve(MeditationService.self)
         }
-        
         
         defaultContainer.storyboardInitCompleted(MeditationViewController.self) { r, vc in
             vc.meditationService = r.resolve(MeditationService.self)
@@ -118,6 +140,7 @@ extension SwinjectStoryboard {
         defaultContainer.storyboardInitCompleted(HistoryViewController.self) { r, vc in
             vc.sessionRepository = r.resolve(SessionRepository.self)
             vc.meditationService = r.resolve(MeditationService.self)
+            vc.moodService = r.resolve(MoodService.self)
         }
         
         defaultContainer.storyboardInitCompleted(StatsViewController.self) { r, vc in
@@ -129,6 +152,7 @@ extension SwinjectStoryboard {
             vc.meditationService = r.resolve(MeditationService.self)
             vc.summaryService = r.resolve(SummaryService.self)
             vc.noteService = r.resolve(NoteService.self)
+            vc.moodService = r.resolve(MoodService.self)
         }
         
         defaultContainer.storyboardInitCompleted(ArchivedMeditationsViewController.self) { r, vc in

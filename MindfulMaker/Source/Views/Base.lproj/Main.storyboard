@@ -203,12 +203,12 @@
         <!--History-->
         <scene sceneID="5oD-OG-3rK">
             <objects>
-                <viewController storyboardIdentifier="HistoryView" title="History" id="ezR-cT-ySH" customClass="HistoryViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="HistoryView" title="History" automaticallyAdjustsScrollViewInsets="NO" id="ezR-cT-ySH" customClass="HistoryViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="xkO-JJ-uv1">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="5Lj-4N-TEe">
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" contentInsetAdjustmentBehavior="never" bouncesZoom="NO" dataMode="prototypes" style="plain" separatorStyle="default" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" contentViewInsetsToSafeArea="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5Lj-4N-TEe">
                                 <rect key="frame" x="16" y="116" width="343" height="502"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </tableView>
@@ -633,13 +633,13 @@
                                 </constraints>
                             </view>
                             <stackView opaque="NO" contentMode="scaleToFill" horizontalCompressionResistancePriority="751" axis="vertical" distribution="equalCentering" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="L0n-J2-qCZ" userLabel="Bottom Stack View">
-                                <rect key="frame" x="16" y="509" width="343" height="41"/>
+                                <rect key="frame" x="16" y="496" width="343" height="54"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleAspectFit" distribution="equalSpacing" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="ATt-xx-c59" userLabel="Moods Stack View">
-                                        <rect key="frame" x="148.5" y="0.0" width="46" height="41"/>
+                                        <rect key="frame" x="124.5" y="0.0" width="94" height="54"/>
                                         <subviews>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TAB-xq-OaD" userLabel="NoteButton">
-                                                <rect key="frame" x="0.0" y="0.0" width="46" height="41"/>
+                                                <rect key="frame" x="0.0" y="6.5" width="46" height="41"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" image="note.text.badge.plus" catalog="system">
                                                     <backgroundConfiguration key="background"/>
@@ -649,6 +649,17 @@
                                                 <connections>
                                                     <action selector="noteButtonTouchUpInside:" destination="vVO-As-tjC" eventType="touchUpInside" id="v7P-zs-p5z"/>
                                                     <action selector="notesButtonPressed:" destination="Nvx-3O-cOz" eventType="touchUpInside" id="abR-tn-ogb"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="j7D-IK-2kt" userLabel="MoodButton">
+                                                <rect key="frame" x="54" y="0.0" width="40" height="54"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="35"/>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                <state key="normal" title="😊"/>
+                                                <connections>
+                                                    <action selector="moodButtonDown:" destination="vVO-As-tjC" eventType="touchUpInside" id="fqG-SZ-YHg"/>
+                                                    <action selector="noteButtonTouchUpInside:" destination="vVO-As-tjC" eventType="touchUpInside" id="gxD-tt-Dxn"/>
+                                                    <action selector="notesButtonPressed:" destination="Nvx-3O-cOz" eventType="touchUpInside" id="75w-gm-oby"/>
                                                 </connections>
                                             </button>
                                         </subviews>
@@ -707,6 +718,7 @@
                     <connections>
                         <outlet property="durationLabel" destination="Eln-B0-1D8" id="3A4-Wm-3vL"/>
                         <outlet property="meditationNameLabel" destination="GXt-8U-YOk" id="QGi-wZ-nKb"/>
+                        <outlet property="moodBottomButton" destination="j7D-IK-2kt" id="04N-dn-w5c"/>
                         <outlet property="moodButton" destination="1ar-yY-XeM" id="h0z-hR-8A7"/>
                         <outlet property="moodValueLabel" destination="l2x-7g-L2R" id="wez-89-brS"/>
                         <outlet property="numMeditatedLabel" destination="8Ii-jh-iJz" id="zy9-KJ-FYQ"/>

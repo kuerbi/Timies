@@ -1,0 +1,96 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "2Q3-tx-Crj.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Premium\"; ObjectID = \"2Q3-tx-Crj\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premium"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Premium"
+          }
+        }
+      }
+    },
+    "836-k9-pKi.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"* This doen't include content like sounds, meditations, timers, musics etc.\"; ObjectID = \"836-k9-pKi\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dies beinhaltet keine Inhalte wie Sounds, Meditationen, Timer, Musik usw."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "* This doen't include content like sounds, meditations, timers, musics etc."
+          }
+        }
+      }
+    },
+    "sh4-ST-4XI.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"Buy Premium\"; ObjectID = \"sh4-ST-4XI\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premium Kaufen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Buy Premium"
+          }
+        }
+      }
+    },
+    "sh4-ST-4XI.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"sh4-ST-4XI\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Button"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "SYU-kt-VCZ.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"What you will get\\n- All Moods 😃\\n- Full History 🕒\\n- All Future Features* 😎\"; ObjectID = \"SYU-kt-VCZ\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was du bekommst\n- Alle Stimmungen 😃\n- Vollständiger Verlauf 🕒\n- Alle zukünftigen Funktionen* 😎"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "What you will get\n- All Moods 😃\n- Full History 🕒\n- All Future Features* 😎"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

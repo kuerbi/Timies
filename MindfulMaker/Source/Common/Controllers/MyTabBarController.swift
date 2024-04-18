@@ -7,13 +7,57 @@
 
 import UIKit
 import IQKeyboardManagerSwift
+import SwinjectStoryboard
 
 class MyTabBarController: UITabBarController {
-    let settingsService = SettingsService()
+    var settingsService: SettingsService?
+    var informerService: InformerService?
+    var timer: Timer?
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
         tabBar.tintColor = K.Colors.tintColor
+        
+        showNewUpdatesIfExists()
+        
+        // Prüfe jeden Tag auf neue Version
+        timer = Timer.scheduledTimer(withTimeInterval: 60 * 60 * 24, repeats: true) { timer in
+            self.showNewUpdatesIfExists()
+        }
+    }
+    
+    private func showNewUpdatesIfExists() {
+        self.informerService?.checkForNewVersion() { hasUpdate, version in
+            if hasUpdate {
+                self.showMessage(version: version)
+            }
+        }
+    }
+    
+    deinit {
+        timer?.invalidate()
+        timer = nil
+    }
+    
+    private func showMessage(version: String) {
+        guard let appVersion = K.appVersion else { return }
+        
+        print("Show Update Message")
+        
+        let alert = UIAlertController(title: "inform_update_title".localized(), message: String(format: "inform_update_body".localized(), K.appName, version), preferredStyle: .alert)
+        
+        alert.addAction(UIAlertAction(title: "Not Now".localized(), style: .default, handler: { _ in
+            self.dismiss(animated: true)
+        }))
+        
+        alert.addAction(UIAlertAction(title: "Update".localized(), style: .default, handler: { _ in
+            if let appStoreURL = URL(string: "itms-apps://itunes.apple.com/app/\(K.appID)") {
+                UIApplication.shared.open(appStoreURL, options: [:], completionHandler: nil)
+            }
+            self.dismiss(animated: false)
+        }))
+        
+        self.present(alert, animated: true, completion: nil)
     }
 }

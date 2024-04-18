@@ -1,0 +1,78 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "VgZ-Nu-3Cj.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Premium Feature\"; ObjectID = \"VgZ-Nu-3Cj\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premium Feature"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Premium Feature"
+          }
+        }
+      }
+    },
+    "vzb-nM-wbx.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"You need premium for this emotion.\"; ObjectID = \"vzb-nM-wbx\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Für diese Emotion brauchst du Premium."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You need premium for this emotion."
+          }
+        }
+      }
+    },
+    "Wlx-lq-4bF.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"Buy Premium\"; ObjectID = \"Wlx-lq-4bF\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premium Kaufen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Buy Premium"
+          }
+        }
+      }
+    },
+    "Wlx-lq-4bF.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"Wlx-lq-4bF\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Button"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
