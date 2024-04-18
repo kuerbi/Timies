@@ -16,7 +16,7 @@
         },
         {
           "description" : "Schaltet alle Premium Features frei.",
-          "displayName" : "Premium Features",
+          "displayName" : "Premium",
           "locale" : "de"
         }
       ],
@@ -29,7 +29,7 @@
     "_applicationInternalID" : "6474789246",
     "_developerTeamID" : "7CA8C4HRX4",
     "_failTransactionsEnabled" : false,
-    "_lastSynchronizedDate" : 735071098.39172995,
+    "_lastSynchronizedDate" : 735124742.28077996,
     "_locale" : "en_US",
     "_storefront" : "USA",
     "_storeKitErrors" : [
