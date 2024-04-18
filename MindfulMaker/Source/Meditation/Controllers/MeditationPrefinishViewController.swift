@@ -150,15 +150,13 @@ final class MeditationPrefinishViewController: MasterViewController {
                 
         vc.show()
         
-        vc.configure(title: "prefinish_cancel_title", body: "prefinish_cancel_body", tipp: "prefinish_cancel_tipp")
+        vc.configure(title: "prefinish_cancel_title".localized(), body: "prefinish_cancel_body".localized(), tipp: "prefinish_cancel_tipp".localized())
 
         vc.actionPressed = { action in
             if action == .yes {
                 self.cancelMeditation()
             }
         }
-        
- 
     }
     
     private func cancelMeditation() {
