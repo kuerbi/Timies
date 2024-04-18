@@ -51,6 +51,7 @@ class MeditationServiceImpl: MeditationService {
     private var endDate: Date?
     
     var audioService: AudioService
+    var summaryService: SummaryService
     
     var isInterrupted: Bool = false
     
@@ -58,8 +59,9 @@ class MeditationServiceImpl: MeditationService {
     
     var endedEarly: Bool = false
                 
-    required init(audioService: AudioService, repository: MeditationRepository) {
+    required init(audioService: AudioService, summaryService: SummaryService, repository: MeditationRepository) {
         self.audioService = audioService
+        self.summaryService = summaryService
         self.repository = repository
     }
         
@@ -150,7 +152,10 @@ class MeditationServiceImpl: MeditationService {
             endDate: Date(),
             duration: 10,
             mood: 0,
-            notes: []
+            notes: [],
+            numPaused: summaryService.numPaused(),
+            canceled: false,
+            canceledReason: nil
         )
         
         sessionRepository.save(meditationSession: meditationSession)
@@ -262,8 +267,11 @@ class MeditationServiceImpl: MeditationService {
     func cancel() {
         endMeditation()
         
-        if let meditationSession = meditationSession {
+        if var meditationSession = meditationSession {
             let sessionRepository = container.resolve(SessionRepository.self)!
+            
+            meditationSession.canceled = true
+            
             sessionRepository.delete(byId: meditationSession.id)
         }
         

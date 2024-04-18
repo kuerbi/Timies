@@ -19,8 +19,9 @@ struct MeditationSession {
     var mood: Int
     var notes: [Note]
     var canceled: Bool
+    var canceledReason: String?
 
-    init(id: String = UUID().uuidString, meditationId: String, name: String, startDate: Date, endDate: Date, duration: Seconds, mood: Int, notes: [Note], numPaused: Int, canceled: Bool) {
+    init(id: String = UUID().uuidString, meditationId: String, name: String, startDate: Date, endDate: Date, duration: Seconds, mood: Int, notes: [Note], numPaused: Int, canceled: Bool, canceledReason: String?) {
         self.id = id
         self.meditationId = meditationId
         self.name = name
@@ -31,6 +32,7 @@ struct MeditationSession {
         self.notes = notes
         self.numPaused = numPaused
         self.canceled = canceled
+        self.canceledReason = canceledReason
     }
     
     func toObject() -> SessionObject {
@@ -44,6 +46,7 @@ struct MeditationSession {
         object.startDate = startDate
         object.endDate = endDate
         object.canceled = canceled
+        object.cancelReason = canceledReason
         object.numPaused = numPaused
         
        // object.notes = notes.map({ note in note.toObject() }))

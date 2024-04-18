@@ -43,6 +43,7 @@ extension SwinjectStoryboard {
         defaultContainer.register(MeditationService.self) { r in
             let vc = MeditationServiceImpl(
                 audioService: r.resolve(AudioService.self)!,
+                summaryService: r.resolve(SummaryService.self)!,
                 repository: r.resolve(MeditationRepository.self)!
             )
         
@@ -86,8 +87,10 @@ extension SwinjectStoryboard {
                 noteRepository: r.resolve(NoteRepository.self)!
             )
             return vc
+        }.initCompleted { r, c in
+            var child = c
+            child.meditationService = r.resolve(MeditationService.self)!
         }
-                
                 
         defaultContainer.register(MoodService.self) { r in
             let vc = MoodServiceImpl()

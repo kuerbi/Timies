@@ -18,7 +18,7 @@ final class SessionObject: Object {
     @objc dynamic var startDate: Date = Date()
     @objc dynamic var endDate: Date = Date()
     @objc dynamic var canceled: Bool = false
-    @objc dynamic var cancelReason: String = ""
+    @objc dynamic var cancelReason: String? = nil
     @objc dynamic var numPaused: Int = 0
     
     var notes: List<NoteObject> = List<NoteObject>()

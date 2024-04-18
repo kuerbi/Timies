@@ -41,6 +41,7 @@ protocol MeditationService: AnyObject {
     var isInterrupted: Bool { get set }
     var repository: MeditationRepository! { get set }
     var audioService: AudioService { get set }
+    var summaryService: SummaryService { get }
     var meditationHasChanges: Bool { get }
     var pauseCounter: Int { get }
     var endedEarly: Bool { get }
@@ -49,7 +50,7 @@ protocol MeditationService: AnyObject {
     var totalTimeLeft: Int { get set }
 
     
-    init(audioService: AudioService, repository: MeditationRepository)
+    init(audioService: AudioService, summaryService: SummaryService, repository: MeditationRepository)
     
     func currentTimerSection() -> MeditationSection
     func changeState(_ meditationState: MeditationState)

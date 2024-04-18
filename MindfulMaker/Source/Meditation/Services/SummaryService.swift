@@ -8,7 +8,7 @@
 import Foundation
 
 protocol SummaryService {
-    var meditationService: MeditationService { get }
+    var meditationService: MeditationService { get set }
     var sessionRepository: SessionRepository { get }
     var noteRepository: NoteRepository { get }
 
