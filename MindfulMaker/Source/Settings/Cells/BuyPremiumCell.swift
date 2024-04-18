@@ -8,7 +8,7 @@
 import UIKit
 
 class BuyPremiumCell: UITableViewCell {
-    static let height: CGFloat = 275
+    static let height: CGFloat = 190
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -16,16 +16,8 @@ class BuyPremiumCell: UITableViewCell {
         
         contentView.layer.cornerRadius = K.cornerRadius
     }
-
-    override func setSelected(_ selected: Bool, animated: Bool) {
-        super.setSelected(selected, animated: animated)
-
-        // Configure the view for the selected state
-    }
-    
     
     @IBAction func buyPremiumTouchUpInside(_ sender: Any) {
         InAppPurchaseManager.shared.purchase(product: .premium)
     }
-    
 }
