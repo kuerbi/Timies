@@ -25,7 +25,7 @@
             <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fcN-lV-i5H">
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fcN-lV-i5H" userLabel="Body">
                     <rect key="frame" x="16" y="300" width="361" height="252"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" alignment="top" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="9WR-A6-nr9">

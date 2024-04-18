@@ -28,6 +28,7 @@ class NoteViewController: UIViewController {
         tableView.separatorColor = .clear
         tableView.separatorInset = .zero
         tableView.separatorEffect = .none
+        tableView.backgroundColor = K.Colors.note
         
         return tableView
     }()
@@ -41,15 +42,6 @@ class NoteViewController: UIViewController {
     var noteService: NoteService!
     var meditationService: MeditationService! // <- Need this for the MeditationSession
         
-    init() {
-        super.init(nibName: nil, bundle: nil)
-
-    }
-
-    required init?(coder aDecoder: NSCoder) {
-        super.init(coder: aDecoder)
-    }
-    
     override func viewWillLayoutSubviews() {
         super.viewWillLayoutSubviews()
         
@@ -75,7 +67,8 @@ class NoteViewController: UIViewController {
                 
         // Setup TableView
         view.addSubview(tableView)
-        
+        view.backgroundColor = K.Colors.note
+
         setupSheetPresentationController()
         
         IQKeyboardManager.shared.enableAutoToolbar = false

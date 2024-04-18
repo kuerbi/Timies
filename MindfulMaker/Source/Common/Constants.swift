@@ -45,6 +45,8 @@ struct K {
         static let premium = UIColor(named: "Premium")!
         static let tintColor = UIColor(named: "TintColor")
         static let premiumButton = UIColor(named: "PremiumButton")!
+        static let note = UIColor(named: "Note")!
+
     }
     
     struct UserDefaults {
