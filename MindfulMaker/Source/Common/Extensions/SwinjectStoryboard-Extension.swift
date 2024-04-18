@@ -31,7 +31,7 @@ extension SwinjectStoryboard {
         }
         
         defaultContainer.register(NoteRepository.self) { r in
-            return NoteRepositoryImpl(realmRepository: r.resolve(RealmRepository.self)!)
+            return NoteRepositoryImpl()
         }
         
         defaultContainer.register(AudioService.self) { r in

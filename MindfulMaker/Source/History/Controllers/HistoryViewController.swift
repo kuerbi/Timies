@@ -146,17 +146,20 @@ extension HistoryViewController: UITableViewDataSource, UITableViewDelegate {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+#if DEBUG
         tableView.deselectRow(at: indexPath, animated: false)
         
         let session = sessions[indexPath.row]
         
+
         print("""
 Meditation: \(session.name)
 Duration: \(session.duration)
 Num Paused: \(session.numPaused)
 Ended Early: \(session.canceled)
-Notes: \(session.notes.count)
+Notes: \(NoteRepositoryImpl().countNotes(bySessionId: session.id))
 Feeling: \(moodService.getMoodById(id: session.mood)?.emoticon)
 """)
+        #endif
     }
 }

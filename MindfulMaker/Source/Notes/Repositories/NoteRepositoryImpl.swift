@@ -8,15 +8,7 @@
 import Foundation
 import RealmSwift
 
-class NoteRepositoryImpl: NoteRepository {
-    let realmRepository: RealmRepository
-    var realm: Realm!
-    
-    init(realmRepository: RealmRepository) {
-        self.realmRepository = realmRepository
-        realm = realmRepository.realm
-    }
-    
+class NoteRepositoryImpl: RealmRepository, NoteRepository  {        
     func saveNote(note: Note, session: SessionObject, meditationId: String) {
         guard let meditation = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditationId) else { return }
                 
