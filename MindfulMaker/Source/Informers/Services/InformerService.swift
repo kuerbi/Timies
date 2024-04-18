@@ -20,7 +20,7 @@ struct UpdateInfo: Codable {
 }
 
 class InformerServiceImpl: InformerService {
-    let endpoint = "https://baumapps.de/apps/mindfulmaker/update.json"
+    let endpoint = "https://baumapps.com/apps/timies/update.json"
     
     func checkForNewVersion(completion: @escaping ((_: Bool, String) -> Void)) {
         print(#function)

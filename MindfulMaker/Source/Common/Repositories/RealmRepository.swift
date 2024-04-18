@@ -102,7 +102,7 @@ class RealmRepository {
     }
     
     // Funktion zum Speichern des Schlüssels im Schlüsselbund
-    private static func saveKeyToKeychain(key: Data, serviceName: String = "\(K.appName) Key") {
+    private static func saveKeyToKeychain(key: Data, serviceName: String = "\(K.appName) Database Key") {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrAccount as String: Self.keychainIdentifier,
