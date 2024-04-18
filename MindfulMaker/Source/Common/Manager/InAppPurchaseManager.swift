@@ -132,9 +132,16 @@ final class InAppPurchaseManager: NSObject, SKProductsRequestDelegate, SKPayment
         let productIdentifier = transaction.payment.productIdentifier
         
         if let product = Product(rawValue: productIdentifier) {
+            let hasPremium = UserDefaults.standard.bool(forKey: product.rawValue)
+            
+            if hasPremium {
+                NotificationCenter.default.post(name: K.Notifications.inAppRestoredNotification, object: product)
+            }
+            
             UserDefaults.standard.set(true, forKey: product.rawValue)
+            
         }
-        
+                
         SKPaymentQueue.default().finishTransaction(transaction)
     }
     

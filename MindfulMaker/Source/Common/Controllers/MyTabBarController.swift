@@ -8,11 +8,13 @@
 import UIKit
 import IQKeyboardManagerSwift
 import SwinjectStoryboard
+import Toast
 
 class MyTabBarController: UITabBarController {
     var settingsService: SettingsService?
     var informerService: InformerService?
     var timer: Timer?
+    var observer: Any?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -24,6 +26,11 @@ class MyTabBarController: UITabBarController {
         // Prüfe jeden Tag auf neue Version
         timer = Timer.scheduledTimer(withTimeInterval: 60 * 60 * 24, repeats: true) { timer in
             self.showNewUpdatesIfExists()
+        }
+        
+        observer = NotificationCenter.default.addObserver(forName: K.Notifications.inAppRestoredNotification, object: nil, queue: nil) { notification in
+            let toast = Toast.text("restored_purchasement".localized())
+            toast.show()
         }
     }
     
@@ -38,6 +45,10 @@ class MyTabBarController: UITabBarController {
     deinit {
         timer?.invalidate()
         timer = nil
+        
+        if let observer = observer {
+            NotificationCenter.default.removeObserver(observer)
+        }
     }
     
     private func showMessage(version: String) {

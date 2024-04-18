@@ -71,5 +71,6 @@ struct K {
         static let changeInterfaceNotification = NSNotification.Name("changeInterface")
         static let changeLanguageNotification = NSNotification.Name("changeLanguage")
         static let inAppPurchasedNotification = NSNotification.Name("inAppPurchased")
+        static let inAppRestoredNotification = NSNotification.Name("inAppRestored")
     }
 }
