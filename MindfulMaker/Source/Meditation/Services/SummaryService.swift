@@ -45,7 +45,9 @@ class SummaryServiceImpl: SummaryService {
     }
     
     func numPaused() -> Int {
+        print("NUM PAUSED???")
         guard let meditationService = meditationService else { return 0 }
+        print("NUM PAUSED!!!")
 
         return meditationService.pauseCounter - (meditationService.endedEarly ? 1 : 0)
     }

@@ -216,6 +216,8 @@ class MeditationServiceImpl: MeditationService {
         
         meditationSession?.mood = mood.id
         meditationSession?.duration = meditationDuration
+        meditationSession?.canceled = endedEarly
+        meditationSession?.numPaused = summaryService.numPaused()
     
         sessionRepository.update(meditationSession: meditationSession)
         

@@ -38,6 +38,7 @@ class SessionRepositoryImpl: RealmRepository, SessionRepository {
         meditationSessionObject.mood = meditationSession.mood
         meditationSessionObject.numPaused = meditationSession.numPaused
         meditationSessionObject.canceled = meditationSession.canceled
+        meditationSessionObject.cancelReason = meditationSession.canceledReason
 
         try! realm.write {
             realm.add(meditationSessionObject)
@@ -54,6 +55,8 @@ class SessionRepositoryImpl: RealmRepository, SessionRepository {
             object?.duration = meditationSession.duration
             object?.endDate = meditationSession.endDate
             object?.numPaused = meditationSession.numPaused
+            object?.canceled = meditationSession.canceled
+            object?.cancelReason = meditationSession.canceledReason
         }
     }
     
