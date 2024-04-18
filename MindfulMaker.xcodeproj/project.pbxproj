@@ -142,13 +142,13 @@
 		4CB027272BC9217400B37131 /* SessionRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB027262BC9217400B37131 /* SessionRepositoryImpl.swift */; };
 		4CC262212BC96B7700B3286A /* NoteViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC2621F2BC96B7700B3286A /* NoteViewController.swift */; };
 		4CC8EA832BC57AA500FCA3FF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4CC8EA822BC57AA500FCA3FF /* PrivacyInfo.xcprivacy */; };
-		4CD5768B2BD01DAF000969DD /* EmotionBuyPremiumViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CD5768A2BD01DAF000969DD /* EmotionBuyPremiumViewController.xib */; };
+		4CD5768B2BD01DAF000969DD /* BuyPremiumDialogViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CD5768A2BD01DAF000969DD /* BuyPremiumDialogViewController.xib */; };
 		4CD576902BD039E0000969DD /* MoodRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CD5768F2BD039E0000969DD /* MoodRepository.swift */; };
 		4CD63D3F2BD0E015006E2616 /* MoodService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CD63D3E2BD0E015006E2616 /* MoodService.swift */; };
 		4CD63D452BD0E939006E2616 /* BuyPremiumCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CD63D422BD0E939006E2616 /* BuyPremiumCell.swift */; };
 		4CDE3ABE2A4B00490041F228 /* MeditationReason.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDE3ABD2A4B00490041F228 /* MeditationReason.swift */; };
 		4CDFB5462A3B3004006BEDC2 /* BorderedButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CDFB5452A3B3004006BEDC2 /* BorderedButton.swift */; };
-		4CE040112BD019C9004B15C0 /* EmotionBuyPremiumViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CE0400F2BD019C9004B15C0 /* EmotionBuyPremiumViewController.swift */; };
+		4CE040112BD019C9004B15C0 /* BuyPremiumDialogViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CE0400F2BD019C9004B15C0 /* BuyPremiumDialogViewController.swift */; };
 		4CE6C2902BCC18500033F0B1 /* MoodViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CE6C28E2BCC18500033F0B1 /* MoodViewController.swift */; };
 		4CEFD0BF2A405F8F00A02FB2 /* YesNoDialogViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0BD2A405F8F00A02FB2 /* YesNoDialogViewController.swift */; };
 		4CEFD0C22A40748D00A02FB2 /* SpecialButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEFD0C12A40748D00A02FB2 /* SpecialButton.swift */; };
@@ -360,14 +360,14 @@
 		4CB027262BC9217400B37131 /* SessionRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRepositoryImpl.swift; sourceTree = "<group>"; };
 		4CC2621F2BC96B7700B3286A /* NoteViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteViewController.swift; sourceTree = "<group>"; };
 		4CC8EA822BC57AA500FCA3FF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		4CD576892BD01DAF000969DD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/EmotionBuyPremiumViewController.xib; sourceTree = "<group>"; };
-		4CD5768C2BD01DB0000969DD /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = mul; path = mul.lproj/EmotionBuyPremiumViewController.xcstrings; sourceTree = "<group>"; };
+		4CD576892BD01DAF000969DD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/BuyPremiumDialogViewController.xib; sourceTree = "<group>"; };
+		4CD5768C2BD01DB0000969DD /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = mul; path = mul.lproj/BuyPremiumDialogViewController.xcstrings; sourceTree = "<group>"; };
 		4CD5768F2BD039E0000969DD /* MoodRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodRepository.swift; sourceTree = "<group>"; };
 		4CD63D3E2BD0E015006E2616 /* MoodService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodService.swift; sourceTree = "<group>"; };
 		4CD63D422BD0E939006E2616 /* BuyPremiumCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuyPremiumCell.swift; sourceTree = "<group>"; };
 		4CDE3ABD2A4B00490041F228 /* MeditationReason.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationReason.swift; sourceTree = "<group>"; };
 		4CDFB5452A3B3004006BEDC2 /* BorderedButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BorderedButton.swift; sourceTree = "<group>"; };
-		4CE0400F2BD019C9004B15C0 /* EmotionBuyPremiumViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmotionBuyPremiumViewController.swift; sourceTree = "<group>"; };
+		4CE0400F2BD019C9004B15C0 /* BuyPremiumDialogViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuyPremiumDialogViewController.swift; sourceTree = "<group>"; };
 		4CE6C28E2BCC18500033F0B1 /* MoodViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodViewController.swift; sourceTree = "<group>"; };
 		4CEFD0BD2A405F8F00A02FB2 /* YesNoDialogViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YesNoDialogViewController.swift; sourceTree = "<group>"; };
 		4CEFD0C12A40748D00A02FB2 /* SpecialButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpecialButton.swift; sourceTree = "<group>"; };
@@ -867,8 +867,6 @@
 				4C99ECA72A55AAD7002FC0AC /* ReasonsBoxViewController.xib */,
 				4CE6C28E2BCC18500033F0B1 /* MoodViewController.swift */,
 				4C7B8A0C2BCD03A20040E075 /* MoodViewController.xib */,
-				4CE0400F2BD019C9004B15C0 /* EmotionBuyPremiumViewController.swift */,
-				4CD5768A2BD01DAF000969DD /* EmotionBuyPremiumViewController.xib */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -994,6 +992,8 @@
 		4CF85A032A587E9C009AD481 /* Controllers */ = {
 			isa = PBXGroup;
 			children = (
+				4CE0400F2BD019C9004B15C0 /* BuyPremiumDialogViewController.swift */,
+				4CD5768A2BD01DAF000969DD /* BuyPremiumDialogViewController.xib */,
 				4CA1B80A2A4744C1007061A5 /* MyTabBarController.swift */,
 				4CF859F12A586F81009AD481 /* MyNavigationController.swift */,
 				4C0484B82BC6846A00B57B1B /* MasterViewController.swift */,
@@ -1285,7 +1285,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4C5CEED92A3F41E300B8CD98 /* MeditationCell.xib in Resources */,
-				4CD5768B2BD01DAF000969DD /* EmotionBuyPremiumViewController.xib in Resources */,
+				4CD5768B2BD01DAF000969DD /* BuyPremiumDialogViewController.xib in Resources */,
 				4CAE0A882BC00D8100B1E968 /* impulse-perfect-beauty-191271-license.txt in Resources */,
 				4C99ECBA2A55AF22002FC0AC /* SectionChangerSheetViewController.xib in Resources */,
 				4C7DE94A2BCD6A82003F1363 /* AuthorViewController.xib in Resources */,
@@ -1446,7 +1446,7 @@
 				4C7B8A0A2BCC39440040E075 /* UIImage-Extension.swift in Sources */,
 				4CFD7E662A4D6E7C00DC230D /* StatsRepository.swift in Sources */,
 				4CFB72382BCA559400FA2335 /* NoteRepositoryImpl.swift in Sources */,
-				4CE040112BD019C9004B15C0 /* EmotionBuyPremiumViewController.swift in Sources */,
+				4CE040112BD019C9004B15C0 /* BuyPremiumDialogViewController.swift in Sources */,
 				4C99EC802A558E75002FC0AC /* String+Extension.swift in Sources */,
 				4C6E9EAF2A45AAA0005C821C /* StatsViewController.swift in Sources */,
 				4CFB72362BCA551900FA2335 /* NoteRepository.swift in Sources */,
@@ -1626,13 +1626,13 @@
 			name = SectionItemAdd.xib;
 			sourceTree = "<group>";
 		};
-		4CD5768A2BD01DAF000969DD /* EmotionBuyPremiumViewController.xib */ = {
+		4CD5768A2BD01DAF000969DD /* BuyPremiumDialogViewController.xib */ = {
 			isa = PBXVariantGroup;
 			children = (
 				4CD576892BD01DAF000969DD /* Base */,
 				4CD5768C2BD01DB0000969DD /* mul */,
 			);
-			name = EmotionBuyPremiumViewController.xib;
+			name = BuyPremiumDialogViewController.xib;
 			sourceTree = "<group>";
 		};
 /* End PBXVariantGroup section */

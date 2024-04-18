@@ -18,15 +18,15 @@ final class MeditationCell: UITableViewCell {
     
     @IBOutlet weak var deleteButton: UIButton!
     @IBOutlet weak var unarchiveButton: UIButton!
-    @IBOutlet weak var meditateNowButton: UIButton!
+    @IBOutlet weak var editMeditationButton: UIButton!
     
     var deleteButtonWasPressed: (() -> Void) = {}
     var unarchiveButtonWasPressed: (() -> Void) = {}
-    var didTapOnMeditateNow: (() -> Void)?
-    
+    var didTapOnMeditationEdit: (() -> Void)?
+
     var isArchivItem: Bool = false {
         didSet {
-            self.meditateNowButton.isHidden = isArchivItem
+            self.editMeditationButton.isHidden = isArchivItem
         }
     }
     
@@ -65,11 +65,10 @@ final class MeditationCell: UITableViewCell {
         deleteButtonWasPressed()
     }
     
-    
-    @IBAction func meditateNowButtonTapped(_ sender: UIButton) {
-        didTapOnMeditateNow?()
+        
+    @IBAction func editMeditationTouchUpInside(_ sender: UIButton) {
+        didTapOnMeditationEdit?()
     }
-    
     
     override func layoutSubviews() {
         super.layoutSubviews()

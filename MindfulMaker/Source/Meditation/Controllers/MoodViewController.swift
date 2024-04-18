@@ -72,7 +72,7 @@ class MoodViewController: UIViewController {
             }
             
             if mood.isPremium && !hasPremium {
-                let vc = EmotionBuyPremiumViewController()
+                let vc = BuyPremiumDialogViewController()
                 present(vc, animated: true)
             }
     }

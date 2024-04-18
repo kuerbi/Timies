@@ -30,9 +30,11 @@ struct K {
         #if RELEASE
             static let maxHistory = 7
             static let minSessionsBeforeSeePremium = 7
+            static let maxMeditationDuration = 60 * 30
         #else
             static let maxHistory = 7
             static let minSessionsBeforeSeePremium = 3
+            static let maxMeditationDuration = 60 * 30
         #endif
     }
 

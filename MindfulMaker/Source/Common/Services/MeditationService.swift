@@ -72,6 +72,7 @@ protocol MeditationService: AnyObject {
     func finish(withMood mood: Mood2)
     func updateMeditation()
     func createMeditation()
+    func createOrUpdateMeditation(update: Bool, completion: (Bool) -> Void)
     func delete(section: MeditationSection)
     func insertSectionAt(_ section: MeditationSection, at: Int)
     func updateSectionAt(_ section: MeditationSection, at: Int)

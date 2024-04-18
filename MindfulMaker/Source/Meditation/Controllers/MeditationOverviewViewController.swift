@@ -113,15 +113,15 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
         
         cell.setMeditation(meditations[indexPath.row])
         
-        cell.didTapOnMeditateNow = {
-            self.startMeditation(cell: cell)
+        cell.didTapOnMeditationEdit = {
+            self.selectedMeditation = self.meditations[indexPath.row]
+            self.performSegue(withIdentifier: K.Segues.goToMeditationDetail, sender: self)
         }
         
         return cell
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        selectedMeditation = meditations[indexPath.row]
-        performSegue(withIdentifier: K.Segues.goToMeditationDetail, sender: self)
+        self.startMeditation(cell: tableView.cellForRow(at: indexPath) as! MeditationCell)
     }
 }

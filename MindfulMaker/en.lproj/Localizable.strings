@@ -66,3 +66,5 @@
 "inform_update_body" = "%@ Version %@ is available on AppStore.";
 
 "restored_purchasement" = "Premium has been restored 👍";
+
+"meditation_length_premium_body" = "The total length of the meditation is over 30 minutes. To create longer meditations, please buy the premium version.\n\nThank you ♥️";

@@ -364,7 +364,25 @@ class MeditationServiceImpl: MeditationService {
     }
     
     func createMeditation() {
+        
         repository.create(meditation: meditation)
+    }
+    
+    func createOrUpdateMeditation(update: Bool, completion: (Bool) -> Void) {
+        let hasPremium = InAppPurchaseManager.shared.hasPurchased(product: .premium)
+        
+        if !hasPremium && meditation.totalDuration > K.Features.maxMeditationDuration {
+            completion(true)
+            return
+        }
+        
+        if (update) {
+            updateMeditation()
+        } else {
+            createMeditation()
+        }
+        
+        completion(false)
     }
 
     func insertSectionAt(_ section: MeditationSection, at: Int) {

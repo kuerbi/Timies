@@ -7,14 +7,28 @@
 
 import UIKit
 
-class EmotionBuyPremiumViewController: UIViewController {
+class BuyPremiumDialogViewController: UIViewController {
     @IBOutlet weak var bodyView: UIView!
     
+    @IBOutlet weak var titleLabel: UILabel!
+    @IBOutlet weak var bodyLabel: UILabel!
+    
+    var finished: ((Bool) -> Void)?
+    
     init() {
-        super.init(nibName: Self.identifier, bundle: Bundle(for: EmotionBuyPremiumViewController.self))
+        super.init(nibName: Self.identifier, bundle: Bundle(for: BuyPremiumDialogViewController.self))
        
         self.modalPresentationStyle = .overCurrentContext
         self.modalTransitionStyle = .crossDissolve
+    }
+    
+    func configure(title: String?, body: String?) {
+        titleLabel.text = title
+        bodyLabel.text = body
+    }
+    
+    func configure(body: String?) {
+        bodyLabel.text = body
     }
     
     required init?(coder: NSCoder) {
@@ -38,12 +52,14 @@ class EmotionBuyPremiumViewController: UIViewController {
         
         if !bodyView.frame.contains(touchPoint) {
             dismiss(animated: true)
+            self.finished?(false)
         }
     }
 
 
     @IBAction func buyButtonTouchUpInside(_ sender: UIButton) {
         InAppPurchaseManager.shared.purchase(product: .premium) {
+            self.finished?(InAppPurchaseManager.shared.hasPurchased(product: .premium))
             self.dismiss(animated: true)
         }
     }

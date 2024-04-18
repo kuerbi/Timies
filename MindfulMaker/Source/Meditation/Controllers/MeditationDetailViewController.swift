@@ -224,13 +224,23 @@ final class MeditationDetailViewController: MasterViewController {
     }
     
     
-    @objc func doneButtonPressed() {                
-        if isCreatingNew {
-            meditationService.createMeditation()
-        } else {
-            meditationService.updateMeditation()
-        }
+    @objc func doneButtonPressed() {
+        meditationService.createOrUpdateMeditation(update: !isCreatingNew) { needsPremium in
+            if (needsPremium) {
+                let vc = BuyPremiumDialogViewController()
+                                
+                present(vc, animated: true)
                 
+                vc.finished = { hasPurchased in
+                    if (!hasPurchased) {
+                        self.cancelChanges()
+                    }
+                }
+                
+                vc.configure(body: "meditation_length_premium_body".localized())
+            }
+        }
+        
         setEditing(false)
     }
 
