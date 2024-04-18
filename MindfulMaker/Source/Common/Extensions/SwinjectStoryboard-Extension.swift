@@ -81,11 +81,11 @@ extension SwinjectStoryboard {
         }
         
         defaultContainer.register(SummaryService.self) { r in
-            let vc = SummaryServiceImpl(
-                meditationService: r.resolve(MeditationService.self)!,
-                sessionRepository: r.resolve(SessionRepository.self)!,
-                noteRepository: r.resolve(NoteRepository.self)!
-            )
+            let vc = SummaryServiceImpl()
+            
+            vc.sessionRepository = r.resolve(SessionRepository.self)!
+            vc.noteRepository =  r.resolve(NoteRepository.self)!
+            
             return vc
         }.initCompleted { r, c in
             var child = c

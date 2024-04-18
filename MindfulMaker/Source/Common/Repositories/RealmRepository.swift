@@ -12,7 +12,7 @@ class RealmRepository {
     static var isTesting = false
     
     // important: don't change the keychainIdentifier
-    static let keychainIdentifier = "com.baumapps.mindfulmaker.encryption.key"
+    static let keychainIdentifier = "com.baumapps.timies.database-encryption.key"
     
     static var encryptionKey: Data?
     static var seedFilePath: String = ""

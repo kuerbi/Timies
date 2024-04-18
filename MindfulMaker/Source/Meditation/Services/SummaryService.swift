@@ -8,9 +8,9 @@
 import Foundation
 
 protocol SummaryService {
-    var meditationService: MeditationService { get set }
-    var sessionRepository: SessionRepository { get }
-    var noteRepository: NoteRepository { get }
+    var meditationService: MeditationService! { get set }
+    var sessionRepository: SessionRepository! { get set }
+    var noteRepository: NoteRepository! { get set }
 
     func meditationName() -> String
     func numMeditated() -> Int
@@ -22,41 +22,43 @@ protocol SummaryService {
 }
 
 class SummaryServiceImpl: SummaryService {
-    var meditationService: MeditationService
-    var sessionRepository: SessionRepository
-    var noteRepository: NoteRepository
-
-    init(
-        meditationService: MeditationService,
-        sessionRepository: SessionRepository,
-        noteRepository: NoteRepository
-    ) {
-        self.meditationService = meditationService
-        self.sessionRepository = sessionRepository
-        self.noteRepository = noteRepository
-    }
+    weak var meditationService: MeditationService!
+    var sessionRepository: SessionRepository!
+    var noteRepository: NoteRepository!
     
     func meditationName() -> String {
+        guard let meditationService = meditationService else { return "" }
+
         return meditationService.meditation.title
     }
     
     func numMeditated() -> Int {
+        guard let meditationService = meditationService else { return 0 }
+        
         return sessionRepository.count(byMeditation: meditationService.meditation)
     }
     
     func duration() -> Int {
+        guard let meditationService = meditationService else { return 0 }
+
         return meditationService.meditationDuration
     }
     
     func numPaused() -> Int {
+        guard let meditationService = meditationService else { return 0 }
+
         return meditationService.pauseCounter - (meditationService.endedEarly ? 1 : 0)
     }
     
     func prematureTerminated() -> Bool {
+        guard let meditationService = meditationService else { return false }
+
         return meditationService.endedEarly
     }
     
     func numNotes() -> Int {
+        guard let meditationService = meditationService else { return 0 }
+
         return noteRepository.countNotes(byMeditationId: meditationService.meditation.id)
     }
     
