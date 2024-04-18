@@ -21,7 +21,7 @@
     },
     "836-k9-pKi.text" : {
       "comment" : "Class = \"UILabel\"; text = \"* This doen't include content like sounds, meditations, timers, musics etc.\"; ObjectID = \"836-k9-pKi\";",
-      "extractionState" : "extracted_with_value",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -74,7 +74,7 @@
       }
     },
     "SYU-kt-VCZ.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"- Meditate for as long as you like. 😍\\n- All Moods 😃\\n- Full Meditation History 🕒\\n- All Future Features* 😎\"; ObjectID = \"SYU-kt-VCZ\";",
+      "comment" : "Class = \"UILabel\"; text = \"- Meditate for as long as you like. 😍\\n- All Moods 😃\\n- Full Meditation History 🕒\"; ObjectID = \"SYU-kt-VCZ\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
@@ -86,7 +86,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "- Meditate for as long as you like. 😍\n- All Moods 😃\n- Full Meditation History 🕒\n- All Future Features* 😎"
+            "value" : "- Meditate for as long as you like. 😍\n- All Moods 😃\n- Full Meditation History 🕒"
           }
         }
       }
