@@ -10,9 +10,7 @@ import AVFoundation
 import UIKit
 
 final class AudioServiceImpl: AudioService {
-  
-    
-    internal static var fadeDuration: TimeInterval = 2
+    static var fadeDuration: TimeInterval = 2
     
     var players: [String: AVAudioPlayer?] = [:]
     
