@@ -33,7 +33,7 @@ final class SettingsViewController: MasterViewController {
     var settingsService = SettingsService()
     
     private let tableView: UITableView = UITableView(frame: .zero, style: .insetGrouped)
-        
+    
     var models: [Section] = []
     
     var hasPremium: Bool = false
@@ -162,7 +162,15 @@ final class SettingsViewController: MasterViewController {
         tableView.delegate = self
         tableView.dataSource = self
         tableView.backgroundColor = .clear
-        tableView.frame = view.bounds
+        
+        tableView.translatesAutoresizingMaskIntoConstraints = false
+        
+        NSLayoutConstraint.activate([
+            tableView.topAnchor.constraint(equalTo: view.topAnchor),
+            tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+        ])
     }
     
     private func featureSuggestiontHandler() {
