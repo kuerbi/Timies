@@ -85,6 +85,10 @@ final class MeditationPrefinishViewController: MasterViewController {
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         
+        // Stop Audio
+        meditationService.audioService.stopAll()
+        meditationService.audioService.deleteAll()
+                  
         navigationController?.navigationBar.isHidden = false
         navigationController?.tabBarController?.tabBar.isHidden = false
     }

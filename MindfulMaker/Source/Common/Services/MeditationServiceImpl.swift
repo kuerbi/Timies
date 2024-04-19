@@ -200,10 +200,6 @@ class MeditationServiceImpl: MeditationService {
     }
     
     private func endMeditation() {
-        // Stop Audio
-        audioService.stopAll()
-        audioService.deleteAll()
-                  
         for section in meditation.sections {
             section.command.clean()
         }
