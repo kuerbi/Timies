@@ -16,7 +16,7 @@ final class InAppPurchaseManager: NSObject, SKProductsRequestDelegate, SKPayment
     static let shared = InAppPurchaseManager()
 
     var products = [SKProduct]()
-    var completion: (() -> Void)?
+    var completion: ((Bool) -> Void)?
     
     func verifyPurchases() {
         print(#function)
@@ -43,7 +43,7 @@ final class InAppPurchaseManager: NSObject, SKProductsRequestDelegate, SKPayment
         }
     }
     
-    public func fetchProducts(completion: (() -> Void)? = nil) {
+    public func fetchProducts(completion: ((Bool) -> Void)? = nil) {
         print(#function)
         
         let request = SKProductsRequest(productIdentifiers:
@@ -67,19 +67,17 @@ final class InAppPurchaseManager: NSObject, SKProductsRequestDelegate, SKPayment
         return UserDefaults.standard.bool(forKey: product.rawValue)
     }
     
-    public func purchase(product: Product, completion: (() -> Void)? = nil) {
+    public func purchase(product: Product, completion: ((Bool) -> Void)? = nil) {
         // Check if user can make payments
         guard SKPaymentQueue.canMakePayments() else {
             print("Cannot make payments")
             return
         }
-        
-        
-        
-        products.forEach({ print($0) })
-        
+                
         guard let storeKitProduct = products.first(where: { $0.productIdentifier == product.rawValue }) else {
             print("Product \(product.rawValue) not found")
+            
+            completion?(false)
             return
         }
         
@@ -122,7 +120,7 @@ final class InAppPurchaseManager: NSObject, SKProductsRequestDelegate, SKPayment
         
         if let product = Product(rawValue: productIdentifier) {
             UserDefaults.standard.set(true, forKey: product.rawValue)
-            completion?()
+            completion?(true)
             deliverPurchaseNotificationFor(product: product)
         }
         

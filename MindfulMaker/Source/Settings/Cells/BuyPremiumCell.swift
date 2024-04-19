@@ -9,6 +9,8 @@ import UIKit
 
 class BuyPremiumCell: UITableViewCell {
     static let height: CGFloat = 190
+    
+    var didTouchPremiumButton: (() -> Void)?
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -18,6 +20,6 @@ class BuyPremiumCell: UITableViewCell {
     }
     
     @IBAction func buyPremiumTouchUpInside(_ sender: Any) {
-        InAppPurchaseManager.shared.purchase(product: .premium)
+        didTouchPremiumButton?()
     }
 }

@@ -58,8 +58,19 @@ class BuyPremiumDialogViewController: UIViewController {
 
 
     @IBAction func buyButtonTouchUpInside(_ sender: UIButton) {
-        InAppPurchaseManager.shared.purchase(product: .premium) {
-            self.finished?(InAppPurchaseManager.shared.hasPurchased(product: .premium))
+        InAppPurchaseManager.shared.purchase(product: .premium) { success in
+            if (success) {
+                self.finished?(InAppPurchaseManager.shared.hasPurchased(product: .premium))
+            } else {
+                let alert = UIAlertController(title: "Error", message: "The product with the productIdentifier \(Product.premium.rawValue) cannot be found. Got the In-App purchase rejected?", preferredStyle: .alert)
+                
+                alert.addAction(UIAlertAction(title: "OK".localized(), style: .default, handler: { _ in
+                    alert.dismiss(animated: true)
+                }))
+                
+                self.present(alert, animated: true)
+            }
+            
             self.dismiss(animated: true)
         }
     }
