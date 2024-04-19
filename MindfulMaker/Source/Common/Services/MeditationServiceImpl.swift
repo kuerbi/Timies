@@ -171,7 +171,7 @@ class MeditationServiceImpl: MeditationService {
         if !meditation.sections.isEmpty {
             self.delegate?.meditationService(self, sectionChanged: meditation.sections[0])
         }
-        
+
         resume()
     }
     
@@ -334,7 +334,7 @@ class MeditationServiceImpl: MeditationService {
         
         let audioCommand = (currentSection.command as? MeditationSectionCommandAudio)
         audioCommand?.audioService = self.audioService
-                
+        
         if !hasNextSection() || !isActive {
             currentSection.command.execute(self) {
                 self.prefinish(endedEarly: false)
