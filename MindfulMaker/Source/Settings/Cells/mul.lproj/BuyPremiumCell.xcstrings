@@ -74,19 +74,19 @@
       }
     },
     "SYU-kt-VCZ.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"- Meditate for more than 30 Minutes. 😍\\n- See your full meditation history 🕒\\n- Use all emotions 😃\"; ObjectID = \"SYU-kt-VCZ\";",
+      "comment" : "Class = \"UILabel\"; text = \"- Meditate for more than 30 Minutes 😍\\n- See your full meditation history 🕒\\n- Use all emotions 😃\"; ObjectID = \"SYU-kt-VCZ\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "- Meditiere länger als 30 Minuten 😍\n- Siehe deinen vollständigen Meditationsverlauf 🕒\n- Nutze alle Emotionen😃\n"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "- Meditate for more than 30 Minutes. 😍\n- See your full meditation history 🕒\n- Use all emotions 😃"
+            "value" : "- Meditate for more than 30 Minutes 😍\n- See your full meditation history 🕒\n- Use all emotions 😃"
           }
         }
       }
