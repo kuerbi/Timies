@@ -114,7 +114,7 @@ final class MeditationPrefinishViewController: MasterViewController {
         if let mood = moodService?.currentMood {
             let clock = meditationService.startDate!.asTimeString
             let durationText = Utils.toMinuteOrSecondsString(meditationService.meditationDuration)
-            let feelingText = mood.name.lowercased()
+            let feelingText = mood.name.localized().lowercased()
             let feelingEmoticon = mood.emoticon
             
             let textToShare = String(format: "share_meditation_session".localized(), clock, durationText, feelingText, feelingEmoticon)

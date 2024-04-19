@@ -713,6 +713,12 @@
       "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"TAB-xq-OaD\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Button"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -743,6 +749,12 @@
       "comment" : "Class = \"UILabel\"; text = \"1\"; ObjectID = \"wAL-Zm-g4t\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -841,8 +853,8 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vielen Dank"
+            "state" : "translated",
+            "value" : "Zusammenfassung"
           }
         },
         "en" : {
