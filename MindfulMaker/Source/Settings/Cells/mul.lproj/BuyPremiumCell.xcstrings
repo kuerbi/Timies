@@ -79,8 +79,8 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "- Meditieren so lange, wie du möchtest. 😍\n- Alle Stimmungen 😃\n- Vollständiger Meditationsverlauf 🕒\n- Alle zukünftigen Funktionen* 😎"
+            "state" : "translated",
+            "value" : "- Meditiere so lange, wie du möchtest. 😍\n- Alle Stimmungen 😃\n- Vollständiger Meditationsverlauf 🕒"
           }
         },
         "en" : {
