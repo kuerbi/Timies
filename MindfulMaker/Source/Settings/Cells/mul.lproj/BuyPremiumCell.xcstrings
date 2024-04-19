@@ -39,7 +39,6 @@
     },
     "sh4-ST-4XI.configuration.title" : {
       "comment" : "Class = \"UIButton\"; configuration.title = \"Buy Premium\"; ObjectID = \"sh4-ST-4XI\";",
-      "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -74,8 +73,7 @@
       }
     },
     "SYU-kt-VCZ.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"- Meditate for more than 30 Minutes 😍\\n- See your full meditation history 🕒\\n- Use all emotions 😃\"; ObjectID = \"SYU-kt-VCZ\";",
-      "extractionState" : "extracted_with_value",
+      "comment" : "Class = \"UILabel\"; text = \"• Meditate for more than 30 Minutes 😍\\n• See your full meditation history 🕒\\n• Use all emotions 😃\"; ObjectID = \"SYU-kt-VCZ\";",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -85,8 +83,8 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "- Meditate for more than 30 Minutes 😍\n- See your full meditation history 🕒\n- Use all emotions 😃"
+            "state" : "translated",
+            "value" : "• Meditate for more than 30 Minutes 😍\n• See your full meditation history 🕒\n• Use all emotions 😃"
           }
         }
       }
