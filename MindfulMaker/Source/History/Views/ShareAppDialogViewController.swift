@@ -9,7 +9,10 @@ import UIKit
 
 class ShareAppDialogViewController: DialogViewController {
     var days: Int = 3
-        
+    
+    
+    @IBOutlet weak var shareAppButton: UIButton!
+    
     @IBOutlet weak var bodyView: UIView!
     
     override func viewDidLoad() {
@@ -40,8 +43,8 @@ class ShareAppDialogViewController: DialogViewController {
         
         let activityViewController = UIActivityViewController(activityItems: items, applicationActivities: nil)
         
-        activityViewController.popoverPresentationController?.sourceView = self.view
-        activityViewController.popoverPresentationController?.sourceRect = .zero
+        activityViewController.popoverPresentationController?.sourceView = shareAppButton
+        activityViewController.popoverPresentationController?.sourceRect = shareAppButton.frame
         
         present(activityViewController, animated: true)
     }

@@ -12,6 +12,7 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ShareAppDialogViewController" customModule="MindfulMaker" customModuleProvider="target">
             <connections>
                 <outlet property="bodyView" destination="eWT-uZ-DwT" id="coe-QW-0sH"/>
+                <outlet property="shareAppButton" destination="n0v-7x-LR5" id="JzL-MD-l1K"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
