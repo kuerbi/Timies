@@ -17,6 +17,7 @@ class BuyPremiumCell: UITableViewCell {
         // Initialization code
         
         contentView.layer.cornerRadius = K.cornerRadius
+        backgroundColor = .clear
     }
     
     @IBAction func buyPremiumTouchUpInside(_ sender: Any) {
