@@ -247,7 +247,7 @@ extension SettingsViewController: UITableViewDataSource {
                     cell.didTouchPremiumButton = {
                         InAppPurchaseManager.shared.purchase(product: .premium) { success in
                             if (!success) {
-                                let alert = UIAlertController(title: "Error", message: "The product with the productIdentifier \(Product.premium.rawValue) cannot be found. Got the In-App purchase rejected?", preferredStyle: .alert)
+                                let alert = UIAlertController(title: "Error", message: "The product with the productIdentifier \(Product.premium.rawValue) cannot be found in storekit. Got the In-App purchase rejected?", preferredStyle: .alert)
                                 
                                 alert.addAction(UIAlertAction(title: "OK".localized(), style: .default, handler: { _ in
                                     alert.dismiss(animated: true)
