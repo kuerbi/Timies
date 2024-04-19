@@ -167,15 +167,21 @@ final class SettingsViewController: MasterViewController {
     
     private func featureSuggestiontHandler() {
         if MFMailComposeViewController.canSendMail() {
-                let mailComposer = MFMailComposeViewController()
-            
-                mailComposer.mailComposeDelegate = self
-                mailComposer.setToRecipients(["feature@baumapps.com"])
-                mailComposer.setSubject(String(format: "idea_subject", K.appID))
-            
-                present(mailComposer, animated: true, completion: nil)
+            let mailComposer = MFMailComposeViewController()
+        
+            mailComposer.mailComposeDelegate = self
+            mailComposer.setToRecipients(["feature@baumapps.com"])
+            mailComposer.setSubject(String(format: "idea_subject".localized(), K.appName))
+        
+            present(mailComposer, animated: true, completion: nil)
         } else {
-            print("Das Gerät kann keine E-Mails senden.")
+            let alert = UIAlertController(title: "feature_send_not_possible_title".localized(), message: "feature_send_not_possible_body".localized(), preferredStyle: .alert)
+
+            alert.addAction(UIAlertAction(title: "OK".localized(), style: .default, handler: { _ in
+                alert.dismiss(animated: true)
+            }))
+            
+            present(alert, animated: true)
         }
     }
     
@@ -185,14 +191,21 @@ final class SettingsViewController: MasterViewController {
     
                 mailComposer.mailComposeDelegate = self
                 mailComposer.setToRecipients(["bugs@baumapps.com"])
-                mailComposer.setSubject(String(format: "bug_subject", K.appID))
-
+                mailComposer.setSubject(String(format: "bug_subject".localized(), K.appName))
+            
                 present(mailComposer, animated: true, completion: nil)
         } else {
-            print("Das Gerät kann keine E-Mails senden.")
+            let alert = UIAlertController(title:  "bug_send_not_possible_title".localized(), message: "bug_send_not_possible_body".localized(), preferredStyle: .alert)
+
+            alert.addAction(UIAlertAction(title: "OK".localized(), style: .default, handler: { _ in
+                alert.dismiss(animated: true)
+            }))
+            
+            present(alert, animated: true)
         }
     }
     
+
     private func languageHandler() {
         let vc = LanguageViewController()
         
