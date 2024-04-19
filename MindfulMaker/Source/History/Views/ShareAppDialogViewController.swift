@@ -44,7 +44,7 @@ class ShareAppDialogViewController: DialogViewController {
         let activityViewController = UIActivityViewController(activityItems: items, applicationActivities: nil)
         
         activityViewController.popoverPresentationController?.sourceView = shareAppButton
-        activityViewController.popoverPresentationController?.sourceRect = shareAppButton.frame
+        activityViewController.popoverPresentationController?.sourceRect = shareAppButton.bounds
         
         present(activityViewController, animated: true)
     }
