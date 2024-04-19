@@ -208,3 +208,6 @@ Vielen Dank für deine Unterstützung!
 
 "feature_send_not_possible_title" = "Kann Feature-Idee nicht senden";
 "feature_send_not_possible_body" = "Oh, es scheint, dass du uns mit diesem Gerät keine E-Mails senden kannst. Alternativ kannst du auch ein anderes Gerät verwenden und eine E-Mail an feature@baumapps.com senden.";
+
+"Section" = "Abschnitt";
+"Total" = "Gesamt";
