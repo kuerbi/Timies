@@ -13,6 +13,12 @@ extension Date {
        return calendar.ordinality(of: .day, in: .year, for: self)
     }
     
+    var asTimeString: String {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "HH:mm"
+        return dateFormatter.string(from: self)
+    }
+    
     static func date(day: Int, month: Int, year: Int) -> Self? {
         var dateComponents = DateComponents()
         dateComponents.hour = 9

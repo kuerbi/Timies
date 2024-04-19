@@ -2,6 +2,7 @@
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="iKH-dy-yWY">
     <device id="retina4_7" orientation="portrait" appearance="light"/>
     <dependencies>
+        <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
         <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
@@ -51,7 +52,6 @@
                     </navigationBar>
                     <nil name="viewControllers"/>
                     <toolbar key="toolbar" opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="uta-OP-JFt">
-                        <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </toolbar>
                     <connections>
@@ -67,7 +67,7 @@
             <objects>
                 <viewController storyboardIdentifier="MeditationOverview" useStoryboardIdentifierAsRestorationIdentifier="YES" id="87p-vR-WoU" customClass="MeditationOverviewViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Dlz-Ot-n6D">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="647"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="4r8-Uq-ulh">
@@ -125,7 +125,7 @@
             <objects>
                 <viewController storyboardIdentifier="MeditationDetail" hidesBottomBarWhenPushed="YES" id="BEJ-HY-tYW" customClass="MeditationDetailViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="ByA-tu-jdq">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="647"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" dataMode="prototypes" style="grouped" separatorStyle="none" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="FQG-0J-hvJ" userLabel="Sections Table View">
@@ -236,7 +236,7 @@
             <objects>
                 <viewController storyboardIdentifier="MeditationView" modalTransitionStyle="crossDissolve" id="Nvx-3O-cOz" customClass="MeditationViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="cVz-Kg-ruK">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="647"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lzd-lh-jyc" customClass="TimerView" customModule="MindfulMaker" customModuleProvider="target">
@@ -373,7 +373,7 @@
             <objects>
                 <viewController storyboardIdentifier="MeditationPrefinishView" modalTransitionStyle="crossDissolve" id="vVO-As-tjC" customClass="MeditationPrefinishViewController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="kp6-mm-TaV">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="647"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="cancel" translatesAutoresizingMaskIntoConstraints="NO" id="qkG-1N-oiD">
@@ -636,7 +636,7 @@
                                 <rect key="frame" x="16" y="496" width="343" height="54"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleAspectFit" distribution="equalSpacing" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="ATt-xx-c59" userLabel="Moods Stack View">
-                                        <rect key="frame" x="124.5" y="0.0" width="94" height="54"/>
+                                        <rect key="frame" x="100.5" y="0.0" width="142" height="54"/>
                                         <subviews>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TAB-xq-OaD" userLabel="NoteButton">
                                                 <rect key="frame" x="0.0" y="6.5" width="46" height="41"/>
@@ -648,7 +648,6 @@
                                                 </buttonConfiguration>
                                                 <connections>
                                                     <action selector="noteButtonTouchUpInside:" destination="vVO-As-tjC" eventType="touchUpInside" id="v7P-zs-p5z"/>
-                                                    <action selector="notesButtonPressed:" destination="Nvx-3O-cOz" eventType="touchUpInside" id="abR-tn-ogb"/>
                                                 </connections>
                                             </button>
                                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="j7D-IK-2kt" userLabel="MoodButton">
@@ -658,8 +657,15 @@
                                                 <state key="normal" title="😊"/>
                                                 <connections>
                                                     <action selector="moodButtonDown:" destination="vVO-As-tjC" eventType="touchUpInside" id="fqG-SZ-YHg"/>
-                                                    <action selector="noteButtonTouchUpInside:" destination="vVO-As-tjC" eventType="touchUpInside" id="gxD-tt-Dxn"/>
-                                                    <action selector="notesButtonPressed:" destination="Nvx-3O-cOz" eventType="touchUpInside" id="75w-gm-oby"/>
+                                                </connections>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SUb-op-l25" userLabel="ShareButton">
+                                                <rect key="frame" x="102" y="0.0" width="40" height="54"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="35"/>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                <state key="normal" title="🔄"/>
+                                                <connections>
+                                                    <action selector="shareMeditationTouchUpInside:" destination="vVO-As-tjC" eventType="touchUpInside" id="qMg-ZY-gaL"/>
                                                 </connections>
                                             </button>
                                         </subviews>

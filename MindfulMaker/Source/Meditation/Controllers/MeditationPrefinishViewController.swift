@@ -110,6 +110,26 @@ final class MeditationPrefinishViewController: MasterViewController {
     }
     
     
+    @IBAction func shareMeditationTouchUpInside(_ sender: UIButton) {
+        if let mood = moodService?.currentMood {
+            let clock = meditationService.startDate!.asTimeString
+            let durationText = Utils.toMinuteOrSecondsString(meditationService.meditationDuration)
+            let feelingText = mood.name.lowercased()
+            let feelingEmoticon = mood.emoticon
+            
+            let textToShare = String(format: "share_meditation_session".localized(), clock, durationText, feelingText, feelingEmoticon)
+            let items: [Any] = [textToShare, URL(string: K.shareAppLink)!]
+            
+            let activityViewController = UIActivityViewController(activityItems: items, applicationActivities: nil)
+            
+            activityViewController.popoverPresentationController?.sourceView = sender
+            activityViewController.popoverPresentationController?.sourceRect = sender.bounds
+            
+            present(activityViewController, animated: true)
+        }
+    
+    }
+    
     @IBAction func noteButtonTouchUpInside(_ sender: UIButton) {
         let vc = SwinjectStoryboard.defaultContainer.resolve(NoteViewController.self)!
         

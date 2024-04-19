@@ -193,3 +193,5 @@ Vielen Dank für deine Unterstützung!
 
 "share_text_in_settings" = "Probiere die Mediations-App Timies aus.\n\n\nhttps://apps.apple.com/app/id%@";
 "share_text_in_history_info" = "Hey, ich habe hiermit bereits %d Tage meditiert. Sieh dir mal diese App an\n\nhttps://apps.apple.com/app/id%@";
+
+"share_meditation_session" = "Ich habe gerade um %@ Uhr für %@ meditiert und fühle mich jetzt %@ %@";

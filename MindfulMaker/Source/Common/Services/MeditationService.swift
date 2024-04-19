@@ -26,7 +26,7 @@ protocol MeditationServiceDelegate {
     func meditationService(_ meditationService: MeditationService, oldState: MeditationState, newState: MeditationState)
 }
 
-protocol MeditationService: AnyObject {    
+protocol MeditationService: AnyObject {
     var delegate: MeditationServiceDelegate? { get set }
     var meditation: Meditation { get set }
     var meditationSession: MeditationSession? { get }
@@ -49,6 +49,8 @@ protocol MeditationService: AnyObject {
     var currentTimeLeft: Int { get set }
     var totalTimeLeft: Int { get set }
 
+    var startDate: Date? { get }
+    var endDate: Date? { get } 
     
     init(audioService: AudioService, summaryService: SummaryService, repository: MeditationRepository)
     

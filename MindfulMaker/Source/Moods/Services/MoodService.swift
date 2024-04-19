@@ -44,7 +44,7 @@ class MoodServiceImpl: MoodService {
     
     func getMoodById(id: Int) -> Mood2? {
         currentMood = moods.first { $0.id == id }
-        
+                
         return currentMood
     }
 }

@@ -47,8 +47,8 @@ class MeditationServiceImpl: MeditationService {
     // The total time for the medition from every section
     var totalMeditationTimePassed: Int = 0
     
-    private var startDate: Date?
-    private var endDate: Date?
+    public private(set) var startDate: Date?
+    public private(set) var endDate: Date?
     
     var audioService: AudioService
     var summaryService: SummaryService
@@ -165,7 +165,7 @@ class MeditationServiceImpl: MeditationService {
         guard meditation.id != "0" else {
             fatalError("Please set meditation first")
         }
-
+        
         changeState(.started)
         
         if !meditation.sections.isEmpty {
