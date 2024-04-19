@@ -608,19 +608,19 @@
       }
     },
     "RGL-Bc-K9F.text" : {
-      "comment" : "Class = \"UILabel\"; text = \"Overjoyed\"; ObjectID = \"RGL-Bc-K9F\";",
+      "comment" : "Class = \"UILabel\"; text = \"Überglücklich\"; ObjectID = \"RGL-Bc-K9F\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Glücklich+"
+            "state" : "needs_review",
+            "value" : "Überglücklich"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Overjoyed"
+            "value" : "Überglücklich"
           }
         }
       }

@@ -34,16 +34,16 @@
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="VpQ-Lk-vhT">
-                    <rect key="frame" x="0.0" y="239" width="375" height="412"/>
+                    <rect key="frame" x="8" y="253" width="359" height="398"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Y0d-UO-Sib">
-                            <rect key="frame" x="0.0" y="0.0" width="375" height="94"/>
+                            <rect key="frame" x="0.0" y="0.0" width="359" height="90.5"/>
                             <subviews>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="KWi-g8-Mn1" userLabel="Okay View">
-                                    <rect key="frame" x="0.0" y="0.0" width="94" height="94"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="90" height="90.5"/>
                                     <subviews>
                                         <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8vs-ml-jXZ" userLabel="Button">
-                                            <rect key="frame" x="10.5" y="0.0" width="73" height="73.5"/>
+                                            <rect key="frame" x="8.5" y="0.0" width="73" height="73.5"/>
                                             <color key="tintColor" name="MyBlack"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="😐">
@@ -53,19 +53,19 @@
                                                 <action selector="moodButtonTouchUpInside:" destination="-1" eventType="touchUpInside" id="1QH-E8-oVL"/>
                                             </connections>
                                         </button>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Okay" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Xcb-iT-eXg" userLabel="Okay">
-                                            <rect key="frame" x="27.5" y="73.5" width="39" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Okay" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Xcb-iT-eXg" userLabel="Okay">
+                                            <rect key="frame" x="28.5" y="73.5" width="33" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                     </subviews>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="rYE-WJ-MYe" userLabel="Good View">
-                                    <rect key="frame" x="94" y="0.0" width="93.5" height="94"/>
+                                    <rect key="frame" x="90" y="0.0" width="89.5" height="90.5"/>
                                     <subviews>
                                         <button opaque="NO" tag="2" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Kh6-NL-DAl" userLabel="Button">
-                                            <rect key="frame" x="10" y="0.0" width="73" height="73.5"/>
+                                            <rect key="frame" x="8" y="0.0" width="73" height="73.5"/>
                                             <color key="tintColor" name="MyBlack"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="🙂">
@@ -75,19 +75,19 @@
                                                 <action selector="moodButtonTouchUpInside:" destination="-1" eventType="touchUpInside" id="U1z-qC-ce6"/>
                                             </connections>
                                         </button>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Good" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dUO-PW-Xac">
-                                            <rect key="frame" x="26" y="73.5" width="41.5" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Good" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dUO-PW-Xac">
+                                            <rect key="frame" x="27" y="73.5" width="35" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                     </subviews>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Lif-Yy-GHy" userLabel="Joyful View">
-                                    <rect key="frame" x="187.5" y="0.0" width="94" height="94"/>
+                                    <rect key="frame" x="179.5" y="0.0" width="90" height="90.5"/>
                                     <subviews>
                                         <button opaque="NO" tag="3" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FDg-z7-TQH" userLabel="Button">
-                                            <rect key="frame" x="10.5" y="0.0" width="73" height="73.5"/>
+                                            <rect key="frame" x="8.5" y="0.0" width="73" height="73.5"/>
                                             <color key="tintColor" name="MyBlack"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="😃">
@@ -97,19 +97,19 @@
                                                 <action selector="moodButtonTouchUpInside:" destination="-1" eventType="touchUpInside" id="um9-Fx-aft"/>
                                             </connections>
                                         </button>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Joyful" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UnW-dG-iBf">
-                                            <rect key="frame" x="24" y="73.5" width="46" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Joyful" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UnW-dG-iBf">
+                                            <rect key="frame" x="25" y="73.5" width="39.5" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                     </subviews>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="B5W-Wm-9gB" userLabel="Overjoyed View">
-                                    <rect key="frame" x="281.5" y="0.0" width="93.5" height="94"/>
+                                    <rect key="frame" x="269.5" y="0.0" width="89.5" height="90.5"/>
                                     <subviews>
                                         <button opaque="NO" tag="4" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ya0-jX-VN5" userLabel="Button">
-                                            <rect key="frame" x="10" y="0.0" width="73" height="73.5"/>
+                                            <rect key="frame" x="8" y="0.0" width="73" height="73.5"/>
                                             <color key="tintColor" name="MyBlack"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="😄">
@@ -119,9 +119,9 @@
                                                 <action selector="moodButtonTouchUpInside:" destination="-1" eventType="touchUpInside" id="Hpa-vY-b03"/>
                                             </connections>
                                         </button>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Overjoyed" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.59999999999999998" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="RGL-Bc-K9F" userLabel="Overjoyed">
-                                            <rect key="frame" x="8" y="73.5" width="77.5" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Überglücklich" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" minimumScaleFactor="0.59999999999999998" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="RGL-Bc-K9F" userLabel="Overjoyed">
+                                            <rect key="frame" x="0.0" y="73.5" width="89" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
                                         </label>
@@ -130,13 +130,13 @@
                             </subviews>
                         </stackView>
                         <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="deF-4K-Hbv">
-                            <rect key="frame" x="0.0" y="106" width="375" height="94"/>
+                            <rect key="frame" x="0.0" y="102.5" width="359" height="90.5"/>
                             <subviews>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="GFm-BR-qei" userLabel="Calm View">
-                                    <rect key="frame" x="0.0" y="0.0" width="94" height="94"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="90" height="90.5"/>
                                     <subviews>
                                         <button opaque="NO" tag="5" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MAR-us-IDS" userLabel="Button">
-                                            <rect key="frame" x="10.5" y="0.0" width="73" height="73.5"/>
+                                            <rect key="frame" x="8.5" y="0.0" width="73" height="73.5"/>
                                             <color key="tintColor" name="MyBlack"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="🧘‍♂️">
@@ -146,19 +146,19 @@
                                                 <action selector="moodButtonTouchUpInside:" destination="-1" eventType="touchUpInside" id="Qay-fG-Q7x"/>
                                             </connections>
                                         </button>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Calm" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OUo-KI-45f" userLabel="Happy">
-                                            <rect key="frame" x="27.5" y="73.5" width="39" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Calm" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OUo-KI-45f" userLabel="Happy">
+                                            <rect key="frame" x="28.5" y="73.5" width="33" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                     </subviews>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="3PO-Ke-yOX" userLabel="Connected View">
-                                    <rect key="frame" x="94" y="0.0" width="93.5" height="94"/>
+                                    <rect key="frame" x="90" y="0.0" width="89.5" height="90.5"/>
                                     <subviews>
                                         <button opaque="NO" tag="6" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="oIS-s7-DAz" userLabel="Button">
-                                            <rect key="frame" x="10" y="0.0" width="73" height="73.5"/>
+                                            <rect key="frame" x="8" y="0.0" width="73" height="73.5"/>
                                             <color key="tintColor" name="MyBlack"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="🌐">
@@ -168,19 +168,19 @@
                                                 <action selector="moodButtonTouchUpInside:" destination="-1" eventType="touchUpInside" id="dhd-8K-UKi"/>
                                             </connections>
                                         </button>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Connected" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6Gq-MQ-Xkd" userLabel="Happy">
-                                            <rect key="frame" x="4.5" y="73.5" width="84" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Connected" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="6Gq-MQ-Xkd" userLabel="Happy">
+                                            <rect key="frame" x="9" y="73.5" width="71" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                     </subviews>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="xHs-xn-Rbp" userLabel="Fulfiled View">
-                                    <rect key="frame" x="187.5" y="0.0" width="94" height="94"/>
+                                    <rect key="frame" x="179.5" y="0.0" width="90" height="90.5"/>
                                     <subviews>
                                         <button opaque="NO" tag="7" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iUM-mW-AAx" userLabel="Button">
-                                            <rect key="frame" x="10.5" y="0.0" width="73" height="73.5"/>
+                                            <rect key="frame" x="8.5" y="0.0" width="73" height="73.5"/>
                                             <color key="tintColor" name="MyBlack"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="😇">
@@ -190,19 +190,19 @@
                                                 <action selector="moodButtonTouchUpInside:" destination="-1" eventType="touchUpInside" id="y2N-ny-apw"/>
                                             </connections>
                                         </button>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Fulfilled" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="p2K-Pv-3Zy" userLabel="Happy">
-                                            <rect key="frame" x="17" y="73.5" width="59.5" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Fulfilled" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="p2K-Pv-3Zy" userLabel="Happy">
+                                            <rect key="frame" x="19.5" y="73.5" width="51" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                     </subviews>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="WMy-L8-Agg" userLabel="Energized View">
-                                    <rect key="frame" x="281.5" y="0.0" width="93.5" height="94"/>
+                                    <rect key="frame" x="269.5" y="0.0" width="89.5" height="90.5"/>
                                     <subviews>
                                         <button opaque="NO" tag="8" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SBP-5J-XJU" userLabel="Button">
-                                            <rect key="frame" x="16" y="0.0" width="61.5" height="73.5"/>
+                                            <rect key="frame" x="14" y="0.0" width="61.5" height="73.5"/>
                                             <color key="tintColor" name="MyBlack"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="💪">
@@ -213,9 +213,9 @@
                                                 <action selector="moodButtonTouchUpInside:" destination="-1" eventType="touchUpInside" id="8w4-Pe-8dD"/>
                                             </connections>
                                         </button>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Energized" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kNG-m8-vUc">
-                                            <rect key="frame" x="8.5" y="73.5" width="76" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Energized" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kNG-m8-vUc">
+                                            <rect key="frame" x="12.5" y="73.5" width="64.5" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
                                         </label>
@@ -224,13 +224,13 @@
                             </subviews>
                         </stackView>
                         <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="1AF-s8-dvg">
-                            <rect key="frame" x="0.0" y="212" width="375" height="94"/>
+                            <rect key="frame" x="0.0" y="205" width="359" height="90.5"/>
                             <subviews>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="goQ-q4-lo6" userLabel="Excited View">
-                                    <rect key="frame" x="0.0" y="0.0" width="94" height="94"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="90" height="90.5"/>
                                     <subviews>
                                         <button opaque="NO" tag="9" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ei9-lm-hdM" userLabel="Button">
-                                            <rect key="frame" x="10.5" y="0.0" width="73" height="73.5"/>
+                                            <rect key="frame" x="8.5" y="0.0" width="73" height="73.5"/>
                                             <color key="tintColor" name="MyBlack"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="🎉">
@@ -240,19 +240,19 @@
                                                 <action selector="moodButtonTouchUpInside:" destination="-1" eventType="touchUpInside" id="vVI-tG-rk8"/>
                                             </connections>
                                         </button>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Excited" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RAE-aJ-Iaq" userLabel="Good">
-                                            <rect key="frame" x="19" y="73.5" width="56" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Excited" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RAE-aJ-Iaq" userLabel="Good">
+                                            <rect key="frame" x="21" y="73.5" width="47.5" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                     </subviews>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="c0V-WZ-cvo" userLabel="Grateful View">
-                                    <rect key="frame" x="94" y="0.0" width="93.5" height="94"/>
+                                    <rect key="frame" x="90" y="0.0" width="89.5" height="90.5"/>
                                     <subviews>
                                         <button opaque="NO" tag="10" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2N0-KO-55X" userLabel="Button">
-                                            <rect key="frame" x="10" y="0.0" width="73" height="73.5"/>
+                                            <rect key="frame" x="8" y="0.0" width="73" height="73.5"/>
                                             <color key="tintColor" name="MyBlack"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="🙏">
@@ -262,19 +262,19 @@
                                                 <action selector="moodButtonTouchUpInside:" destination="-1" eventType="touchUpInside" id="LGY-42-beA"/>
                                             </connections>
                                         </button>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Grateful" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2Jv-aQ-BG9" userLabel="Happy">
-                                            <rect key="frame" x="16" y="73.5" width="61.5" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Grateful" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2Jv-aQ-BG9" userLabel="Happy">
+                                            <rect key="frame" x="18.5" y="73.5" width="52.5" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                     </subviews>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="vDR-AT-8ep" userLabel="Happy View">
-                                    <rect key="frame" x="187.5" y="0.0" width="94" height="94"/>
+                                    <rect key="frame" x="179.5" y="0.0" width="90" height="90.5"/>
                                     <subviews>
                                         <button opaque="NO" tag="11" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="obL-CB-Nv8" userLabel="Button">
-                                            <rect key="frame" x="10.5" y="0.0" width="73" height="73.5"/>
+                                            <rect key="frame" x="8.5" y="0.0" width="73" height="73.5"/>
                                             <color key="tintColor" name="MyBlack"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="😊">
@@ -284,19 +284,19 @@
                                                 <action selector="moodButtonTouchUpInside:" destination="-1" eventType="touchUpInside" id="LLa-5Q-hsN"/>
                                             </connections>
                                         </button>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Happy" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="B2X-nP-5aC" userLabel="Happy">
-                                            <rect key="frame" x="22" y="73.5" width="49.5" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Happy" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="B2X-nP-5aC" userLabel="Happy">
+                                            <rect key="frame" x="24" y="73.5" width="42" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                     </subviews>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="LCK-mh-wlt" userLabel="Inspired View">
-                                    <rect key="frame" x="281.5" y="0.0" width="93.5" height="94"/>
+                                    <rect key="frame" x="269.5" y="0.0" width="89.5" height="90.5"/>
                                     <subviews>
                                         <button opaque="NO" tag="12" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rd0-XH-waP" userLabel="Button">
-                                            <rect key="frame" x="10" y="0.0" width="73" height="73.5"/>
+                                            <rect key="frame" x="8" y="0.0" width="73" height="73.5"/>
                                             <color key="tintColor" name="MyBlack"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="💡">
@@ -306,9 +306,9 @@
                                                 <action selector="moodButtonTouchUpInside:" destination="-1" eventType="touchUpInside" id="Fdw-Sm-Ayx"/>
                                             </connections>
                                         </button>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Inspired" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="38r-hf-ngb" userLabel="Happy">
-                                            <rect key="frame" x="16" y="73.5" width="61" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Inspired" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="38r-hf-ngb" userLabel="Happy">
+                                            <rect key="frame" x="18.5" y="73.5" width="52" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
                                         </label>
@@ -317,13 +317,13 @@
                             </subviews>
                         </stackView>
                         <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="jxT-dc-nDT">
-                            <rect key="frame" x="0.0" y="318" width="375" height="94"/>
+                            <rect key="frame" x="0.0" y="307.5" width="359" height="90.5"/>
                             <subviews>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Qse-dj-DiQ" userLabel="Peaceful View">
-                                    <rect key="frame" x="0.0" y="0.0" width="94" height="94"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="90" height="90.5"/>
                                     <subviews>
                                         <button opaque="NO" tag="13" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="IfN-sa-Lnr" userLabel="Button">
-                                            <rect key="frame" x="10.5" y="0.0" width="73" height="73.5"/>
+                                            <rect key="frame" x="8.5" y="0.0" width="73" height="73.5"/>
                                             <color key="tintColor" name="MyBlack"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="☮️">
@@ -333,19 +333,19 @@
                                                 <action selector="moodButtonTouchUpInside:" destination="-1" eventType="touchUpInside" id="Qvk-1V-U7Z"/>
                                             </connections>
                                         </button>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Peaceful" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YmD-Bd-i0e" userLabel="Happy">
-                                            <rect key="frame" x="14" y="73.5" width="66" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Peaceful" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YmD-Bd-i0e" userLabel="Happy">
+                                            <rect key="frame" x="17" y="73.5" width="56" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                     </subviews>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="p5h-OC-TcU" userLabel="Reflected View">
-                                    <rect key="frame" x="94" y="0.0" width="93.5" height="94"/>
+                                    <rect key="frame" x="90" y="0.0" width="89.5" height="90.5"/>
                                     <subviews>
                                         <button opaque="NO" tag="14" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PE8-5q-ocn" userLabel="Button">
-                                            <rect key="frame" x="10" y="0.0" width="73" height="73.5"/>
+                                            <rect key="frame" x="8" y="0.0" width="73" height="73.5"/>
                                             <color key="tintColor" name="MyBlack"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="🤔">
@@ -355,19 +355,19 @@
                                                 <action selector="moodButtonTouchUpInside:" destination="-1" eventType="touchUpInside" id="6wx-s8-bJ1"/>
                                             </connections>
                                         </button>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Reflective" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GX5-Fb-Gxd" userLabel="Happy">
-                                            <rect key="frame" x="9" y="73.5" width="75.5" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Reflective" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GX5-Fb-Gxd" userLabel="Happy">
+                                            <rect key="frame" x="12.5" y="73.5" width="64" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                     </subviews>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="uJF-6t-DiO" userLabel="Relaxed View">
-                                    <rect key="frame" x="187.5" y="0.0" width="94" height="94"/>
+                                    <rect key="frame" x="179.5" y="0.0" width="90" height="90.5"/>
                                     <subviews>
                                         <button opaque="NO" tag="15" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="mcW-S2-SEE" userLabel="Button">
-                                            <rect key="frame" x="10.5" y="0.0" width="73" height="73.5"/>
+                                            <rect key="frame" x="8.5" y="0.0" width="73" height="73.5"/>
                                             <color key="tintColor" name="MyBlack"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="😌">
@@ -377,19 +377,19 @@
                                                 <action selector="moodButtonTouchUpInside:" destination="-1" eventType="touchUpInside" id="Y0m-Nl-khi"/>
                                             </connections>
                                         </button>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Relaxed" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aRD-rk-qpj" userLabel="Happy">
-                                            <rect key="frame" x="17" y="73.5" width="60" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Relaxed" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aRD-rk-qpj" userLabel="Happy">
+                                            <rect key="frame" x="19.5" y="73.5" width="51" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
                                         </label>
                                     </subviews>
                                 </stackView>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="kfv-Km-Wwl" userLabel="Serene View">
-                                    <rect key="frame" x="281.5" y="0.0" width="93.5" height="94"/>
+                                    <rect key="frame" x="269.5" y="0.0" width="89.5" height="90.5"/>
                                     <subviews>
                                         <button opaque="NO" tag="16" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zES-Ev-OSm" userLabel="Button">
-                                            <rect key="frame" x="10" y="0.0" width="73" height="73.5"/>
+                                            <rect key="frame" x="8" y="0.0" width="73" height="73.5"/>
                                             <color key="tintColor" name="MyBlack"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" title="🌿">
@@ -399,9 +399,9 @@
                                                 <action selector="moodButtonTouchUpInside:" destination="-1" eventType="touchUpInside" id="bqy-fR-kWP"/>
                                             </connections>
                                         </button>
-                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Serene" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GfI-A9-R8N" userLabel="Happy">
-                                            <rect key="frame" x="19.5" y="73.5" width="54" height="20.5"/>
-                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Serene" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GfI-A9-R8N" userLabel="Happy">
+                                            <rect key="frame" x="22" y="73.5" width="45.5" height="17"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                             <color key="textColor" name="MyBlack"/>
                                             <nil key="highlightedColor"/>
                                         </label>
@@ -412,7 +412,7 @@
                     </subviews>
                 </stackView>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="How do you feel?" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wvs-rM-WsO">
-                    <rect key="frame" x="109.5" y="205.5" width="156.5" height="25.5"/>
+                    <rect key="frame" x="109.5" y="219.5" width="156.5" height="25.5"/>
                     <fontDescription key="fontDescription" type="system" pointSize="21"/>
                     <color key="textColor" name="MyBlack"/>
                     <nil key="highlightedColor"/>
@@ -423,9 +423,9 @@
             <constraints>
                 <constraint firstItem="wvs-rM-WsO" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="3eL-Wu-Et8"/>
                 <constraint firstItem="VpQ-Lk-vhT" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="JAh-CT-Yjg"/>
-                <constraint firstItem="VpQ-Lk-vhT" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="ci7-bn-ghw"/>
+                <constraint firstItem="VpQ-Lk-vhT" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="8" id="ci7-bn-ghw"/>
                 <constraint firstItem="VpQ-Lk-vhT" firstAttribute="top" secondItem="wvs-rM-WsO" secondAttribute="bottom" constant="8" id="oWm-CE-Qmg"/>
-                <constraint firstAttribute="trailing" secondItem="VpQ-Lk-vhT" secondAttribute="trailing" id="omr-gg-ul5"/>
+                <constraint firstAttribute="trailing" secondItem="VpQ-Lk-vhT" secondAttribute="trailing" constant="8" id="omr-gg-ul5"/>
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="VpQ-Lk-vhT" secondAttribute="bottom" constant="16" id="tY2-vn-VuP"/>
             </constraints>
             <point key="canvasLocation" x="-66.412213740458014" y="-1.4084507042253522"/>
