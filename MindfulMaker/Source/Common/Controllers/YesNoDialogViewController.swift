@@ -13,7 +13,7 @@ enum YesNoAction {
     case no
 }
 
-final class YesNoDialogViewController: MasterViewController {
+final class YesNoDialogViewController: DialogViewController {
     @IBOutlet weak var bodyView: UIView!
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var tippLabel: UILabel!
@@ -40,16 +40,6 @@ final class YesNoDialogViewController: MasterViewController {
         }
     }
         
-    init() {
-        super.init(nibName: Self.identifier, bundle: Bundle(for: YesNoDialogViewController.self))
-       
-        self.modalPresentationStyle = .overCurrentContext
-        self.modalTransitionStyle = .crossDissolve
-    }
-    
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -63,17 +53,7 @@ final class YesNoDialogViewController: MasterViewController {
         bodyText = body
         tippText = tipp
     }
- 
-    func show() {
-        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-           let window = windowScene.windows.first,
-           let rootViewController = window.rootViewController {
-           rootViewController.present(self, animated: true, completion: nil)
-            view.alpha = 0.5
-        }
-    }
-    
-        
+         
     @IBAction func yesButtonPressed(_ sender: UIButton) {
         self.dismiss(animated: true, completion: nil)
         actionPressed?(.yes)

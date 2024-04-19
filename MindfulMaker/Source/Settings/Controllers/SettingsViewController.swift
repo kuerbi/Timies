@@ -113,10 +113,10 @@ final class SettingsViewController: MasterViewController {
                     }),
                     .linkCell(model: SettingsLinkOption(title: "Share the App".localized()) {
                         // Share the App
-                        let textToShare = "Check out this great meditation app\n\nhttps://apps.apple.com/app/id\(K.appID)".localized()
+                        let textToShare = String(format: "share_text_in_settings".localized(), K.appID)
                         let activityViewController = UIActivityViewController(activityItems: [textToShare], applicationActivities: nil)
                         
-                        self.present(activityViewController, animated: true, completion: nil)
+                        self.present(activityViewController, animated: true)
                     })
                 ]
             ),

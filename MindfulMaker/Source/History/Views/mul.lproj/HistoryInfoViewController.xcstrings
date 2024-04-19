@@ -1,0 +1,96 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Kyi-3I-toM.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Hi 👋🏼\\n\\nI'm really pleased that you meditated for 3 days!  That shows real stamina and is a great step towards more mindfulness and inner peace.\\n\\nMeditation can sometimes be quite challenging, but you're doing really well! Keep up the good work!\\n\\nTo make your path even more beautiful and to give other people the opportunity to benefit from meditation too, it would help me a lot if you would share our app with your friends and family.\\n\\nThe more people meditate, the more mindful and peaceful the world becomes!\\n\\nThank you so much for your support!\"; ObjectID = \"Kyi-3I-toM\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hallo 👋🏼\n\nIch freue mich total, dass du an 3 Tagen meditiert hast!  Das zeigt schon echtes Durchhaltevermögen und ist ein toller Schritt in Richtung mehr Achtsamkeit und inneren Frieden.\n\nMeditation kann manchmal ganz schön herausfordernd sein, aber du machst es wirklich großartig! Weiter so!\n\nUm dir deinen Weg noch schöner zu gestalten und anderen Menschen die Möglichkeit zu geben, auch von Meditation zu profitieren, würde es mir sehr helfen, wenn du unsere App mit deinen Freunden und deiner Familie teilen würdest.\n\nJe mehr Menschen meditieren, desto achtsamer und friedvoller wird die Welt!\n\nVielen Dank für deine Unterstützung!"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Hi 👋🏼\n\nI'm really pleased that you meditated for 3 days!  That shows real stamina and is a great step towards more mindfulness and inner peace.\n\nMeditation can sometimes be quite challenging, but you're doing really well! Keep up the good work!\n\nTo make your path even more beautiful and to give other people the opportunity to benefit from meditation too, it would help me a lot if you would share our app with your friends and family.\n\nThe more people meditate, the more mindful and peaceful the world becomes!\n\nThank you so much for your support!"
+          }
+        }
+      }
+    },
+    "n0v-7x-LR5.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"Share App 🙏🏼\"; ObjectID = \"n0v-7x-LR5\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App teilen 🙏🏼"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Share App 🙏🏼"
+          }
+        }
+      }
+    },
+    "n0v-7x-LR5.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"n0v-7x-LR5\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Button"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "XAc-TH-mKO.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"Don't share the app 😔\"; ObjectID = \"XAc-TH-mKO\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App nicht teilen 😔"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Don't share the app 😔"
+          }
+        }
+      }
+    },
+    "XAc-TH-mKO.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"XAc-TH-mKO\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Button"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

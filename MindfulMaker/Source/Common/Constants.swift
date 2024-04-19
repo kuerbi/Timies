@@ -58,6 +58,7 @@ struct K {
         static let firstStart = "FirstStart"
         static let releaseNumber = "ReleaseNumber"
         static let timerType = "TimerType"
+        static let shareMeditationDialogShown = "ShareMeditationDialogShown"
     }
     
     struct Segues {

@@ -8,6 +8,11 @@
 import Foundation
 
 extension Date {
+    var dayOfYear: Int? {
+       let calendar = Calendar.current
+       return calendar.ordinality(of: .day, in: .year, for: self)
+    }
+    
     static func date(day: Int, month: Int, year: Int) -> Self? {
         var dateComponents = DateComponents()
         dateComponents.hour = 9

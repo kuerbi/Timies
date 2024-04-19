@@ -81,9 +81,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         defaults.register(defaults: defaultValues)
         
-//        #if DEBUG
-//            UserDefaults.standard.setValue(2, forKey: K.UserDefaults.releaseNumber)
-//        #endif
+        #if DEBUG
+            UserDefaults.standard.setValue(2, forKey: K.UserDefaults.releaseNumber)
+            UserDefaults.standard.setValue(false, forKey: K.UserDefaults.shareMeditationDialogShown)
+        #endif
     }
 }
 

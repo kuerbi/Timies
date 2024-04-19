@@ -14,6 +14,7 @@ protocol SessionRepository: AnyObject {
     func count(byMeditation: Meditation) -> Int
     func delete(byId: String)
     func deleteAll()
+    func hasXSessions(days: Int) -> Bool
     
     var count: Int { get }
 }

@@ -102,9 +102,13 @@ class HistoryViewController: UIViewController {
             self.tableView.reloadData()
         }
         
+        let dialogShown = UserDefaults.standard.bool(forKey: K.UserDefaults.shareMeditationDialogShown)
         
-        
-        
+        if (!dialogShown && sessionRepository.hasXSessions(days: 3)) {
+            let infoVC = HistoryInfoViewController()
+            infoVC.show()
+        }
+    
         // so that we don't go back to history again
         meditationService.changeState(.none)
     }

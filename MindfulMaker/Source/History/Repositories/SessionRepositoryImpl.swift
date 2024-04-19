@@ -84,5 +84,26 @@ class SessionRepositoryImpl: RealmRepository, SessionRepository {
         return  objects.count
     }
 
+    func hasXSessions(days: Int) -> Bool {
+        let objects = realm.objects(SessionObject.self)
+        var ret = false
+        var uniqueDays = Set<Int>()
+        
+        for object in objects {
+            guard let dayOfYear = object.startDate.dayOfYear else { continue }
+            
+            print("DayOfYear: \(dayOfYear)")
+            
+            uniqueDays.insert(dayOfYear)
+            
+            print(uniqueDays.count)
+            
+            if uniqueDays.count >= days {
+                ret = true
+            }
+        }
+
+        return ret
+    }
     
 }

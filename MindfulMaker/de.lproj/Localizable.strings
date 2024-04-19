@@ -172,3 +172,20 @@ Hast du bestimmte Funktionen im Sinn? Wende dich an feature@baumapps.com
 "prefinish_cancel_title" = "Meditation Abbrechen";
 "prefinish_cancel_body" = "Möchtest du die Meditation doch noch abbrechen und deine Sitzung verlieren?";
 "prefinish_cancel_tipp" = "Tipp: Wenn du den Beenden-Button kurz gedrückt hältst, brichst du die Meditation sofort ab.";
+
+"history_info_three_days" = "
+Hallo 👋🏼
+
+Ich freue mich total, dass du an 3 Tagen meditiert hast!  Das zeigt schon echtes Durchhaltevermögen und ist ein toller Schritt in Richtung mehr Achtsamkeit und inneren Frieden.
+
+Meditation kann manchmal ganz schön herausfordernd sein, aber du machst es wirklich großartig! Weiter so!
+
+Um dir deinen Weg noch schöner zu gestalten und anderen Menschen die Möglichkeit zu geben, auch von Meditation zu profitieren, würde es mir sehr helfen, wenn du unsere App mit deinen Freunden und deiner Familie teilen würdest.
+
+Je mehr Menschen meditieren, desto achtsamer und friedvoller wird die Welt!
+
+Vielen Dank für deine Unterstützung!
+";
+
+"share_text_in_settings" = "Probiere die Mediations-App Timies aus.\n\nhttps://apps.apple.com/app/id%@";
+"share_text_in_history_info" = "Hey, I meditated for %d days. Have a look at this app.\nhttps://apps.apple.com/app/id%@";
