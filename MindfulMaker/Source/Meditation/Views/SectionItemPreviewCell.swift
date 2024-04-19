@@ -76,6 +76,7 @@ final class SectionItemPreviewCell: UITableViewCell {
         super.prepareForReuse()
         
         isExecuting = false
+        
         layer.shadowOpacity = 0.0
         layer.cornerRadius = 0.0
         layer.mask = nil
