@@ -115,6 +115,23 @@
         }
       }
     },
+    "A3M-sX-7Ni.normalTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Angabe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Answer"
+          }
+        }
+      }
+    },
     "aRD-rk-qpj.text" : {
       "comment" : "Class = \"UILabel\"; text = \"Relaxed\"; ObjectID = \"aRD-rk-qpj\";",
       "extractionState" : "extracted_with_value",
@@ -324,6 +341,9 @@
           }
         }
       }
+    },
+    "Key" : {
+      "extractionState" : "manual"
     },
     "Kh6-NL-DAl.configuration.title" : {
       "comment" : "Class = \"UIButton\"; configuration.title = \"🙂\"; ObjectID = \"Kh6-NL-DAl\";",
@@ -613,7 +633,7 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Überglücklich"
           }
         },

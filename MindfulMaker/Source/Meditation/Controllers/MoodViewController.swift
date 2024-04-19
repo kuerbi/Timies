@@ -53,6 +53,14 @@ class MoodViewController: UIViewController {
         fatalError("Not implemented")
     }
     
+    
+    @IBAction func noAnswerTapped(_ sender: UIButton) {
+        let _  = moodService.getMoodById(id: 0)
+        changeMood?(0)
+
+        dismiss(animated: true)
+    }
+    
     @IBAction func moodButtonTouchUpInside(_ sender: UIButton) {
         let moodId = sender.tag
         
