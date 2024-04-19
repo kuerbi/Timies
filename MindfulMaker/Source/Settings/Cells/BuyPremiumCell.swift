@@ -8,7 +8,7 @@
 import UIKit
 
 class BuyPremiumCell: UITableViewCell {
-    static let height: CGFloat = 190
+    static let height: CGFloat = 180
     
     var didTouchPremiumButton: (() -> Void)?
 

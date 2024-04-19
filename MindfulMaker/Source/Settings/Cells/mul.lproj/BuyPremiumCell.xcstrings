@@ -49,7 +49,7 @@
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "needs_review",
             "value" : "Buy Premium"
           }
         }
@@ -80,12 +80,12 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "- Meditiere länger als 30 Minuten 😍\n- Siehe deinen vollständigen Meditationsverlauf 🕒\n- Nutze alle Emotionen😃\n"
+            "value" : "• Meditiere länger als 30 Minuten 😍\n• Siehe deinen vollständigen Meditationsverlauf 🕒\n• Nutze alle Emotionen😃\n"
           }
         },
         "en" : {
           "stringUnit" : {
-            "state" : "new",
+            "state" : "needs_review",
             "value" : "- Meditate for more than 30 Minutes 😍\n- See your full meditation history 🕒\n- Use all emotions 😃"
           }
         }

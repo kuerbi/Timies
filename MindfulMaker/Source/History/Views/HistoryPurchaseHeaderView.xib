@@ -18,7 +18,7 @@
                     <rect key="frame" x="0.0" y="16" width="393" height="820"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="eSH-He-BCp">
-                            <rect key="frame" x="16" y="24" width="361" height="772"/>
+                            <rect key="frame" x="16" y="16" width="361" height="788"/>
                             <subviews>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Thank You ♥️" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wh5-Z1-RB3" userLabel="Title">
                                     <rect key="frame" x="0.0" y="0.0" width="361" height="33.666666666666664"/>
@@ -27,13 +27,13 @@
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Für die Verwendung von %@. Du kannst %1d von %1d Sitzungen sehen. Upgrade auf Premium, um deinen gesamten Verlauf zu sehen." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xkD-kU-JIe" userLabel="Body">
-                                    <rect key="frame" x="0.0" y="336.33333333333331" width="361" height="81.333333333333314"/>
+                                    <rect key="frame" x="0.0" y="344.33333333333331" width="361" height="81.333333333333314"/>
                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                     <nil key="highlightedColor"/>
                                 </label>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dgz-07-HRJ">
-                                    <rect key="frame" x="0.0" y="720" width="361" height="52"/>
+                                    <rect key="frame" x="0.0" y="736" width="361" height="52"/>
                                     <constraints>
                                         <constraint firstAttribute="height" constant="52" id="HT9-l4-Pat"/>
                                     </constraints>
@@ -67,9 +67,9 @@
                         <constraint firstItem="MvH-p1-hvN" firstAttribute="top" secondItem="Y5r-0G-1Wr" secondAttribute="top" id="Gyf-Y4-loH"/>
                         <constraint firstAttribute="trailing" secondItem="MvH-p1-hvN" secondAttribute="trailing" id="HlT-g4-ENs"/>
                         <constraint firstItem="eSH-He-BCp" firstAttribute="leading" secondItem="Y5r-0G-1Wr" secondAttribute="leading" constant="16" id="W01-de-3ZO"/>
-                        <constraint firstItem="eSH-He-BCp" firstAttribute="top" secondItem="Y5r-0G-1Wr" secondAttribute="top" constant="24" id="fLu-8r-Bux"/>
+                        <constraint firstItem="eSH-He-BCp" firstAttribute="top" secondItem="Y5r-0G-1Wr" secondAttribute="top" constant="16" id="fLu-8r-Bux"/>
                         <constraint firstAttribute="trailing" secondItem="eSH-He-BCp" secondAttribute="trailing" constant="16" id="feF-Me-p29"/>
-                        <constraint firstAttribute="bottom" secondItem="eSH-He-BCp" secondAttribute="bottom" constant="24" id="yCn-CY-aHI"/>
+                        <constraint firstAttribute="bottom" secondItem="eSH-He-BCp" secondAttribute="bottom" constant="16" id="yCn-CY-aHI"/>
                     </constraints>
                 </view>
             </subviews>
@@ -86,7 +86,7 @@
                 <outlet property="buyPremiumButton" destination="Dgz-07-HRJ" id="Ebi-6W-MoD"/>
                 <outlet property="titleLabel" destination="wh5-Z1-RB3" id="Wh0-sX-IzJ"/>
             </connections>
-            <point key="canvasLocation" x="-22.137404580152669" y="-115.49295774647888"/>
+            <point key="canvasLocation" x="-22" y="-130"/>
         </view>
     </objects>
     <resources>
