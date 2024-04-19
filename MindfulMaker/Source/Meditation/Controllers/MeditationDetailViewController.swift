@@ -44,7 +44,7 @@ final class MeditationDetailViewController: MasterViewController {
         addEditButton()
         
         generalHeader = Helpers.sectionHeader("General".localized(), view: view)
-        sectionsHeader = Helpers.sectionHeader("Sections".localized(), view: view)
+        sectionsHeader = Helpers.sectionHeader("Commands".localized(), view: view)
         
         self.meditationService.audioService.stopAll()
     }
