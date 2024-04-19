@@ -5,23 +5,53 @@
   ],
   "products" : [
     {
+      "displayPrice" : "3.99",
+      "familyShareable" : false,
+      "internalID" : "6498997109",
+      "localizations" : [
+        {
+          "description" : "Unlocks the entire app functionality.",
+          "displayName" : "Premium",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Unlocks the complete app functionality.",
+          "displayName" : "Premium",
+          "locale" : "en_GB"
+        },
+        {
+          "description" : "Unlocks the full app functionality.",
+          "displayName" : "Premium",
+          "locale" : "en_CA"
+        },
+        {
+          "description" : "Schaltet die gesamte App-Funktionalität frei.",
+          "displayName" : "Premium",
+          "locale" : "de"
+        }
+      ],
+      "productID" : "com.baumapps.timies.premium2",
+      "referenceName" : "Premium",
+      "type" : "NonConsumable"
+    },
+    {
       "displayPrice" : "2.99",
       "familyShareable" : false,
       "internalID" : "6498791578",
       "localizations" : [
         {
-          "description" : "This unlocks all premium features",
+          "description" : "Premium: Unlimited meditation, all moods.",
           "displayName" : "Premium",
           "locale" : "en_US"
         },
         {
-          "description" : "Schaltet alle Premium Features frei.",
+          "description" : "Unbegrenzte Meditation, alle Stimmungen.",
           "displayName" : "Premium",
           "locale" : "de"
         }
       ],
       "productID" : "com.baumapps.timies.premium",
-      "referenceName" : "Premium Features",
+      "referenceName" : "Premium Old",
       "type" : "NonConsumable"
     }
   ],
@@ -29,7 +59,7 @@
     "_applicationInternalID" : "6474789246",
     "_developerTeamID" : "7CA8C4HRX4",
     "_failTransactionsEnabled" : false,
-    "_lastSynchronizedDate" : 735124742.28077996,
+    "_lastSynchronizedDate" : 735197194.43046498,
     "_locale" : "en_US",
     "_storefront" : "USA",
     "_storeKitErrors" : [

@@ -33,13 +33,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // In-App Purchases
         let iap = InAppPurchaseManager.shared
         
-        SKPaymentQueue.default().add(iap)
-
         iap.fetchProducts()
         iap.verifyPurchases()
         
-        
-                
+
         return true
     }
     

@@ -273,7 +273,7 @@ class MeditationServiceImpl: MeditationService {
             let sessionRepository = container.resolve(SessionRepository.self)!
             
             meditationSession.canceled = true
-            meditationSession.canceledReason = "Foo"
+            meditationSession.canceledReason = ""
            
             // sessionRepository.update(meditationSession: meditationSession)
            sessionRepository.delete(byId: meditationSession.id)

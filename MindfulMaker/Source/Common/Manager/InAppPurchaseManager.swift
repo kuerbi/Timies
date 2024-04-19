@@ -9,7 +9,7 @@ import Foundation
 import StoreKit
 
 enum Product: String, CaseIterable {
-    case premium = "com.baumapps.timies.premium"
+    case premium = "com.baumapps.timies.premium2"
 }
 
 final class InAppPurchaseManager: NSObject, SKProductsRequestDelegate, SKPaymentTransactionObserver, SKRequestDelegate {
@@ -19,6 +19,9 @@ final class InAppPurchaseManager: NSObject, SKProductsRequestDelegate, SKPayment
     var completion: (() -> Void)?
     
     func verifyPurchases() {
+        print(#function)
+        SKPaymentQueue.default().add(self)
+
         Product.allCases.forEach({
             UserDefaults.standard.removeObject(forKey: $0.rawValue)
         })
@@ -28,14 +31,14 @@ final class InAppPurchaseManager: NSObject, SKProductsRequestDelegate, SKPayment
     
             for await result in currentEntitlements {
                 switch result {
-                case .unverified(_, _):
-                        break
+                    case .unverified(_, _):
+                            break
                     case .verified(let transaction):
                         if let product = Product(rawValue: transaction.productID) {
                             UserDefaults.standard.setValue(true, forKey: product.rawValue)
                             print("Verify Premium purchase")
                         }
-                }
+                    }
             }
         }
     }
@@ -50,6 +53,7 @@ final class InAppPurchaseManager: NSObject, SKProductsRequestDelegate, SKPayment
         self.completion = completion
         
         request.delegate = self
+        SKPaymentQueue.default().add(self)
         request.start()
     }
     
@@ -70,6 +74,10 @@ final class InAppPurchaseManager: NSObject, SKProductsRequestDelegate, SKPayment
             return
         }
         
+        
+        
+        products.forEach({ print($0) })
+        
         guard let storeKitProduct = products.first(where: { $0.productIdentifier == product.rawValue }) else {
             print("Product \(product.rawValue) not found")
             return
@@ -86,6 +94,7 @@ final class InAppPurchaseManager: NSObject, SKProductsRequestDelegate, SKPayment
         
     func productsRequest(_ request: SKProductsRequest, didReceive response: SKProductsResponse) {
         print(#function)
+        print("num prodcuts \(response.products.count)")
         self.products = response.products
     }
     
