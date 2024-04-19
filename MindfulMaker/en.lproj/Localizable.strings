@@ -93,6 +93,8 @@ Thank you so much for your support!
 
 "share_meditation_session" = "I just meditated at %@ o'clock for %@ and now I feel %@ %@";
 
+"share_meditation_session_no_answer" = "I just meditated at %@ o'clock for %@";
+
 "idea_subject" = "I have an idea for the app %@";
 "bug_subject" = "I have found a bug in %@";
 

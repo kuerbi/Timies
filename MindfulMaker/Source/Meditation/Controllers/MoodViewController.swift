@@ -25,7 +25,7 @@ class MoodViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        preferredContentSize.height = 476
+        preferredContentSize.height = 500
         
         hasPremium = InAppPurchaseManager.shared.hasPurchased(product: .premium)
         

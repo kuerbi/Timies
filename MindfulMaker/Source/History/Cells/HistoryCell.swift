@@ -52,6 +52,6 @@ class HistoryCell: UITableViewCell {
         titleLabel.text = session.name
         
         moodImage.image = UIImage.emojiToImage(emoji: mood.emoticon, size: moodImage.bounds.size)
-        moodLabel.text = mood.name.localized()
+        moodLabel.text = mood.id == 0 ? "" : mood.name.localized()
     }
 }

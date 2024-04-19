@@ -195,6 +195,8 @@ Vielen Dank für deine Unterstützung!
 
 "share_meditation_session" = "Ich habe gerade um %@ Uhr für %@ meditiert und fühle mich jetzt %@ %@";
 
+"share_meditation_session_no_answer" = "Ich habe gerade um %@ Uhr für %@ meditiert";
+
 "Feature Suggestion" = "Feature vorschlagen";
 "Bug Found" = "Bug gefunden";
 "Submit Idea" = "Idee einreichen";
@@ -210,3 +212,5 @@ Vielen Dank für deine Unterstützung!
 
 "Section" = "Abschnitt";
 "Total" = "Gesamt";
+
+"No Answer" = "Keine Angabe";

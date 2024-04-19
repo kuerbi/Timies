@@ -117,7 +117,14 @@ final class MeditationPrefinishViewController: MasterViewController {
             let feelingText = mood.name.localized().lowercased()
             let feelingEmoticon = mood.emoticon
             
-            let textToShare = String(format: "share_meditation_session".localized(), clock, durationText, feelingText, feelingEmoticon)
+            var textToShare: String = ""
+            
+            if mood.id == 0 {
+                textToShare = String(format: "share_meditation_session_no_answer".localized(), clock, durationText, feelingText, feelingEmoticon)
+            } else {
+                textToShare = String(format: "share_meditation_session".localized(), clock, durationText, feelingText, feelingEmoticon)
+            }
+            
             let items: [Any] = [textToShare, URL(string: K.shareAppLink)!]
             
             let activityViewController = UIActivityViewController(activityItems: items, applicationActivities: nil)

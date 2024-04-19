@@ -33,8 +33,8 @@
             <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="VpQ-Lk-vhT">
-                    <rect key="frame" x="8" y="211" width="359" height="440"/>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="VpQ-Lk-vhT">
+                    <rect key="frame" x="8" y="198.5" width="359" height="468.5"/>
                     <subviews>
                         <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Y0d-UO-Sib">
                             <rect key="frame" x="0.0" y="0.0" width="359" height="90.5"/>
@@ -130,7 +130,7 @@
                             </subviews>
                         </stackView>
                         <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="deF-4K-Hbv">
-                            <rect key="frame" x="0.0" y="102.5" width="359" height="90.5"/>
+                            <rect key="frame" x="0.0" y="94.5" width="359" height="90.5"/>
                             <subviews>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="GFm-BR-qei" userLabel="Calm View">
                                     <rect key="frame" x="0.0" y="0.0" width="90" height="90.5"/>
@@ -224,7 +224,7 @@
                             </subviews>
                         </stackView>
                         <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="1AF-s8-dvg">
-                            <rect key="frame" x="0.0" y="205" width="359" height="90.5"/>
+                            <rect key="frame" x="0.0" y="189" width="359" height="90.5"/>
                             <subviews>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="goQ-q4-lo6" userLabel="Excited View">
                                     <rect key="frame" x="0.0" y="0.0" width="90" height="90.5"/>
@@ -317,7 +317,7 @@
                             </subviews>
                         </stackView>
                         <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="jxT-dc-nDT">
-                            <rect key="frame" x="0.0" y="307.5" width="359" height="90.5"/>
+                            <rect key="frame" x="0.0" y="283.5" width="359" height="90.5"/>
                             <subviews>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Qse-dj-DiQ" userLabel="Peaceful View">
                                     <rect key="frame" x="0.0" y="0.0" width="90" height="90.5"/>
@@ -410,7 +410,7 @@
                             </subviews>
                         </stackView>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="A3M-sX-7Ni">
-                            <rect key="frame" x="0.0" y="410" width="359" height="30"/>
+                            <rect key="frame" x="0.0" y="378" width="359" height="90.5"/>
                             <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                             <state key="normal" title="No Answer"/>
                             <connections>
@@ -420,7 +420,7 @@
                     </subviews>
                 </stackView>
                 <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="How do you feel?" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="wvs-rM-WsO">
-                    <rect key="frame" x="109.5" y="177.5" width="156.5" height="25.5"/>
+                    <rect key="frame" x="109.5" y="173" width="156.5" height="25.5"/>
                     <fontDescription key="fontDescription" type="system" pointSize="21"/>
                     <color key="textColor" name="MyBlack"/>
                     <nil key="highlightedColor"/>
@@ -432,9 +432,9 @@
                 <constraint firstItem="wvs-rM-WsO" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="3eL-Wu-Et8"/>
                 <constraint firstItem="VpQ-Lk-vhT" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="JAh-CT-Yjg"/>
                 <constraint firstItem="VpQ-Lk-vhT" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="8" id="ci7-bn-ghw"/>
-                <constraint firstItem="VpQ-Lk-vhT" firstAttribute="top" secondItem="wvs-rM-WsO" secondAttribute="bottom" constant="8" id="oWm-CE-Qmg"/>
+                <constraint firstItem="VpQ-Lk-vhT" firstAttribute="top" secondItem="wvs-rM-WsO" secondAttribute="bottom" id="oWm-CE-Qmg"/>
                 <constraint firstAttribute="trailing" secondItem="VpQ-Lk-vhT" secondAttribute="trailing" constant="8" id="omr-gg-ul5"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="VpQ-Lk-vhT" secondAttribute="bottom" constant="16" id="tY2-vn-VuP"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="VpQ-Lk-vhT" secondAttribute="bottom" id="tY2-vn-VuP"/>
             </constraints>
             <point key="canvasLocation" x="-66.412213740458014" y="-1.4084507042253522"/>
         </view>
