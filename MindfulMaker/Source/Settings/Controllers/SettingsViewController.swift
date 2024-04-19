@@ -8,6 +8,7 @@
 import UIKit
 import BottomSheet
 import StoreKit
+import MessageUI
 
 enum SettingsOptionType {
     case premiumCell
@@ -122,7 +123,9 @@ final class SettingsViewController: MasterViewController {
                         activityViewController.popoverPresentationController?.sourceRect = .zero
                         
                         self.present(activityViewController, animated: true)
-                    })
+                    }),
+                    .linkCell(model: SettingsLinkOption(title: "Submit Idea".localized(), handler: featureSuggestiontHandler)),
+                    .linkCell(model: SettingsLinkOption(title: "Bug Found".localized(), handler: bugSuggestiontHandler))
                 ]
             ),
             Section(title: "Info".localized(), options: [
@@ -160,6 +163,34 @@ final class SettingsViewController: MasterViewController {
         tableView.dataSource = self
         tableView.backgroundColor = .clear
         tableView.frame = view.bounds
+    }
+    
+    private func featureSuggestiontHandler() {
+        if MFMailComposeViewController.canSendMail() {
+                let mailComposer = MFMailComposeViewController()
+            
+                mailComposer.mailComposeDelegate = self
+                mailComposer.setToRecipients(["feature@baumapps.com"])
+                mailComposer.setSubject(String(format: "idea_subject", K.appID))
+            
+                present(mailComposer, animated: true, completion: nil)
+        } else {
+            print("Das Gerät kann keine E-Mails senden.")
+        }
+    }
+    
+    private func bugSuggestiontHandler() {
+        if MFMailComposeViewController.canSendMail() {
+                let mailComposer = MFMailComposeViewController()
+    
+                mailComposer.mailComposeDelegate = self
+                mailComposer.setToRecipients(["bugs@baumapps.com"])
+                mailComposer.setSubject(String(format: "bug_subject", K.appID))
+
+                present(mailComposer, animated: true, completion: nil)
+        } else {
+            print("Das Gerät kann keine E-Mails senden.")
+        }
     }
     
     private func languageHandler() {
@@ -283,4 +314,12 @@ extension SettingsViewController: UITableViewDataSource {
                 break
         }
     }
+}
+
+
+//MARK: - MailComposer
+extension SettingsViewController: MFMailComposeViewControllerDelegate {
+    func mailComposeController(_ controller: MFMailComposeViewController, didFinishWith result: MFMailComposeResult, error: Error?) {
+         controller.dismiss(animated: true, completion: nil)
+     }
 }

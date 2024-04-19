@@ -92,3 +92,6 @@ Thank you so much for your support!
 "share_text_in_history_info" = "Hey, I have been meditating with this for %d days. Check out this app\n\nhttps://apps.apple.com/app/id%@";
 
 "share_meditation_session" = "I just meditated at %@ o'clock for %@ and now I feel %@ %@";
+
+"idea_subject" = "I have an idea for the app %@";
+"bug_subject" = "I have found a bug in %@";

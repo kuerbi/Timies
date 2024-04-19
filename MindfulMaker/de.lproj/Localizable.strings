@@ -195,3 +195,10 @@ Vielen Dank für deine Unterstützung!
 "share_text_in_history_info" = "Hey, ich habe hiermit bereits %d Tage meditiert. Sieh dir mal diese App an\n\nhttps://apps.apple.com/app/id%@";
 
 "share_meditation_session" = "Ich habe gerade um %@ Uhr für %@ meditiert und fühle mich jetzt %@ %@";
+
+"Feature Suggestion" = "Feature Vorschlag";
+"Bug Found" = "Bug gefunden";
+"Submit Idea" = "Idee Einreichen";
+
+"idea_subject" = "Ich habe eine Idee für die App %@";
+"bug_subject" = "Ich habe einen Fehler in %@ gefunden";
