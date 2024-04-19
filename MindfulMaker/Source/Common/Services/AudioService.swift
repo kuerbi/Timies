@@ -34,6 +34,8 @@ protocol AudioService: AnyObject {
     
     var allHasStopped: Bool { get }
     
+    var preloadList: Set<String> { get }
+    
     func stopAll()
     func pauseAll()
     func deleteAll()
@@ -48,4 +50,6 @@ protocol AudioService: AnyObject {
     func playAllBackgrounds()
     func setCorrectVolumeForAll()
     func endMeditation()
+    
+    func audioPreloaded(ressource: String) -> Bool
 }

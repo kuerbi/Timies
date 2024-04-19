@@ -1,0 +1,41 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "0KQ-Oj-XRE.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Make yourself comfortable\"; ObjectID = \"0KQ-Oj-XRE\";",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mach es dir bequem"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make yourself comfortable"
+          }
+        }
+      }
+    },
+    "Hbn-5p-cID.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"🧘🏼‍♂️\"; ObjectID = \"Hbn-5p-cID\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🧘🏼‍♂️"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "🧘🏼‍♂️"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

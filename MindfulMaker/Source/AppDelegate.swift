@@ -14,6 +14,8 @@ import StoreKit
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {  
+    var container = SwinjectStoryboard.defaultContainer
+    
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
  
         RealmRepository.setVariables()
@@ -36,6 +38,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         iap.fetchProducts()
         iap.verifyPurchases()
         
+        // Preload Audio
+        NotificationCenter.default.addObserver(forName: K.Notifications.preloadFiles, object: nil, queue: nil) { notification in
+            self.preloadFiles()
+        }
+        
+        if UserDefaults.standard.bool(forKey: K.UserDefaults.preloading) {
+            self.preloadFiles()
+        }
 
         return true
     }
@@ -59,6 +69,28 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         SKPaymentQueue.default().remove(InAppPurchaseManager.shared)
     }
     
+    private func preloadFiles() {
+        print("Preload Audio Files")
+        
+        let meditationService = container.resolve(MeditationService.self)!
+        let meditations = meditationService.repository.getMeditations(isArchived: false)
+        
+        Task {
+            print("start preloading...")
+            meditations.forEach { meditation in
+                meditation.sections.forEach { section in
+                    if let cmd = section.command as? MeditationSectionCommandAudio {
+                        cmd.preload()
+                    }
+                }
+            }
+            print("finish preloading...")
+        }
+ 
+
+        
+    }
+    
     private func setUserDefaults() {
         let defaults = UserDefaults.standard
         
@@ -77,7 +109,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             K.UserDefaults.firstStart: false,
             K.UserDefaults.releaseNumber: 2,
             K.UserDefaults.timerType: TimerType.total.rawValue,
-            K.UserDefaults.mood: 2
+            K.UserDefaults.mood: 0,
+            K.UserDefaults.preloading: true
         ]
         
         defaults.register(defaults: defaultValues)

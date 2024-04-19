@@ -19,5 +19,6 @@ class MasterViewController: UIViewController {
             
             self.overrideUserInterfaceStyle = interfaceStyle
         }
+    
     }
 }

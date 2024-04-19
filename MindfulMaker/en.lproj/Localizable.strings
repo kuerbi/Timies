@@ -103,3 +103,6 @@ Thank you so much for your support!
 
 "feature_send_not_possible_title" = "Can't send Feature Idea";
 "feature_send_not_possible_body" = "Oh it seems like you cannot send us emails with this device. Alternatively you can use another device and send an e-mail to feature@baumapps.com.";
+
+"load_meditation" = "Make yourself comfortable";
+"auto_preloading" = "Data preloading";

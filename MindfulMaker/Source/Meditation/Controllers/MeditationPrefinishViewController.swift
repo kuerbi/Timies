@@ -76,9 +76,11 @@ final class MeditationPrefinishViewController: MasterViewController {
         navigationController?.navigationBar.isHidden = true
         navigationController?.tabBarController?.tabBar.isHidden = true
                 
-        let lastMood = UserDefaults.standard.integer(forKey: K.UserDefaults.mood)
+//        let lastMood = UserDefaults.standard.integer(forKey: K.UserDefaults.mood)
+//        
+//        changeMood(mood: moodService?.getMoodById(id: lastMood))
         
-        changeMood(mood: moodService?.getMoodById(id: lastMood))
+        _ = moodService?.getMoodById(id: 0)
     }
     
     
@@ -150,8 +152,8 @@ final class MeditationPrefinishViewController: MasterViewController {
     private func changeMood(mood: Mood2?) {
         guard let mood = mood else { return }
         
-        moodButton.setTitle(mood.emoticon, for: .normal)
-        moodBottomButton.setTitle(mood.emoticon, for: .normal)
+        moodButton.setText(mood.emoticon)
+        moodBottomButton.setText(mood.emoticon)
         moodValueLabel.text = mood.name.localized()
     }
     
@@ -165,11 +167,12 @@ final class MeditationPrefinishViewController: MasterViewController {
         presentBottomSheet(
             viewController: vc,
             configuration: .init(
-                cornerRadius: 10.0,
+                cornerRadius: K.cornerRadius,
                 pullBarConfiguration: .hidden,
                 shadowConfiguration: .default
-            )
-        )
+            ), dismissCompletion: {
+                self.changeMood(mood: self.moodService!.currentMood)
+            })
     }
     
     @objc func cancelButtonLongPressed() {

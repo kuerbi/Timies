@@ -112,7 +112,7 @@
                     <connections>
                         <outlet property="createMeditationButton" destination="qSL-jH-egp" id="g8L-Is-XI1"/>
                         <outlet property="tableView" destination="4r8-Uq-ulh" id="0MW-bf-Q3j"/>
-                        <segue destination="Nvx-3O-cOz" kind="show" identifier="GoToMeditation" id="qaZ-P1-2AT"/>
+                        <segue destination="Nvx-3O-cOz" kind="show" identifier="GoToMeditation" animates="NO" id="qaZ-P1-2AT"/>
                         <segue destination="BEJ-HY-tYW" kind="show" identifier="GoToMeditationDetail" id="6te-8q-cCS"/>
                     </connections>
                 </viewController>
@@ -636,37 +636,42 @@
                                 </constraints>
                             </view>
                             <stackView opaque="NO" contentMode="scaleToFill" horizontalCompressionResistancePriority="751" axis="vertical" distribution="equalCentering" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="L0n-J2-qCZ" userLabel="Bottom Stack View">
-                                <rect key="frame" x="16" y="496" width="343" height="54"/>
+                                <rect key="frame" x="16" y="492" width="343" height="58"/>
                                 <subviews>
-                                    <stackView opaque="NO" contentMode="scaleAspectFit" distribution="equalSpacing" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="ATt-xx-c59" userLabel="Moods Stack View">
-                                        <rect key="frame" x="100.5" y="0.0" width="142" height="54"/>
+                                    <stackView opaque="NO" contentMode="scaleAspectFit" distribution="equalSpacing" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="ATt-xx-c59" userLabel="Moods Stack View">
+                                        <rect key="frame" x="75" y="0.0" width="193.5" height="58"/>
                                         <subviews>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TAB-xq-OaD" userLabel="NoteButton">
-                                                <rect key="frame" x="0.0" y="6.5" width="46" height="41"/>
+                                            <button autoresizesSubviews="NO" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TAB-xq-OaD" userLabel="NoteButton">
+                                                <rect key="frame" x="0.0" y="6.5" width="65.5" height="45.5"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="plain" image="note.text.badge.plus" catalog="system">
                                                     <backgroundConfiguration key="background"/>
                                                     <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="26" scale="large"/>
-                                                    <directionalEdgeInsets key="contentInsets" top="0.0" leading="0.0" bottom="0.0" trailing="0.0"/>
                                                 </buttonConfiguration>
                                                 <connections>
                                                     <action selector="noteButtonTouchUpInside:" destination="vVO-As-tjC" eventType="touchUpInside" id="v7P-zs-p5z"/>
                                                 </connections>
                                             </button>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="j7D-IK-2kt" userLabel="MoodButton">
-                                                <rect key="frame" x="54" y="0.0" width="40" height="54"/>
+                                            <button autoresizesSubviews="NO" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="j7D-IK-2kt" userLabel="MoodButton">
+                                                <rect key="frame" x="65.5" y="0.0" width="64" height="58"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="35"/>
                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                 <state key="normal" title="😊"/>
+                                                <buttonConfiguration key="configuration" style="plain" title="😊">
+                                                    <fontDescription key="titleFontDescription" type="system" pointSize="35"/>
+                                                </buttonConfiguration>
                                                 <connections>
                                                     <action selector="moodButtonDown:" destination="vVO-As-tjC" eventType="touchUpInside" id="fqG-SZ-YHg"/>
                                                 </connections>
                                             </button>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SUb-op-l25" userLabel="ShareButton">
-                                                <rect key="frame" x="102" y="0.0" width="40" height="54"/>
+                                            <button autoresizesSubviews="NO" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SUb-op-l25" userLabel="ShareButton">
+                                                <rect key="frame" x="129.5" y="0.0" width="64" height="58"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="35"/>
                                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                 <state key="normal" title="🔄"/>
+                                                <buttonConfiguration key="configuration" style="plain" title="🔄">
+                                                    <fontDescription key="titleFontDescription" type="system" pointSize="35"/>
+                                                </buttonConfiguration>
                                                 <connections>
                                                     <action selector="shareMeditationTouchUpInside:" destination="vVO-As-tjC" eventType="touchUpInside" id="qMg-ZY-gaL"/>
                                                 </connections>
@@ -973,7 +978,7 @@ Michael</string>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="v4i-gN-TKf"/>
+        <segue reference="qaZ-P1-2AT"/>
         <segue reference="Lwu-CO-ZR3"/>
         <segue reference="LI7-LZ-7PA"/>
     </inferredMetricsTieBreakers>

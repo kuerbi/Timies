@@ -8,7 +8,7 @@
 import UIKit
 
 extension UIButton {
-    func setText(_ text: String?) {
+    func setText(_ text: String?, for state: UIControl.State = .normal) {
         guard let text = text else { return }
         
         if let font = titleLabel?.font {
@@ -17,7 +17,7 @@ extension UIButton {
             ]
             let attributedTitle = NSAttributedString(string: text, attributes: attributes)
             
-            setAttributedTitle(attributedTitle, for: .normal)
+            setAttributedTitle(attributedTitle, for: state)
         }
     }
 }

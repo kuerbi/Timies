@@ -27,6 +27,8 @@ final class MeditationOverviewViewController: MasterViewController {
     
     var selectedMeditation: Meditation = Meditation.empty()
     
+    let preloadViewController = PreloadViewController()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
     
@@ -43,7 +45,7 @@ final class MeditationOverviewViewController: MasterViewController {
         navigationItem.hidesBackButton = true
          
         meditations = repository.getMeditations(isArchived: false)
-                
+        
         // reload table after we have the data for meditations
         tableView.reloadData()
         
@@ -64,7 +66,27 @@ final class MeditationOverviewViewController: MasterViewController {
         selectedMeditation = cell.meditation
         
         if !cell.meditation.sections.isEmpty {
-            performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
+            let meditationService = container.resolve(MeditationService.self)!
+           
+            meditationService.meditation = selectedMeditation
+            
+            if meditationService.hasLoads() {
+                present(preloadViewController, animated: false) {
+                    let measureA = Date().timeIntervalSince1970
+                    meditationService.preloadAllAudioSections()
+                    let measureB = Date().timeIntervalSince1970
+                    let wait = min(1.5, measureB - measureA)
+                    
+                    DispatchQueue.main.asyncAfter(deadline: .now() + wait) {
+                        self.performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
+                        self.preloadViewController.dismiss(animated: false)
+                    }
+                }
+            } else {
+                self.performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
+            }
+    
+            
         } else {
             let toast = Toast.text("Zero Sections".localized())
             toast.show()
@@ -74,9 +96,7 @@ final class MeditationOverviewViewController: MasterViewController {
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == K.Segues.goToMeditation {
             let vc = segue.destination as! MeditationViewController
-            
-            container.resolve(MeditationService.self)?.meditation = selectedMeditation
-            
+                        
             vc.meditationService = container.resolve(MeditationService.self)
             
         } else if (segue.identifier == K.Segues.goToMeditationDetail) {

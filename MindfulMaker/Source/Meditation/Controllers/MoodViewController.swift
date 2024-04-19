@@ -25,8 +25,8 @@ class MoodViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        preferredContentSize.height = 500
-        
+        preferredContentSize.height = 482
+
         hasPremium = InAppPurchaseManager.shared.hasPurchased(product: .premium)
         
         if !hasPremium {
@@ -38,6 +38,13 @@ class MoodViewController: UIViewController {
             self.premiumButtons.forEach { $0.alpha = 1.0 }
         }
     }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        // view.sizeThatFits(preferredContentSize)
+        view.sizeToFit()
+    }
+    
     
     deinit {
         if let observer = observer {

@@ -11,9 +11,9 @@ import UIKit
 
 final class AudioServiceImpl: AudioService {
     static var fadeDuration: TimeInterval = 2
-    
+
+    var preloadList: Set<String> = Set()
     var players: [String: AVAudioPlayer?] = [:]
-    
     var audioRepository: AudioRepository?
     
     internal var allHasStopped = false
@@ -21,6 +21,8 @@ final class AudioServiceImpl: AudioService {
     deinit {
         for key in players.keys {
             players[key] = nil
+            
+            print("release player \(key)")
         }
     }
 
@@ -46,7 +48,11 @@ final class AudioServiceImpl: AudioService {
         }
     }
     
+    
+    
     func loadAudio(ressource: String?, playerType: AudioPlayerType, isLocal: Bool = true) {
+        guard let ressource = ressource else { return }
+        
         let path = audioRepository?.getAudioFilenameFor(name: ressource)
         
         guard let url = Bundle.main.url(forResource: path, withExtension: "mp3") else {
@@ -60,6 +66,8 @@ final class AudioServiceImpl: AudioService {
             audioPlayer = try AVAudioPlayer(contentsOf: url)
             audioPlayer?.prepareToPlay()
             
+            preloadList.insert(ressource)
+            
             if playerType == .music || playerType == .previewMusic {
                 audioPlayer?.numberOfLoops = -1
             }
@@ -68,6 +76,10 @@ final class AudioServiceImpl: AudioService {
         } catch {
             print("Error loadAudio \(error)")
         }
+    }
+    
+    func audioPreloaded(ressource: String) -> Bool {
+        return preloadList.contains(ressource)
     }
     
     func playAudio(playerType: AudioPlayerType, useFade: Bool? = nil) {

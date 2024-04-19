@@ -21,7 +21,7 @@ struct MeditationSection: Equatable {
     static func empty() -> MeditationSection {
         return self.init(type: .timer, duration: 0, source: .local, ressource: "")
     }
-    
+        
     func audioPlayerType() -> AudioPlayerType {
         switch type {
             case .timer:

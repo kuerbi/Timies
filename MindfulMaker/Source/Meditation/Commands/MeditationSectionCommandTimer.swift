@@ -20,11 +20,6 @@ class MeditationSectionCommandTimer: MeditationSectionCommand {
     
     func execute(_ meditationService: MeditationService, completionHandler: @escaping ()->Void) {
         if timer == nil {
-            // Direkt die erste sekunde weiter und nicht erst 1 sekunde warten.
-            self.currentSeconds += 1
-            meditationService.meditationDuration += 1
-            meditationService.totalMeditationTimePassed += 1
-
             self.currentTime = self.section.duration - self.currentSeconds
             self.totalTime = meditationService.totalMeditationDuration - meditationService.totalMeditationTimePassed
             

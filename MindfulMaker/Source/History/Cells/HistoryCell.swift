@@ -51,7 +51,7 @@ class HistoryCell: UITableViewCell {
         durationLabel.text = Utils.toMinuteOrSecondsString(session.duration)
         titleLabel.text = session.name
         
-        moodImage.image = UIImage.emojiToImage(emoji: mood.emoticon, size: moodImage.bounds.size)
+        moodImage.image = mood.id == 0 ? nil : UIImage.emojiToImage(emoji: mood.emoticon, size: moodImage.bounds.size)
         moodLabel.text = mood.id == 0 ? "" : mood.name.localized()
     }
 }

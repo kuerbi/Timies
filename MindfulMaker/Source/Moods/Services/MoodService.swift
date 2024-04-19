@@ -19,7 +19,7 @@ class MoodServiceImpl: MoodService {
     var currentMood: Mood2?
     
     let moods: [Mood2] = [
-        Mood2(id: 0, name: "No Answer", emoticon: ""),
+        Mood2(id: 0, name: "No Answer", emoticon: "😶"),
         Mood2(id: 1, name: "Okay", emoticon: "😐", isPremium: false),
         Mood2(id: 2, name: "Good", emoticon: "🙂", isPremium: false),
         Mood2(id: 3, name: "Joyful", emoticon: "😃", isPremium: false),

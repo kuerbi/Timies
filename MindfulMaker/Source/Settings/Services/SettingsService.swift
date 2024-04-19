@@ -12,17 +12,38 @@ struct SettingsService {
     static var shared = SettingsService()
 
     var interfaceStyle: UIUserInterfaceStyle {
-        didSet {
-            UserDefaults.standard.set(interfaceStyle.rawValue, forKey: K.UserDefaults.interfaceStyle)
+        set {
+            UserDefaults.standard.set(newValue.rawValue, forKey: K.UserDefaults.interfaceStyle)
+            
             NotificationCenter.default.post(name: K.Notifications.changeInterfaceNotification, object: nil, userInfo: ["interfaceStyle": interfaceStyle])
+        }
+        
+        get {
+            UIUserInterfaceStyle.init(safeRawValue: UserDefaults.standard.integer(forKey: K.UserDefaults.interfaceStyle))
+        }
+    }
+    
+    var preloading: Bool {
+        set {
+            UserDefaults.standard.setValue(newValue, forKey: K.UserDefaults.preloading)
+            
+            if newValue {
+                NotificationCenter.default.post(name: K.Notifications.preloadFiles, object: nil, userInfo: nil)
+            }
+        }
+        
+        get {
+            UserDefaults.standard.bool(forKey: K.UserDefaults.preloading)
         }
     }
     
     var notificationOn: Bool {
-        didSet {
-            UserDefaults.standard.setValue(notificationOn, forKey: K.UserDefaults.notification)
-            
-//            NotificationCenter.default.post(name: K.Notifications.changeNotificationNotification, object: nil, userInfo: ["interfaceStyle": interfaceStyle])
+        set {
+            UserDefaults.standard.setValue(newValue, forKey: K.UserDefaults.notification)
+        }
+        
+        get {
+            UserDefaults.standard.bool(forKey: K.UserDefaults.notification)
         }
     }
     
@@ -46,9 +67,7 @@ struct SettingsService {
         
     init() {
         let defaultLangCode = Locale.current.identifier
-        
-        self.interfaceStyle = UIUserInterfaceStyle.init(safeRawValue: UserDefaults.standard.integer(forKey: K.UserDefaults.interfaceStyle))
-        self.notificationOn = UserDefaults.standard.bool(forKey: K.UserDefaults.notification)
+                
         self.language = Locale(identifier: UserDefaults.standard.string(forKey: K.UserDefaults.language) ?? defaultLangCode)
     }
 }

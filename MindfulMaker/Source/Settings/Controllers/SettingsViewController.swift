@@ -84,6 +84,9 @@ final class SettingsViewController: MasterViewController {
                     ),
                     .linkCell(model: SettingsLinkOption(title: "restore_purchase".localized(), handler: {
                         InAppPurchaseManager.shared.restorePurchases()
+                    })),
+                    .switchCell(model: SettingsSwitchOption(title: "auto_preloading".localized(), isOn: settingsService.preloading, handler: { on in
+                        self.settingsService.preloading = on
                     }))
 //                    .switchCell(
 //                        model: SettingsSwitchOption(

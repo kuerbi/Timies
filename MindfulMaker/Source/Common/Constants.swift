@@ -63,7 +63,9 @@ struct K {
         static let releaseNumber = "ReleaseNumber"
         static let timerType = "TimerType"
         static let shareMeditationDialogShown = "ShareMeditationDialogShown"
+        static let preloading = "Preloading"
     }
+
     
     struct Segues {
         static let goToMeditation = "GoToMeditation"
@@ -80,5 +82,6 @@ struct K {
         static let changeLanguageNotification = NSNotification.Name("changeLanguage")
         static let inAppPurchasedNotification = NSNotification.Name("inAppPurchased")
         static let inAppRestoredNotification = NSNotification.Name("inAppRestored")
+        static let preloadFiles = NSNotification.Name("preloadFiles")
     }
 }

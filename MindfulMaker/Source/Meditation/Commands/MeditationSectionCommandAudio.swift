@@ -22,6 +22,11 @@ class MeditationSectionCommandAudio: MeditationSectionCommand {
         
     }
     
+    func preload() {
+        audioService = container.resolve(AudioService.self)
+        audioService?.loadAudio(ressource: section.ressource, playerType: .previewInSection, isLocal: section.source == .local)
+    }
+    
     func executePreview() {
         audioService = container.resolve(AudioService.self)
         

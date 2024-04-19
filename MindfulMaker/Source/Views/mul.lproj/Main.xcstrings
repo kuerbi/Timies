@@ -409,6 +409,18 @@
         }
       }
     },
+    "j7D-IK-2kt.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"😊\"; ObjectID = \"j7D-IK-2kt\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "😊"
+          }
+        }
+      }
+    },
     "j7D-IK-2kt.normalTitle" : {
       "comment" : "Class = \"UIButton\"; normalTitle = \"😊\"; ObjectID = \"j7D-IK-2kt\";",
       "extractionState" : "extracted_with_value",
@@ -693,6 +705,18 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Archivierte Meditationen"
+          }
+        }
+      }
+    },
+    "SUb-op-l25.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"🔄\"; ObjectID = \"SUb-op-l25\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "🔄"
           }
         }
       }

@@ -21,6 +21,8 @@
 		4C373DB42A55694900F3BAB8 /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C373DB32A55694900F3BAB8 /* SettingsViewController.swift */; };
 		4C373DBB2A55742B00F3BAB8 /* ArchivedMeditationsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C373DBA2A55742B00F3BAB8 /* ArchivedMeditationsViewController.swift */; };
 		4C3B82A52A540F9000A26788 /* SwinjectStoryboard in Frameworks */ = {isa = PBXBuildFile; productRef = 4C3B82A42A540F9000A26788 /* SwinjectStoryboard */; };
+		4C3EB4712BD2D1DB00AF5FBE /* PreloadViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C3EB46F2BD2D1DB00AF5FBE /* PreloadViewController.swift */; };
+		4C3EB4752BD2D6E700AF5FBE /* PreloadViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C3EB4742BD2D6E700AF5FBE /* PreloadViewController.xib */; };
 		4C47140A2A51F97A0005428B /* MeditationSectionTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4714092A51F97A0005428B /* MeditationSectionTest.swift */; };
 		4C47140C2A5200800005428B /* Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C47140B2A5200800005428B /* Helpers.swift */; };
 		4C4714102A52AFE40005428B /* SectionChangerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C47140F2A52AFE40005428B /* SectionChangerView.swift */; };
@@ -226,6 +228,9 @@
 		4C373DAC2A555B8100F3BAB8 /* SeshAlertViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SeshAlertViewController.swift; sourceTree = "<group>"; };
 		4C373DB32A55694900F3BAB8 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		4C373DBA2A55742B00F3BAB8 /* ArchivedMeditationsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchivedMeditationsViewController.swift; sourceTree = "<group>"; };
+		4C3EB46F2BD2D1DB00AF5FBE /* PreloadViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreloadViewController.swift; sourceTree = "<group>"; };
+		4C3EB4732BD2D6E700AF5FBE /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/PreloadViewController.xib; sourceTree = "<group>"; };
+		4C3EB4762BD2D6E700AF5FBE /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = mul; path = mul.lproj/PreloadViewController.xcstrings; sourceTree = "<group>"; };
 		4C4714092A51F97A0005428B /* MeditationSectionTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionTest.swift; sourceTree = "<group>"; };
 		4C47140B2A5200800005428B /* Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Helpers.swift; sourceTree = "<group>"; };
 		4C47140F2A52AFE40005428B /* SectionChangerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionChangerView.swift; sourceTree = "<group>"; };
@@ -879,6 +884,8 @@
 				4C99ECA72A55AAD7002FC0AC /* ReasonsBoxViewController.xib */,
 				4CE6C28E2BCC18500033F0B1 /* MoodViewController.swift */,
 				4C7B8A0C2BCD03A20040E075 /* MoodViewController.xib */,
+				4C3EB46F2BD2D1DB00AF5FBE /* PreloadViewController.swift */,
+				4C3EB4742BD2D6E700AF5FBE /* PreloadViewController.xib */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -1309,6 +1316,7 @@
 				4C7CCDB72BD2604800B2BF31 /* ShareAppDialogViewController.xib in Resources */,
 				4CA1B8092A46F9EF007061A5 /* SectionItemPreviewCell.xib in Resources */,
 				4C66BC0B2BCE6DC9006CA726 /* WhatsNewViewController.xib in Resources */,
+				4C3EB4752BD2D6E700AF5FBE /* PreloadViewController.xib in Resources */,
 				4CAE0A922BC00D8100B1E968 /* gong-106628.mp3 in Resources */,
 				4C7DE9552BCD9118003F1363 /* WhatsNewCell.xib in Resources */,
 				4C66BC082BCE6777006CA726 /* Localizable-Features.xcstrings in Resources */,
@@ -1446,6 +1454,7 @@
 				4C6BC3452A39F985001F3E79 /* UIPickerView+Extension.swift in Sources */,
 				4C5CEED82A3F41E300B8CD98 /* MeditationCell.swift in Sources */,
 				4CDE3ABE2A4B00490041F228 /* MeditationReason.swift in Sources */,
+				4C3EB4712BD2D1DB00AF5FBE /* PreloadViewController.swift in Sources */,
 				4C7BF76D2A4ACFA4000034BC /* MeditationSectionCommandAffirmation.swift in Sources */,
 				4C7BD74E2B35B0B9009316B6 /* InterfaceStyleViewController.swift in Sources */,
 				4CF895CE2A4EFAB500D25774 /* UIButton+Extension.swift in Sources */,
@@ -1521,6 +1530,15 @@
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
+		4C3EB4742BD2D6E700AF5FBE /* PreloadViewController.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				4C3EB4732BD2D6E700AF5FBE /* Base */,
+				4C3EB4762BD2D6E700AF5FBE /* mul */,
+			);
+			name = PreloadViewController.xib;
+			sourceTree = "<group>";
+		};
 		4C66BC0A2BCE6DC9006CA726 /* WhatsNewViewController.xib */ = {
 			isa = PBXVariantGroup;
 			children = (

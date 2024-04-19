@@ -71,6 +71,11 @@ protocol MeditationService: AnyObject {
     func skipSection()
     func makeCopyOfMeditation()
     func resetMeditation()
+    func preloadNextAudioSection()
+    func preloadAllAudioSections()
+    
+    // Haben wir Daten die geladen werden müssen?
+    func hasLoads() -> Bool
     
     func finish(withMood mood: Mood2)
     func updateMeditation()

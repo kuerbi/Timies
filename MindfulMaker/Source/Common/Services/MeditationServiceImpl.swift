@@ -243,6 +243,47 @@ class MeditationServiceImpl: MeditationService {
         }
     }
     
+    func preloadNextAudioSection() {
+        let sections = meditation.sections
+                
+        for i in currentSectionNumber...sections.count - 1 {
+            if let cmd = (sections[i].command as? MeditationSectionCommandAudio) {
+                cmd.preload()
+                break
+            }
+        }
+    }
+    
+    func preloadAllAudioSections() {
+        let sections = meditation.sections
+        let numSections = sections.count - 1
+                
+        for i in 0...numSections {
+            if let cmd = (sections[i].command as? MeditationSectionCommandAudio) {
+                cmd.preload()
+            }
+        }
+    }
+    
+    func hasLoads() -> Bool {
+        let sections = meditation.sections
+        let numSections = sections.count - 1
+        var r = false
+        
+        let audioService = container.resolve(AudioService.self)!
+        
+        for i in 0...numSections {
+            if let cmd = (sections[i].command as? MeditationSectionCommandAudio) {
+                if (!audioService.audioPreloaded(ressource: cmd.section.ressource)) {
+                    r = true
+                    break
+                }
+            }
+        }
+        
+        return r
+    }
+    
     func stopMusic() {
         audioService.stopAudio(playerType: .music)
     }
