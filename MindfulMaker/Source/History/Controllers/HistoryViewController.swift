@@ -105,10 +105,13 @@ class HistoryViewController: UIViewController {
         }
         
         let dialogShown = UserDefaults.standard.bool(forKey: K.UserDefaults.shareMeditationDialogShown)
-        
-        if (!dialogShown && sessionRepository.hasXSessions(days: 3)) {
+                
+        if (!dialogShown && sessionRepository.hasXSessions(days: 0)) {
             let infoVC = ShareAppDialogViewController()
-            infoVC.show()
+            
+            infoVC.show() {
+                UserDefaults.standard.setValue(true, forKey: K.UserDefaults.shareMeditationDialogShown)
+            }
         }
     
         // so that we don't go back to history again
