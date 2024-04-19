@@ -121,7 +121,7 @@ extension SwinjectStoryboard {
             return vc
         }
         
-        defaultContainer.storyboardInitCompleted(MyTabBarController.self) { r, vc in
+        defaultContainer.storyboardInitCompleted(RootViewController.self) { r, vc in
             vc.informerService = r.resolve(InformerService.self)
             vc.settingsService = r.resolve(SettingsService.self)
         }

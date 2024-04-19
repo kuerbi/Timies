@@ -34,7 +34,7 @@ struct SettingsService {
             
             Bundle.setLanguage(language.identifier)
             let storyboard = UIStoryboard.init(name: "Main", bundle: nil)
-            let vc = storyboard.instantiateInitialViewController() as! MyTabBarController
+            let vc = storyboard.instantiateInitialViewController() as! RootViewController
             
             vc.selectedIndex = 3
             

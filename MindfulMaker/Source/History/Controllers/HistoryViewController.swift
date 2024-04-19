@@ -22,6 +22,8 @@ class HistoryViewController: UIViewController {
     var sessions: [MeditationSession] = []
     let dateFormatter = DateFormatter()
     
+    var didTapOnShare: Bool = false
+    
     private var hasPremium: Bool {
         InAppPurchaseManager.shared.hasPurchased(product: .premium)
     }
@@ -105,7 +107,7 @@ class HistoryViewController: UIViewController {
         let dialogShown = UserDefaults.standard.bool(forKey: K.UserDefaults.shareMeditationDialogShown)
         
         if (!dialogShown && sessionRepository.hasXSessions(days: 3)) {
-            let infoVC = HistoryInfoViewController()
+            let infoVC = ShareAppDialogViewController()
             infoVC.show()
         }
     

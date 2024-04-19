@@ -91,9 +91,7 @@ class SessionRepositoryImpl: RealmRepository, SessionRepository {
         
         for object in objects {
             guard let dayOfYear = object.startDate.dayOfYear else { continue }
-            
-            print("DayOfYear: \(dayOfYear)")
-            
+                        
             uniqueDays.insert(dayOfYear)
             
             print(uniqueDays.count)

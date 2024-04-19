@@ -101,8 +101,8 @@
 "Dark" = "Dunkel";
 "Light" = "Hell";
 
-"Rate the App" = "Bewerte die App";
-"Share the app" = "App Teilen";
+"Rate App" = "App bewerten";
+"Share App" = "App teilen";
 "Archived Meditations" = "Archivierte Meditationen";
 "Feedback" = "Feedback";
 "Check out this great meditation app." = "Probiere diese tolle Meditations-App aus.";
@@ -134,12 +134,16 @@
 "Fulfilled" = "Erfüllt";
 "Overjoyed" = "Überglücklich";
 "Grateful" = "Dankbar";
-"Happy" = "Glücklich";
+"Joyful" = "Glücklich";
+"Overjoyed" = "Überglücklich";
+"Happy" = "Fröhlich";
 "Inspired" = "Inspriert";
 "Peaceful" = "Friedvoll";
 "Relaxed" = "Entspannt";
 "Reflective" = "Reflektiert";
 "Serene" = "Gelassen";
+
+
 "Yes" = "Ja";
 "No" = "Nein";
 
@@ -187,5 +191,5 @@ Je mehr Menschen meditieren, desto achtsamer und friedvoller wird die Welt!
 Vielen Dank für deine Unterstützung!
 ";
 
-"share_text_in_settings" = "Probiere die Mediations-App Timies aus.\n\nhttps://apps.apple.com/app/id%@";
-"share_text_in_history_info" = "Hey, I meditated for %d days. Have a look at this app.\nhttps://apps.apple.com/app/id%@";
+"share_text_in_settings" = "Probiere die Mediations-App Timies aus.\n\n\nhttps://apps.apple.com/app/id%@";
+"share_text_in_history_info" = "Hey, ich habe hiermit bereits %d Tage meditiert. Sieh dir mal diese App an\n\nhttps://apps.apple.com/app/id%@";

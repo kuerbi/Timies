@@ -26,6 +26,10 @@ struct K {
         return nil
     }
     
+    static var shareAppLink: String {
+        "https://apps.apple.com/app/id\(Self.appID)"
+    }
+    
     struct Features {
         #if RELEASE
             static let maxHistory = 14

@@ -19,7 +19,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         
         Bundle.setLanguage(UserDefaults.standard.string(forKey: K.UserDefaults.language) ?? "en")
         let storyboard = UIStoryboard.init(name: "Main", bundle: nil)
-        let vc = storyboard.instantiateInitialViewController() as! MyTabBarController
+        let vc = storyboard.instantiateInitialViewController() as! RootViewController
         
         let window = UIWindow(windowScene: windowScene)
         window.rootViewController = vc

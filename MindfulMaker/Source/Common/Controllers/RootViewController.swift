@@ -10,7 +10,7 @@ import IQKeyboardManagerSwift
 import SwinjectStoryboard
 import Toast
 
-class MyTabBarController: UITabBarController {
+class RootViewController: UITabBarController {
     var settingsService: SettingsService?
     var informerService: InformerService?
     var timer: Timer?

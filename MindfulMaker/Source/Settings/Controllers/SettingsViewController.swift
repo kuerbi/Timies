@@ -105,16 +105,21 @@ final class SettingsViewController: MasterViewController {
             Section(
                 title: "Feedback".localized(),
                 options: [
-                    .linkCell(model: SettingsLinkOption(title: "Rate the App".localized()) {
+                    .linkCell(model: SettingsLinkOption(title: "Rate App".localized()) {
                         // Rate the App
                         if let url = URL(string: "itms-apps://itunes.apple.com/app/id\(K.appID)?action=write-review") {
                               UIApplication.shared.open(url)
                           }
                     }),
-                    .linkCell(model: SettingsLinkOption(title: "Share the App".localized()) {
-                        // Share the App
+                    .linkCell(model: SettingsLinkOption(title: "Share App".localized()) {
+                        // Share App
                         let textToShare = String(format: "share_text_in_settings".localized(), K.appID)
-                        let activityViewController = UIActivityViewController(activityItems: [textToShare], applicationActivities: nil)
+                        let items: [Any] = [textToShare, URL(string: K.shareAppLink)!]
+
+                        let activityViewController = UIActivityViewController(activityItems: items, applicationActivities: nil)
+                        
+                        activityViewController.popoverPresentationController?.sourceView = self.view
+                        activityViewController.popoverPresentationController?.sourceRect = .zero
                         
                         self.present(activityViewController, animated: true)
                     })

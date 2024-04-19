@@ -10,6 +10,7 @@ import UIKit
 
 class DialogViewController: UIViewController {
     var blurEffectView: UIVisualEffectView?
+    var completion: (() -> Void)?
     
     init() {
         super.init(nibName: Self.identifier, bundle: Bundle(for: DialogViewController.self))
@@ -22,13 +23,20 @@ class DialogViewController: UIViewController {
         fatalError("init(coder:) has not been implemented")
     }
     
-    func show() {
+    func show(completion: (() -> Void)? = nil) {
+        self.completion = completion
+        
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
            let window = windowScene.windows.first,
            let rootViewController = window.rootViewController {
            rootViewController.present(self, animated: true, completion: nil)
           view.alpha = 0.5
         }
+    }
+    
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        self.completion?()
     }
     
     override func viewDidLoad() {

@@ -86,9 +86,8 @@
 		4C7BF7692A4ACF57000034BC /* MeditationSectionCommandSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7BF7682A4ACF57000034BC /* MeditationSectionCommandSound.swift */; };
 		4C7BF76B2A4ACF74000034BC /* MeditationSectionCommandMusic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7BF76A2A4ACF74000034BC /* MeditationSectionCommandMusic.swift */; };
 		4C7BF76D2A4ACFA4000034BC /* MeditationSectionCommandAffirmation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7BF76C2A4ACFA4000034BC /* MeditationSectionCommandAffirmation.swift */; };
-		4C7CCDB12BD2557300B2BF31 /* HistoryInfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7CCDAF2BD2557300B2BF31 /* HistoryInfoViewController.swift */; };
-		4C7CCDB42BD25D9000B2BF31 /* TimiesActivityViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7CCDB32BD25D9000B2BF31 /* TimiesActivityViewController.swift */; };
-		4C7CCDB72BD2604800B2BF31 /* HistoryInfoViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C7CCDB62BD2604800B2BF31 /* HistoryInfoViewController.xib */; };
+		4C7CCDB12BD2557300B2BF31 /* ShareAppDialogViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7CCDAF2BD2557300B2BF31 /* ShareAppDialogViewController.swift */; };
+		4C7CCDB72BD2604800B2BF31 /* ShareAppDialogViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C7CCDB62BD2604800B2BF31 /* ShareAppDialogViewController.xib */; };
 		4C7CCDBA2BD260C100B2BF31 /* DialogViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7CCDB92BD260C100B2BF31 /* DialogViewController.swift */; };
 		4C7DE9472BCD5BEE003F1363 /* AuthorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7DE9442BCD5BEE003F1363 /* AuthorViewController.swift */; };
 		4C7DE94A2BCD6A82003F1363 /* AuthorViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C7DE9492BCD6A82003F1363 /* AuthorViewController.xib */; };
@@ -115,7 +114,7 @@
 		4CA07A2C2BCEDCC00023F4EA /* InAppPurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA07A2B2BCEDCC00023F4EA /* InAppPurchaseManager.swift */; };
 		4CA1B8082A46F9EF007061A5 /* SectionItemPreviewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA1B8062A46F9EF007061A5 /* SectionItemPreviewCell.swift */; };
 		4CA1B8092A46F9EF007061A5 /* SectionItemPreviewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CA1B8072A46F9EF007061A5 /* SectionItemPreviewCell.xib */; };
-		4CA1B80B2A4744C1007061A5 /* MyTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA1B80A2A4744C1007061A5 /* MyTabBarController.swift */; };
+		4CA1B80B2A4744C1007061A5 /* RootViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA1B80A2A4744C1007061A5 /* RootViewController.swift */; };
 		4CA1B80D2A477D29007061A5 /* AudioService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA1B80C2A477D29007061A5 /* AudioService.swift */; };
 		4CA33C622A5413970095A53F /* Swinject in Frameworks */ = {isa = PBXBuildFile; productRef = 4CA33C612A5413970095A53F /* Swinject */; };
 		4CA33C642A5419FC0095A53F /* MeditationServiceImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CA33C632A5419FC0095A53F /* MeditationServiceImpl.swift */; };
@@ -293,10 +292,9 @@
 		4C7BF7682A4ACF57000034BC /* MeditationSectionCommandSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionCommandSound.swift; sourceTree = "<group>"; };
 		4C7BF76A2A4ACF74000034BC /* MeditationSectionCommandMusic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionCommandMusic.swift; sourceTree = "<group>"; };
 		4C7BF76C2A4ACFA4000034BC /* MeditationSectionCommandAffirmation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationSectionCommandAffirmation.swift; sourceTree = "<group>"; };
-		4C7CCDAF2BD2557300B2BF31 /* HistoryInfoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryInfoViewController.swift; sourceTree = "<group>"; };
-		4C7CCDB32BD25D9000B2BF31 /* TimiesActivityViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimiesActivityViewController.swift; sourceTree = "<group>"; };
-		4C7CCDB52BD2604800B2BF31 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/HistoryInfoViewController.xib; sourceTree = "<group>"; };
-		4C7CCDB82BD2604800B2BF31 /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = mul; path = mul.lproj/HistoryInfoViewController.xcstrings; sourceTree = "<group>"; };
+		4C7CCDAF2BD2557300B2BF31 /* ShareAppDialogViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareAppDialogViewController.swift; sourceTree = "<group>"; };
+		4C7CCDB52BD2604800B2BF31 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/ShareAppDialogViewController.xib; sourceTree = "<group>"; };
+		4C7CCDB82BD2604800B2BF31 /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = mul; path = mul.lproj/ShareAppDialogViewController.xcstrings; sourceTree = "<group>"; };
 		4C7CCDB92BD260C100B2BF31 /* DialogViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialogViewController.swift; sourceTree = "<group>"; };
 		4C7DE9442BCD5BEE003F1363 /* AuthorViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthorViewController.swift; sourceTree = "<group>"; };
 		4C7DE9482BCD6A82003F1363 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/AuthorViewController.xib; sourceTree = "<group>"; };
@@ -339,7 +337,7 @@
 		4CA07A2B2BCEDCC00023F4EA /* InAppPurchaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InAppPurchaseManager.swift; sourceTree = "<group>"; };
 		4CA1B8062A46F9EF007061A5 /* SectionItemPreviewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionItemPreviewCell.swift; sourceTree = "<group>"; };
 		4CA1B8072A46F9EF007061A5 /* SectionItemPreviewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionItemPreviewCell.xib; sourceTree = "<group>"; };
-		4CA1B80A2A4744C1007061A5 /* MyTabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyTabBarController.swift; sourceTree = "<group>"; };
+		4CA1B80A2A4744C1007061A5 /* RootViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootViewController.swift; sourceTree = "<group>"; };
 		4CA1B80C2A477D29007061A5 /* AudioService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioService.swift; sourceTree = "<group>"; };
 		4CA33C632A5419FC0095A53F /* MeditationServiceImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationServiceImpl.swift; sourceTree = "<group>"; };
 		4CA33C6B2A543C530095A53F /* SwinjectStoryboard-Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwinjectStoryboard-Extension.swift"; sourceTree = "<group>"; };
@@ -544,8 +542,8 @@
 			children = (
 				4C6E50D12BCFAD0B003B0FE4 /* HistoryPurchaseHeaderView.xib */,
 				4C6E50D42BCFAD48003B0FE4 /* HistoryPurchaseHeaderView.swift */,
-				4C7CCDAF2BD2557300B2BF31 /* HistoryInfoViewController.swift */,
-				4C7CCDB62BD2604800B2BF31 /* HistoryInfoViewController.xib */,
+				4C7CCDAF2BD2557300B2BF31 /* ShareAppDialogViewController.swift */,
+				4C7CCDB62BD2604800B2BF31 /* ShareAppDialogViewController.xib */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1008,12 +1006,11 @@
 			children = (
 				4CE0400F2BD019C9004B15C0 /* BuyPremiumDialogViewController.swift */,
 				4CD5768A2BD01DAF000969DD /* BuyPremiumDialogViewController.xib */,
-				4CA1B80A2A4744C1007061A5 /* MyTabBarController.swift */,
+				4CA1B80A2A4744C1007061A5 /* RootViewController.swift */,
 				4CF859F12A586F81009AD481 /* MyNavigationController.swift */,
 				4C0484B82BC6846A00B57B1B /* MasterViewController.swift */,
 				4CEFD0BD2A405F8F00A02FB2 /* YesNoDialogViewController.swift */,
 				4C99ECB52A55AD1D002FC0AC /* YesNoDialogViewController.xib */,
-				4C7CCDB32BD25D9000B2BF31 /* TimiesActivityViewController.swift */,
 				4C7CCDB92BD260C100B2BF31 /* DialogViewController.swift */,
 			);
 			path = Controllers;
@@ -1309,7 +1306,7 @@
 				4C7793682BD0EF15003FCD61 /* BuyPremiumCell.xib in Resources */,
 				4CAE0A902BC00D8100B1E968 /* deep-meditation-bell-hit-root-chakra-1-174455.mp3 in Resources */,
 				4CAE0A8B2BC00D8100B1E968 /* singingbowl-78817.mp3 in Resources */,
-				4C7CCDB72BD2604800B2BF31 /* HistoryInfoViewController.xib in Resources */,
+				4C7CCDB72BD2604800B2BF31 /* ShareAppDialogViewController.xib in Resources */,
 				4CA1B8092A46F9EF007061A5 /* SectionItemPreviewCell.xib in Resources */,
 				4C66BC0B2BCE6DC9006CA726 /* WhatsNewViewController.xib in Resources */,
 				4CAE0A922BC00D8100B1E968 /* gong-106628.mp3 in Resources */,
@@ -1400,7 +1397,6 @@
 				4CDE62A22BD139E90073778D /* Date+Extension.swift in Sources */,
 				4C47140C2A5200800005428B /* Helpers.swift in Sources */,
 				4CA33C642A5419FC0095A53F /* MeditationServiceImpl.swift in Sources */,
-				4C7CCDB42BD25D9000B2BF31 /* TimiesActivityViewController.swift in Sources */,
 				4C6E50D52BCFAD48003B0FE4 /* HistoryPurchaseHeaderView.swift in Sources */,
 				4CD576902BD039E0000969DD /* MoodRepository.swift in Sources */,
 				4C7BF75B2A48B032000034BC /* StatsCell.swift in Sources */,
@@ -1434,7 +1430,7 @@
 				4CFB72422BCA5ACA00FA2335 /* NoteService.swift in Sources */,
 				4C7DE94D2BCD75C8003F1363 /* UILabel+Extension.swift in Sources */,
 				4CA07A2C2BCEDCC00023F4EA /* InAppPurchaseManager.swift in Sources */,
-				4CA1B80B2A4744C1007061A5 /* MyTabBarController.swift in Sources */,
+				4CA1B80B2A4744C1007061A5 /* RootViewController.swift in Sources */,
 				4C4714122A52B2160005428B /* SectionChangerTimerView.swift in Sources */,
 				4CA1B8082A46F9EF007061A5 /* SectionItemPreviewCell.swift in Sources */,
 				4C6CC2A12A5830F300FF689B /* MeditationReasonRepositoryImpl.swift in Sources */,
@@ -1443,7 +1439,7 @@
 				4C4D27622BC99E690027DA26 /* UITextView-Extension.swift in Sources */,
 				4C6E9EB22A45AB54005C821C /* HistoryCell.swift in Sources */,
 				4C17A3392A531FD3009B6936 /* DevelopHelpers.swift in Sources */,
-				4C7CCDB12BD2557300B2BF31 /* HistoryInfoViewController.swift in Sources */,
+				4C7CCDB12BD2557300B2BF31 /* ShareAppDialogViewController.swift in Sources */,
 				4CFD7E742A4D757500DC230D /* Meditation.swift in Sources */,
 				4CFF8D682BC17D26003ABD3D /* LicensesViewController.swift in Sources */,
 				4CD63D452BD0E939006E2616 /* BuyPremiumCell.swift in Sources */,
@@ -1561,13 +1557,13 @@
 			name = Main.storyboard;
 			sourceTree = "<group>";
 		};
-		4C7CCDB62BD2604800B2BF31 /* HistoryInfoViewController.xib */ = {
+		4C7CCDB62BD2604800B2BF31 /* ShareAppDialogViewController.xib */ = {
 			isa = PBXVariantGroup;
 			children = (
 				4C7CCDB52BD2604800B2BF31 /* Base */,
 				4C7CCDB82BD2604800B2BF31 /* mul */,
 			);
-			name = HistoryInfoViewController.xib;
+			name = ShareAppDialogViewController.xib;
 			sourceTree = "<group>";
 		};
 		4C7DE9492BCD6A82003F1363 /* AuthorViewController.xib */ = {
