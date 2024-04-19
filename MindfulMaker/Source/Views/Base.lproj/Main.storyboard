@@ -257,10 +257,12 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="cancel" translatesAutoresizingMaskIntoConstraints="NO" id="YXU-Kt-WyE">
-                                <rect key="frame" x="8" y="16" width="54" height="45.5"/>
+                                <rect key="frame" x="0.0" y="0.0" width="62" height="63.5"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="0.0" maxY="-1"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" image="multiply" catalog="system">
                                     <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="26"/>
+                                    <directionalEdgeInsets key="contentInsets" top="16" leading="16" bottom="16" trailing="16"/>
                                 </buttonConfiguration>
                                 <connections>
                                     <action selector="cancelButtonPressed:" destination="Nvx-3O-cOz" eventType="touchUpInside" id="HIJ-yj-oju"/>
@@ -330,7 +332,7 @@
                                 </subviews>
                             </stackView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Relaxation" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="MYe-EF-TCY" userLabel="Title">
-                                <rect key="frame" x="115" y="22" width="145" height="33.5"/>
+                                <rect key="frame" x="115" y="15" width="145" height="33.5"/>
                                 <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="28"/>
                                 <color key="textColor" name="MyBlack"/>
                                 <nil key="highlightedColor"/>
@@ -339,13 +341,13 @@
                         <viewLayoutGuide key="safeArea" id="BNs-Ex-mmE"/>
                         <color key="backgroundColor" name="Background"/>
                         <constraints>
-                            <constraint firstItem="YXU-Kt-WyE" firstAttribute="top" secondItem="BNs-Ex-mmE" secondAttribute="top" constant="16" id="3tV-jK-Fu0"/>
+                            <constraint firstItem="YXU-Kt-WyE" firstAttribute="top" secondItem="BNs-Ex-mmE" secondAttribute="top" id="3tV-jK-Fu0"/>
                             <constraint firstItem="lzd-lh-jyc" firstAttribute="top" secondItem="Vd7-a5-WGa" secondAttribute="bottom" constant="16" id="Dkh-in-HVZ"/>
                             <constraint firstItem="lzd-lh-jyc" firstAttribute="centerY" secondItem="cVz-Kg-ruK" secondAttribute="centerY" constant="-22" id="ERl-O5-RnA"/>
                             <constraint firstItem="lzd-lh-jyc" firstAttribute="centerX" secondItem="cVz-Kg-ruK" secondAttribute="centerX" id="FZd-27-XwT"/>
                             <constraint firstItem="Vd7-a5-WGa" firstAttribute="centerX" secondItem="cVz-Kg-ruK" secondAttribute="centerX" id="KgB-g6-9R2"/>
                             <constraint firstItem="MYe-EF-TCY" firstAttribute="centerY" secondItem="YXU-Kt-WyE" secondAttribute="centerY" id="cU0-fF-7Tu"/>
-                            <constraint firstItem="YXU-Kt-WyE" firstAttribute="leading" secondItem="BNs-Ex-mmE" secondAttribute="leading" constant="8" id="ksv-lM-sKs"/>
+                            <constraint firstItem="YXU-Kt-WyE" firstAttribute="leading" secondItem="BNs-Ex-mmE" secondAttribute="leading" id="ksv-lM-sKs"/>
                             <constraint firstItem="BNs-Ex-mmE" firstAttribute="bottom" secondItem="FJg-YA-1xM" secondAttribute="bottom" constant="32" id="p2h-ha-ipy"/>
                             <constraint firstItem="FJg-YA-1xM" firstAttribute="centerX" secondItem="cVz-Kg-ruK" secondAttribute="centerX" id="sgG-cU-TWb"/>
                             <constraint firstItem="MYe-EF-TCY" firstAttribute="centerX" secondItem="cVz-Kg-ruK" secondAttribute="centerX" id="zbx-Ej-X6Y"/>
@@ -377,17 +379,18 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="cancel" translatesAutoresizingMaskIntoConstraints="NO" id="qkG-1N-oiD">
-                                <rect key="frame" x="8" y="16" width="54" height="45.5"/>
+                                <rect key="frame" x="0.0" y="0.0" width="62" height="63.5"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" image="multiply" catalog="system">
                                     <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="26"/>
+                                    <directionalEdgeInsets key="contentInsets" top="16" leading="16" bottom="16" trailing="16"/>
                                 </buttonConfiguration>
                                 <connections>
                                     <action selector="cancelButtonPressed:" destination="vVO-As-tjC" eventType="touchUpInside" id="CkJ-y2-AvK"/>
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Summary" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="20" translatesAutoresizingMaskIntoConstraints="NO" id="Zcq-0y-q27" userLabel="Title">
-                                <rect key="frame" x="122" y="22" width="131.5" height="33.5"/>
+                                <rect key="frame" x="122" y="15" width="131.5" height="33.5"/>
                                 <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="28"/>
                                 <color key="textColor" name="MyBlack"/>
                                 <nil key="highlightedColor"/>
@@ -696,7 +699,7 @@
                             <constraint firstItem="B9f-Al-wMv" firstAttribute="trailing" secondItem="L0n-J2-qCZ" secondAttribute="trailing" constant="16" id="AWV-bG-trj"/>
                             <constraint firstItem="B9f-Al-wMv" firstAttribute="trailing" secondItem="L0n-J2-qCZ" secondAttribute="trailing" constant="16" id="HQI-68-081"/>
                             <constraint firstItem="JYT-kF-nNU" firstAttribute="centerY" secondItem="kp6-mm-TaV" secondAttribute="centerY" id="HgV-iI-ZU9"/>
-                            <constraint firstItem="qkG-1N-oiD" firstAttribute="top" secondItem="B9f-Al-wMv" secondAttribute="top" constant="16" id="IuK-7a-mdy"/>
+                            <constraint firstItem="qkG-1N-oiD" firstAttribute="top" secondItem="B9f-Al-wMv" secondAttribute="top" id="IuK-7a-mdy"/>
                             <constraint firstItem="K6w-2r-scy" firstAttribute="top" secondItem="L0n-J2-qCZ" secondAttribute="bottom" constant="16" id="Kjc-vF-40H"/>
                             <constraint firstItem="K6w-2r-scy" firstAttribute="top" secondItem="L0n-J2-qCZ" secondAttribute="bottom" constant="16" id="M3C-TG-MjA"/>
                             <constraint firstItem="Zcq-0y-q27" firstAttribute="centerX" secondItem="kp6-mm-TaV" secondAttribute="centerX" id="Mt2-Lm-ZVo"/>
@@ -707,7 +710,7 @@
                             <constraint firstItem="JYT-kF-nNU" firstAttribute="centerX" secondItem="kp6-mm-TaV" secondAttribute="centerX" id="iIO-h9-0tL"/>
                             <constraint firstItem="JYT-kF-nNU" firstAttribute="height" secondItem="kp6-mm-TaV" secondAttribute="height" multiplier="0.5" id="l5F-9L-fsT"/>
                             <constraint firstItem="B9f-Al-wMv" firstAttribute="trailing" secondItem="K6w-2r-scy" secondAttribute="trailing" constant="16" id="rhi-1t-tGD"/>
-                            <constraint firstItem="qkG-1N-oiD" firstAttribute="leading" secondItem="B9f-Al-wMv" secondAttribute="leading" constant="8" id="tsk-vV-Xxw"/>
+                            <constraint firstItem="qkG-1N-oiD" firstAttribute="leading" secondItem="B9f-Al-wMv" secondAttribute="leading" id="tsk-vV-Xxw"/>
                             <constraint firstItem="L0n-J2-qCZ" firstAttribute="leading" secondItem="B9f-Al-wMv" secondAttribute="leading" constant="16" id="uZN-0D-wUf"/>
                             <constraint firstItem="Zcq-0y-q27" firstAttribute="centerY" secondItem="qkG-1N-oiD" secondAttribute="centerY" id="zqQ-Oc-EeM"/>
                         </constraints>
@@ -972,7 +975,7 @@ Michael</string>
     <inferredMetricsTieBreakers>
         <segue reference="v4i-gN-TKf"/>
         <segue reference="Lwu-CO-ZR3"/>
-        <segue reference="LI7-LZ-7PA"/>
+        <segue reference="btH-NJ-kTQ"/>
     </inferredMetricsTieBreakers>
     <color key="tintColor" name="TintColor"/>
     <resources>
