@@ -18,7 +18,6 @@ class MoodViewController: UIViewController {
     private var observer: Any?
     var moodService: MoodService!
     
-
     static func instance() -> MoodViewController? {
         return SwinjectStoryboard.defaultContainer.resolve(self)
     }
@@ -58,7 +57,6 @@ class MoodViewController: UIViewController {
         let moodId = sender.tag
         
         guard let mood = moodService.getMoodById(id: moodId) else { return }
-        
             if hasPremium {
                 changeMood?(moodId)
                 dismiss(animated: true)
