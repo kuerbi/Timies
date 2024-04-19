@@ -103,6 +103,8 @@ class HistoryViewController: UIViewController {
         }
         
         
+        
+        
         // so that we don't go back to history again
         meditationService.changeState(.none)
     }
