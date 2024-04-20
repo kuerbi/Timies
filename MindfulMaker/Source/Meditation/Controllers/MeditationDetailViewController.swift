@@ -126,7 +126,7 @@ final class MeditationDetailViewController: MasterViewController {
         sectionItemAdd.pressedActionButton = {
             let sectionNumber = self.meditationService.meditation.sections.count
             
-            self.showSectionChangerWith(section: MeditationSection.empty(), sectionNumber: sectionNumber, action: .new) { section  in
+            self.showSectionChangerWith(section: nil, sectionNumber: sectionNumber) { section  in
                 if let section = section {
                     self.meditationService.insertSectionAt(section, at: sectionNumber)
                 }
@@ -247,7 +247,10 @@ final class MeditationDetailViewController: MasterViewController {
     }
 
     
-    private func showSectionChangerWith(section: MeditationSection, sectionNumber: Int, action: MeditationAction, completion: @escaping (_ section: MeditationSection?)->Void) {
+    private func showSectionChangerWith(
+        section: MeditationSection?,
+        sectionNumber: Int,
+        completion: @escaping (_ section: MeditationSection?) -> Void) {
         
 //        let sheetController = SectionChangerSheetViewController(
 //            section: section,
@@ -259,7 +262,9 @@ final class MeditationDetailViewController: MasterViewController {
 //        
 //        sheetController.showSheet(animated: true, completion: completion)
         
-        let sheet = SectionSheetViewController()
+        let sheet = SectionSheetViewController(
+            inputSection: section
+        )
         
         presentBottomSheetInsideNavigationController(
             viewController: sheet,
@@ -335,7 +340,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         if sourceIndexPath.row == sections.count {
             if sourceIndexPath.row != destinationIndexPath.row {
                 // Insert new Section between elements
-                showSectionChangerWith(section: MeditationSection.empty(), sectionNumber: destinationIndexPath.row, action: .new) { section in
+                showSectionChangerWith(section: nil, sectionNumber: destinationIndexPath.row) { section in
                     if let section = section {
                         self.meditationService.insertSectionAt(section, at: destinationIndexPath.row)
                     }

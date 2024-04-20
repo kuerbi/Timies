@@ -11,6 +11,7 @@ class SectionTimerSheetViewController: UIViewController {
     @IBOutlet weak var timePickerView: UIPickerView!
     
     var minutes = (1...240).map { $0 }
+    var selectedTime: Int = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -24,6 +25,10 @@ class SectionTimerSheetViewController: UIViewController {
         timePickerView.delegate = self
         timePickerView.dataSource = self
     }
+    
+    @IBAction func saveTapped(_ sender: UIButton) {
+        dismiss(animated: true)
+    }
 }
 
 // MARK: - UIPickerViewDelegate
@@ -33,6 +38,9 @@ extension SectionTimerSheetViewController: UIPickerViewDelegate {
     }
     
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
+        selectedTime = minutes[row]
+        
+        
         //         if component == 0 {
         //             selectedMin = row
         //         } else {

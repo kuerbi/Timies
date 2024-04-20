@@ -50,6 +50,14 @@ extension SwinjectStoryboard {
             return vc
         }.inObjectScope(.container)
         
+        defaultContainer.register(SectionService.self) { r in
+            let vc = SectionServiceImpl(
+                meditationService: r.resolve(MeditationService.self)!
+            )
+            
+            return vc
+        }
+        
         defaultContainer.register(NoteService.self) { r in
             return NoteServiceImpl(
                 repository: r.resolve(NoteRepository.self)!
