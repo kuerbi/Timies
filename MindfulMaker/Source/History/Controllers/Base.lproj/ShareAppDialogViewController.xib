@@ -28,7 +28,7 @@
                             <rect key="frame" x="0.0" y="0.0" width="272" height="426"/>
                             <subviews>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="m59-2e-dXA">
-                                    <rect key="frame" x="16" y="16" width="1428.5" height="343.5"/>
+                                    <rect key="frame" x="8" y="16" width="1428.5" height="343.5"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Kyi-3I-toM">
                                             <rect key="frame" x="0.0" y="0.0" width="1428.5" height="223.5"/>
@@ -82,13 +82,17 @@ Thank you so much for your support!</string>
                                             </connections>
                                         </button>
                                     </subviews>
+                                    <constraints>
+                                        <constraint firstItem="Kyi-3I-toM" firstAttribute="leading" secondItem="m59-2e-dXA" secondAttribute="leading" id="Hfj-mJ-0I9"/>
+                                        <constraint firstAttribute="trailing" secondItem="Kyi-3I-toM" secondAttribute="trailing" id="pT2-vf-cGz"/>
+                                    </constraints>
                                 </stackView>
                             </subviews>
                             <constraints>
                                 <constraint firstAttribute="bottom" secondItem="m59-2e-dXA" secondAttribute="bottom" constant="16" id="8vH-ZG-X1E"/>
-                                <constraint firstAttribute="trailing" secondItem="m59-2e-dXA" secondAttribute="trailing" constant="16" id="IR4-cj-Hiv"/>
+                                <constraint firstAttribute="trailing" secondItem="m59-2e-dXA" secondAttribute="trailing" constant="8" id="IR4-cj-Hiv"/>
                                 <constraint firstItem="m59-2e-dXA" firstAttribute="top" secondItem="6cj-XS-Bmg" secondAttribute="top" constant="16" id="TQz-Yt-c3e"/>
-                                <constraint firstItem="m59-2e-dXA" firstAttribute="leading" secondItem="6cj-XS-Bmg" secondAttribute="leading" constant="16" id="wKp-xS-3RE"/>
+                                <constraint firstItem="m59-2e-dXA" firstAttribute="leading" secondItem="6cj-XS-Bmg" secondAttribute="leading" constant="8" id="wKp-xS-3RE"/>
                             </constraints>
                             <viewLayoutGuide key="contentLayoutGuide" id="vvs-OU-sg8"/>
                             <viewLayoutGuide key="frameLayoutGuide" id="t1j-A0-8Co"/>
