@@ -13,6 +13,8 @@ class SectionTimerSheetViewController: UIViewController {
     var minutes = (1...240).map { $0 }
     var selectedTime: Int = 0
     
+    var completion: ((_ section: MeditationSection?, _ update: Bool) -> Void)?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 

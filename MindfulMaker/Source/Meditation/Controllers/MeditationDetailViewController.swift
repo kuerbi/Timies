@@ -126,13 +126,7 @@ final class MeditationDetailViewController: MasterViewController {
         sectionItemAdd.pressedActionButton = {
             let sectionNumber = self.meditationService.meditation.sections.count
             
-            self.showSectionChangerWith(section: nil, sectionNumber: sectionNumber) { section  in
-                if let section = section {
-                    self.meditationService.insertSectionAt(section, at: sectionNumber)
-                }
-                
-                self.reloadData()
-            }
+            self.showSectionSheet(section: nil, position: sectionNumber)
         }
     }
 
@@ -246,6 +240,32 @@ final class MeditationDetailViewController: MasterViewController {
         setEditing(false)
     }
 
+    private func showSectionSheet(section: MeditationSection?, position: Int) {
+        let sheet = SectionSheetViewController(
+            inputSection: section
+        ) { section, update in
+            
+            
+            if let section = section {
+                if (update) {
+                    self.meditationService.updateSectionAt(section, at: position)
+                } else {
+                    self.meditationService.insertSectionAt(section, at: position)
+                }
+            }
+            
+            self.reloadData()
+        }
+        
+        presentBottomSheetInsideNavigationController(
+            viewController: sheet,
+            configuration: .init(
+                cornerRadius: K.cornerRadius,
+                pullBarConfiguration: .hidden,
+                shadowConfiguration: .default
+            )
+        )
+    }
     
     private func showSectionChangerWith(
         section: MeditationSection?,
@@ -262,18 +282,6 @@ final class MeditationDetailViewController: MasterViewController {
 //        
 //        sheetController.showSheet(animated: true, completion: completion)
         
-        let sheet = SectionSheetViewController(
-            inputSection: section
-        )
-        
-        presentBottomSheetInsideNavigationController(
-            viewController: sheet,
-            configuration: .init(
-                cornerRadius: K.cornerRadius,
-                pullBarConfiguration: .hidden,
-                shadowConfiguration: .default
-            )
-        )
     }
 }
 
@@ -340,12 +348,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         if sourceIndexPath.row == sections.count {
             if sourceIndexPath.row != destinationIndexPath.row {
                 // Insert new Section between elements
-                showSectionChangerWith(section: nil, sectionNumber: destinationIndexPath.row) { section in
-                    if let section = section {
-                        self.meditationService.insertSectionAt(section, at: destinationIndexPath.row)
-                    }
-                    self.reloadData()
-                }
+                showSectionSheet(section: nil, position: destinationIndexPath.row)
             }
         } else {
             if sourceIndexPath.section == TableViewSections.sections.rawValue && destinationIndexPath.section == TableViewSections.sections.rawValue {
@@ -389,13 +392,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                     selectedSection = meditation.sections[indexPath.row]
                     
                     // Edit a Section
-                    showSectionChangerWith(section: selectedSection!, sectionNumber: indexPath.row, action: .edit) { section in
-                        if let section = section {
-                            self.meditationService.updateSectionAt(section, at: indexPath.row)
-                        }
-                    
-                        self.reloadData()
-                    }
+                    showSectionSheet(section: selectedSection!, position: indexPath.row)
                 } else {
                     selectedSection = nil
                 }

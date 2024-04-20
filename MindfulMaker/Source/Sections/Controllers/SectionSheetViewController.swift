@@ -14,6 +14,7 @@ class SectionSheetViewController: UIViewController {
     
     var sectionService: SectionService!
     var inputSection: MeditationSection?
+    var completion: (_ section: MeditationSection?, _ update: Bool) -> Void
     
     lazy var models: [LinkCellModel] = {
         let models: [LinkCellModel] = [
@@ -25,10 +26,12 @@ class SectionSheetViewController: UIViewController {
         return models
     }()
     
-    init(inputSection: MeditationSection?) {
+    init(inputSection: MeditationSection?, completion: @escaping (_ section: MeditationSection?, _ update: Bool) -> Void) {
+        self.completion = completion
+        self.inputSection = inputSection
+
         super.init(nibName: nil, bundle: nil)
         
-        self.inputSection = inputSection
 //
 //        self.inputSection = section
 //        self.action = action
@@ -56,38 +59,18 @@ class SectionSheetViewController: UIViewController {
         
         preferredContentSize.height = 52 * 3
 
-        
         navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: K.Colors.myBlack]
 
         title = "What should happen next?".localized()
         
         setupTableView()
-        
-        print("TYPE??? \(inputSection?.type.rawValue)")
-        
+                
         switch inputSection?.type {
             case .timer:
                 let timerSheetVC = SectionTimerSheetViewController()
+                timerSheetVC.completion = completion
                 navigationController?.pushViewController(timerSheetVC, animated: false)
-            case .pause:
-                let timerSheetVC = SectionTimerSheetViewController()
-                navigationController?.pushViewController(timerSheetVC, animated: false)
-            case .sound:
-                let timerSheetVC = SectionTimerSheetViewController()
-                navigationController?.pushViewController(timerSheetVC, animated: false)
-            case .music:
-                let timerSheetVC = SectionTimerSheetViewController()
-                navigationController?.pushViewController(timerSheetVC, animated: false)
-            case .picture:
-                let timerSheetVC = SectionTimerSheetViewController()
-                navigationController?.pushViewController(timerSheetVC, animated: false)
-            case .affirmation:
-                let timerSheetVC = SectionTimerSheetViewController()
-                navigationController?.pushViewController(timerSheetVC, animated: false)
-            case .guide:
-                let timerSheetVC = SectionTimerSheetViewController()
-                navigationController?.pushViewController(timerSheetVC, animated: false)
-            case .none:
+            default:
                 break
         }
         
