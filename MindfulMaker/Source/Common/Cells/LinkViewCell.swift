@@ -7,7 +7,7 @@
 
 import UIKit
 
-struct SettingsLinkOption {
+struct LinkCellModel {
     let title: String
     let handler: (() -> Void)
 }
@@ -21,7 +21,7 @@ class LinkViewCell: UITableViewCell {
    
     }
     
-    func configure(with model: SettingsLinkOption) {
+    func configure(with model: LinkCellModel) {
         titleLabel.text = model.title.localized()
     }
 }

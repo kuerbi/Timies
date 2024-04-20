@@ -261,7 +261,7 @@ final class MeditationDetailViewController: MasterViewController {
         
         let sheet = SectionSheetViewController()
         
-        presentBottomSheet(
+        presentBottomSheetInsideNavigationController(
             viewController: sheet,
             configuration: .init(
                 cornerRadius: K.cornerRadius,

@@ -14,7 +14,7 @@ enum SettingsOptionType {
     case premiumCell
     case valueCell(model: SettingsValueOption)
     case switchCell(model: SettingsSwitchOption)
-    case linkCell(model: SettingsLinkOption)
+    case linkCell(model: LinkCellModel)
 }
 
 struct Section {
@@ -82,7 +82,7 @@ final class SettingsViewController: MasterViewController {
                             value: settingsService.interfaceStyle.stringValue(),
                             handler: interfaceHandler)
                     ),
-                    .linkCell(model: SettingsLinkOption(title: "restore_purchase".localized(), handler: {
+                    .linkCell(model: LinkCellModel(title: "restore_purchase".localized(), handler: {
                         InAppPurchaseManager.shared.restorePurchases()
                     })),
                     .switchCell(model: SettingsSwitchOption(title: "auto_preloading".localized(), isOn: settingsService.preloading, handler: { on in
@@ -98,7 +98,7 @@ final class SettingsViewController: MasterViewController {
             Section(
                 title: "Meditation",
                 options: [
-                    .linkCell(model: SettingsLinkOption(title: "Archived Meditations".localized()) {
+                    .linkCell(model: LinkCellModel(title: "Archived Meditations".localized()) {
                         self.performSegue(withIdentifier: K.Segues.goToArchive, sender: self)
                     }),
 //                    .linkCell(model: SettingsLinkOption(title: "How To Meditate") {
@@ -109,13 +109,13 @@ final class SettingsViewController: MasterViewController {
             Section(
                 title: "Feedback".localized(),
                 options: [
-                    .linkCell(model: SettingsLinkOption(title: "Rate App".localized()) {
+                    .linkCell(model: LinkCellModel(title: "Rate App".localized()) {
                         // Rate the App
                         if let url = URL(string: "itms-apps://itunes.apple.com/app/id\(K.appID)?action=write-review") {
                               UIApplication.shared.open(url)
                           }
                     }),
-                    .linkCell(model: SettingsLinkOption(title: "Share App".localized()) {
+                    .linkCell(model: LinkCellModel(title: "Share App".localized()) {
                         // Share App
                         let textToShare = String(format: "share_text_in_settings".localized(), K.appID)
                         let items: [Any] = [textToShare, URL(string: K.shareAppLink)!]
@@ -127,12 +127,12 @@ final class SettingsViewController: MasterViewController {
                         
                         self.present(activityViewController, animated: true)
                     }),
-                    .linkCell(model: SettingsLinkOption(title: "Submit Idea".localized(), handler: featureSuggestiontHandler)),
-                    .linkCell(model: SettingsLinkOption(title: "Bug Found".localized(), handler: bugSuggestiontHandler))
+                    .linkCell(model: LinkCellModel(title: "Submit Idea".localized(), handler: featureSuggestiontHandler)),
+                    .linkCell(model: LinkCellModel(title: "Bug Found".localized(), handler: bugSuggestiontHandler))
                 ]
             ),
             Section(title: "Info".localized(), options: [
-                .linkCell(model: SettingsLinkOption(title: "Author".localized()) {
+                .linkCell(model: LinkCellModel(title: "Author".localized()) {
                     let vc = AuthorViewController()
                                         
                     vc.configure(
@@ -142,7 +142,7 @@ final class SettingsViewController: MasterViewController {
                     
                     vc.show()
                 }),
-                .linkCell(model: SettingsLinkOption(title: "Licenses".localized()) {
+                .linkCell(model: LinkCellModel(title: "Licenses".localized()) {
                     self.performSegue(withIdentifier: K.Segues.goToLicenses, sender: self)
                 }),
             ]),
