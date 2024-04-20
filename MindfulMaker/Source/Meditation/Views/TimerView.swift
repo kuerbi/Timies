@@ -48,7 +48,7 @@ final class TimerView: UIView {
         }
     }
         
-    var color: UIColor? = K.Colors.myWhite {
+    var color: UIColor? = K.Colors.myBlack {
         didSet {
             titleLabel.textColor = color
             timerTypeLabel.textColor = color
@@ -100,13 +100,12 @@ final class TimerView: UIView {
         
         titleLabel.text = ""
         titleLabel.textAlignment = .center
-        titleLabel.textColor = .white
+        titleLabel.textColor = color
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
         titleLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 42, weight: .regular)
         
-     
         timerTypeLabel.textAlignment = .center
-        timerTypeLabel.textColor = titleLabel.textColor
+        timerTypeLabel.textColor = color
         timerTypeLabel.translatesAutoresizingMaskIntoConstraints = false
         updateTypeLabel()
         

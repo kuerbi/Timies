@@ -25,6 +25,10 @@ class SectionTimerSheetViewController: SectionSheetViewController {
 
         title = "Start Timer".localized()
         
+        timerView.totalDuration = 100
+        timerView.timeLeft = 20
+        timerView.sectionDuration = 20
+        
 //        timePickerView.delegate = self
 //        timePickerView.dataSource = self
 //        
