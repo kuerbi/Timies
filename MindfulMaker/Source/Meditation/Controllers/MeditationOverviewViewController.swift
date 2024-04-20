@@ -25,7 +25,11 @@ final class MeditationOverviewViewController: MasterViewController {
     
     var meditations: [Meditation] = []
     
-    var selectedMeditation: Meditation = Meditation.empty()
+    var selectedMeditation: Meditation = Meditation.empty() {
+        didSet {
+            container.resolve(MeditationService.self)?.meditation = selectedMeditation
+        }
+    }
     
     let preloadViewController = PreloadViewController()
     
