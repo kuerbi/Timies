@@ -63,8 +63,9 @@ final class MeditationDetailViewController: MasterViewController {
 //            meditationService.playPreviewMusic()
 //        }
         
+        setEditing(true)
+
         if isCreatingNew {
-            setEditing(true)
             meditationService.meditation = Meditation.empty()
         }
         

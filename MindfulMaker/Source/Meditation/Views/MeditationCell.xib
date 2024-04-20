@@ -57,13 +57,13 @@
                                 </subviews>
                             </stackView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="S2M-vf-J1v" userLabel="editMeditationButton">
-                                <rect key="frame" x="147.66666666666666" y="81.333333333333329" width="48.333333333333343" height="48.333333333333329"/>
+                                <rect key="frame" x="139.66666666666666" y="70.666666666666671" width="64.333333333333343" height="70.000000000000014"/>
                                 <color key="tintColor" name="TintColor"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain">
                                     <imageReference key="image" image="pencil.circle" catalog="system" symbolScale="large"/>
                                     <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="32" scale="large"/>
-                                    <directionalEdgeInsets key="contentInsets" top="0.0" leading="0.0" bottom="0.0" trailing="0.0"/>
+                                    <directionalEdgeInsets key="contentInsets" top="16" leading="16" bottom="16" trailing="0.0"/>
                                 </buttonConfiguration>
                                 <connections>
                                     <action selector="editMeditationTouchUpInside:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="1vQ-Pj-aap"/>
