@@ -27,6 +27,10 @@ class SectionTimerSheetViewController: UIViewController {
         
         timePickerView.delegate = self
         timePickerView.dataSource = self
+        
+        if let section = section {
+            timePickerView.selectRow((section.duration / 60) - 1, inComponent: 0, animated: false)
+        }
     }
     
     @IBAction func saveTapped(_ sender: UIButton) {

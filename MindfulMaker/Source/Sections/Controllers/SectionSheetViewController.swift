@@ -68,6 +68,7 @@ class SectionSheetViewController: UIViewController {
         switch inputSection?.type {
             case .timer:
             let timerSheetVC = SectionTimerSheetViewController()
+            timerSheetVC.section = inputSection
             timerSheetVC.completion = completion
             navigationController?.pushViewController(timerSheetVC, animated: false)
             default:
@@ -81,16 +82,11 @@ class SectionSheetViewController: UIViewController {
         tableView.dataSource = self
     }
     
-    private func handleTimerTapped() {
-        print("Timer Tapped")
-                
+    private func handleTimerTapped() {                
         let timerSheetVC = SectionTimerSheetViewController()
-        
-        if let inputSection = inputSection {
-            timerSheetVC.section = inputSection
-        }
-        
+        timerSheetVC.section = inputSection
         timerSheetVC.completion = completion
+        
         navigationController?.pushViewController(timerSheetVC, animated: false)
     }
     
