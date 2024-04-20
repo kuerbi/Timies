@@ -29,16 +29,7 @@ final class TimerView: UIView {
         }
     }
     
-    
-    public private(set) var timeInSeconds: Int {
-        set {
-            
-        }
-        
-        get {
-            return 0
-        }
-    }
+
     
     var sectionDuration: Int = 0 {
         didSet {
@@ -52,10 +43,10 @@ final class TimerView: UIView {
         }
     }
     
-    var timeLeft: Int = 0 {
+    var seconds: Int = 0 {
         didSet {
             setNeedsDisplay()
-            titleLabel.text = Utils.secondsToClockFormat(timeLeft)
+            titleLabel.text = Utils.secondsToClockFormat(seconds)
         }
     }
     
@@ -119,7 +110,7 @@ final class TimerView: UIView {
         backgroundColor = UIColor.clear
         color = UIColor(named: "MyBlack")!
         
-        titleLabel.text = ""
+        titleLabel.text = "Time?"
         titleLabel.textAlignment = .center
         titleLabel.textColor = color
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
@@ -166,10 +157,10 @@ final class TimerView: UIView {
         fullCirclePath.stroke()
 
         // Calculate percentage
-        
-        let duration = timerType == .total ? totalDuration : sectionDuration
                 
-        let percentage = -CGFloat(timeLeft) / CGFloat(duration)
+        let percentage = CGFloat(seconds / totalDuration)
+        
+        print("percentage: \(percentage)")
         
         let endAngle = -CGFloat.pi / 2 + 2 * CGFloat.pi * percentage
 

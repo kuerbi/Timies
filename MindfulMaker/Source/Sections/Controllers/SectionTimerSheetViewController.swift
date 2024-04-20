@@ -37,7 +37,7 @@ class SectionTimerSheetViewController: SectionSheetViewController {
         title = "Start Timer".localized()
         
         timerView.backgroundColor = .clear
-
+        timerView.totalDuration = Int(K.maxTime)
 
         
 //        timePickerView.delegate = self
@@ -52,9 +52,9 @@ class SectionTimerSheetViewController: SectionSheetViewController {
     
     
     @IBAction func sliderChanged(_ sender: UISlider) {
-        timerView.totalDuration = Int(sender.value)
+        timerView.seconds = Int(sender.value)
+        print(timerView)
     }
-    
     
     @IBAction func saveTapped(_ sender: UIButton) {
         completion?(section)

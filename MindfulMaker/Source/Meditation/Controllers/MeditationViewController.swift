@@ -95,9 +95,9 @@ final class MeditationViewController: MasterViewController {
         timerView.sectionDuration = meditationService.currentTimerSection().duration
         
         if timerView.timerType == .total {
-            timerView.timeLeft = meditationService.totalTimeLeft
+            timerView.seconds = meditationService.totalTimeLeft
         } else {
-            timerView.timeLeft = meditationService.currentTimeLeft
+            timerView.seconds = meditationService.currentTimeLeft
         }
         
         // Deactivate the swipe back gesture
@@ -281,9 +281,9 @@ final class MeditationViewController: MasterViewController {
             if timerView.frame.contains(touchPoint) {
                 timerView.toggleTimerType()
                 if timerView.timerType == .total {
-                    timerView.timeLeft = meditationService.totalTimeLeft
+                    timerView.seconds = meditationService.totalTimeLeft
                 } else {
-                    timerView.timeLeft = meditationService.currentTimeLeft
+                    timerView.seconds = meditationService.currentTimeLeft
                 }
             }
         }
@@ -324,9 +324,9 @@ extension MeditationViewController: MeditationServiceDelegate {
     func meditationService(_ meditationService: any MeditationService, currentTimeLeft: Int, totalTimeLeft: Int) {
         if lightOn {
             if timerView.timerType == .total {
-                timerView.timeLeft = totalTimeLeft
+                timerView.seconds = totalTimeLeft
             } else {
-                timerView.timeLeft = currentTimeLeft
+                timerView.seconds = currentTimeLeft
             }
         }
     }
