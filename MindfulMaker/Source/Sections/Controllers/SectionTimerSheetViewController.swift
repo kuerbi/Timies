@@ -11,7 +11,7 @@ class SectionTimerSheetViewController: UIViewController {
     @IBOutlet weak var timePickerView: UIPickerView!
     
     var minutes = (1...240).map { $0 }
-    var section: MeditationSection = MeditationSection.timer(duration:  60)
+    var section: MeditationSection?
     var selectedTime: Int = 0
     
     var completion: ((_ section: MeditationSection?) -> Void)?

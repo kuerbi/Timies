@@ -85,6 +85,11 @@ class SectionSheetViewController: UIViewController {
         print("Timer Tapped")
                 
         let timerSheetVC = SectionTimerSheetViewController()
+        
+        if let inputSection = inputSection {
+            timerSheetVC.section = inputSection
+        }
+        
         timerSheetVC.completion = completion
         navigationController?.pushViewController(timerSheetVC, animated: false)
     }
