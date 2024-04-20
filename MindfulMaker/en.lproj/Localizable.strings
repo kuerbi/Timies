@@ -28,6 +28,9 @@
 
 "section_x/x" = "Section %1d / %1d";
 "x_min" = "%1d min";
+"x_minutes" = "%1d Minutes";
+"x_minute" = "%1d Minute";
+
 "x_sec" = "%1d sec";
 
 "archive_meditation_title" = "Archive Meditation?";

@@ -14,9 +14,9 @@ class SectionSheetViewController: UIViewController {
     
     lazy var models: [LinkCellModel] = {
         let models: [LinkCellModel] = [
-            LinkCellModel(title: "Timer", handler: handleTimerTapped),
-            LinkCellModel(title: "Sound", handler: handleSoundTapped),
-            LinkCellModel(title: "Music", handler: handleMusicTapped)
+            LinkCellModel(title: "Starte Timer", handler: handleTimerTapped),
+            LinkCellModel(title: "Play Sound", handler: handleSoundTapped),
+            LinkCellModel(title: "Play Music", handler: handleMusicTapped)
         ]
         
         return models
@@ -24,12 +24,29 @@ class SectionSheetViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: K.Colors.myBlack]
 
+        title = "What should happen next?".localized()
+    
         preferredContentSize.height = 52 * 3
         
         setupTableView()
     }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        
+        // No Animation
+        CATransaction.setDisableActions(true)
+    }
  
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        CATransaction.setDisableActions(true)
+
+    }
+    
     private func setupTableView() {
         tableView.register(UINib(nibName: LinkViewCell.identifier, bundle: nil), forCellReuseIdentifier: LinkViewCell.identifier)
         tableView.delegate = self
@@ -38,6 +55,9 @@ class SectionSheetViewController: UIViewController {
     
     private func handleTimerTapped() {
         print("Timer Tapped")
+                
+        let timerSheetVC = SectionTimerSheetViewController()
+        navigationController?.pushViewController(timerSheetVC, animated: false)
     }
     
     private func handleSoundTapped() {

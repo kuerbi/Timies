@@ -1,0 +1,63 @@
+//
+//  SectionTimerSheetViewController.swift
+//  MindfulMaker
+//
+//  Created by Michael Golenia on 20.04.24.
+//
+
+import UIKit
+
+class SectionTimerSheetViewController: UIViewController {
+    @IBOutlet weak var timePickerView: UIPickerView!
+    
+    var minutes = (1...60).map { $0 }
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        preferredContentSize.height = 300.0
+        
+        navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: K.Colors.myBlack]
+
+        title = "Start Timer".localized()
+        
+        timePickerView.delegate = self
+        timePickerView.dataSource = self
+    }
+}
+
+// MARK: - UIPickerViewDelegate
+extension SectionTimerSheetViewController: UIPickerViewDelegate {
+    func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
+        return String(format: "x_minutes".localized(), minutes[row])
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
+        //         if component == 0 {
+        //             selectedMin = row
+        //         } else {
+        //             selectedSec = row
+        //        }
+        //
+        //        if section.type == .timer {
+        //            section = MeditationSection.timer(duration: selectedSec + selectedMin * 60)
+        //            changedValue(section)
+        //        } else if section.type == .pause {
+        //            section = MeditationSection.pause(duration: selectedSec + selectedMin * 60)
+        //            changedValue(section)
+        //        }
+        //     }
+    }
+}
+    
+// MARK: - UIPickerViewDataSource
+extension SectionTimerSheetViewController: UIPickerViewDataSource {
+    func numberOfComponents(in pickerView: UIPickerView) -> Int {
+        return 1
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
+        minutes.count
+    }
+}
+

@@ -47,6 +47,8 @@
 "Save" = "Speichern";
 
 "x_min" = "%1d Min";
+"x_minutes" = "%1d Minuten";
+"x_minute" = "%1d Minute";
 "x_sec" = "%1d Sek";
 
 "History" = "Verlauf";
