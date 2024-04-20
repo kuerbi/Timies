@@ -8,17 +8,15 @@
 import Foundation
 
 protocol AudioRepository {
-    var musics: Any { get }
-    var sounds: Any { get }
-
     func getSoundNames() -> [String]
     func getMusicNames() -> [String]
 
     func getAudioFilenameFor(name: String?) -> String?
+    func getSounds() -> [Sound] 
 }
 
 final class AudioRepositoryImpl: AudioRepository {
-    var musics: Any = [
+    let musics = [
         "Silence": [
             "filename": "",
         ],
@@ -36,7 +34,7 @@ final class AudioRepositoryImpl: AudioRepository {
         ]
     ]
     
-    var sounds: Any = [
+    let sounds = [
         "Zen Gong": [
             "filename": "zen-gong-199844",
             "author": "Alexander Jauk",
@@ -75,8 +73,6 @@ final class AudioRepositoryImpl: AudioRepository {
         
     ]
     
-    
-    
     func getMusicNames() -> [String] {
         var musicNames: [String] = []
         
@@ -107,6 +103,10 @@ final class AudioRepositoryImpl: AudioRepository {
         }
         
         return soundsNames.sorted()
+    }
+    
+    func getSounds() -> [Sound] {
+        
     }
     
 

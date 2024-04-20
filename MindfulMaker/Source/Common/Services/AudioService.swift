@@ -30,6 +30,8 @@ protocol AudioService: AnyObject {
     
     var players: [String: AVAudioPlayer?] { get }
     
+    var data: [Sound] { get }
+    
     var audioRepository: AudioRepository? { get }
     
     var allHasStopped: Bool { get }
@@ -39,6 +41,7 @@ protocol AudioService: AnyObject {
     func stopAll()
     func pauseAll()
     func deleteAll()
+    func load()
     func loadAudio(ressource: String?, playerType: AudioPlayerType, isLocal: Bool)
     func playAudio(playerType: AudioPlayerType, useFade: Bool?)
     

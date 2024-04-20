@@ -10,6 +10,8 @@ import AVFoundation
 import UIKit
 
 final class AudioServiceImpl: AudioService {
+    var data: [Sound] = []
+    
     static var fadeDuration: TimeInterval = 2
 
     var preloadList: Set<String> = Set()
@@ -47,8 +49,6 @@ final class AudioServiceImpl: AudioService {
             players[key] = nil
         }
     }
-    
-    
     
     func loadAudio(ressource: String?, playerType: AudioPlayerType, isLocal: Bool = true) {
         guard let ressource = ressource else { return }
@@ -160,4 +160,9 @@ final class AudioServiceImpl: AudioService {
         
        // stopAll()
     }
+    
+    func load() {
+        data = audioRepository.getSounds()
+    }
+    
 }

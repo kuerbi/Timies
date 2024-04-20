@@ -10,7 +10,7 @@ import Foundation
 protocol SectionSoundService {
     var parent: SectionService? { get set }
     var sections: [MeditationSection] { get }
-    var data: [MeditationSection] { get}
+    var data: [Sound] { get }
     var repository: AudioRepository { get }
     
     func loadData()
@@ -20,7 +20,7 @@ protocol SectionSoundService {
 class SectionSoundServiceImpl: SectionSoundService {
     var parent: SectionService?
     var sections: [MeditationSection] = []
-    var data: [MeditationSection] = []
+    var data: [Sound] = []
     var repository: any AudioRepository
 
     init(repository: AudioRepository) {
@@ -28,7 +28,6 @@ class SectionSoundServiceImpl: SectionSoundService {
     }
     
     func loadData() {
-    
-        data = try repository.sounds 
+        data = repository.getSounds()
     }
 }

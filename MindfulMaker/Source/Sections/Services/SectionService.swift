@@ -10,15 +10,15 @@ import Foundation
 protocol SectionService {
     var meditationService: MeditationService { get }
     var repository: AudioRepository { get }
-    var inputSection:  MeditationSection { get set }
-    var outputSection:  MeditationSection { get set }
+    var inputSection:  MeditationSection? { get set }
+    var outputSection:  MeditationSection? { get set }
 }
 
 class SectionServiceImpl: SectionService {
-    var meditationService: MeditationService
     var repository: any AudioRepository
-    var inputSection: MeditationSection
-    var outputSection: MeditationSection
+    var meditationService: MeditationService
+    var inputSection: MeditationSection?
+    var outputSection: MeditationSection?
     var data: [MeditationSection]
  
     init(meditationService: MeditationService,

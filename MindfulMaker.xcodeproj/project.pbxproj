@@ -40,6 +40,7 @@
 		4C475D2E2BD3D545006C021D /* SectionSheetViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C475D2D2BD3D545006C021D /* SectionSheetViewController.xib */; };
 		4C475D2F2BD3D545006C021D /* SectionSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D2C2BD3D545006C021D /* SectionSheetViewController.swift */; };
 		4C475D312BD3EAB5006C021D /* SectionSoundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D302BD3EAB5006C021D /* SectionSoundService.swift */; };
+		4C475D342BD3F38F006C021D /* Audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D332BD3F38F006C021D /* Audio.swift */; };
 		4C4BBA442A4ADEC80014C6FD /* ReasonsBoxViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */; };
 		4C4BBA4A2A4AE4C20014C6FD /* ReasonCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4BBA482A4AE4C20014C6FD /* ReasonCell.swift */; };
 		4C4BBA4B2A4AE4C20014C6FD /* ReasonCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C4BBA492A4AE4C20014C6FD /* ReasonCell.xib */; };
@@ -260,6 +261,7 @@
 		4C475D2C2BD3D545006C021D /* SectionSheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionSheetViewController.swift; sourceTree = "<group>"; };
 		4C475D2D2BD3D545006C021D /* SectionSheetViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionSheetViewController.xib; sourceTree = "<group>"; };
 		4C475D302BD3EAB5006C021D /* SectionSoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionSoundService.swift; sourceTree = "<group>"; };
+		4C475D332BD3F38F006C021D /* Audio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audio.swift; sourceTree = "<group>"; };
 		4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReasonsBoxViewController.swift; sourceTree = "<group>"; };
 		4C4BBA482A4AE4C20014C6FD /* ReasonCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReasonCell.swift; sourceTree = "<group>"; };
 		4C4BBA492A4AE4C20014C6FD /* ReasonCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ReasonCell.xib; sourceTree = "<group>"; };
@@ -593,6 +595,14 @@
 				4CF85A012A587E57009AD481 /* Controllers */,
 			);
 			path = Settings;
+			sourceTree = "<group>";
+		};
+		4C475D322BD3F37A006C021D /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				4C475D332BD3F38F006C021D /* Audio.swift */,
+			);
+			path = Models;
 			sourceTree = "<group>";
 		};
 		4C4D27552BC97B3D0027DA26 /* Cells */ = {
@@ -929,6 +939,7 @@
 			children = (
 				4CEFD0CA2A4198FE00A02FB2 /* Constants.swift */,
 				4CFD7E6E2A4D713C00DC230D /* DTOs */,
+				4C475D322BD3F37A006C021D /* Models */,
 				4CE9FC042A3F8FF5001775D5 /* Extensions */,
 				4CF859FC2A587D2A009AD481 /* Repositories */,
 				4CF859F82A587C89009AD481 /* Components */,
@@ -1476,6 +1487,7 @@
 				4CEFD0D62A41CCDF00A02FB2 /* Utils.swift in Sources */,
 				4C4D275C2BC97F2D0027DA26 /* NoteCell.swift in Sources */,
 				4C7BD7542B35B4C9009316B6 /* SettingsService.swift in Sources */,
+				4C475D342BD3F38F006C021D /* Audio.swift in Sources */,
 				4C5CEEDB2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift in Sources */,
 				4C7DE9562BCD9118003F1363 /* WhatsNewCell.swift in Sources */,
 				4C373DB42A55694900F3BAB8 /* SettingsViewController.swift in Sources */,
