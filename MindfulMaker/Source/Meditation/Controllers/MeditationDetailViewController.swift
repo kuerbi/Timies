@@ -242,7 +242,7 @@ final class MeditationDetailViewController: MasterViewController {
 
     private func showSectionSheet(section: MeditationSection?, position: Int) {
         let update = section != nil
-        let sheet = SectionSheetViewController(
+        let sheet = SectionOverviewSheetViewController(
             inputSection: section,
             sectionPosition: position
         ) { section in

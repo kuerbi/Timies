@@ -17,8 +17,8 @@
 		4C2279E82A5176F70014FCE6 /* Fixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2279E72A5176F70014FCE6 /* Fixtures.swift */; };
 		4C2279EB2A5177FD0014FCE6 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279EA2A5177FD0014FCE6 /* LoremSwiftum */; settings = {ATTRIBUTES = (Weak, ); }; };
 		4C2279ED2A51780B0014FCE6 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279EC2A51780B0014FCE6 /* LoremSwiftum */; };
-		4C30C3D42BD39DE600AE9793 /* SectionSheetViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C30C3D32BD39DE600AE9793 /* SectionSheetViewController.xib */; };
-		4C30C3D52BD39DE700AE9793 /* SectionSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C30C3D22BD39DE600AE9793 /* SectionSheetViewController.swift */; };
+		4C30C3D42BD39DE600AE9793 /* SectionOverviewSheetViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C30C3D32BD39DE600AE9793 /* SectionOverviewSheetViewController.xib */; };
+		4C30C3D52BD39DE700AE9793 /* SectionOverviewSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C30C3D22BD39DE600AE9793 /* SectionOverviewSheetViewController.swift */; };
 		4C30C3D92BD39F4A00AE9793 /* SectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C30C3D82BD39F4A00AE9793 /* SectionCell.xib */; };
 		4C30C3DA2BD39F4A00AE9793 /* SectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C30C3D72BD39F4A00AE9793 /* SectionCell.swift */; };
 		4C30C3DF2BD3A5EC00AE9793 /* SectionTimerSheetViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C30C3DE2BD3A5EC00AE9793 /* SectionTimerSheetViewController.xib */; };
@@ -35,6 +35,11 @@
 		4C4714102A52AFE40005428B /* SectionChangerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C47140F2A52AFE40005428B /* SectionChangerView.swift */; };
 		4C4714122A52B2160005428B /* SectionChangerTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4714112A52B2160005428B /* SectionChangerTimerView.swift */; };
 		4C4714142A52B2550005428B /* SectionChangerSoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4714132A52B2550005428B /* SectionChangerSoundView.swift */; };
+		4C475D2A2BD3D4B8006C021D /* SectionSoundSheetViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C475D292BD3D4B8006C021D /* SectionSoundSheetViewController.xib */; };
+		4C475D2B2BD3D4B8006C021D /* SectionSoundSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D282BD3D4B8006C021D /* SectionSoundSheetViewController.swift */; };
+		4C475D2E2BD3D545006C021D /* SectionSheetViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C475D2D2BD3D545006C021D /* SectionSheetViewController.xib */; };
+		4C475D2F2BD3D545006C021D /* SectionSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D2C2BD3D545006C021D /* SectionSheetViewController.swift */; };
+		4C475D312BD3EAB5006C021D /* SectionSoundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D302BD3EAB5006C021D /* SectionSoundService.swift */; };
 		4C4BBA442A4ADEC80014C6FD /* ReasonsBoxViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */; };
 		4C4BBA4A2A4AE4C20014C6FD /* ReasonCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4BBA482A4AE4C20014C6FD /* ReasonCell.swift */; };
 		4C4BBA4B2A4AE4C20014C6FD /* ReasonCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C4BBA492A4AE4C20014C6FD /* ReasonCell.xib */; };
@@ -232,8 +237,8 @@
 		4C2279D02A516C750014FCE6 /* MindfulMakerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MindfulMakerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C2279DD2A5170550014FCE6 /* MeditationTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationTest.swift; sourceTree = "<group>"; };
 		4C2279E72A5176F70014FCE6 /* Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fixtures.swift; sourceTree = "<group>"; };
-		4C30C3D22BD39DE600AE9793 /* SectionSheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionSheetViewController.swift; sourceTree = "<group>"; };
-		4C30C3D32BD39DE600AE9793 /* SectionSheetViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionSheetViewController.xib; sourceTree = "<group>"; };
+		4C30C3D22BD39DE600AE9793 /* SectionOverviewSheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionOverviewSheetViewController.swift; sourceTree = "<group>"; };
+		4C30C3D32BD39DE600AE9793 /* SectionOverviewSheetViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionOverviewSheetViewController.xib; sourceTree = "<group>"; };
 		4C30C3D72BD39F4A00AE9793 /* SectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionCell.swift; sourceTree = "<group>"; };
 		4C30C3D82BD39F4A00AE9793 /* SectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionCell.xib; sourceTree = "<group>"; };
 		4C30C3DD2BD3A5EC00AE9793 /* SectionTimerSheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionTimerSheetViewController.swift; sourceTree = "<group>"; };
@@ -250,6 +255,11 @@
 		4C47140F2A52AFE40005428B /* SectionChangerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionChangerView.swift; sourceTree = "<group>"; };
 		4C4714112A52B2160005428B /* SectionChangerTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionChangerTimerView.swift; sourceTree = "<group>"; };
 		4C4714132A52B2550005428B /* SectionChangerSoundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionChangerSoundView.swift; sourceTree = "<group>"; };
+		4C475D282BD3D4B8006C021D /* SectionSoundSheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionSoundSheetViewController.swift; sourceTree = "<group>"; };
+		4C475D292BD3D4B8006C021D /* SectionSoundSheetViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionSoundSheetViewController.xib; sourceTree = "<group>"; };
+		4C475D2C2BD3D545006C021D /* SectionSheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionSheetViewController.swift; sourceTree = "<group>"; };
+		4C475D2D2BD3D545006C021D /* SectionSheetViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionSheetViewController.xib; sourceTree = "<group>"; };
+		4C475D302BD3EAB5006C021D /* SectionSoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionSoundService.swift; sourceTree = "<group>"; };
 		4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReasonsBoxViewController.swift; sourceTree = "<group>"; };
 		4C4BBA482A4AE4C20014C6FD /* ReasonCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReasonCell.swift; sourceTree = "<group>"; };
 		4C4BBA492A4AE4C20014C6FD /* ReasonCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ReasonCell.xib; sourceTree = "<group>"; };
@@ -554,10 +564,14 @@
 		4C30C3E12BD3B2BB00AE9793 /* Controllers */ = {
 			isa = PBXGroup;
 			children = (
-				4C30C3D22BD39DE600AE9793 /* SectionSheetViewController.swift */,
-				4C30C3D32BD39DE600AE9793 /* SectionSheetViewController.xib */,
+				4C30C3D22BD39DE600AE9793 /* SectionOverviewSheetViewController.swift */,
+				4C30C3D32BD39DE600AE9793 /* SectionOverviewSheetViewController.xib */,
+				4C475D2C2BD3D545006C021D /* SectionSheetViewController.swift */,
+				4C475D2D2BD3D545006C021D /* SectionSheetViewController.xib */,
 				4C30C3DD2BD3A5EC00AE9793 /* SectionTimerSheetViewController.swift */,
 				4C30C3DE2BD3A5EC00AE9793 /* SectionTimerSheetViewController.xib */,
+				4C475D282BD3D4B8006C021D /* SectionSoundSheetViewController.swift */,
+				4C475D292BD3D4B8006C021D /* SectionSoundSheetViewController.xib */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -566,6 +580,7 @@
 			isa = PBXGroup;
 			children = (
 				4C30C3E32BD3B35300AE9793 /* SectionService.swift */,
+				4C475D302BD3EAB5006C021D /* SectionSoundService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -1389,6 +1404,7 @@
 				4C7225D32BC1C25A006505C4 /* seed.realm in Resources */,
 				4CAE0A932BC00D8100B1E968 /* singing-bowl-low-and-loud-76401.mp3 in Resources */,
 				4CA07A2A2BCED0010023F4EA /* Product.storekit in Resources */,
+				4C475D2E2BD3D545006C021D /* SectionSheetViewController.xib in Resources */,
 				4C7B8A1F2BCD1BF90040E075 /* Main.storyboard in Resources */,
 				4CAE0A952BC00D8100B1E968 /* meditation-spirituell-deep-meditation-192828-license.txt in Resources */,
 				4C99ECAC2A55ABED002FC0AC /* SeshAlertViewController.xib in Resources */,
@@ -1415,11 +1431,12 @@
 				4C7B8A0D2BCD03A20040E075 /* MoodViewController.xib in Resources */,
 				4CAE0A982BC00D8100B1E968 /* rainy-day-in-town-with-birds-singing-194011.mp3 in Resources */,
 				4C99EC842A559119002FC0AC /* Localizable.strings in Resources */,
+				4C475D2A2BD3D4B8006C021D /* SectionSoundSheetViewController.xib in Resources */,
 				4CFF8D6A2BC17EAF003ABD3D /* licenses.html in Resources */,
 				4C99ECA52A55AAD7002FC0AC /* ReasonsBoxViewController.xib in Resources */,
 				4C99EC9D2A559CF0002FC0AC /* StatsCell.xib in Resources */,
 				4C4BBA4B2A4AE4C20014C6FD /* ReasonCell.xib in Resources */,
-				4C30C3D42BD39DE600AE9793 /* SectionSheetViewController.xib in Resources */,
+				4C30C3D42BD39DE600AE9793 /* SectionOverviewSheetViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1514,7 +1531,7 @@
 				4C17A3392A531FD3009B6936 /* DevelopHelpers.swift in Sources */,
 				4C7CCDB12BD2557300B2BF31 /* ShareAppDialogViewController.swift in Sources */,
 				4CFD7E742A4D757500DC230D /* Meditation.swift in Sources */,
-				4C30C3D52BD39DE700AE9793 /* SectionSheetViewController.swift in Sources */,
+				4C30C3D52BD39DE700AE9793 /* SectionOverviewSheetViewController.swift in Sources */,
 				4CFF8D682BC17D26003ABD3D /* LicensesViewController.swift in Sources */,
 				4CD63D452BD0E939006E2616 /* BuyPremiumCell.swift in Sources */,
 				4C6BC3452A39F985001F3E79 /* UIPickerView+Extension.swift in Sources */,
@@ -1525,6 +1542,7 @@
 				4C7BD74E2B35B0B9009316B6 /* InterfaceStyleViewController.swift in Sources */,
 				4CF895CE2A4EFAB500D25774 /* UIButton+Extension.swift in Sources */,
 				4CFD7E6C2A4D6F8E00DC230D /* MeditationSession.swift in Sources */,
+				4C475D2B2BD3D4B8006C021D /* SectionSoundSheetViewController.swift in Sources */,
 				4CFD7E5F2A4CC38000DC230D /* Layer+Extension.swift in Sources */,
 				4C991E702A37169000C0102A /* AppDelegate.swift in Sources */,
 				4C7B8A232BCD236A0040E075 /* SummaryService.swift in Sources */,
@@ -1536,6 +1554,7 @@
 				4CEFD0BF2A405F8F00A02FB2 /* YesNoDialogViewController.swift in Sources */,
 				4C7B8A0A2BCC39440040E075 /* UIImage-Extension.swift in Sources */,
 				4CFD7E662A4D6E7C00DC230D /* StatsRepository.swift in Sources */,
+				4C475D2F2BD3D545006C021D /* SectionSheetViewController.swift in Sources */,
 				4C30C3DA2BD39F4A00AE9793 /* SectionCell.swift in Sources */,
 				4CFB72382BCA559400FA2335 /* NoteRepositoryImpl.swift in Sources */,
 				4C7CCDBA2BD260C100B2BF31 /* DialogViewController.swift in Sources */,
@@ -1562,6 +1581,7 @@
 				4CEFD0C92A41951900A02FB2 /* NotificationManager.swift in Sources */,
 				4C30C3E02BD3A5EC00AE9793 /* SectionTimerSheetViewController.swift in Sources */,
 				4C6CC29F2A5830AB00FF689B /* MeditationReasonRepository.swift in Sources */,
+				4C475D312BD3EAB5006C021D /* SectionSoundService.swift in Sources */,
 				4C7BD7562B35B5DE009316B6 /* UIUserInterfaceStyle-Extension.swift in Sources */,
 				4C4714142A52B2550005428B /* SectionChangerSoundView.swift in Sources */,
 				4C7BD7492B35AC2F009316B6 /* SettingsSwitchViewCell.swift in Sources */,

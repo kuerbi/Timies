@@ -53,6 +53,7 @@ extension SwinjectStoryboard {
         defaultContainer.register(SectionService.self) { r in
             let vc = SectionServiceImpl(
                 meditationService: r.resolve(MeditationService.self)!
+                repository: r.resolve(AudioRepository.self)!
             )
             
             return vc
@@ -87,6 +88,24 @@ extension SwinjectStoryboard {
 
             return vc
         }
+        
+        defaultContainer.register(SectionSoundSheetViewController.self) { r in
+            let vc = SectionSoundSheetViewController()
+            
+            vc.service = r.resolve(SectionSoundService.self)!
+        
+            return vc
+        }
+        
+        defaultContainer.register(SectionSoundService.self) { r in
+            let vc = SectionSoundServiceImpl()
+            
+            vc.parent = r.resolve(SectionService.self)!
+        
+            return vc
+        }
+        
+        
         
         defaultContainer.register(SummaryService.self) { r in
             let vc = SummaryServiceImpl()

@@ -8,130 +8,24 @@
 import UIKit
 
 class SectionSheetViewController: UIViewController {
-    static let cellHeight = 52.0
-    
-    @IBOutlet weak var tableView: UITableView!
-    
-    var sectionService: SectionService!
-    var inputSection: MeditationSection?
-    var sectionPosition: Int
+    var section: MeditationSection?
     var completion: ((_ section: MeditationSection?) -> Void)?
     
-    lazy var models: [LinkCellModel] = {
-        let models: [LinkCellModel] = [
-            LinkCellModel(title: "Starte Timer", handler: handleTimerTapped),
-            LinkCellModel(title: "Play Sound", handler: handleSoundTapped),
-            LinkCellModel(title: "Play Music", handler: handleMusicTapped)
-        ]
-        
-        return models
-    }()
-    
-    init(inputSection: MeditationSection?, sectionPosition: Int, completion: ((_ section: MeditationSection?) -> Void)?) {
-        self.completion = completion
-        self.inputSection = inputSection
-        self.sectionPosition = sectionPosition
-
-        super.init(nibName: nil, bundle: nil)
-        
-//
-//        self.inputSection = section
-//        self.action = action
-//        self.sectionNumber = sectionNumber
-//        self.numSections = numSections
-//        self.outputSection = self.inputSection
-//        self.meditationService = meditationService
-//        
-        
-//        possibleSections = [
-//            MeditationSection.timer(duration: inputSection.duration),
-//            MeditationSection.pause(duration: inputSection.duration),
-//            MeditationSection.sound(ressource: inputSection.ressource, source: inputSection.source),
-//            MeditationSection.music(ressource: inputSection.ressource, source: inputSection.source),
-//        ]
-    }
-    
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) has not been implemented")
-    }
-    
-
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        preferredContentSize.height = 52 * 3
 
-        navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: K.Colors.myBlack]
+        // Do any additional setup after loading the view.
+    }
 
-        if inputSection == nil {
-            title = "section_new_title".localized()
-        } else {
-            title = String(format: "section_update_title".localized(), sectionPosition + 1)
-        }
-        
-        setupTableView()
-                
-        switch inputSection?.type {
-            case .timer:
-                let timerSheetVC = SectionTimerSheetViewController()
-                timerSheetVC.section = inputSection
-                timerSheetVC.completion = completion
-                navigationController?.pushViewController(timerSheetVC, animated: false)
-            default:
-                break
-        }
-    }
-    
-    private func setupTableView() {
-        tableView.register(UINib(nibName: LinkViewCell.identifier, bundle: nil), forCellReuseIdentifier: LinkViewCell.identifier)
-        tableView.delegate = self
-        tableView.dataSource = self
-    }
-    
-    private func handleTimerTapped() {                
-        let timerSheetVC = SectionTimerSheetViewController()
-        timerSheetVC.section = inputSection
-        timerSheetVC.completion = completion
-        
-        navigationController?.pushViewController(timerSheetVC, animated: false)
-    }
-    
-    private func handleSoundTapped() {
-        print("Sound Tapped")
 
-    }
-    
-    private func handleMusicTapped() {
-        print("Music Tapped")
+    /*
+    // MARK: - Navigation
 
+    // In a storyboard-based application, you will often want to do a little preparation before navigation
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        // Get the new view controller using segue.destination.
+        // Pass the selected object to the new view controller.
     }
+    */
+
 }
-
-//MARK: - TableViewDelegate
-extension SectionSheetViewController:  UITableViewDelegate {
-    
-}
-
-//MARK: - TableViewDataSource
-extension SectionSheetViewController:  UITableViewDataSource {
-    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return models.count
-    }
-    
-    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return Self.cellHeight
-    }
-    
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: LinkViewCell.identifier, for: indexPath) as! LinkViewCell
-        
-        cell.configure(with: models[indexPath.row])
-        
-        return cell
-    }
-    
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        models[indexPath.row].handler()
-    }
-}
-

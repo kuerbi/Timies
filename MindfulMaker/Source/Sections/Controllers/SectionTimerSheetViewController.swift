@@ -7,14 +7,13 @@
 
 import UIKit
 
-class SectionTimerSheetViewController: UIViewController {
+class SectionTimerSheetViewController: SectionSheetViewController {
     @IBOutlet weak var timePickerView: UIPickerView!
     
     var minutes = (1...240).map { $0 }
-    var section: MeditationSection?
+
     var selectedTime: Int = 0
     
-    var completion: ((_ section: MeditationSection?) -> Void)?
         
     override func viewDidLoad() {
         super.viewDidLoad()
