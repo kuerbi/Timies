@@ -978,7 +978,7 @@ Michael</string>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="qaZ-P1-2AT"/>
+        <segue reference="v4i-gN-TKf"/>
         <segue reference="Lwu-CO-ZR3"/>
         <segue reference="LI7-LZ-7PA"/>
     </inferredMetricsTieBreakers>
@@ -1017,7 +1017,7 @@ Michael</string>
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemBlueColor">
-            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

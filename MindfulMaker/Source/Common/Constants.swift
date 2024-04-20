@@ -17,7 +17,7 @@ struct K {
     static let cornerRadius = 12.0
     
     #if DEBUG
-    static let maxMeditatedBeforeSeeInfo = -1
+    static let maxMeditatedBeforeSeeInfo = 3
     #else
     static let maxMeditatedBeforeSeeInfo = 3
     #endif
