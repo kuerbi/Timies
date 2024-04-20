@@ -37,8 +37,10 @@ class SectionTimerSheetViewController: SectionSheetViewController {
         title = "Start Timer".localized()
         
         timerView.backgroundColor = .clear
+        timerView.circleColor = UIColor.tintColor
+        timerView.strokeColor = .green
         timerView.totalDuration = Int(K.maxTime)
-
+        
         
 //        timePickerView.delegate = self
 //        timePickerView.dataSource = self
@@ -53,7 +55,6 @@ class SectionTimerSheetViewController: SectionSheetViewController {
     
     @IBAction func sliderChanged(_ sender: UISlider) {
         timerView.seconds = Int(sender.value)
-        print(timerView)
     }
     
     @IBAction func saveTapped(_ sender: UIButton) {
@@ -63,41 +64,41 @@ class SectionTimerSheetViewController: SectionSheetViewController {
     }
 }
 
-//// MARK: - UIPickerViewDelegate
-//extension SectionTimerSheetViewController: UIPickerViewDelegate {
-//    func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
-//        return String(format: "x_minutes".localized(), minutes[row])
-//    }
-//    
-//    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
-//        selectedTime = minutes[row]
-//        section = MeditationSection.timer(duration: selectedTime * 60)
-//        
-//        //         if component == 0 {
-//        //             selectedMin = row
-//        //         } else {
-//        //             selectedSec = row
-//        //        }
-//        //
-//        //        if section.type == .timer {
-//        //            section = MeditationSection.timer(duration: selectedSec + selectedMin * 60)
-//        //            changedValue(section)
-//        //        } else if section.type == .pause {
-//        //            section = MeditationSection.pause(duration: selectedSec + selectedMin * 60)
-//        //            changedValue(section)
-//        //        }
-//        //     }
-//    }
-//}
-//    
-//// MARK: - UIPickerViewDataSource
-//extension SectionTimerSheetViewController: UIPickerViewDataSource {
-//    func numberOfComponents(in pickerView: UIPickerView) -> Int {
-//        return 1
-//    }
-//    
-//    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
-//        minutes.count
-//    }
-//}
-//
+// MARK: - UIPickerViewDelegate
+extension SectionTimerSheetViewController: UIPickerViewDelegate {
+    func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
+        return String(format: "x_minutes".localized(), minutes[row])
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
+        selectedTime = minutes[row]
+        section = MeditationSection.timer(duration: selectedTime * 60)
+        
+        //         if component == 0 {
+        //             selectedMin = row
+        //         } else {
+        //             selectedSec = row
+        //        }
+        //
+        //        if section.type == .timer {
+        //            section = MeditationSection.timer(duration: selectedSec + selectedMin * 60)
+        //            changedValue(section)
+        //        } else if section.type == .pause {
+        //            section = MeditationSection.pause(duration: selectedSec + selectedMin * 60)
+        //            changedValue(section)
+        //        }
+        //     }
+    }
+}
+    
+// MARK: - UIPickerViewDataSource
+extension SectionTimerSheetViewController: UIPickerViewDataSource {
+    func numberOfComponents(in pickerView: UIPickerView) -> Int {
+        return 1
+    }
+    
+    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
+        minutes.count
+    }
+}
+

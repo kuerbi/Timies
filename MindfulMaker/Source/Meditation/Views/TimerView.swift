@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import SwinjectStoryboard
 
 enum TimerType: Int {
     case total = 0
@@ -13,6 +14,7 @@ enum TimerType: Int {
 }
 
 final class TimerView: UIView {
+    var meditationService: MeditationService!
     var parent: MasterViewController?
     
     private let lineWidth = 5.0
@@ -22,10 +24,19 @@ final class TimerView: UIView {
     public var isPaused = false
     
     var circleCenter: CGPoint?
+    var circleRadius: Double?
     
     public private(set) var timerType: TimerType? {
         set {
             UserDefaults.standard.setValue(newValue?.rawValue, forKey: K.UserDefaults.timerType)
+            
+            if timerType == .section {
+                timerTypeLabel.text = "Section".localized()
+            } else {
+                timerTypeLabel.text = "Total".localized()
+            }
+            
+            timerTypeLabel.text = "Section".localized()
         }
         
         get {
@@ -101,9 +112,36 @@ final class TimerView: UIView {
      }
     
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard let circleCenter = circleCenter else { return }
+        guard let circleRadius = circleRadius else { return }
+        
         super.touchesBegan(touches, with: event)
         print("WO BIST DU?")
+        
+//        // Toggle TimerType
+//        if timerType == .total {
+//            seconds = meditationService.totalTimeLeft
+//        } else {
+//            seconds = meditationService.currentTimeLeft
+//        }
+        
+        guard let touch = touches.first else { return }
+        let touchPoint = touch.location(in: self)
+        
+        // Berechne die Entfernung vom oberen Mittelpunkt des Kreises zum Berührungspunkt auf der Kreisumrandung
+        let distance = distanceFromCenterToEdge(center: circleCenter, radius: circleRadius, point: touchPoint)
+        
+        print("Entfernung vom oberen Mittelpunkt zum Berührungspunkt auf der Kreisumrandung: \(distance)")
     }
+    
+    // Funktion zur Berechnung der Entfernung vom Mittelpunkt des Kreises zum Punkt auf der Umrandung
+     func distanceFromCenterToEdge(center: CGPoint, radius: CGFloat, point: CGPoint) -> CGFloat {
+         let dx = point.x - center.x
+         let dy = point.y - center.y
+         let angle = atan2(dy, dx)
+         let distance = radius - sqrt(dx * dx + dy * dy)
+         return abs(distance)
+     }
     
     func toggleTimerType() {
         timerType = timerType == .section ? .total : .section
@@ -124,6 +162,8 @@ final class TimerView: UIView {
         backgroundColor = UIColor.clear
         color = UIColor(named: "MyBlack")!
         
+        meditationService = SwinjectStoryboard.defaultContainer.resolve(MeditationService.self)!
+        
         titleLabel.text = "Time?"
         titleLabel.textAlignment = .center
         titleLabel.textColor = color
@@ -136,6 +176,7 @@ final class TimerView: UIView {
         updateTypeLabel()
         
         circleCenter = CGPoint(x: bounds.width / 2, y: bounds.height / 2)
+        circleRadius = min(bounds.width, bounds.height) / 2 - lineWidth / 2
         
         addSubview(timerTypeLabel)
         addSubview(titleLabel)
@@ -162,16 +203,18 @@ final class TimerView: UIView {
     
     override func draw(_ rect: CGRect) {
         guard let circleCenter = circleCenter else { return }
+        guard let circleRadius = circleRadius else { return }
+
         print("DRAW")
         
         super.draw(rect)
         
-        // Mittelpunkt des Kreises
-        let radius = min(bounds.width, bounds.height) / 2 - lineWidth / 2 // Radius des Kreises
+        // TODO:
+        // circleRadius =
 
         // Der gesamte Kreis zeichnen
         let fullCirclePath = UIBezierPath(arcCenter: circleCenter,
-                                          radius: radius,
+                                          radius: circleRadius,
                                           startAngle: -CGFloat.pi / 2,
                                           endAngle: 2 * CGFloat.pi - CGFloat.pi / 2,
                                           clockwise: true)
@@ -191,7 +234,7 @@ final class TimerView: UIView {
 
         // Der Kreis zeichnen
         let percentagePath = UIBezierPath(arcCenter: circleCenter,
-                                          radius: radius,
+                                          radius: circleRadius,
                                           startAngle: -CGFloat.pi / 2,
                                           endAngle: endAngle,
                                           clockwise: true)
