@@ -9,7 +9,6 @@ import Foundation
 
 struct Sound {
     let displayName: String
-    let ressource: String
     let filename: String
     let isLoal: Bool
 }

@@ -83,9 +83,6 @@ final class MeditationViewController: MasterViewController {
         cancelButton.addGestureRecognizer(cancelLongGesture)
          
         // Setup TimerView
-        timerView.backgroundColor = UIColor.clear
-        timerView.color = UIColor(named: "MyBlack")!
-        
         // Set Labels
         titleLabel.text = meditationService.meditation.title
  

@@ -95,6 +95,9 @@ final class TimerView: UIView {
     }
     
     private func setupViews() {
+        backgroundColor = UIColor.clear
+        color = UIColor(named: "MyBlack")!
+        
         titleLabel.text = ""
         titleLabel.textAlignment = .center
         titleLabel.textColor = .white

@@ -19,7 +19,9 @@ class SectionServiceImpl: SectionService {
     var meditationService: MeditationService
     var inputSection: MeditationSection?
     var outputSection: MeditationSection?
-    var data: [MeditationSection]
+    
+    // für data verantwortlich
+    var data: [MeditationSection] = []
  
     init(meditationService: MeditationService,
          repository: AudioRepository) {

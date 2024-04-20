@@ -44,9 +44,9 @@ extension SectionSheetViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: SectionItemPreviewCell.identifier, for: indexPath) as! SectionItemPreviewCell
         
-       // let section = MeditationSection.sound(ressource: <#T##String#>, source: <#T##Source#>)
+        let section = MeditationSection.sound(ressource: "test", source: .local)
         
-        cell.configure(with: service.a)
+        cell.configure(with: section)
         
         return cell
     }

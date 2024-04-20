@@ -162,7 +162,7 @@ final class AudioServiceImpl: AudioService {
     }
     
     func load() {
-        data = audioRepository.getSounds()
+       // data = audioRepository.getSounds()
     }
     
 }

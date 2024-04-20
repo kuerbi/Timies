@@ -106,8 +106,8 @@ final class AudioRepositoryImpl: AudioRepository {
     }
     
     func getSounds() -> [Sound] {
-        
+        return [
+            Sound(displayName: "Sound A", filename: "someth", isLoal: true)
+        ]
     }
-    
-
 }
