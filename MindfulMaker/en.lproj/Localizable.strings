@@ -109,3 +109,6 @@ Thank you so much for your support!
 
 "load_meditation" = "Make yourself comfortable";
 "auto_preloading" = "Data preloading";
+
+"section_new_title" = "New Section";
+"section_update_title" = "Section %1d";

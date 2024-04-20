@@ -15,13 +15,13 @@
 "minutes_format" = "%1$ld Minuten";
 "minutes_and_seconds" = "%1$ld Min %2$ld Sek";
 
-"Start Pause:" = "Starte Pause:";
-"Start Timer:" = "Starte Timer:";
-"Play Sound:" = "Spiele Sound:";
-"Play Music:" = "Spiele Musik:";
-"Show Picture:" = "Zeige Bild:";
-"Play Affirmation:" = "Spiele Affirmation:";
-"Play Guide:" = "Spiele Leitfaden:";
+"Start Pause" = "Starte Pause";
+"Start Timer" = "Starte Timer";
+"Play Sound" = "Spiele Sound";
+"Play Music" = "Spiele Musik";
+"Show Picture" = "Zeige Bild";
+"Play Affirmation" = "Spiele Affirmation";
+"Play Guide" = "Spiele Leitfaden";
 "Pause" = "Pause";
 "Timer" = "Timer";
 "Sound plays" = "Sound spielt";
@@ -221,3 +221,6 @@ Vielen Dank für deine Unterstützung!
 
 "load_meditation" = "Mach es dir bequem";
 "auto_preloading" = "Daten vorladen";
+
+"section_new_title" = "Neue Sektion";
+"section_update_title" = "Sektion %1d";

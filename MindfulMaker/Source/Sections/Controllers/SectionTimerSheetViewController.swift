@@ -23,6 +23,7 @@ class SectionTimerSheetViewController: UIViewController {
         
         navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: K.Colors.myBlack]
 
+
         title = "Start Timer".localized()
         
         timePickerView.delegate = self
@@ -30,6 +31,8 @@ class SectionTimerSheetViewController: UIViewController {
         
         if let section = section {
             timePickerView.selectRow((section.duration / 60) - 1, inComponent: 0, animated: false)
+        } else {
+            section = MeditationSection.timer(duration: 60)
         }
     }
     

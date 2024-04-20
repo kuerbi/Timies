@@ -14,6 +14,7 @@ class SectionSheetViewController: UIViewController {
     
     var sectionService: SectionService!
     var inputSection: MeditationSection?
+    var sectionPosition: Int
     var completion: ((_ section: MeditationSection?) -> Void)?
     
     lazy var models: [LinkCellModel] = {
@@ -26,9 +27,10 @@ class SectionSheetViewController: UIViewController {
         return models
     }()
     
-    init(inputSection: MeditationSection?, completion: ((_ section: MeditationSection?) -> Void)?) {
+    init(inputSection: MeditationSection?, sectionPosition: Int, completion: ((_ section: MeditationSection?) -> Void)?) {
         self.completion = completion
         self.inputSection = inputSection
+        self.sectionPosition = sectionPosition
 
         super.init(nibName: nil, bundle: nil)
         
@@ -61,16 +63,20 @@ class SectionSheetViewController: UIViewController {
 
         navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: K.Colors.myBlack]
 
-        title = "What should happen next?".localized()
+        if inputSection == nil {
+            title = "section_new_title".localized()
+        } else {
+            title = String(format: "section_update_title".localized(), sectionPosition + 1)
+        }
         
         setupTableView()
                 
         switch inputSection?.type {
             case .timer:
-            let timerSheetVC = SectionTimerSheetViewController()
-            timerSheetVC.section = inputSection
-            timerSheetVC.completion = completion
-            navigationController?.pushViewController(timerSheetVC, animated: false)
+                let timerSheetVC = SectionTimerSheetViewController()
+                timerSheetVC.section = inputSection
+                timerSheetVC.completion = completion
+                navigationController?.pushViewController(timerSheetVC, animated: false)
             default:
                 break
         }
