@@ -241,11 +241,11 @@ final class MeditationDetailViewController: MasterViewController {
     }
 
     private func showSectionSheet(section: MeditationSection?, position: Int) {
+        let update = section != nil
         let sheet = SectionSheetViewController(
             inputSection: section
-        ) { section, update in
-            
-            
+        ) { section in
+            print("????????")
             if let section = section {
                 if (update) {
                     self.meditationService.updateSectionAt(section, at: position)

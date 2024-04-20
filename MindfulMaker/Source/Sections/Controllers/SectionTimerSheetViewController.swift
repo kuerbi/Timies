@@ -11,10 +11,11 @@ class SectionTimerSheetViewController: UIViewController {
     @IBOutlet weak var timePickerView: UIPickerView!
     
     var minutes = (1...240).map { $0 }
+    var section: MeditationSection = MeditationSection.timer(duration:  60)
     var selectedTime: Int = 0
     
-    var completion: ((_ section: MeditationSection?, _ update: Bool) -> Void)?
-    
+    var completion: ((_ section: MeditationSection?) -> Void)?
+        
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -29,6 +30,8 @@ class SectionTimerSheetViewController: UIViewController {
     }
     
     @IBAction func saveTapped(_ sender: UIButton) {
+        completion?(section)
+        
         dismiss(animated: true)
     }
 }
@@ -41,7 +44,7 @@ extension SectionTimerSheetViewController: UIPickerViewDelegate {
     
     func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
         selectedTime = minutes[row]
-        
+        section = MeditationSection.timer(duration: selectedTime * 60)
         
         //         if component == 0 {
         //             selectedMin = row

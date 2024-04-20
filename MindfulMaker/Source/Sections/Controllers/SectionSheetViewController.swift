@@ -14,7 +14,7 @@ class SectionSheetViewController: UIViewController {
     
     var sectionService: SectionService!
     var inputSection: MeditationSection?
-    var completion: (_ section: MeditationSection?, _ update: Bool) -> Void
+    var completion: ((_ section: MeditationSection?) -> Void)?
     
     lazy var models: [LinkCellModel] = {
         let models: [LinkCellModel] = [
@@ -26,7 +26,7 @@ class SectionSheetViewController: UIViewController {
         return models
     }()
     
-    init(inputSection: MeditationSection?, completion: @escaping (_ section: MeditationSection?, _ update: Bool) -> Void) {
+    init(inputSection: MeditationSection?, completion: ((_ section: MeditationSection?) -> Void)?) {
         self.completion = completion
         self.inputSection = inputSection
 
@@ -53,7 +53,7 @@ class SectionSheetViewController: UIViewController {
         fatalError("init(coder:) has not been implemented")
     }
     
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -67,14 +67,12 @@ class SectionSheetViewController: UIViewController {
                 
         switch inputSection?.type {
             case .timer:
-                let timerSheetVC = SectionTimerSheetViewController()
-                timerSheetVC.completion = completion
-                navigationController?.pushViewController(timerSheetVC, animated: false)
+            let timerSheetVC = SectionTimerSheetViewController()
+            timerSheetVC.completion = completion
+            navigationController?.pushViewController(timerSheetVC, animated: false)
             default:
                 break
         }
-        
-
     }
     
     private func setupTableView() {
@@ -87,6 +85,7 @@ class SectionSheetViewController: UIViewController {
         print("Timer Tapped")
                 
         let timerSheetVC = SectionTimerSheetViewController()
+        timerSheetVC.completion = completion
         navigationController?.pushViewController(timerSheetVC, animated: false)
     }
     
