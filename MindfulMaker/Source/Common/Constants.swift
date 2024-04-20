@@ -12,6 +12,8 @@ struct K {
     static let appID = "6474789246"
     static let bundleIdentifier = "de.goleniamichael.mindfulmaker"
     
+    static let maxTime: Float = 60 * 60
+    
     static let animationDuration = 0.25
     static let releaseNumber = 3
     static let cornerRadius = 12.0
