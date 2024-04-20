@@ -16,6 +16,12 @@ struct K {
     static let releaseNumber = 3
     static let cornerRadius = 12.0
     
+    #if DEBUG
+    static let maxMeditatedBeforeSeeInfo = -1
+    #else
+    static let maxMeditatedBeforeSeeInfo = 3
+    #endif
+    
     static var appVersion: String? {
         if let infoDictionary = Bundle.main.infoDictionary {
             if let version = infoDictionary["CFBundleShortVersionString"] as? String {

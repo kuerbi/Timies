@@ -106,7 +106,7 @@ class HistoryViewController: UIViewController {
         
         let dialogShown = UserDefaults.standard.bool(forKey: K.UserDefaults.shareMeditationDialogShown)
                 
-        if (!dialogShown && sessionRepository.hasXSessions(days: 3)) {
+        if (!dialogShown && sessionRepository.hasXSessions(days: K.maxMeditatedBeforeSeeInfo)) {
             let infoVC = ShareAppDialogViewController()
             
             infoVC.show() {

@@ -537,6 +537,8 @@
 		4C5487C82BC91D9C002BD189 /* Controllers */ = {
 			isa = PBXGroup;
 			children = (
+				4C7CCDAF2BD2557300B2BF31 /* ShareAppDialogViewController.swift */,
+				4C7CCDB62BD2604800B2BF31 /* ShareAppDialogViewController.xib */,
 				4C5487C92BC91DA9002BD189 /* HistoryViewController.swift */,
 			);
 			path = Controllers;
@@ -547,8 +549,6 @@
 			children = (
 				4C6E50D12BCFAD0B003B0FE4 /* HistoryPurchaseHeaderView.xib */,
 				4C6E50D42BCFAD48003B0FE4 /* HistoryPurchaseHeaderView.swift */,
-				4C7CCDAF2BD2557300B2BF31 /* ShareAppDialogViewController.swift */,
-				4C7CCDB62BD2604800B2BF31 /* ShareAppDialogViewController.xib */,
 			);
 			path = Views;
 			sourceTree = "<group>";
