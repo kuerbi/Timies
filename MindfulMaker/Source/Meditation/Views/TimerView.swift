@@ -21,6 +21,8 @@ final class TimerView: UIView {
     
     public var isPaused = false
     
+    var circleCenter: CGPoint?
+    
     public private(set) var timerType: TimerType? {
         set {
             UserDefaults.standard.setValue(newValue?.rawValue, forKey: K.UserDefaults.timerType)
@@ -133,6 +135,8 @@ final class TimerView: UIView {
         timerTypeLabel.translatesAutoresizingMaskIntoConstraints = false
         updateTypeLabel()
         
+        circleCenter = CGPoint(x: bounds.width / 2, y: bounds.height / 2)
+        
         addSubview(timerTypeLabel)
         addSubview(titleLabel)
         
@@ -148,18 +152,25 @@ final class TimerView: UIView {
             timerTypeLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
             timerTypeLabel.bottomAnchor.constraint(equalTo: titleLabel.topAnchor, constant: -12),
         ])
+        
     }
+    
+
+
+  
 
     
     override func draw(_ rect: CGRect) {
+        guard let circleCenter = circleCenter else { return }
+        print("DRAW")
+        
         super.draw(rect)
         
         // Mittelpunkt des Kreises
-        let center = CGPoint(x: bounds.width / 2, y: bounds.height / 2)
         let radius = min(bounds.width, bounds.height) / 2 - lineWidth / 2 // Radius des Kreises
 
         // Der gesamte Kreis zeichnen
-        let fullCirclePath = UIBezierPath(arcCenter: center,
+        let fullCirclePath = UIBezierPath(arcCenter: circleCenter,
                                           radius: radius,
                                           startAngle: -CGFloat.pi / 2,
                                           endAngle: 2 * CGFloat.pi - CGFloat.pi / 2,
@@ -179,7 +190,7 @@ final class TimerView: UIView {
         let endAngle = -CGFloat.pi / 2 + 2 * CGFloat.pi * percentage
 
         // Der Kreis zeichnen
-        let percentagePath = UIBezierPath(arcCenter: center,
+        let percentagePath = UIBezierPath(arcCenter: circleCenter,
                                           radius: radius,
                                           startAngle: -CGFloat.pi / 2,
                                           endAngle: endAngle,
