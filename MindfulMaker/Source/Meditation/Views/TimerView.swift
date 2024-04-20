@@ -13,6 +13,8 @@ enum TimerType: Int {
 }
 
 final class TimerView: UIView {
+    var parent: MasterViewController?
+    
     private let lineWidth = 5.0
     private let titleLabel = UILabel()
     private let timerTypeLabel = UILabel()
@@ -95,6 +97,11 @@ final class TimerView: UIView {
          super.init(coder: coder)
          setupViews()
      }
+    
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        super.touchesBegan(touches, with: event)
+        print("WO BIST DU?")
+    }
     
     func toggleTimerType() {
         timerType = timerType == .section ? .total : .section

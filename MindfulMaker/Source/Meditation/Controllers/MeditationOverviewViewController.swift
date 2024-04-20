@@ -72,7 +72,7 @@ final class MeditationOverviewViewController: MasterViewController {
         if !cell.meditation.sections.isEmpty {
             let meditationService = container.resolve(MeditationService.self)!
            
-            meditationService.meditation = selectedMeditation
+          //  meditationService.meditation = selectedMeditation
             
             if meditationService.hasLoads() {
                 present(preloadViewController, animated: false) {
