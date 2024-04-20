@@ -764,6 +764,8 @@
 		4CB44DE02A5037CE0083D892 /* Section Changers */ = {
 			isa = PBXGroup;
 			children = (
+				4CF895C92A4ED62D00D25774 /* SectionChangerSheetViewController.swift */,
+				4C99ECBC2A55AF22002FC0AC /* SectionChangerSheetViewController.xib */,
 				4C47140F2A52AFE40005428B /* SectionChangerView.swift */,
 				4C4714112A52B2160005428B /* SectionChangerTimerView.swift */,
 				4C4714132A52B2550005428B /* SectionChangerSoundView.swift */,
@@ -928,8 +930,6 @@
 				4C90C7F52A46E58E00964C45 /* MeditationDetailViewController.swift */,
 				4C9104F22A404C8000C9DB46 /* MeditationViewController.swift */,
 				4CEFD0C32A40BC1000A02FB2 /* MeditationPrefinishViewController.swift */,
-				4CF895C92A4ED62D00D25774 /* SectionChangerSheetViewController.swift */,
-				4C99ECBC2A55AF22002FC0AC /* SectionChangerSheetViewController.xib */,
 				4C373DAC2A555B8100F3BAB8 /* SeshAlertViewController.swift */,
 				4C99ECAE2A55ABED002FC0AC /* SeshAlertViewController.xib */,
 				4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */,

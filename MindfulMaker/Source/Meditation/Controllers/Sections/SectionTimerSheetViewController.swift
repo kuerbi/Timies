@@ -10,7 +10,7 @@ import UIKit
 class SectionTimerSheetViewController: UIViewController {
     @IBOutlet weak var timePickerView: UIPickerView!
     
-    var minutes = (1...60).map { $0 }
+    var minutes = (1...240).map { $0 }
     
     override func viewDidLoad() {
         super.viewDidLoad()
