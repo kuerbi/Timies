@@ -4,7 +4,6 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
-        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -13,7 +12,7 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="SectionTimerSheetViewController" customModule="MindfulMaker" customModuleProvider="target">
             <connections>
                 <outlet property="slider" destination="ZA4-8p-GAn" id="9cd-4t-o0x"/>
-                <outlet property="timerView" destination="Tj1-Bz-jw2" id="Uv0-t1-6gn"/>
+                <outlet property="timerView" destination="peL-7D-zJa" id="0HD-Y2-nJL"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
         </placeholder>
@@ -22,15 +21,13 @@
             <rect key="frame" x="0.0" y="0.0" width="393" height="322"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tj1-Bz-jw2" customClass="TimerView" customModule="MindfulMaker" customModuleProvider="target">
+                <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="peL-7D-zJa" customClass="TimerView" customModule="MindfulMaker" customModuleProvider="target">
                     <rect key="frame" x="96.666666666666686" y="61" width="200" height="200"/>
-                    <color key="backgroundColor" name="TouchBarBezel"/>
-                    <color key="tintColor" name="MyBlack"/>
                     <constraints>
-                        <constraint firstAttribute="width" constant="200" id="PBX-nC-vwa"/>
-                        <constraint firstAttribute="height" constant="200" id="qoY-EH-mjK"/>
+                        <constraint firstAttribute="height" constant="200" id="TCF-F3-orS"/>
+                        <constraint firstAttribute="width" constant="200" id="YPf-ms-e5V"/>
                     </constraints>
-                </view>
+                </containerView>
                 <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="ZA4-8p-GAn" userLabel="Slider">
                     <rect key="frame" x="14" y="276" width="365" height="31"/>
                     <connections>
@@ -41,23 +38,17 @@
             <viewLayoutGuide key="safeArea" id="mag-Vp-qKq"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
+                <constraint firstItem="peL-7D-zJa" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="6a0-2r-u6C"/>
+                <constraint firstItem="peL-7D-zJa" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" id="8kU-4O-oy5"/>
                 <constraint firstItem="mag-Vp-qKq" firstAttribute="trailing" secondItem="ZA4-8p-GAn" secondAttribute="trailing" constant="16" id="Dzt-dp-fPR"/>
                 <constraint firstItem="ZA4-8p-GAn" firstAttribute="leading" secondItem="mag-Vp-qKq" secondAttribute="leading" constant="16" id="jTS-Hs-rB0"/>
                 <constraint firstAttribute="bottom" secondItem="ZA4-8p-GAn" secondAttribute="bottom" constant="16" id="lAM-OB-D9v"/>
-                <constraint firstItem="Tj1-Bz-jw2" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" id="oMc-68-3W2"/>
-                <constraint firstItem="Tj1-Bz-jw2" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="yez-wg-5tX"/>
             </constraints>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
-            <point key="canvasLocation" x="-12.977099236641221" y="-375.35211267605638"/>
+            <point key="canvasLocation" x="-732" y="67"/>
         </view>
     </objects>
     <resources>
-        <namedColor name="MyBlack">
-            <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
-        </namedColor>
-        <namedColor name="TouchBarBezel">
-            <color red="0.68627450980392157" green="0.32156862745098042" blue="0.87058823529411766" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

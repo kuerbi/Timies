@@ -247,6 +247,15 @@
                                     <constraint firstAttribute="width" constant="200" id="cBQ-h4-5Wf"/>
                                 </constraints>
                             </view>
+                            <containerView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lgA-CZ-dy8" userLabel="Timer Container" customClass="TimerView" customModule="MindfulMaker" customModuleProvider="target">
+                                <rect key="frame" x="87.5" y="223.5" width="200" height="200"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="200" id="6FQ-Kw-DYH"/>
+                                    <constraint firstAttribute="width" constant="200" id="GQV-nF-sPU"/>
+                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="200" id="bqC-oQ-8ft"/>
+                                    <constraint firstAttribute="height" constant="200" id="vK3-3z-lkh"/>
+                                </constraints>
+                            </containerView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Vd7-a5-WGa" userLabel="Section">
                                 <rect key="frame" x="80" y="185.5" width="215" height="0.0"/>
                                 <constraints>
@@ -346,12 +355,19 @@
                             <constraint firstItem="lzd-lh-jyc" firstAttribute="centerY" secondItem="cVz-Kg-ruK" secondAttribute="centerY" constant="-22" id="ERl-O5-RnA"/>
                             <constraint firstItem="lzd-lh-jyc" firstAttribute="centerX" secondItem="cVz-Kg-ruK" secondAttribute="centerX" id="FZd-27-XwT"/>
                             <constraint firstItem="Vd7-a5-WGa" firstAttribute="centerX" secondItem="cVz-Kg-ruK" secondAttribute="centerX" id="KgB-g6-9R2"/>
+                            <constraint firstItem="lgA-CZ-dy8" firstAttribute="centerY" secondItem="cVz-Kg-ruK" secondAttribute="centerY" id="Ykl-Tm-FCA"/>
+                            <constraint firstItem="lgA-CZ-dy8" firstAttribute="centerX" secondItem="cVz-Kg-ruK" secondAttribute="centerX" id="brs-9U-sfQ"/>
                             <constraint firstItem="MYe-EF-TCY" firstAttribute="centerY" secondItem="YXU-Kt-WyE" secondAttribute="centerY" id="cU0-fF-7Tu"/>
                             <constraint firstItem="YXU-Kt-WyE" firstAttribute="leading" secondItem="BNs-Ex-mmE" secondAttribute="leading" id="ksv-lM-sKs"/>
                             <constraint firstItem="BNs-Ex-mmE" firstAttribute="bottom" secondItem="FJg-YA-1xM" secondAttribute="bottom" constant="32" id="p2h-ha-ipy"/>
                             <constraint firstItem="FJg-YA-1xM" firstAttribute="centerX" secondItem="cVz-Kg-ruK" secondAttribute="centerX" id="sgG-cU-TWb"/>
                             <constraint firstItem="MYe-EF-TCY" firstAttribute="centerX" secondItem="cVz-Kg-ruK" secondAttribute="centerX" id="zbx-Ej-X6Y"/>
                         </constraints>
+                        <variation key="default">
+                            <mask key="subviews">
+                                <exclude reference="lgA-CZ-dy8"/>
+                            </mask>
+                        </variation>
                     </view>
                     <navigationItem key="navigationItem" title="Prepare Meditation" id="mKb-MY-pwt"/>
                     <connections>

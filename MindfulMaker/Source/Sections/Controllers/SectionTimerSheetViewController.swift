@@ -10,12 +10,13 @@ import UIKit
 class SectionTimerSheetViewController: SectionSheetViewController {
 //    @IBOutlet weak var timePickerView: UIPickerView!
     @IBOutlet weak var timerView: TimerView!
+
     @IBOutlet weak var slider: UISlider!
-    
     
     var minutes = (1...240).map { $0 }
 
     var selectedTime: Int = 0
+
     
     private func setupSlider() {
         slider.minimumValue = 0
@@ -36,10 +37,7 @@ class SectionTimerSheetViewController: SectionSheetViewController {
         title = "Start Timer".localized()
         
         timerView.backgroundColor = .clear
-        timerView.totalDuration = 100
-        
-        timerView.sectionDuration = 20
-        
+
 
         
 //        timePickerView.delegate = self
@@ -54,7 +52,7 @@ class SectionTimerSheetViewController: SectionSheetViewController {
     
     
     @IBAction func sliderChanged(_ sender: UISlider) {
-        timerView.timeLeft = Int(sender.value)
+        timerView.totalDuration = Int(sender.value)
     }
     
     

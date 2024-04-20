@@ -41,6 +41,9 @@
 		4C475D2F2BD3D545006C021D /* SectionSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D2C2BD3D545006C021D /* SectionSheetViewController.swift */; };
 		4C475D312BD3EAB5006C021D /* SectionSoundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D302BD3EAB5006C021D /* SectionSoundService.swift */; };
 		4C475D342BD3F38F006C021D /* Audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D332BD3F38F006C021D /* Audio.swift */; };
+		4C475D372BD40573006C021D /* TimerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D362BD40573006C021D /* TimerController.swift */; };
+		4C475D3B2BD405AE006C021D /* TimerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D392BD405AE006C021D /* TimerViewController.swift */; };
+		4C475D3C2BD405AE006C021D /* TimerViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C475D3A2BD405AE006C021D /* TimerViewController.xib */; };
 		4C4BBA442A4ADEC80014C6FD /* ReasonsBoxViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */; };
 		4C4BBA4A2A4AE4C20014C6FD /* ReasonCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4BBA482A4AE4C20014C6FD /* ReasonCell.swift */; };
 		4C4BBA4B2A4AE4C20014C6FD /* ReasonCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C4BBA492A4AE4C20014C6FD /* ReasonCell.xib */; };
@@ -262,6 +265,9 @@
 		4C475D2D2BD3D545006C021D /* SectionSheetViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionSheetViewController.xib; sourceTree = "<group>"; };
 		4C475D302BD3EAB5006C021D /* SectionSoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionSoundService.swift; sourceTree = "<group>"; };
 		4C475D332BD3F38F006C021D /* Audio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audio.swift; sourceTree = "<group>"; };
+		4C475D362BD40573006C021D /* TimerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerController.swift; sourceTree = "<group>"; };
+		4C475D392BD405AE006C021D /* TimerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerViewController.swift; sourceTree = "<group>"; };
+		4C475D3A2BD405AE006C021D /* TimerViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = TimerViewController.xib; sourceTree = "<group>"; };
 		4C4BBA422A4ADEC80014C6FD /* ReasonsBoxViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReasonsBoxViewController.swift; sourceTree = "<group>"; };
 		4C4BBA482A4AE4C20014C6FD /* ReasonCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReasonCell.swift; sourceTree = "<group>"; };
 		4C4BBA492A4AE4C20014C6FD /* ReasonCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ReasonCell.xib; sourceTree = "<group>"; };
@@ -605,6 +611,24 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		4C475D352BD402EE006C021D /* Timer */ = {
+			isa = PBXGroup;
+			children = (
+				4C475D382BD40581006C021D /* ViewControllers */,
+			);
+			path = Timer;
+			sourceTree = "<group>";
+		};
+		4C475D382BD40581006C021D /* ViewControllers */ = {
+			isa = PBXGroup;
+			children = (
+				4C475D362BD40573006C021D /* TimerController.swift */,
+				4C475D392BD405AE006C021D /* TimerViewController.swift */,
+				4C475D3A2BD405AE006C021D /* TimerViewController.xib */,
+			);
+			path = ViewControllers;
+			sourceTree = "<group>";
+		};
 		4C4D27552BC97B3D0027DA26 /* Cells */ = {
 			isa = PBXGroup;
 			children = (
@@ -889,6 +913,7 @@
 		4CE9FC052A3F9020001775D5 /* Source */ = {
 			isa = PBXGroup;
 			children = (
+				4C475D352BD402EE006C021D /* Timer */,
 				4C991E6F2A37169000C0102A /* AppDelegate.swift */,
 				4C991E712A37169000C0102A /* SceneDelegate.swift */,
 				4CF859F32A587BD3009AD481 /* Common */,
@@ -1397,6 +1422,7 @@
 				4C99ECBA2A55AF22002FC0AC /* SectionChangerSheetViewController.xib in Resources */,
 				4C7DE94A2BCD6A82003F1363 /* AuthorViewController.xib in Resources */,
 				4CC8EA832BC57AA500FCA3FF /* PrivacyInfo.xcprivacy in Resources */,
+				4C475D3C2BD405AE006C021D /* TimerViewController.xib in Resources */,
 				4C7793682BD0EF15003FCD61 /* BuyPremiumCell.xib in Resources */,
 				4CAE0A902BC00D8100B1E968 /* deep-meditation-bell-hit-root-chakra-1-174455.mp3 in Resources */,
 				4CAE0A8B2BC00D8100B1E968 /* singingbowl-78817.mp3 in Resources */,
@@ -1488,6 +1514,7 @@
 				4C4D275C2BC97F2D0027DA26 /* NoteCell.swift in Sources */,
 				4C7BD7542B35B4C9009316B6 /* SettingsService.swift in Sources */,
 				4C475D342BD3F38F006C021D /* Audio.swift in Sources */,
+				4C475D372BD40573006C021D /* TimerController.swift in Sources */,
 				4C5CEEDB2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift in Sources */,
 				4C7DE9562BCD9118003F1363 /* WhatsNewCell.swift in Sources */,
 				4C373DB42A55694900F3BAB8 /* SettingsViewController.swift in Sources */,
@@ -1580,6 +1607,7 @@
 				4C7BD7452B35AC2F009316B6 /* LinkViewCell.swift in Sources */,
 				4CA33C6E2A546B450095A53F /* AudioServiceImpl.swift in Sources */,
 				4C7DE9472BCD5BEE003F1363 /* AuthorViewController.swift in Sources */,
+				4C475D3B2BD405AE006C021D /* TimerViewController.swift in Sources */,
 				4C6CC28A2A56D37B00FF689B /* MeditationSectionCommandAudio.swift in Sources */,
 				4C991E722A37169000C0102A /* SceneDelegate.swift in Sources */,
 				4C6CC29B2A582DE000FF689B /* MeditationReasonDTO.swift in Sources */,

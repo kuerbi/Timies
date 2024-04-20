@@ -29,6 +29,17 @@ final class TimerView: UIView {
         }
     }
     
+    
+    public private(set) var timeInSeconds: Int {
+        set {
+            
+        }
+        
+        get {
+            return 0
+        }
+    }
+    
     var sectionDuration: Int = 0 {
         didSet {
             setNeedsDisplay()
@@ -45,6 +56,16 @@ final class TimerView: UIView {
         didSet {
             setNeedsDisplay()
             titleLabel.text = Utils.secondsToClockFormat(timeLeft)
+        }
+    }
+    
+    var title: String? {
+        set {
+            titleLabel.text = newValue
+        }
+        
+        get {
+            return titleLabel.text
         }
     }
         
