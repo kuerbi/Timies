@@ -28,10 +28,10 @@
                             <rect key="frame" x="0.0" y="0.0" width="272" height="426"/>
                             <subviews>
                                 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="m59-2e-dXA">
-                                    <rect key="frame" x="8" y="16" width="1428.5" height="343.5"/>
+                                    <rect key="frame" x="8" y="16" width="258.5" height="647.5"/>
                                     <subviews>
                                         <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Kyi-3I-toM">
-                                            <rect key="frame" x="0.0" y="0.0" width="1428.5" height="223.5"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="258.5" height="527.5"/>
                                             <string key="text">Hi 👋🏼
 
 I'm really pleased that you meditated for 3 days!  That shows real stamina and is a great step towards more mindfulness and inner peace.
@@ -48,7 +48,7 @@ Thank you so much for your support!</string>
                                             <nil key="highlightedColor"/>
                                         </label>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="n0v-7x-LR5" userLabel="ShareApp">
-                                            <rect key="frame" x="0.0" y="231.5" width="1428.5" height="52"/>
+                                            <rect key="frame" x="0.0" y="535.5" width="258.5" height="52"/>
                                             <constraints>
                                                 <constraint firstAttribute="height" constant="52" id="DXS-6I-Q22"/>
                                             </constraints>
@@ -65,7 +65,7 @@ Thank you so much for your support!</string>
                                             </connections>
                                         </button>
                                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="XAc-TH-mKO" userLabel="DontShareApp">
-                                            <rect key="frame" x="0.0" y="291.5" width="1428.5" height="52"/>
+                                            <rect key="frame" x="0.0" y="595.5" width="258.5" height="52"/>
                                             <constraints>
                                                 <constraint firstAttribute="height" constant="52" id="X2K-Kc-zhG"/>
                                             </constraints>
@@ -90,6 +90,7 @@ Thank you so much for your support!</string>
                             </subviews>
                             <constraints>
                                 <constraint firstAttribute="bottom" secondItem="m59-2e-dXA" secondAttribute="bottom" constant="16" id="8vH-ZG-X1E"/>
+                                <constraint firstItem="m59-2e-dXA" firstAttribute="width" secondItem="t1j-A0-8Co" secondAttribute="width" multiplier="0.95" id="BAH-I3-Cw2"/>
                                 <constraint firstAttribute="trailing" secondItem="m59-2e-dXA" secondAttribute="trailing" constant="8" id="IR4-cj-Hiv"/>
                                 <constraint firstItem="m59-2e-dXA" firstAttribute="top" secondItem="6cj-XS-Bmg" secondAttribute="top" constant="16" id="TQz-Yt-c3e"/>
                                 <constraint firstItem="m59-2e-dXA" firstAttribute="leading" secondItem="6cj-XS-Bmg" secondAttribute="leading" constant="8" id="wKp-xS-3RE"/>
@@ -103,6 +104,7 @@ Thank you so much for your support!</string>
                         <constraint firstAttribute="bottom" secondItem="6cj-XS-Bmg" secondAttribute="bottom" id="TGt-7g-lKi"/>
                         <constraint firstAttribute="trailing" secondItem="6cj-XS-Bmg" secondAttribute="trailing" id="cgO-q5-Ibm"/>
                         <constraint firstItem="6cj-XS-Bmg" firstAttribute="leading" secondItem="eWT-uZ-DwT" secondAttribute="leading" id="cji-Ey-f9C"/>
+                        <constraint firstItem="6cj-XS-Bmg" firstAttribute="width" secondItem="eWT-uZ-DwT" secondAttribute="width" id="oOp-hU-oY7"/>
                         <constraint firstItem="6cj-XS-Bmg" firstAttribute="top" secondItem="eWT-uZ-DwT" secondAttribute="top" id="uIh-Cl-Nyd"/>
                     </constraints>
                 </view>
