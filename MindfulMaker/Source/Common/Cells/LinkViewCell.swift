@@ -12,7 +12,7 @@ struct SettingsLinkOption {
     let handler: (() -> Void)
 }
 
-class SettingsLinkViewCell: UITableViewCell {
+class LinkViewCell: UITableViewCell {
     @IBOutlet weak var titleLabel: UILabel!
     
     override func awakeFromNib() {

@@ -157,7 +157,7 @@ final class SettingsViewController: MasterViewController {
     private func setupTableView() {
         view.addSubview(tableView)
         
-        tableView.register(UINib(nibName: SettingsLinkViewCell.identifier, bundle: nil), forCellReuseIdentifier: SettingsLinkViewCell.identifier)
+        tableView.register(UINib(nibName: LinkViewCell.identifier, bundle: nil), forCellReuseIdentifier: LinkViewCell.identifier)
         tableView.register(UINib(nibName: BuyPremiumCell.identifier, bundle: nil), forCellReuseIdentifier: BuyPremiumCell.identifier)
         tableView.register(UINib(nibName: SettingsValueViewCell.identifier, bundle: nil), forCellReuseIdentifier: SettingsValueViewCell.identifier)
         tableView.register(UINib(nibName: SettingsSwitchViewCell.identifier, bundle: nil), forCellReuseIdentifier: SettingsSwitchViewCell.identifier)
@@ -296,7 +296,7 @@ extension SettingsViewController: UITableViewDataSource {
                 
                 return cell
             case .linkCell(model: let model):
-                let cell = tableView.dequeueReusableCell(withIdentifier: SettingsLinkViewCell.identifier, for: indexPath) as! SettingsLinkViewCell
+                let cell = tableView.dequeueReusableCell(withIdentifier: LinkViewCell.identifier, for: indexPath) as! LinkViewCell
                 
                 cell.configure(with: model)
                 

@@ -13,6 +13,7 @@ enum MeditationAction {
     case new
 }
 
+// @deprecated
 final class SectionChangerSheetViewController: MasterViewController, UISheetPresentationControllerDelegate {
     typealias CompletionSection = ((_ section: MeditationSection?) -> Void)?
     

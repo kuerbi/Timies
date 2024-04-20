@@ -7,6 +7,7 @@
 
 import UIKit
 import SwinjectStoryboard
+import BottomSheet
 
 final class MeditationDetailViewController: MasterViewController {
     static let storyboardID = "MeditationDetail"
@@ -247,15 +248,27 @@ final class MeditationDetailViewController: MasterViewController {
 
     
     private func showSectionChangerWith(section: MeditationSection, sectionNumber: Int, action: MeditationAction, completion: @escaping (_ section: MeditationSection?)->Void) {
-        let sheetController = SectionChangerSheetViewController(
-            section: section,
-            meditationService: meditationService,
-            action: action,
-            sectionNumber: sectionNumber,
-            numSections: meditationService.meditation.sections.count
-        )
         
-        sheetController.showSheet(animated: true, completion: completion)
+//        let sheetController = SectionChangerSheetViewController(
+//            section: section,
+//            meditationService: meditationService,
+//            action: action,
+//            sectionNumber: sectionNumber,
+//            numSections: meditationService.meditation.sections.count
+//        )
+//        
+//        sheetController.showSheet(animated: true, completion: completion)
+        
+        let sheet = SectionSheetViewController()
+        
+        presentBottomSheet(
+            viewController: sheet,
+            configuration: .init(
+                cornerRadius: K.cornerRadius,
+                pullBarConfiguration: .hidden,
+                shadowConfiguration: .default
+            )
+        )
     }
 }
 
