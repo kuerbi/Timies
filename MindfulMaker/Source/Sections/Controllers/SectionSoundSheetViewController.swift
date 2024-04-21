@@ -10,7 +10,6 @@ import SwinjectStoryboard
 import AVFAudio
 
 class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundDelegate {
-    
     @IBOutlet weak var tableView: UITableView!
     
     var service: (any DataService)!
@@ -28,6 +27,12 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
         service?.loadData()
 
         setupTableView()
+    }
+    
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        
+        audioService.stopAll()
     }
 
     private func setupTableView() {
