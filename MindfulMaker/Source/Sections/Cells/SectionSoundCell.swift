@@ -51,9 +51,7 @@ class SectionSoundCell: UITableViewCell {
         displayNameLabel.text = model.displayName
     }
     
-    @IBAction func previewButtonTapped(_ sender: UIButton) {
-        setSelected(!isSoundPlaying, animated: true)
-        
+    @IBAction func previewButtonTapped(_ sender: UIButton) {        
         if isSoundPlaying {
             delegate?.stop(sound: sound, cell: self, lastCell: Self.lastCell)
         } else {
