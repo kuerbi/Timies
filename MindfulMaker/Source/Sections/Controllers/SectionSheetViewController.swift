@@ -10,4 +10,10 @@ import UIKit
 class SectionSheetViewController: SheetViewController {
     var section: MeditationSection?
     var completion: ((_ section: MeditationSection?) -> Void)?
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        preferredContentSize.height = 300
+    }
 }

@@ -14,9 +14,7 @@ class SectionSoundSheetViewController: SectionSheetViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        preferredContentSize.height = 300
-        
+                
         service.loadData()
 
         // Do any additional setup after loading the view.
