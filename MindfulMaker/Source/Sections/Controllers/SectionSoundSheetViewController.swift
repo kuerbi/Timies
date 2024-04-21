@@ -7,12 +7,14 @@
 
 import UIKit
 import SwinjectStoryboard
+import AVFAudio
 
 class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundDelegate {
     @IBOutlet weak var tableView: UITableView!
     
     var service: SoundBowlSoundService!
     var audioService: AudioService!
+    var selectedSound: Sound?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -54,9 +56,15 @@ extension SectionSoundSheetViewController: UITableViewDataSource {
         return cell
     }
     
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        selectedSound = service.data?[indexPath.row]
+    }
+    
     func play(sound: Sound?) {
-        // Kann man bestimmt besser lösen
+        guard let sound = sound else { return }
+        
         audioService.load(sound: sound)
         audioService.play(sound: sound)
     }
 }
+
