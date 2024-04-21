@@ -188,6 +188,7 @@
 		4CF895CB2A4ED62D00D25774 /* SectionChangerSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CF895C92A4ED62D00D25774 /* SectionChangerSheetViewController.swift */; };
 		4CF895CE2A4EFAB500D25774 /* UIButton+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CF895CD2A4EFAB500D25774 /* UIButton+Extension.swift */; };
 		4CFAC9C32BD536FC003216AF /* SoundObject.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFAC9C22BD536FC003216AF /* SoundObject.swift */; };
+		4CFAC9C52BD537F6003216AF /* SoundRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFAC9C42BD537F6003216AF /* SoundRepository.swift */; };
 		4CFB72362BCA551900FA2335 /* NoteRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFB72352BCA551900FA2335 /* NoteRepository.swift */; };
 		4CFB72382BCA559400FA2335 /* NoteRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFB72372BCA559400FA2335 /* NoteRepositoryImpl.swift */; };
 		4CFB723B2BCA55C300FA2335 /* Note.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CFB723A2BCA55C300FA2335 /* Note.swift */; };
@@ -430,6 +431,7 @@
 		4CF895C92A4ED62D00D25774 /* SectionChangerSheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionChangerSheetViewController.swift; sourceTree = "<group>"; };
 		4CF895CD2A4EFAB500D25774 /* UIButton+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIButton+Extension.swift"; sourceTree = "<group>"; };
 		4CFAC9C22BD536FC003216AF /* SoundObject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundObject.swift; sourceTree = "<group>"; };
+		4CFAC9C42BD537F6003216AF /* SoundRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundRepository.swift; sourceTree = "<group>"; };
 		4CFB72352BCA551900FA2335 /* NoteRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteRepository.swift; sourceTree = "<group>"; };
 		4CFB72372BCA559400FA2335 /* NoteRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteRepositoryImpl.swift; sourceTree = "<group>"; };
 		4CFB723A2BCA55C300FA2335 /* Note.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Note.swift; sourceTree = "<group>"; };
@@ -1204,6 +1206,7 @@
 			isa = PBXGroup;
 			children = (
 				4CFAC9C22BD536FC003216AF /* SoundObject.swift */,
+				4CFAC9C42BD537F6003216AF /* SoundRepository.swift */,
 			);
 			path = Sound;
 			sourceTree = "<group>";
@@ -1560,6 +1563,7 @@
 				4C1B7F802BCE537300C385DD /* WhatsNewService.swift in Sources */,
 				4C27C3DC2BD530040007E9BB /* SheetViewController.swift in Sources */,
 				4C5487CA2BC91DA9002BD189 /* HistoryViewController.swift in Sources */,
+				4CFAC9C52BD537F6003216AF /* SoundRepository.swift in Sources */,
 				4C9104F32A404C8000C9DB46 /* MeditationViewController.swift in Sources */,
 				4C77936E2BD0FD52003FCD61 /* InformerService.swift in Sources */,
 				4CFD7E722A4D754300DC230D /* MeditationDTO.swift in Sources */,

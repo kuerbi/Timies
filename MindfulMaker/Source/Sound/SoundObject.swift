@@ -15,6 +15,7 @@ final class SoundObject: Object {
     @objc dynamic var author: String = ""
     @objc dynamic var source: String = ""
     @objc dynamic var licence: String = ""
+    @objc dynamic var type: String = ""
 
     override static func primaryKey() -> String? {
         return "id"
