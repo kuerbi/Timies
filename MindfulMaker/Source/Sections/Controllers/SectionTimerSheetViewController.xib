@@ -28,11 +28,11 @@
                         <constraint firstAttribute="width" constant="200" id="YPf-ms-e5V"/>
                     </constraints>
                 </containerView>
-                <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="sQZ-tr-cyS">
+                <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="sQZ-tr-cyS">
                     <rect key="frame" x="8" y="281.66666666666669" width="377" height="34.333333333333314"/>
                     <subviews>
                         <button opaque="NO" tag="-1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="buy-kB-Xn9" userLabel="MinusButton">
-                            <rect key="frame" x="0.0" y="0.0" width="39" height="34.333333333333336"/>
+                            <rect key="frame" x="0.0" y="0.0" width="31" height="34.333333333333336"/>
                             <state key="normal" title="Button"/>
                             <buttonConfiguration key="configuration" style="plain" image="minus.circle" catalog="system"/>
                             <connections>
@@ -49,7 +49,7 @@
                             </connections>
                         </slider>
                         <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Uvl-vU-EPj" userLabel="PlusButton">
-                            <rect key="frame" x="338" y="0.0" width="39" height="34.333333333333336"/>
+                            <rect key="frame" x="346" y="0.0" width="31" height="34.333333333333336"/>
                             <state key="normal" title="Button"/>
                             <buttonConfiguration key="configuration" style="plain" image="plus.circle" catalog="system"/>
                             <connections>
