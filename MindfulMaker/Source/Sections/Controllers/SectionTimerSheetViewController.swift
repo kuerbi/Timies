@@ -8,99 +8,51 @@
 import UIKit
 
 class SectionTimerSheetViewController: SectionSheetViewController {
-//    @IBOutlet weak var timePickerView: UIPickerView!
     @IBOutlet weak var timerView: TimerView!
-
     @IBOutlet weak var slider: UISlider!
-    
-    var minutes = (1...240).map { $0 }
-
-    var selectedTime: Int = 0
-
-    
-    private func setupSlider() {
-        slider.minimumValue = 0
-        slider.maximumValue = K.maxTime
-        slider.value = 0
-    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        setupSlider()
-
+        title = "Start Timer".localized()
         preferredContentSize.height = 300.0
         
-        navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: K.Colors.myBlack]
-
-
-        title = "Start Timer".localized()
-        
-        
-//        timerView.backgroundColor = .clear
-//        timerView.circleColor = UIColor.tintColor
-//        timerView.strokeColor = .green
-        
-        timerView.totalDuration = Int(K.maxTime)
-        
-        
-//        timePickerView.delegate = self
-//        timePickerView.dataSource = self
-//        
-//        if let section = section {
-//            timePickerView.selectRow((section.duration / 60) - 1, inComponent: 0, animated: false)
-//        } else {
-//            section = MeditationSection.timer(duration: 60)
-//        }
+        setupTimerView()
+        setupSlider()
     }
     
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        completion?(section)
+    }
     
     @IBAction func sliderChanged(_ sender: UISlider) {
-        timerView.seconds = Int(sender.value)
-    }
-    
-    @IBAction func saveTapped(_ sender: UIButton) {
-        completion?(section)
+        let step: Float = 15
+        let duration = round(sender.value / step) * step
         
-        dismiss(animated: true)
-    }
-}
-
-// MARK: - UIPickerViewDelegate
-extension SectionTimerSheetViewController: UIPickerViewDelegate {
-    func pickerView(_ pickerView: UIPickerView, titleForRow row: Int, forComponent component: Int) -> String? {
-        return String(format: "x_minutes".localized(), minutes[row])
-    }
-    
-    func pickerView(_ pickerView: UIPickerView, didSelectRow row: Int, inComponent component: Int) {
-        selectedTime = minutes[row]
-        section = MeditationSection.timer(duration: selectedTime * 60)
+        timerView.seconds = Int(duration)
+        section = MeditationSection.timer(duration: Int(duration))
         
-        //         if component == 0 {
-        //             selectedMin = row
-        //         } else {
-        //             selectedSec = row
-        //        }
-        //
-        //        if section.type == .timer {
-        //            section = MeditationSection.timer(duration: selectedSec + selectedMin * 60)
-        //            changedValue(section)
-        //        } else if section.type == .pause {
-        //            section = MeditationSection.pause(duration: selectedSec + selectedMin * 60)
-        //            changedValue(section)
-        //        }
-        //     }
-    }
-}
-    
-// MARK: - UIPickerViewDataSource
-extension SectionTimerSheetViewController: UIPickerViewDataSource {
-    func numberOfComponents(in pickerView: UIPickerView) -> Int {
-        return 1
+        sender.value = duration
     }
     
-    func pickerView(_ pickerView: UIPickerView, numberOfRowsInComponent component: Int) -> Int {
-        minutes.count
+    private func setupSlider() {
+        slider.minimumValue = 0
+        slider.maximumValue = K.maxTime
+        slider.minimumTrackTintColor = timerView.strokeColor
+        
+        if let duration = section?.duration {
+            slider.value = Float(duration)
+        }
+    }
+    
+    private func setupTimerView() {
+        timerView.totalDuration = Int(K.maxTime)
+        timerView.sectionDuration = Int(K.maxTime)
+        timerView.timerType = nil
+        
+        if let section = section {
+            timerView.seconds = section.duration
+        }
     }
 }
-

@@ -19,24 +19,24 @@ final class TimerView: UIView {
     
     private let lineWidth = 5.0
     private let timeLabel = UILabel()
-    private let timerTypeLabel = UILabel()
+    private let titleLabel = UILabel()
     
     public var isPaused = false
     
     var circleCenter: CGPoint?
     var circleRadius: Double?
     
-    public private(set) var timerType: TimerType? {
+    var timerType: TimerType? {
         set {
             UserDefaults.standard.setValue(newValue?.rawValue, forKey: K.UserDefaults.timerType)
             
             if timerType == .section {
-                timerTypeLabel.text = "Section".localized()
+                titleLabel.text = "Section".localized()
             } else {
-                timerTypeLabel.text = "Total".localized()
+                titleLabel.text = "Total".localized()
             }
             
-            timerTypeLabel.text = "Section".localized()
+            titleLabel.text = ""
         }
         
         get {
@@ -66,7 +66,7 @@ final class TimerView: UIView {
     var color: UIColor? = K.Colors.timeViewColor {
         didSet {
             timeLabel.textColor = color
-            timerTypeLabel.textColor = color
+            titleLabel.textColor = color
         }
     }
     
@@ -103,9 +103,9 @@ final class TimerView: UIView {
     
     func updateTypeLabel() {
         if timerType == .section {
-            timerTypeLabel.text = "Section".localized()
+            titleLabel.text = "Section".localized()
         } else {
-            timerTypeLabel.text = "Total".localized()
+            titleLabel.text = "Total".localized()
         }
     }
     
@@ -115,21 +115,21 @@ final class TimerView: UIView {
         
         meditationService = SwinjectStoryboard.defaultContainer.resolve(MeditationService.self)!
         
-        timeLabel.text = "Time?"
+        timeLabel.text = Utils.secondsToClockFormat(seconds)
         timeLabel.textAlignment = .center
         timeLabel.textColor = color
         timeLabel.translatesAutoresizingMaskIntoConstraints = false
         timeLabel.font = UIFont.monospacedDigitSystemFont(ofSize: 42, weight: .regular)
         
-        timerTypeLabel.textAlignment = .center
-        timerTypeLabel.textColor = color
-        timerTypeLabel.translatesAutoresizingMaskIntoConstraints = false
+        titleLabel.textAlignment = .center
+        titleLabel.textColor = color
+        titleLabel.translatesAutoresizingMaskIntoConstraints = false
         updateTypeLabel()
         
         circleCenter = CGPoint(x: bounds.width / 2, y: bounds.height / 2)
         circleRadius = min(bounds.width, bounds.height) / 2 - lineWidth / 2
         
-        addSubview(timerTypeLabel)
+        addSubview(titleLabel)
         addSubview(timeLabel)
         
         // Set up Auto Layout constraints to center the label and icon
@@ -138,11 +138,11 @@ final class TimerView: UIView {
             timeLabel.centerYAnchor.constraint(equalTo: centerYAnchor)
         ])
         
-        addSubview(timerTypeLabel)
+        addSubview(titleLabel)
         
         NSLayoutConstraint.activate([
-            timerTypeLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
-            timerTypeLabel.bottomAnchor.constraint(equalTo: timeLabel.topAnchor, constant: -12),
+            titleLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
+            titleLabel.bottomAnchor.constraint(equalTo: timeLabel.topAnchor, constant: -12),
         ])
         
     }
