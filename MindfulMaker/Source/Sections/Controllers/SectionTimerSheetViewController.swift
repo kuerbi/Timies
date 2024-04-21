@@ -36,9 +36,11 @@ class SectionTimerSheetViewController: SectionSheetViewController {
 
         title = "Start Timer".localized()
         
-        timerView.backgroundColor = .clear
-        timerView.circleColor = UIColor.tintColor
-        timerView.strokeColor = .green
+        
+//        timerView.backgroundColor = .clear
+//        timerView.circleColor = UIColor.tintColor
+//        timerView.strokeColor = .green
+        
         timerView.totalDuration = Int(K.maxTime)
         
         

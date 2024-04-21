@@ -55,9 +55,12 @@ struct K {
         static let myWhite = UIColor(named: "MyWhite")!
         static let myBlack = UIColor(named: "MyBlack")!
         static let premium = UIColor(named: "Premium")!
-        static let tintColor = UIColor(named: "TintColor")
+        static let tintColor = UIColor(named: "TintColor")!
         static let premiumButton = UIColor(named: "PremiumButton")!
         static let note = UIColor(named: "Note")!
+        static let timeViewColor = UIColor(named: "MyBlack")!
+        static let timeViewTintColor = tintColor
+
     }
     
     struct UserDefaults {

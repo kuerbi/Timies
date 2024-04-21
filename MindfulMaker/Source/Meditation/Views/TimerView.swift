@@ -80,7 +80,7 @@ final class TimerView: UIView {
         }
     }
         
-    var color: UIColor? = K.Colors.myBlack {
+    var color: UIColor? = K.Colors.timeViewColor {
         didSet {
             titleLabel.textColor = color
             timerTypeLabel.textColor = color
@@ -88,14 +88,14 @@ final class TimerView: UIView {
     }
     
     // Farbe des Kreises
-    var circleColor: UIColor = K.Colors.myBlack {
+    var circleColor: UIColor = K.Colors.timeViewColor {
         didSet {
             setNeedsDisplay()
         }
     }
     
     // Farbe des Stroke
-    var strokeColor: UIColor = K.Colors.tintColor! {
+    var strokeColor: UIColor = K.Colors.timeViewTintColor {
         didSet {
             setNeedsDisplay()
         }
@@ -195,12 +195,7 @@ final class TimerView: UIView {
         ])
         
     }
-    
-
-
-  
-
-    
+        
     override func draw(_ rect: CGRect) {
         guard let circleCenter = circleCenter else { return }
         guard let circleRadius = circleRadius else { return }
@@ -223,8 +218,8 @@ final class TimerView: UIView {
         fullCirclePath.stroke()
 
         // Calculate percentage
-                
-        let percentage = CGFloat(seconds) / CGFloat(totalDuration)
+        let duration = timerType == .total ? totalDuration : sectionDuration
+        let percentage = CGFloat(seconds) / CGFloat(duration)
         
         print("percentage: \(percentage)")
         print("seconds: \(seconds)")
