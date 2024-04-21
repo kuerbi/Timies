@@ -89,11 +89,19 @@ extension SwinjectStoryboard {
             return vc
         }
         
+        
+        
         defaultContainer.register(SectionSoundSheetViewController.self) { r in
             let vc = SectionSoundSheetViewController()
             
-            vc.service = r.resolve(SectionSoundService.self)!
+            vc.service = r.resolve(SoundBowlSoundService.self)!
         
+            return vc
+        }
+        
+        defaultContainer.register(SoundBowlSoundService.self) { r in
+            let vc = SoundBowlSoundService()
+            
             return vc
         }
         

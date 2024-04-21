@@ -10,21 +10,20 @@ import UIKit
 class SectionSoundSheetViewController: SectionSheetViewController {
     @IBOutlet weak var tableView: UITableView!
     
-    var service: SectionSoundService!
+    var service: SoundBowlSoundService!
     
     override func viewDidLoad() {
         super.viewDidLoad()
-                
-        service.loadData()
+        
+        service?.loadData()
 
-        // Do any additional setup after loading the view.
         setupTableView()
     }
 
     private func setupTableView() {
         tableView.delegate = self
         tableView.dataSource = self
-        tableView.register(UINib(nibName: SectionItemPreviewCell.identifier, bundle: nil), forCellReuseIdentifier: SectionItemPreviewCell.identifier)
+        tableView.register(UINib(nibName: SectionSoundCell.identifier, bundle: nil), forCellReuseIdentifier: SectionSoundCell.identifier)
     }
 }
 
@@ -34,18 +33,18 @@ extension SectionSheetViewController: UITableViewDelegate {
 }
 
 //MARK: - UITableViewDataSource
-extension SectionSheetViewController: UITableViewDataSource {
+extension SectionSoundSheetViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return 3
+        return service.data!.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: SectionItemPreviewCell.identifier, for: indexPath) as! SectionItemPreviewCell
+        let cell = tableView.dequeueReusableCell(withIdentifier: SectionSoundCell.identifier, for: indexPath) as! SectionSoundCell
         
-        let section = MeditationSection.sound(ressource: "test", source: .local)
-        
-        cell.configure(with: section)
-        
+        if let model = service.data?[indexPath.row] {
+            cell.configure(with: model)
+        }
+                
         return cell
     }
 }

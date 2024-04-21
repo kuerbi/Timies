@@ -7,8 +7,3 @@
 
 import Foundation
 
-struct Sound {
-    let displayName: String
-    let filename: String
-    let isLoal: Bool
-}

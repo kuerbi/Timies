@@ -84,7 +84,7 @@ class SectionOverviewSheetViewController: SheetViewController {
         let soundSheetVC = SectionSoundSheetViewController()
         soundSheetVC.section = inputSection
         soundSheetVC.completion = completion
-        soundSheetVC.service = container.resolve(SectionSoundService.self)
+        soundSheetVC.service = container.resolve(SoundBowlSoundService.self)
         
         navigationController?.pushViewController(soundSheetVC, animated: false)
     }
