@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import BottomSheet
 
 class SectionOverviewSheetViewController: UIViewController {
     static let cellHeight = 52.0
@@ -13,6 +14,7 @@ class SectionOverviewSheetViewController: UIViewController {
     @IBOutlet weak var tableView: UITableView!
     
     var sectionService: SectionService!
+    
     var inputSection: MeditationSection?
     var sectionPosition: Int
     var completion: ((_ section: MeditationSection?) -> Void)?
@@ -44,6 +46,10 @@ class SectionOverviewSheetViewController: UIViewController {
         super.viewDidLoad()
         
         preferredContentSize.height = 52 * 3
+        
+        view.backgroundColor = K.Colors.myWhite
+        navigationController?.view.backgroundColor = view.backgroundColor
+        navigationController?.navigationBar.backgroundColor =  view.backgroundColor
 
         navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: K.Colors.myBlack]
 
@@ -73,6 +79,7 @@ class SectionOverviewSheetViewController: UIViewController {
         let timerSheetVC = SectionTimerSheetViewController()
         timerSheetVC.section = inputSection
         timerSheetVC.completion = completion
+        
         
         navigationController?.pushViewController(timerSheetVC, animated: false)
     }

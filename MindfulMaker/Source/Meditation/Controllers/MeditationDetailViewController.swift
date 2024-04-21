@@ -246,7 +246,6 @@ final class MeditationDetailViewController: MasterViewController {
             inputSection: section,
             sectionPosition: position
         ) { section in
-            print("????????")
             if let section = section {
                 if (update) {
                     self.meditationService.updateSectionAt(section, at: position)
@@ -257,6 +256,8 @@ final class MeditationDetailViewController: MasterViewController {
             
             self.reloadData()
         }
+        
+        sheet.transitioningDelegate = nil
         
         presentBottomSheetInsideNavigationController(
             viewController: sheet,
