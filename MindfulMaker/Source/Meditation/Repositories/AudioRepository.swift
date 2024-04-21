@@ -15,6 +15,7 @@ protocol AudioRepository {
     func getSounds() -> [Sound] 
 }
 
+@available(*, deprecated, renamed: "SoundRepository", message: "")
 final class AudioRepositoryImpl: AudioRepository {
     let musics = [
         "Silence": [
@@ -70,7 +71,6 @@ final class AudioRepositoryImpl: AudioRepository {
             "author": "Pixabay",
             "lizenz": "pixabay"
         ],
-        
     ]
     
     func getMusicNames() -> [String] {
