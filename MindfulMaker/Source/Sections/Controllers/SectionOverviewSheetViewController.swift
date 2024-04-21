@@ -48,7 +48,7 @@ class SectionOverviewSheetViewController: SheetViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        preferredContentSize.height = 52 * 3
+        preferredContentSize.height = 240
         
         if inputSection == nil {
             title = "section_new_title".localized()
