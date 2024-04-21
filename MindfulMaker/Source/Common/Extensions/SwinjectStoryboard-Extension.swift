@@ -105,6 +105,13 @@ extension SwinjectStoryboard {
             return vc
         }
         
+        defaultContainer.register(MusicSoundService.self) { r in
+            let vc = MusicSoundService()
+            
+            return vc
+        }
+        
+        
         defaultContainer.register(SectionSoundService.self) { r in
             let vc = SectionSoundServiceImpl(
                 repository: r.resolve(AudioRepository.self)!

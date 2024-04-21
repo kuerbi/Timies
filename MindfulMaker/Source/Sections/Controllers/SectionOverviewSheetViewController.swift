@@ -90,7 +90,12 @@ class SectionOverviewSheetViewController: SheetViewController {
     }
     
     private func handleMusicTapped() {
-        print("Music Tapped")
+        let soundSheetVC = SectionSoundSheetViewController()
+        soundSheetVC.section = inputSection
+        soundSheetVC.completion = completion
+        soundSheetVC.service = container.resolve(MusicSoundService.self)
+        
+        navigationController?.pushViewController(soundSheetVC, animated: false)
     }
 }
 

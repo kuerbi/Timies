@@ -163,12 +163,14 @@
 		4CB027272BC9217400B37131 /* SessionRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB027262BC9217400B37131 /* SessionRepositoryImpl.swift */; };
 		4CC262212BC96B7700B3286A /* NoteViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC2621F2BC96B7700B3286A /* NoteViewController.swift */; };
 		4CC8EA832BC57AA500FCA3FF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4CC8EA822BC57AA500FCA3FF /* PrivacyInfo.xcprivacy */; };
-		4CCF08172BD556F900F2EB10 /* SoundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CCF08162BD556F900F2EB10 /* SoundService.swift */; };
+		4CCF08172BD556F900F2EB10 /* DataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CCF08162BD556F900F2EB10 /* DataService.swift */; };
 		4CCF08192BD5570C00F2EB10 /* SoundBowlSoundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CCF08182BD5570C00F2EB10 /* SoundBowlSoundService.swift */; };
 		4CCF081C2BD5579F00F2EB10 /* SoundBowl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CCF081B2BD5579F00F2EB10 /* SoundBowl.swift */; };
 		4CCF08202BD55B9B00F2EB10 /* SectionSoundCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CCF081E2BD55B9B00F2EB10 /* SectionSoundCell.swift */; };
 		4CCF08212BD55B9B00F2EB10 /* SectionSoundCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CCF081F2BD55B9B00F2EB10 /* SectionSoundCell.xib */; };
 		4CCF08232BD55CAC00F2EB10 /* Sound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CCF08222BD55CAC00F2EB10 /* Sound.swift */; };
+		4CCF08252BD569FD00F2EB10 /* MusicSoundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CCF08242BD569FD00F2EB10 /* MusicSoundService.swift */; };
+		4CCF08272BD56A2C00F2EB10 /* SoundMusic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CCF08262BD56A2C00F2EB10 /* SoundMusic.swift */; };
 		4CD5768B2BD01DAF000969DD /* BuyPremiumDialogViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CD5768A2BD01DAF000969DD /* BuyPremiumDialogViewController.xib */; };
 		4CD576902BD039E0000969DD /* MoodRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CD5768F2BD039E0000969DD /* MoodRepository.swift */; };
 		4CD63D3F2BD0E015006E2616 /* MoodService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CD63D3E2BD0E015006E2616 /* MoodService.swift */; };
@@ -413,12 +415,14 @@
 		4CB027262BC9217400B37131 /* SessionRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRepositoryImpl.swift; sourceTree = "<group>"; };
 		4CC2621F2BC96B7700B3286A /* NoteViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteViewController.swift; sourceTree = "<group>"; };
 		4CC8EA822BC57AA500FCA3FF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		4CCF08162BD556F900F2EB10 /* SoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundService.swift; sourceTree = "<group>"; };
+		4CCF08162BD556F900F2EB10 /* DataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataService.swift; sourceTree = "<group>"; };
 		4CCF08182BD5570C00F2EB10 /* SoundBowlSoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBowlSoundService.swift; sourceTree = "<group>"; };
 		4CCF081B2BD5579F00F2EB10 /* SoundBowl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBowl.swift; sourceTree = "<group>"; };
 		4CCF081E2BD55B9B00F2EB10 /* SectionSoundCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionSoundCell.swift; sourceTree = "<group>"; };
 		4CCF081F2BD55B9B00F2EB10 /* SectionSoundCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionSoundCell.xib; sourceTree = "<group>"; };
 		4CCF08222BD55CAC00F2EB10 /* Sound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sound.swift; sourceTree = "<group>"; };
+		4CCF08242BD569FD00F2EB10 /* MusicSoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicSoundService.swift; sourceTree = "<group>"; };
+		4CCF08262BD56A2C00F2EB10 /* SoundMusic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundMusic.swift; sourceTree = "<group>"; };
 		4CD576892BD01DAF000969DD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/BuyPremiumDialogViewController.xib; sourceTree = "<group>"; };
 		4CD5768C2BD01DB0000969DD /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = mul; path = mul.lproj/BuyPremiumDialogViewController.xcstrings; sourceTree = "<group>"; };
 		4CD5768F2BD039E0000969DD /* MoodRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodRepository.swift; sourceTree = "<group>"; };
@@ -882,8 +886,9 @@
 		4CCF08152BD556EC00F2EB10 /* Services */ = {
 			isa = PBXGroup;
 			children = (
-				4CCF08162BD556F900F2EB10 /* SoundService.swift */,
+				4CCF08162BD556F900F2EB10 /* DataService.swift */,
 				4CCF08182BD5570C00F2EB10 /* SoundBowlSoundService.swift */,
+				4CCF08242BD569FD00F2EB10 /* MusicSoundService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -893,6 +898,7 @@
 			children = (
 				4CCF08222BD55CAC00F2EB10 /* Sound.swift */,
 				4CCF081B2BD5579F00F2EB10 /* SoundBowl.swift */,
+				4CCF08262BD56A2C00F2EB10 /* SoundMusic.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -1559,7 +1565,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4CCF08172BD556F900F2EB10 /* SoundService.swift in Sources */,
+				4CCF08172BD556F900F2EB10 /* DataService.swift in Sources */,
 				4C373DBB2A55742B00F3BAB8 /* ArchivedMeditationsViewController.swift in Sources */,
 				4CF895CB2A4ED62D00D25774 /* SectionChangerSheetViewController.swift in Sources */,
 				4CEFD0D22A41C70B00A02FB2 /* SectionObject.swift in Sources */,
@@ -1644,6 +1650,8 @@
 				4CFD7E6C2A4D6F8E00DC230D /* MeditationSession.swift in Sources */,
 				4C475D2B2BD3D4B8006C021D /* SectionSoundSheetViewController.swift in Sources */,
 				4CFD7E5F2A4CC38000DC230D /* Layer+Extension.swift in Sources */,
+				4CCF08272BD56A2C00F2EB10 /* SoundMusic.swift in Sources */,
+				4CCF08252BD569FD00F2EB10 /* MusicSoundService.swift in Sources */,
 				4C991E702A37169000C0102A /* AppDelegate.swift in Sources */,
 				4C7B8A232BCD236A0040E075 /* SummaryService.swift in Sources */,
 				4CA1B80D2A477D29007061A5 /* AudioService.swift in Sources */,

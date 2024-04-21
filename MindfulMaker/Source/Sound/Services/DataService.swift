@@ -7,10 +7,11 @@
 
 import Foundation
 
-class SoundService<T> {
-    var data: [T]?
+
+protocol DataService {
+    associatedtype Data
     
-    func loadData() {
-        
-    }
+    var data: [Data]? { get set }
+    
+    func loadData()
 }

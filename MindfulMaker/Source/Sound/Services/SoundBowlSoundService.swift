@@ -7,8 +7,12 @@
 
 import Foundation
 
-class SoundBowlSoundService: SoundService<SoundBowl> {
-    override func loadData() {
+class SoundBowlSoundService: DataService {
+    var data: [SoundBowl]?
+    
+    typealias Data = SoundBowl
+    
+    func loadData() {
         // TODO: Dies sollte später aus dem SoundBowlRepository kommen
         data = [
             SoundBowl(displayName: "Zen Gong", filename: "zen-gong-199844"),

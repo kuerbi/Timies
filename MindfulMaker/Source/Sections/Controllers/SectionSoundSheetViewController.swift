@@ -12,7 +12,7 @@ import AVFAudio
 class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundDelegate {
     @IBOutlet weak var tableView: UITableView!
     
-    var service: SoundBowlSoundService!
+    var service: (any DataService)!
     var audioService: AudioService!
     var selectedSound: Sound?
     
@@ -50,14 +50,14 @@ extension SectionSoundSheetViewController: UITableViewDataSource {
         cell.delegate = self
         
         if let model = service.data?[indexPath.row] {
-            cell.configure(with: model)
+            cell.configure(with: model as! Sound)
         }
-                
+        
         return cell
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        selectedSound = service.data?[indexPath.row]
+        selectedSound = service.data?[indexPath.row] as? Sound
     }
     
     func play(sound: Sound?) {
