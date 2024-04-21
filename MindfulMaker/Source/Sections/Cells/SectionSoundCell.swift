@@ -37,6 +37,12 @@ class SectionSoundCell: UITableViewCell {
         super.setSelected(selected, animated: animated)
 
         checkmarkImage.alpha = selected ? 1.0 : 0.0
+        
+        if selected {
+            contentView.backgroundColor = UIColor.systemGreen
+        } else {
+            contentView.backgroundColor = K.Colors.myWhite
+        }
     }
     
     func configure(with model: Sound) {
