@@ -27,13 +27,17 @@ class SectionTimerSheetViewController: SectionSheetViewController {
     }
     
     @IBAction func sliderChanged(_ sender: UISlider) {
+        setSliderValue(value: sender.value, animated: false)
+    }
+    
+    private func setSliderValue(value: Float, animated: Bool) {
         let step: Float = 30
-        let duration = round(sender.value / step) * step
+        let duration = round(value / step) * step
         
         timerView.seconds = Int(duration)
         section = MeditationSection.timer(duration: Int(duration))
         
-        sender.value = duration
+        slider.setValue(duration, animated: animated)
     }
     
     private func setupSlider() {
@@ -44,6 +48,20 @@ class SectionTimerSheetViewController: SectionSheetViewController {
         if let duration = section?.duration {
             slider.value = Float(duration)
         }
+        
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
+        slider.addGestureRecognizer(tapGesture)
+    }
+    
+    @objc func handleTap(_ gesture: UITapGestureRecognizer) {
+        // Erhalte den Punkt, auf den geklickt wurde
+        let point = gesture.location(in: slider)
+
+        // Berechne den Wert des Sliders basierend auf dem Punkt
+        let newValue = slider.minimumValue + Float(point.x / slider.frame.size.width) * (slider.maximumValue - slider.minimumValue)
+
+        // Setze den neuen Wert des Sliders
+        setSliderValue(value: newValue, animated: true)
     }
     
     private func setupTimerView() {
