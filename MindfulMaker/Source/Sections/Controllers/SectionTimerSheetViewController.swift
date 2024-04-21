@@ -14,7 +14,7 @@ class SectionTimerSheetViewController: SectionSheetViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        title = "Start Timer".localized()
+        title = "Timer".localized()
         preferredContentSize.height = 300.0
         
         setupTimerView()

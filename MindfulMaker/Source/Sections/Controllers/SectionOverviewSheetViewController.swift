@@ -95,6 +95,7 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
         soundSheetVC.section = inputSection
         soundSheetVC.completion = completion
         soundSheetVC.service = container.resolve(SoundBowlSoundService.self)
+        soundSheetVC.title = "Sound".localized()
         
         navigationController?.pushViewController(soundSheetVC, animated: false)
     }
@@ -104,6 +105,8 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
         soundSheetVC.section = inputSection
         soundSheetVC.completion = completion
         soundSheetVC.service = container.resolve(MusicSoundService.self)
+        soundSheetVC.title = "Background Music".localized()
+
         
         navigationController?.pushViewController(soundSheetVC, animated: false)
     }
