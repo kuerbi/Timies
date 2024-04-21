@@ -392,7 +392,9 @@ class MeditationServiceImpl: MeditationService {
         executeSections()
     }
     
-    func delete(section: MeditationSection) {
+    func delete(section: MeditationSection?) {
+        guard let section = section else { return }
+        
         meditation.sections.removeAll { s in
             s.id == section.id
         }

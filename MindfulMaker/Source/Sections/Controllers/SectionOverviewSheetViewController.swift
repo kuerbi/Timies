@@ -9,7 +9,7 @@ import UIKit
 import BottomSheet
 import SwinjectStoryboard
 
-class SectionOverviewSheetViewController: SheetViewController {
+class SectionOverviewSheetViewController: SectionSheetViewController {
     static let cellHeight = 52.0
     
     let container = SwinjectStoryboard.defaultContainer
@@ -17,10 +17,6 @@ class SectionOverviewSheetViewController: SheetViewController {
     @IBOutlet weak var tableView: UITableView!
     
     var sectionService: SectionService!
-    
-    var inputSection: MeditationSection?
-    var sectionPosition: Int
-    var completion: ((_ section: MeditationSection?) -> Void)?
     
     lazy var models: [LinkCellModel] = {
         let models: [LinkCellModel] = [
@@ -33,11 +29,11 @@ class SectionOverviewSheetViewController: SheetViewController {
     }()
     
     init(inputSection: MeditationSection?, sectionPosition: Int, completion: ((_ section: MeditationSection?) -> Void)?) {
+        super.init(nibName: nil, bundle: nil)
+
         self.completion = completion
         self.inputSection = inputSection
         self.sectionPosition = sectionPosition
-
-        super.init(nibName: nil, bundle: nil)
     }
     
     required init?(coder: NSCoder) {
@@ -73,6 +69,9 @@ class SectionOverviewSheetViewController: SheetViewController {
     
     @IBAction func deleteSectionTapped(_ sender: UIButton) {
         dismiss(animated: true)
+        
+        SwinjectStoryboard.defaultContainer.resolve(MeditationService.self)?.delete(section: inputSection)
+        
         completion?(nil)
     }
     

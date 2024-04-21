@@ -10,6 +10,8 @@ import UIKit
 class SectionSheetViewController: SheetViewController {
     var section: MeditationSection?
     var completion: ((_ section: MeditationSection?) -> Void)?
+    var inputSection: MeditationSection?
+    var sectionPosition: Int = 0
     
     override func viewDidLoad() {
         super.viewDidLoad()
