@@ -33,22 +33,6 @@ class SectionOverviewSheetViewController: UIViewController {
         self.sectionPosition = sectionPosition
 
         super.init(nibName: nil, bundle: nil)
-        
-//
-//        self.inputSection = section
-//        self.action = action
-//        self.sectionNumber = sectionNumber
-//        self.numSections = numSections
-//        self.outputSection = self.inputSection
-//        self.meditationService = meditationService
-//        
-        
-//        possibleSections = [
-//            MeditationSection.timer(duration: inputSection.duration),
-//            MeditationSection.pause(duration: inputSection.duration),
-//            MeditationSection.sound(ressource: inputSection.ressource, source: inputSection.source),
-//            MeditationSection.music(ressource: inputSection.ressource, source: inputSection.source),
-//        ]
     }
     
     required init?(coder: NSCoder) {
@@ -103,7 +87,6 @@ class SectionOverviewSheetViewController: UIViewController {
     
     private func handleMusicTapped() {
         print("Music Tapped")
-
     }
 }
 
