@@ -24,9 +24,9 @@ class SectionOverviewSheetViewController: SheetViewController {
     
     lazy var models: [LinkCellModel] = {
         let models: [LinkCellModel] = [
-            LinkCellModel(title: "Starte Timer", handler: openTimerSheet),
-            LinkCellModel(title: "Play Sound", handler: openSoundSheet),
-            LinkCellModel(title: "Play Music", handler: openMusicSheet)
+            LinkCellModel(title: "Timer", handler: openTimerSheet),
+            LinkCellModel(title: "Sound Bowl", handler: openSoundSheet),
+            LinkCellModel(title: "Background Music", handler: openMusicSheet)
         ]
         
         return models
@@ -68,6 +68,12 @@ class SectionOverviewSheetViewController: SheetViewController {
             default:
                 break
         }
+    }
+    
+    
+    @IBAction func deleteSectionTapped(_ sender: UIButton) {
+        dismiss(animated: true)
+        completion?(nil)
     }
     
     private func setupTableView() {
