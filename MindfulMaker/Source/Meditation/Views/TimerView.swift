@@ -43,14 +43,7 @@ final class TimerView: UIView {
             return TimerType(rawValue: UserDefaults.standard.integer(forKey: K.UserDefaults.timerType))
         }
     }
-    
-    var value: CGFloat? {
-        didSet {
-            
-            setNeedsDisplay()
-        }
-    }
-    
+        
     var sectionDuration: Int = 0 {
         didSet {
             setNeedsDisplay()
@@ -69,17 +62,7 @@ final class TimerView: UIView {
             timeLabel.text = Utils.secondsToClockFormat(seconds)
         }
     }
-    
-    var title: String? {
-        set {
-            timeLabel.text = newValue
-        }
-        
-        get {
-            return timeLabel.text
-        }
-    }
-        
+            
     var color: UIColor? = K.Colors.timeViewColor {
         didSet {
             timeLabel.textColor = color
@@ -110,39 +93,7 @@ final class TimerView: UIView {
          super.init(coder: coder)
          setupViews()
      }
-    
-    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-        guard let circleCenter = circleCenter else { return }
-        guard let circleRadius = circleRadius else { return }
         
-        super.touchesBegan(touches, with: event)
-        print("WO BIST DU?")
-        
-//        // Toggle TimerType
-//        if timerType == .total {
-//            seconds = meditationService.totalTimeLeft
-//        } else {
-//            seconds = meditationService.currentTimeLeft
-//        }
-        
-        guard let touch = touches.first else { return }
-        let touchPoint = touch.location(in: self)
-        
-        // Berechne die Entfernung vom oberen Mittelpunkt des Kreises zum Berührungspunkt auf der Kreisumrandung
-        let distance = distanceFromCenterToEdge(center: circleCenter, radius: circleRadius, point: touchPoint)
-        
-        print("Entfernung vom oberen Mittelpunkt zum Berührungspunkt auf der Kreisumrandung: \(distance)")
-    }
-    
-    // Funktion zur Berechnung der Entfernung vom Mittelpunkt des Kreises zum Punkt auf der Umrandung
-     func distanceFromCenterToEdge(center: CGPoint, radius: CGFloat, point: CGPoint) -> CGFloat {
-         let dx = point.x - center.x
-         let dy = point.y - center.y
-         let angle = atan2(dy, dx)
-         let distance = radius - sqrt(dx * dx + dy * dy)
-         return abs(distance)
-     }
-    
     func toggleTimerType() {
         timerType = timerType == .section ? .total : .section
         
