@@ -28,27 +28,57 @@
                         <constraint firstAttribute="width" constant="200" id="YPf-ms-e5V"/>
                     </constraints>
                 </containerView>
-                <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="ZA4-8p-GAn" userLabel="Slider">
-                    <rect key="frame" x="14" y="308" width="365" height="31"/>
-                    <connections>
-                        <action selector="sliderChanged:" destination="-1" eventType="valueChanged" id="VFp-QZ-Bct"/>
-                    </connections>
-                </slider>
+                <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="sQZ-tr-cyS">
+                    <rect key="frame" x="8" y="303.66666666666669" width="377" height="34.333333333333314"/>
+                    <subviews>
+                        <button opaque="NO" tag="-1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="buy-kB-Xn9" userLabel="MinusButton">
+                            <rect key="frame" x="0.0" y="0.0" width="39" height="34.333333333333336"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" image="minus.circle" catalog="system"/>
+                            <connections>
+                                <action selector="FindAdjustmentButtonTapped:" destination="-1" eventType="touchUpInside" id="l4m-K4-GJ1"/>
+                            </connections>
+                        </button>
+                        <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="ZA4-8p-GAn" userLabel="Slider">
+                            <rect key="frame" x="37" y="2.3333333333333144" width="303" height="31"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="299" id="aZS-Ad-0bw"/>
+                            </constraints>
+                            <connections>
+                                <action selector="sliderChanged:" destination="-1" eventType="valueChanged" id="VFp-QZ-Bct"/>
+                            </connections>
+                        </slider>
+                        <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Uvl-vU-EPj" userLabel="PlusButton">
+                            <rect key="frame" x="338" y="0.0" width="39" height="34.333333333333336"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" image="plus.circle" catalog="system"/>
+                            <connections>
+                                <action selector="FindAdjustmentButtonTapped:" destination="-1" eventType="touchUpInside" id="9Hs-sF-Qew"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="ZA4-8p-GAn" firstAttribute="centerY" secondItem="sQZ-tr-cyS" secondAttribute="centerY" id="IWO-ms-B4K"/>
+                        <constraint firstItem="ZA4-8p-GAn" firstAttribute="centerX" secondItem="sQZ-tr-cyS" secondAttribute="centerX" id="SrY-Zv-vXe"/>
+                    </constraints>
+                </stackView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="mag-Vp-qKq"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
                 <constraint firstItem="peL-7D-zJa" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="6a0-2r-u6C"/>
                 <constraint firstItem="peL-7D-zJa" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" id="8kU-4O-oy5"/>
-                <constraint firstItem="mag-Vp-qKq" firstAttribute="trailing" secondItem="ZA4-8p-GAn" secondAttribute="trailing" constant="16" id="Dzt-dp-fPR"/>
-                <constraint firstItem="ZA4-8p-GAn" firstAttribute="leading" secondItem="mag-Vp-qKq" secondAttribute="leading" constant="16" id="jTS-Hs-rB0"/>
-                <constraint firstItem="mag-Vp-qKq" firstAttribute="bottom" secondItem="ZA4-8p-GAn" secondAttribute="bottom" constant="8" id="lAM-OB-D9v"/>
+                <constraint firstItem="sQZ-tr-cyS" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="8" id="8th-zd-2F1"/>
+                <constraint firstAttribute="trailing" secondItem="sQZ-tr-cyS" secondAttribute="trailing" constant="8" id="WTZ-sY-lIM"/>
+                <constraint firstItem="mag-Vp-qKq" firstAttribute="bottom" secondItem="sQZ-tr-cyS" secondAttribute="bottom" constant="8" id="hMI-Bd-rQt"/>
             </constraints>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
             <point key="canvasLocation" x="-732.06106870229007" y="87.323943661971839"/>
         </view>
     </objects>
     <resources>
+        <image name="minus.circle" catalog="system" width="128" height="123"/>
+        <image name="plus.circle" catalog="system" width="128" height="123"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

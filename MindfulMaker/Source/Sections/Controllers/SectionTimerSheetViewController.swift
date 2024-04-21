@@ -40,6 +40,11 @@ class SectionTimerSheetViewController: SectionSheetViewController {
         slider.setValue(duration, animated: animated)
     }
     
+    @IBAction func FindAdjustmentButtonTapped(_ sender: UIButton) {
+        setSliderValue(value: slider.value + (Float(sender.tag) * 60), animated: true)
+        print(slider.value)
+    }
+    
     private func setupSlider() {
         slider.minimumValue = 0
         slider.maximumValue = K.maxTime
