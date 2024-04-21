@@ -31,7 +31,7 @@ class SectionTimerSheetViewController: SectionSheetViewController {
     }
     
     private func setSliderValue(value: Float, animated: Bool) {
-        let step: Float = 30
+        let step: Float = 60
         let duration = round(value / step) * step
         
         timerView.seconds = Int(duration)
