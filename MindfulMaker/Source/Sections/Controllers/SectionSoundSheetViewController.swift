@@ -18,6 +18,7 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
     var selectedSound: Sound?
     var lastPlayedSound: Sound?
     var currentPlayer: AVAudioPlayer?
+    var currentPlayingCell: SectionSoundCell?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -63,13 +64,17 @@ extension SectionSoundSheetViewController: UITableViewDataSource {
         selectedSound = service.data?[indexPath.row] as? Sound
     }
     
-    func play(sound: Sound?, cell: SectionSoundCell)  {
+    func play(sound: Sound?, cell: SectionSoundCell, lastCell: SectionSoundCell?)  {
         guard let sound = sound else { return  }
         
+        currentPlayingCell = cell
+        
         audioService.stop(sound: lastPlayedSound)
+        lastCell?.isSoundPlaying = false
         
         audioService.load(sound: sound)
         audioService.play(sound: sound)
+        currentPlayingCell?.isSoundPlaying = true
         currentPlayer = audioService.getPlayerFor(sound: sound)
         currentPlayer?.delegate = self
         
@@ -77,14 +82,15 @@ extension SectionSoundSheetViewController: UITableViewDataSource {
     }
     
 
-    func stop(sound: Sound?, cell: SectionSoundCell) {
+    func stop(sound: Sound?, cell: SectionSoundCell, lastCell: SectionSoundCell?) {
         audioService.stop(sound: sound)
+        lastCell?.isSoundPlaying = false
     }
 }
 
 //MARK: - AudioPlayerDelegate
 extension SectionSoundSheetViewController: AVAudioPlayerDelegate {
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        print("???")
+        currentPlayingCell?.isSoundPlaying = false
     }
 }

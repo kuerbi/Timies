@@ -8,14 +8,16 @@
 import UIKit
 
 protocol SectionSoundDelegate {
-    func play(sound: Sound?, cell: SectionSoundCell)
-    func stop(sound: Sound?, cell: SectionSoundCell)
+    func play(sound: Sound?, cell: SectionSoundCell, lastCell: SectionSoundCell?)
+    func stop(sound: Sound?, cell: SectionSoundCell, lastCell: SectionSoundCell?)
 }
 
 class SectionSoundCell: UITableViewCell {
     @IBOutlet weak var displayNameLabel: UILabel!
     @IBOutlet weak var checkmarkImage: UIImageView!
     @IBOutlet weak var previewButton: UIButton!
+    
+    static var lastCell: SectionSoundCell?
     
     var delegate: SectionSoundDelegate?
     var sound: Sound?
@@ -45,11 +47,11 @@ class SectionSoundCell: UITableViewCell {
     
     @IBAction func previewButtonTapped(_ sender: UIButton) {
         if isSoundPlaying {
-            delegate?.stop(sound: sound, cell: self)
+            delegate?.stop(sound: sound, cell: self, lastCell: Self.lastCell)
         } else {
-            delegate?.play(sound: sound, cell: self)
+            delegate?.play(sound: sound, cell: self, lastCell: Self.lastCell)
         }
         
-        isSoundPlaying.toggle()
+        Self.lastCell = self
     }
 }
