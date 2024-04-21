@@ -16,7 +16,7 @@ class SheetViewController: UIViewController {
         view.backgroundColor = K.Colors.myWhite
         
         navigationController?.view.backgroundColor = view.backgroundColor
-        navigationController?.navigationBar.backgroundColor =  view.backgroundColor
+        navigationController?.navigationBar.backgroundColor = view.backgroundColor
         navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: K.Colors.myBlack]
     }
 }

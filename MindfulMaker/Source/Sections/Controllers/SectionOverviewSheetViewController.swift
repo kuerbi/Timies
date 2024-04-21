@@ -7,9 +7,12 @@
 
 import UIKit
 import BottomSheet
+import SwinjectStoryboard
 
 class SectionOverviewSheetViewController: SheetViewController {
     static let cellHeight = 52.0
+    
+    let container = SwinjectStoryboard.defaultContainer
     
     @IBOutlet weak var tableView: UITableView!
     
@@ -74,7 +77,6 @@ class SectionOverviewSheetViewController: SheetViewController {
         timerSheetVC.section = inputSection
         timerSheetVC.completion = completion
         
-        
         navigationController?.pushViewController(timerSheetVC, animated: false)
     }
     
@@ -82,6 +84,7 @@ class SectionOverviewSheetViewController: SheetViewController {
         let soundSheetVC = SectionSoundSheetViewController()
         soundSheetVC.section = inputSection
         soundSheetVC.completion = completion
+        soundSheetVC.service = container.resolve(SectionSoundService.self)
         
         navigationController?.pushViewController(soundSheetVC, animated: false)
     }

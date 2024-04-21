@@ -38,7 +38,6 @@
 		4C4714142A52B2550005428B /* SectionChangerSoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4714132A52B2550005428B /* SectionChangerSoundView.swift */; };
 		4C475D2A2BD3D4B8006C021D /* SectionSoundSheetViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C475D292BD3D4B8006C021D /* SectionSoundSheetViewController.xib */; };
 		4C475D2B2BD3D4B8006C021D /* SectionSoundSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D282BD3D4B8006C021D /* SectionSoundSheetViewController.swift */; };
-		4C475D2E2BD3D545006C021D /* SectionSheetViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C475D2D2BD3D545006C021D /* SectionSheetViewController.xib */; };
 		4C475D2F2BD3D545006C021D /* SectionSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D2C2BD3D545006C021D /* SectionSheetViewController.swift */; };
 		4C475D312BD3EAB5006C021D /* SectionSoundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D302BD3EAB5006C021D /* SectionSoundService.swift */; };
 		4C475D342BD3F38F006C021D /* Audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D332BD3F38F006C021D /* Audio.swift */; };
@@ -264,7 +263,6 @@
 		4C475D282BD3D4B8006C021D /* SectionSoundSheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionSoundSheetViewController.swift; sourceTree = "<group>"; };
 		4C475D292BD3D4B8006C021D /* SectionSoundSheetViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionSoundSheetViewController.xib; sourceTree = "<group>"; };
 		4C475D2C2BD3D545006C021D /* SectionSheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionSheetViewController.swift; sourceTree = "<group>"; };
-		4C475D2D2BD3D545006C021D /* SectionSheetViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionSheetViewController.xib; sourceTree = "<group>"; };
 		4C475D302BD3EAB5006C021D /* SectionSoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionSoundService.swift; sourceTree = "<group>"; };
 		4C475D332BD3F38F006C021D /* Audio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audio.swift; sourceTree = "<group>"; };
 		4C475D362BD40573006C021D /* TimerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerController.swift; sourceTree = "<group>"; };
@@ -577,7 +575,6 @@
 				4C30C3D22BD39DE600AE9793 /* SectionOverviewSheetViewController.swift */,
 				4C30C3D32BD39DE600AE9793 /* SectionOverviewSheetViewController.xib */,
 				4C475D2C2BD3D545006C021D /* SectionSheetViewController.swift */,
-				4C475D2D2BD3D545006C021D /* SectionSheetViewController.xib */,
 				4C30C3DD2BD3A5EC00AE9793 /* SectionTimerSheetViewController.swift */,
 				4C30C3DE2BD3A5EC00AE9793 /* SectionTimerSheetViewController.xib */,
 				4C475D282BD3D4B8006C021D /* SectionSoundSheetViewController.swift */,
@@ -1444,7 +1441,6 @@
 				4C7225D32BC1C25A006505C4 /* seed.realm in Resources */,
 				4CAE0A932BC00D8100B1E968 /* singing-bowl-low-and-loud-76401.mp3 in Resources */,
 				4CA07A2A2BCED0010023F4EA /* Product.storekit in Resources */,
-				4C475D2E2BD3D545006C021D /* SectionSheetViewController.xib in Resources */,
 				4C7B8A1F2BCD1BF90040E075 /* Main.storyboard in Resources */,
 				4CAE0A952BC00D8100B1E968 /* meditation-spirituell-deep-meditation-192828-license.txt in Resources */,
 				4C99ECAC2A55ABED002FC0AC /* SeshAlertViewController.xib in Resources */,
