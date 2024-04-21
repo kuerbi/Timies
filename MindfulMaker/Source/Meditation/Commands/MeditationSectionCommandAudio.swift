@@ -24,7 +24,7 @@ class MeditationSectionCommandAudio: MeditationSectionCommand {
     
     func preload() {
         audioService = container.resolve(AudioService.self)
-        audioService?.loadAudio(ressource: section.ressource, playerType: .previewInSection, isLocal: section.source == .local)
+        audioService?.loadSound(ressource: section.ressource, playerType: .previewInSection, isLocal: section.source == .local)
     }
     
     func executePreview() {
@@ -33,9 +33,9 @@ class MeditationSectionCommandAudio: MeditationSectionCommand {
         if section.ressource == "Silence" {
             audioService?.stopAudio(playerType: .previewInSection)
         } else {
-            audioService?.loadAudio(ressource: section.ressource, playerType: .previewInSection, isLocal: section.source == .local)
+            audioService?.loadSound(ressource: section.ressource, playerType: .previewInSection, isLocal: section.source == .local)
             audioService?.stopAudio(playerType: .previewInSection)
-            audioService?.playAudio(playerType: .previewInSection, useFade: false)
+            audioService?.playSound(playerType: .previewInSection, useFade: false)
         }
     }
     

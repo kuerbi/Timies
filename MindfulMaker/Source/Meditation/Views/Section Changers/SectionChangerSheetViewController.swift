@@ -208,8 +208,8 @@ final class SectionChangerSheetViewController: MasterViewController, UISheetPres
     
     private func playAudioFrom(section: MeditationSection) {
         if section.ressource != "Silence" {
-            meditationService.audioService.loadAudio(ressource: section.ressource, playerType: .sound, isLocal: true)
-            meditationService.audioService.playAudio(playerType: .sound, useFade: false)
+            meditationService.audioService.loadSound(ressource: section.ressource, playerType: .sound, isLocal: true)
+            meditationService.audioService.playSound(playerType: .sound, useFade: false)
         } else {
             meditationService.audioService.stopAll()
         }

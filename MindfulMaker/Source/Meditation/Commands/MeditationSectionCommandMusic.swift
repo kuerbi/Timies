@@ -13,10 +13,10 @@ final class MeditationSectionCommandMusic: MeditationSectionCommandAudio {
         if section.ressource == "Silence" {
             audioService?.stopAudio(playerType: .music)
         } else {
-            audioService?.loadAudio(ressource: section.ressource, playerType: .music, isLocal: section.source == .local)
+            audioService?.loadSound(ressource: section.ressource, playerType: .music, isLocal: section.source == .local)
        
             audioService?.setCorrectVolumeForAll()
-            audioService?.playAudio(playerType: .music, useFade: true)
+            audioService?.playSound(playerType: .music, useFade: true)
         }
         
         completionHandler()

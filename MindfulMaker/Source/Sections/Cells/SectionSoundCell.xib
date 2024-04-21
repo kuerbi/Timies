@@ -46,6 +46,9 @@
                                     <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="36"/>
                                     <directionalEdgeInsets key="contentInsets" top="0.0" leading="0.0" bottom="0.0" trailing="0.0"/>
                                 </buttonConfiguration>
+                                <connections>
+                                    <action selector="previewButtonTapped:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="0Mj-eo-FHz"/>
+                                </connections>
                             </button>
                         </subviews>
                     </stackView>

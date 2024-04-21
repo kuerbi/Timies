@@ -42,8 +42,14 @@ protocol AudioService: AnyObject {
     func pauseAll()
     func deleteAll()
     func load()
-    func loadAudio(ressource: String?, playerType: AudioPlayerType, isLocal: Bool)
-    func playAudio(playerType: AudioPlayerType, useFade: Bool?)
+    
+    func load(sound: Sound?)
+    func play(sound: Sound?)
+    
+    // Wird in Zukunft mit durch load(sound) ersetzt
+    func loadSound(ressource: String?, playerType: AudioPlayerType, isLocal: Bool)
+    
+    func playSound(playerType: AudioPlayerType, useFade: Bool?)
     
     func setVolume(_ volume: Float, playerType: AudioPlayerType, fadeDuration: TimeInterval)
     func stopAudio(playerType: AudioPlayerType)

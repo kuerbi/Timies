@@ -6,14 +6,18 @@
 //
 
 import UIKit
+import SwinjectStoryboard
 
-class SectionSoundSheetViewController: SectionSheetViewController {
+class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundDelegate {
     @IBOutlet weak var tableView: UITableView!
     
     var service: SoundBowlSoundService!
+    var audioService: AudioService!
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        audioService = SwinjectStoryboard.defaultContainer.resolve(AudioService.self)!
         
         service?.loadData()
 
@@ -28,7 +32,7 @@ class SectionSoundSheetViewController: SectionSheetViewController {
 }
 
 //MARK: - UITableViewDelegate
-extension SectionSheetViewController: UITableViewDelegate {
+extension SectionSoundSheetViewController: UITableViewDelegate {
     
 }
 
@@ -41,10 +45,18 @@ extension SectionSoundSheetViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: SectionSoundCell.identifier, for: indexPath) as! SectionSoundCell
         
+        cell.delegate = self
+        
         if let model = service.data?[indexPath.row] {
             cell.configure(with: model)
         }
                 
         return cell
+    }
+    
+    func play(sound: Sound?) {
+        // Kann man bestimmt besser lösen
+        audioService.load(sound: sound)
+        audioService.play(sound: sound)
     }
 }

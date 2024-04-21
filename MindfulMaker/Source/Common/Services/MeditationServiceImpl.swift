@@ -234,9 +234,9 @@ class MeditationServiceImpl: MeditationService {
         for section in meditation.sections {
             if (section.type == .music) {
                 DispatchQueue.global(qos: .userInteractive).async { [unowned self] in
-                    audioService.loadAudio(ressource: section.ressource, playerType: .previewMusic, isLocal: section.source == .local)
+                    audioService.loadSound(ressource: section.ressource, playerType: .previewMusic, isLocal: section.source == .local)
                     audioService.setVolume(1.0, playerType: .previewMusic, fadeDuration: 0.0)
-                    audioService.playAudio(playerType: .previewMusic, useFade: false)
+                    audioService.playSound(playerType: .previewMusic, useFade: false)
                 }
                 break
             }

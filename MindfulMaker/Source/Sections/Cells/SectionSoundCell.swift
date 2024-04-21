@@ -7,9 +7,16 @@
 
 import UIKit
 
+protocol SectionSoundDelegate {
+    func play(sound: Sound?)
+}
+
 class SectionSoundCell: UITableViewCell {
     @IBOutlet weak var displayNameLabel: UILabel!
     @IBOutlet weak var checkmarkImage: UIImageView!
+    
+    var delegate: SectionSoundDelegate?
+    var sound: Sound?
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -23,6 +30,13 @@ class SectionSoundCell: UITableViewCell {
     }
     
     func configure(with model: Sound) {
+        self.sound = model
+        
         displayNameLabel.text = model.displayName
+    }
+    
+    
+    @IBAction func previewButtonTapped(_ sender: UIButton) {
+        self.delegate?.play(sound: sound)
     }
 }

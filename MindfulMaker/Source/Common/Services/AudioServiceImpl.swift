@@ -50,7 +50,39 @@ final class AudioServiceImpl: AudioService {
         }
     }
     
-    func loadAudio(ressource: String?, playerType: AudioPlayerType, isLocal: Bool = true) {
+    func load(sound: Sound?) {
+        guard let sound = sound else { return  }
+        
+        guard let url = Bundle.main.url(forResource: sound.filename, withExtension: "mp3") else {
+            print("Audio file not found")
+            return
+        }
+        
+        do {
+            var audioPlayer: AVAudioPlayer?
+            
+            audioPlayer = try AVAudioPlayer(contentsOf: url)
+            audioPlayer?.prepareToPlay()
+            
+            preloadList.insert(sound.filename)
+            
+            if !(sound is SoundBowl) {
+                audioPlayer?.numberOfLoops = -1
+            }
+            
+            players[sound.filename] = audioPlayer
+        } catch {
+            print("Error loadAudio \(error)")
+        }
+    }
+    
+    func play(sound: Sound?) {
+        guard let sound = sound else { return }
+        guard let player = players[sound.filename] else { return }
+        player?.play()
+    }
+    
+    func loadSound(ressource: String?, playerType: AudioPlayerType, isLocal: Bool = true) {
         guard let ressource = ressource else { return }
         
         let path = audioRepository?.getAudioFilenameFor(name: ressource)
@@ -82,7 +114,7 @@ final class AudioServiceImpl: AudioService {
         return preloadList.contains(ressource)
     }
     
-    func playAudio(playerType: AudioPlayerType, useFade: Bool? = nil) {
+    func playSound(playerType: AudioPlayerType, useFade: Bool? = nil) {
         guard let player = players[playerType.rawValue] else { return }
         
         player?.play()
