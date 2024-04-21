@@ -36,7 +36,6 @@ final class InAppPurchaseManager: NSObject, SKProductsRequestDelegate, SKPayment
                     case .verified(let transaction):
                         if let product = Product(rawValue: transaction.productID) {
                             UserDefaults.standard.setValue(true, forKey: product.rawValue)
-                            print("Verify Premium purchase")
                         }
                     }
             }

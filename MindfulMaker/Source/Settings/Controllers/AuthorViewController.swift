@@ -42,10 +42,6 @@ class AuthorViewController: UIViewController {
         textView.text = bodyText
         textView.frame = bodyView.frame
         
-        print("VH \(textView.visibleSize.height)")
-        print("CH \(textView.contentSize.height)")
-        print("BH \( view.bounds.height)")
-
         textViewHeightConstraint.constant = min(textView.contentSize.height,   view.bounds.height * 0.75)
     }
 

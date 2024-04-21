@@ -70,13 +70,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
     
     private func preloadFiles() {
-        print("Preload Audio Files")
-        
         let meditationService = container.resolve(MeditationService.self)!
         let meditations = meditationService.repository.getMeditations(isArchived: false)
         
         Task {
-            print("start preloading...")
             meditations.forEach { meditation in
                 meditation.sections.forEach { section in
                     if let cmd = section.command as? MeditationSectionCommandAudio {
@@ -84,11 +81,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
                     }
                 }
             }
-            print("finish preloading...")
         }
- 
-
-        
     }
     
     private func setUserDefaults() {

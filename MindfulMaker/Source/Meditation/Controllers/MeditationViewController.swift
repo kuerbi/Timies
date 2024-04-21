@@ -70,9 +70,7 @@ final class MeditationViewController: MasterViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        print("LOAD 1")
         meditationService.prestart()
-        print("FINISH 1")
         
         // Finish Button
         let finishLongGesture = UILongPressGestureRecognizer(target: self, action: #selector(finishButtonLongPressed))
@@ -134,11 +132,7 @@ final class MeditationViewController: MasterViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
-        print("STRATING 1")
-        let d1 = Date()
         meditationService.start()
-        let d2 = Date()
-        print("STARTING 2 \(d2.timeIntervalSince1970 - d1.timeIntervalSince1970)")
     }
     
     //MARK: - App States

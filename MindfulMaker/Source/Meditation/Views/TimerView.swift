@@ -151,8 +151,6 @@ final class TimerView: UIView {
         guard let circleCenter = circleCenter else { return }
         guard let circleRadius = circleRadius else { return }
 
-        print("DRAW")
-        
         super.draw(rect)
         
         // TODO:
