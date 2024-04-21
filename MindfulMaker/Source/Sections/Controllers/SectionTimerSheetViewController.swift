@@ -44,7 +44,8 @@ class SectionTimerSheetViewController: SectionSheetViewController {
         slider.minimumValue = 0
         slider.maximumValue = K.maxTime
         slider.minimumTrackTintColor = timerView.strokeColor
-        
+        slider.maximumTrackTintColor = timerView.color
+
         if let duration = section?.duration {
             slider.value = Float(duration)
         }
