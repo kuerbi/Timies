@@ -47,7 +47,7 @@
                                     <directionalEdgeInsets key="contentInsets" top="0.0" leading="0.0" bottom="0.0" trailing="0.0"/>
                                 </buttonConfiguration>
                                 <connections>
-                                    <action selector="previewButtonTapped:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="0Mj-eo-FHz"/>
+                                    <action selector="previewButtonTapped:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="oOU-ZR-vtH"/>
                                 </connections>
                             </button>
                         </subviews>
@@ -64,6 +64,7 @@
             <connections>
                 <outlet property="checkmarkImage" destination="Nts-7A-Fn0" id="SU2-cQ-9Vh"/>
                 <outlet property="displayNameLabel" destination="cI8-PO-aOk" id="6qd-97-Sxa"/>
+                <outlet property="previewButton" destination="EMU-5w-zNb" id="IB1-nu-MWr"/>
             </connections>
             <point key="canvasLocation" x="87.786259541984734" y="10.91549295774648"/>
         </tableViewCell>

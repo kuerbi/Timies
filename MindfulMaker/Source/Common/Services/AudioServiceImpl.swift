@@ -82,6 +82,20 @@ final class AudioServiceImpl: AudioService {
         player?.play()
     }
     
+    func stop(sound: Sound?) {
+        guard let sound = sound else { return }
+        guard let player = players[sound.filename] else { return }
+
+        player?.stop()
+    }
+    
+    func getPlayerFor(sound: Sound?) -> AVAudioPlayer? {
+        guard let sound = sound else { return nil }
+        guard let player = players[sound.filename] else { return nil }
+
+        return player
+    }
+    
     
     func loadSound(ressource: String?, playerType: AudioPlayerType, isLocal: Bool = true) {
         guard let ressource = ressource else { return }

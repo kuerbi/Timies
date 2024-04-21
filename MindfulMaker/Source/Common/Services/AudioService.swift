@@ -45,6 +45,8 @@ protocol AudioService: AnyObject {
     
     func load(sound: Sound?)
     func play(sound: Sound?)
+    func stop(sound: Sound?)
+    func getPlayerFor(sound: Sound?) -> AVAudioPlayer? 
     
     // Wird in Zukunft mit durch load(sound) ersetzt
     func loadSound(ressource: String?, playerType: AudioPlayerType, isLocal: Bool)

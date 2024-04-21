@@ -10,11 +10,14 @@ import SwinjectStoryboard
 import AVFAudio
 
 class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundDelegate {
+    
     @IBOutlet weak var tableView: UITableView!
     
     var service: (any DataService)!
     var audioService: AudioService!
     var selectedSound: Sound?
+    var lastPlayedSound: Sound?
+    var currentPlayer: AVAudioPlayer?
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -60,11 +63,28 @@ extension SectionSoundSheetViewController: UITableViewDataSource {
         selectedSound = service.data?[indexPath.row] as? Sound
     }
     
-    func play(sound: Sound?) {
-        guard let sound = sound else { return }
+    func play(sound: Sound?, cell: SectionSoundCell)  {
+        guard let sound = sound else { return  }
+        
+        audioService.stop(sound: lastPlayedSound)
         
         audioService.load(sound: sound)
         audioService.play(sound: sound)
+        currentPlayer = audioService.getPlayerFor(sound: sound)
+        currentPlayer?.delegate = self
+        
+        lastPlayedSound = sound
+    }
+    
+
+    func stop(sound: Sound?, cell: SectionSoundCell) {
+        audioService.stop(sound: sound)
     }
 }
 
+//MARK: - AudioPlayerDelegate
+extension SectionSoundSheetViewController: AVAudioPlayerDelegate {
+    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        print("???")
+    }
+}

@@ -8,15 +8,23 @@
 import UIKit
 
 protocol SectionSoundDelegate {
-    func play(sound: Sound?)
+    func play(sound: Sound?, cell: SectionSoundCell)
+    func stop(sound: Sound?, cell: SectionSoundCell)
 }
 
 class SectionSoundCell: UITableViewCell {
     @IBOutlet weak var displayNameLabel: UILabel!
     @IBOutlet weak var checkmarkImage: UIImageView!
+    @IBOutlet weak var previewButton: UIButton!
     
     var delegate: SectionSoundDelegate?
     var sound: Sound?
+    
+    var isSoundPlaying: Bool = false {
+        didSet {
+            previewButton.setImage(UIImage(systemName: isSoundPlaying ? "stop.circle" : "play.circle"), for: .normal)
+        }
+    }
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -35,8 +43,13 @@ class SectionSoundCell: UITableViewCell {
         displayNameLabel.text = model.displayName
     }
     
-    
     @IBAction func previewButtonTapped(_ sender: UIButton) {
-        self.delegate?.play(sound: sound)
+        if isSoundPlaying {
+            delegate?.stop(sound: sound, cell: self)
+        } else {
+            delegate?.play(sound: sound, cell: self)
+        }
+        
+        isSoundPlaying.toggle()
     }
 }
