@@ -24,9 +24,9 @@ class SectionOverviewSheetViewController: SheetViewController {
     
     lazy var models: [LinkCellModel] = {
         let models: [LinkCellModel] = [
-            LinkCellModel(title: "Starte Timer", handler: handleTimerTapped),
-            LinkCellModel(title: "Play Sound", handler: handleSoundTapped),
-            LinkCellModel(title: "Play Music", handler: handleMusicTapped)
+            LinkCellModel(title: "Starte Timer", handler: openTimerSheet),
+            LinkCellModel(title: "Play Sound", handler: openSoundSheet),
+            LinkCellModel(title: "Play Music", handler: openMusicSheet)
         ]
         
         return models
@@ -60,7 +60,11 @@ class SectionOverviewSheetViewController: SheetViewController {
                 
         switch inputSection?.type {
             case .timer:
-                handleTimerTapped()
+                openTimerSheet()
+            case .sound:
+                openSoundSheet()
+            case .music:
+                openMusicSheet()
             default:
                 break
         }
@@ -72,7 +76,8 @@ class SectionOverviewSheetViewController: SheetViewController {
         tableView.dataSource = self
     }
     
-    private func handleTimerTapped() {                
+    
+    private func openTimerSheet() {
         let timerSheetVC = SectionTimerSheetViewController()
         timerSheetVC.section = inputSection
         timerSheetVC.completion = completion
@@ -80,7 +85,7 @@ class SectionOverviewSheetViewController: SheetViewController {
         navigationController?.pushViewController(timerSheetVC, animated: false)
     }
     
-    private func handleSoundTapped() {
+    private func openSoundSheet() {
         let soundSheetVC = SectionSoundSheetViewController()
         soundSheetVC.section = inputSection
         soundSheetVC.completion = completion
@@ -89,7 +94,7 @@ class SectionOverviewSheetViewController: SheetViewController {
         navigationController?.pushViewController(soundSheetVC, animated: false)
     }
     
-    private func handleMusicTapped() {
+    private func openMusicSheet() {
         let soundSheetVC = SectionSoundSheetViewController()
         soundSheetVC.section = inputSection
         soundSheetVC.completion = completion
