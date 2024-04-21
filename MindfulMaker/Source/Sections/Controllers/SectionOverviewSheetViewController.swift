@@ -8,7 +8,7 @@
 import UIKit
 import BottomSheet
 
-class SectionOverviewSheetViewController: UIViewController {
+class SectionOverviewSheetViewController: SheetViewController {
     static let cellHeight = 52.0
     
     @IBOutlet weak var tableView: UITableView!
@@ -47,12 +47,6 @@ class SectionOverviewSheetViewController: UIViewController {
         
         preferredContentSize.height = 52 * 3
         
-        view.backgroundColor = K.Colors.myWhite
-        navigationController?.view.backgroundColor = view.backgroundColor
-        navigationController?.navigationBar.backgroundColor =  view.backgroundColor
-
-        navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: K.Colors.myBlack]
-
         if inputSection == nil {
             title = "section_new_title".localized()
         } else {

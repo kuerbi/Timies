@@ -17,6 +17,7 @@
 		4C2279E82A5176F70014FCE6 /* Fixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C2279E72A5176F70014FCE6 /* Fixtures.swift */; };
 		4C2279EB2A5177FD0014FCE6 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279EA2A5177FD0014FCE6 /* LoremSwiftum */; settings = {ATTRIBUTES = (Weak, ); }; };
 		4C2279ED2A51780B0014FCE6 /* LoremSwiftum in Frameworks */ = {isa = PBXBuildFile; productRef = 4C2279EC2A51780B0014FCE6 /* LoremSwiftum */; };
+		4C27C3DC2BD530040007E9BB /* SheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C27C3DB2BD530040007E9BB /* SheetViewController.swift */; };
 		4C30C3D42BD39DE600AE9793 /* SectionOverviewSheetViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C30C3D32BD39DE600AE9793 /* SectionOverviewSheetViewController.xib */; };
 		4C30C3D52BD39DE700AE9793 /* SectionOverviewSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C30C3D22BD39DE600AE9793 /* SectionOverviewSheetViewController.swift */; };
 		4C30C3D92BD39F4A00AE9793 /* SectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C30C3D82BD39F4A00AE9793 /* SectionCell.xib */; };
@@ -241,6 +242,7 @@
 		4C2279D02A516C750014FCE6 /* MindfulMakerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MindfulMakerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C2279DD2A5170550014FCE6 /* MeditationTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeditationTest.swift; sourceTree = "<group>"; };
 		4C2279E72A5176F70014FCE6 /* Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fixtures.swift; sourceTree = "<group>"; };
+		4C27C3DB2BD530040007E9BB /* SheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SheetViewController.swift; sourceTree = "<group>"; };
 		4C30C3D22BD39DE600AE9793 /* SectionOverviewSheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionOverviewSheetViewController.swift; sourceTree = "<group>"; };
 		4C30C3D32BD39DE600AE9793 /* SectionOverviewSheetViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionOverviewSheetViewController.xib; sourceTree = "<group>"; };
 		4C30C3D72BD39F4A00AE9793 /* SectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionCell.swift; sourceTree = "<group>"; };
@@ -1139,6 +1141,7 @@
 				4CEFD0BD2A405F8F00A02FB2 /* YesNoDialogViewController.swift */,
 				4C99ECB52A55AD1D002FC0AC /* YesNoDialogViewController.xib */,
 				4C7CCDB92BD260C100B2BF31 /* DialogViewController.swift */,
+				4C27C3DB2BD530040007E9BB /* SheetViewController.swift */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -1547,6 +1550,7 @@
 				4CFD7E702A4D714C00DC230D /* MeditationSessionDTO.swift in Sources */,
 				4C6CC29D2A582DF500FF689B /* DTO.swift in Sources */,
 				4C1B7F802BCE537300C385DD /* WhatsNewService.swift in Sources */,
+				4C27C3DC2BD530040007E9BB /* SheetViewController.swift in Sources */,
 				4C5487CA2BC91DA9002BD189 /* HistoryViewController.swift in Sources */,
 				4C9104F32A404C8000C9DB46 /* MeditationViewController.swift in Sources */,
 				4C77936E2BD0FD52003FCD61 /* InformerService.swift in Sources */,

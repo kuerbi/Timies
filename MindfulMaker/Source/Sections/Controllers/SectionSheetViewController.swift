@@ -7,13 +7,7 @@
 
 import UIKit
 
-class SectionSheetViewController: UIViewController {
+class SectionSheetViewController: SheetViewController {
     var section: MeditationSection?
     var completion: ((_ section: MeditationSection?) -> Void)?
-    
-    override func viewDidLoad() {
-        super.viewDidLoad()
-
-        navigationController?.navigationBar.titleTextAttributes = [NSAttributedString.Key.foregroundColor: K.Colors.myBlack]
-    }
 }
