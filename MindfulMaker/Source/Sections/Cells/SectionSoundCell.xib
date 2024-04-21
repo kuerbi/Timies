@@ -19,16 +19,28 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="gtS-pK-CLf">
-                        <rect key="frame" x="8" y="8" width="431" height="63"/>
+                        <rect key="frame" x="16" y="8" width="415" height="63"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cI8-PO-aOk" userLabel="displayName">
-                                <rect key="frame" x="0.0" y="21.333333333333336" width="45" height="20.333333333333336"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <color key="textColor" name="MyBlack"/>
-                                <nil key="highlightedColor"/>
-                            </label>
+                            <stackView opaque="NO" contentMode="scaleToFill" spacing="7" translatesAutoresizingMaskIntoConstraints="NO" id="ENf-VQ-Q5C">
+                                <rect key="frame" x="0.0" y="15.666666666666668" width="84" height="32"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" alpha="0.5" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="checkmark" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Nts-7A-Fn0">
+                                        <rect key="frame" x="0.0" y="2.3333333333333339" width="32" height="27.999999999999993"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="32" id="ovt-OQ-qLe"/>
+                                            <constraint firstAttribute="height" constant="32" id="rcl-e8-xm9"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cI8-PO-aOk" userLabel="displayName">
+                                        <rect key="frame" x="39" y="0.0" width="45" height="32"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <color key="textColor" name="MyBlack"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="EMU-5w-zNb" userLabel="PreviewButton">
-                                <rect key="frame" x="377" y="4.6666666666666643" width="54" height="54"/>
+                                <rect key="frame" x="361" y="4.6666666666666643" width="54" height="54"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" image="play.circle" catalog="system">
                                     <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="36"/>
@@ -39,20 +51,22 @@
                     </stackView>
                 </subviews>
                 <constraints>
-                    <constraint firstAttribute="trailing" secondItem="gtS-pK-CLf" secondAttribute="trailing" constant="8" id="Uao-H9-qo7"/>
+                    <constraint firstAttribute="trailing" secondItem="gtS-pK-CLf" secondAttribute="trailing" constant="16" id="Uao-H9-qo7"/>
                     <constraint firstAttribute="bottom" secondItem="gtS-pK-CLf" secondAttribute="bottom" constant="8" id="XMG-wZ-0g7"/>
                     <constraint firstItem="gtS-pK-CLf" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="8" id="hQO-8P-rbf"/>
-                    <constraint firstItem="gtS-pK-CLf" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="8" id="ln2-VE-zTG"/>
+                    <constraint firstItem="gtS-pK-CLf" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="16" id="ln2-VE-zTG"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
             <connections>
+                <outlet property="checkmarkImage" destination="Nts-7A-Fn0" id="SU2-cQ-9Vh"/>
                 <outlet property="displayNameLabel" destination="cI8-PO-aOk" id="6qd-97-Sxa"/>
             </connections>
             <point key="canvasLocation" x="87.786259541984734" y="10.91549295774648"/>
         </tableViewCell>
     </objects>
     <resources>
+        <image name="checkmark" catalog="system" width="128" height="114"/>
         <image name="play.circle" catalog="system" width="128" height="123"/>
         <namedColor name="MyBlack">
             <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>

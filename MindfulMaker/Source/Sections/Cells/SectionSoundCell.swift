@@ -9,6 +9,7 @@ import UIKit
 
 class SectionSoundCell: UITableViewCell {
     @IBOutlet weak var displayNameLabel: UILabel!
+    @IBOutlet weak var checkmarkImage: UIImageView!
     
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -18,7 +19,7 @@ class SectionSoundCell: UITableViewCell {
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
 
-        // Configure the view for the selected state
+        checkmarkImage.alpha = selected ? 1.0 : 0.0
     }
     
     func configure(with model: Sound) {

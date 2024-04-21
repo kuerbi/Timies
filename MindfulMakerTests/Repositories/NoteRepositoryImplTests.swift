@@ -52,7 +52,7 @@ class NoteRepositoryImplTests: XCTestCase {
         let note = Note(date: Date(), text: "Test Note")
         
         // When
-        noteRepository.saveNote(note: note, session: sessionObject)
+        noteRepository.saveNote(note: note, session: sessionObject, meditationId: "")
         
         // Then
         XCTAssertEqual(realm.objects(NoteObject.self).count, 1)
