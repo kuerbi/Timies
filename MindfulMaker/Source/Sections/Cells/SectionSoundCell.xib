@@ -22,7 +22,7 @@
                         <rect key="frame" x="16" y="8" width="415" height="63"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" spacing="7" translatesAutoresizingMaskIntoConstraints="NO" id="ENf-VQ-Q5C">
-                                <rect key="frame" x="0.0" y="15.666666666666668" width="84" height="32"/>
+                                <rect key="frame" x="0.0" y="21.333333333333336" width="45" height="20.333333333333336"/>
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" alpha="0.5" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="circle.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Nts-7A-Fn0">
                                         <rect key="frame" x="0.0" y="0.99999999999999822" width="32" height="30.666666666666664"/>
@@ -32,12 +32,17 @@
                                         </constraints>
                                     </imageView>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cI8-PO-aOk" userLabel="displayName">
-                                        <rect key="frame" x="39" y="0.0" width="45" height="32"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="45" height="20.333333333333332"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                         <color key="textColor" name="MyBlack"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                 </subviews>
+                                <variation key="default">
+                                    <mask key="subviews">
+                                        <exclude reference="Nts-7A-Fn0"/>
+                                    </mask>
+                                </variation>
                             </stackView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="EMU-5w-zNb" userLabel="PreviewButton">
                                 <rect key="frame" x="361" y="4.6666666666666643" width="54" height="54"/>
