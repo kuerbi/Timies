@@ -257,8 +257,9 @@ final class MeditationDetailViewController: MasterViewController {
             self.reloadData()
         }
         
-        sheet.transitioningDelegate = nil
+        let device = UIDevice.current.userInterfaceIdiom
         
+        // TODO: Sollte auf ipad in ein fenster angezeigt werden
         presentBottomSheetInsideNavigationController(
             viewController: sheet,
             configuration: .init(
@@ -267,6 +268,8 @@ final class MeditationDetailViewController: MasterViewController {
                 shadowConfiguration: .default
             )
         )
+        
+   
     }
     
     private func showSectionChangerWith(

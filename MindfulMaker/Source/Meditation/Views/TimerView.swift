@@ -168,7 +168,7 @@ final class TimerView: UIView {
 
         // Calculate percentage
         let duration = timerType == .total ? totalDuration : sectionDuration
-        let percentage = CGFloat(seconds) / CGFloat(duration)
+        let percentage = 1 - (CGFloat(seconds) / CGFloat(duration))
         
         print("percentage: \(percentage)")
         print("seconds: \(seconds)")

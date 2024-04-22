@@ -13,6 +13,17 @@ class SectionSheetViewController: SheetViewController {
     var inputSection: MeditationSection?
     var sectionPosition: Int = 0
     
+    init() {
+        super.init(nibName: nil, bundle: nil)
+        
+        modalPresentationStyle = .overCurrentContext
+        modalTransitionStyle = .crossDissolve
+    }
+    
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         

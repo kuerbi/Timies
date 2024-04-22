@@ -29,8 +29,8 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
     }()
     
     init(inputSection: MeditationSection?, sectionPosition: Int, completion: ((_ section: MeditationSection?) -> Void)?) {
-        super.init(nibName: nil, bundle: nil)
-
+        super.init()
+        
         self.completion = completion
         self.inputSection = inputSection
         self.sectionPosition = sectionPosition
