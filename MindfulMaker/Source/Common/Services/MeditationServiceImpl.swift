@@ -19,10 +19,6 @@ class MeditationServiceImpl: MeditationService {
 
     let container = SwinjectStoryboard.defaultContainer
     
-    var meditationHasChanges: Bool {
-        return meditation != copyOfMeditation
-    }
-    
     var delegate: MeditationServiceDelegate?
     
     var copyOfMeditation: Meditation = Meditation.empty()
@@ -390,19 +386,5 @@ class MeditationServiceImpl: MeditationService {
     
     private func startSections() {
         executeSections()
-    }
-    
-    func makeCopyOfMeditation() {
-        copyOfMeditation = meditation.copy()
-    }
-    
-    func resetMeditation() {
-        meditation = copyOfMeditation
-    }
-    
-    func updateMeditation() {
-        if meditation != copyOfMeditation {
-            repository.update(meditation: meditation)
-        }
     }
 }

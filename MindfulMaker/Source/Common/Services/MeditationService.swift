@@ -42,7 +42,6 @@ protocol MeditationService: AnyObject {
     var repository: MeditationRepository! { get set }
     var audioService: AudioService { get set }
     var summaryService: SummaryService { get }
-    var meditationHasChanges: Bool { get }
     var pauseCounter: Int { get }
     var endedEarly: Bool { get }
     
@@ -69,8 +68,6 @@ protocol MeditationService: AnyObject {
     func cancel()
     func nextSection()
     func skipSection()
-    func makeCopyOfMeditation()
-    func resetMeditation()
     func preloadNextAudioSection()
     func preloadAllAudioSections()
     

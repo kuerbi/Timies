@@ -9,18 +9,27 @@ import Foundation
 
 protocol TimiesDataService: AnyObject, DataService where Data == Meditation {
     var meditation: Meditation? { get set }
-    
+    var meditationCopy: Meditation? { get }
+    var hasChanges: Bool { get }
+
     func load(isArchived: Bool);
-    func archiveMeditation(meditation: Meditation)
+    func makeCopyOfMeditation();
+    func archiveMeditation()
     func createOrUpdateMeditation(update: Bool, completion: (Bool) -> Void)
     func insertSectionAt(_ section: MeditationSection, at: Int)
     func updateSectionAt(_ section: MeditationSection, at: Int)
     func delete(section: MeditationSection?)
+    func resetTimie()
 }
 
 class TimiesDataServiceImpl: TimiesDataService {
     var meditation: Meditation?
+    var meditationCopy: Meditation?
     var data: [Meditation]?
+    
+    var hasChanges: Bool {
+        return meditation != meditationCopy
+    }
     
     let repository: MeditationRepository?
     
@@ -40,17 +49,23 @@ class TimiesDataServiceImpl: TimiesDataService {
         repository?.create(meditation: data)
     }
     
+    func makeCopyOfMeditation() {
+        meditationCopy = meditation?.copy()
+    }
+    
     func update(data: Meditation) {
-        //if meditation != copyOfMeditation {
-        repository?.update(meditation: meditation)
-      //  }
+        if meditation != meditationCopy {
+            repository?.update(meditation: meditation)
+        }
     }
     
     func delete(data: Meditation) {
         
     }
     
-    func archiveMeditation(meditation: Meditation) {
+    func archiveMeditation() {
+        guard let meditation = meditation else { return }
+        
         repository?.archive(meditation: meditation, true)
     }
     
@@ -87,5 +102,9 @@ class TimiesDataServiceImpl: TimiesDataService {
     
     func updateSectionAt(_ section: MeditationSection, at: Int) {
         meditation?.sections[at] = section
+    }
+    
+    func resetTimie() {
+        meditation = meditationCopy
     }
 }

@@ -28,7 +28,7 @@ final class MeditationDetailViewController: MasterViewController {
     
     var meditationService: MeditationService!
         
-    var timiesDataService: (any TimiesDataService)?
+    var timiesDataService: (any TimiesDataService)!
 
     var selectedSection: MeditationSection?
     
@@ -42,7 +42,7 @@ final class MeditationDetailViewController: MasterViewController {
                 
         setupTableView()
         
-        startMeditationButton.isEnabled = meditationService.meditation.sections.count != 0
+        startMeditationButton.isEnabled = timiesDataService?.meditation?.sections.count != 0
         
         addEditButton()
         
@@ -69,7 +69,7 @@ final class MeditationDetailViewController: MasterViewController {
         setEditing(true)
 
         if isCreatingNew {
-            meditationService.meditation = Meditation.empty()
+            timiesDataService?.meditation = Meditation.empty()
         }
         
         previewPauseButton.setImage(UIImage(systemName: isPreviewMusicPaused ? "play.circle": "pause.circle"), for: .normal)
@@ -81,7 +81,8 @@ final class MeditationDetailViewController: MasterViewController {
         tableView.setEditing(editing, animated: true)
         
         if editing {
-            meditationService.makeCopyOfMeditation()
+            timiesDataService?.makeCopyOfMeditation()
+            
             meditationService.stopPreviewMusic()
             
             addCancelButton()
@@ -103,7 +104,7 @@ final class MeditationDetailViewController: MasterViewController {
             isCreatingNew = false
         }
         
-        startMeditationButton.isEnabled = meditationService.meditation.sections.count > 0
+        startMeditationButton.isEnabled = timiesDataService?.meditation?.sections.count ?? 0 > 0
     }
     
     private func reloadData() {
@@ -126,7 +127,9 @@ final class MeditationDetailViewController: MasterViewController {
         sectionItemAdd = tableView.dequeueReusableCell(withIdentifier: SectionItemAdd.identifier) as? SectionItemAdd
         sectionItemAdd.isHidden = true
         sectionItemAdd.pressedActionButton = {
-            let sectionNumber = self.meditationService.meditation.sections.count
+            guard let meditation = self.timiesDataService?.meditation else { return }
+            
+            let sectionNumber = meditation.sections.count
             
             self.showSectionSheet(section: nil, position: sectionNumber)
         }
@@ -183,7 +186,8 @@ final class MeditationDetailViewController: MasterViewController {
     }
     
     private func cancelChanges() {
-        self.meditationService.resetMeditation()
+        timiesDataService?.resetTimie()
+        
         self.setEditing(false)
         self.reloadData()
 
@@ -193,7 +197,7 @@ final class MeditationDetailViewController: MasterViewController {
     }
     
     @objc func cancelButtonPressed() {
-        if meditationService.meditationHasChanges {
+        if ((timiesDataService?.hasChanges) != nil) {
             let alertView = SeshAlertViewController()
             
             alertView.yesPressed = cancelChanges
@@ -216,7 +220,7 @@ final class MeditationDetailViewController: MasterViewController {
         seshAlert.bodyText =  "archive_meditation_body".localized()
         
         seshAlert.yesPressed = {
-            self.timiesDataService?.archiveMeditation(meditation: self.meditationService.meditation)
+            self.timiesDataService?.archiveMeditation()
             self.navigationController?.popViewController(animated: true)
         }
     }
@@ -226,7 +230,7 @@ final class MeditationDetailViewController: MasterViewController {
         timiesDataService?.createOrUpdateMeditation(update: !isCreatingNew) { needsPremium in
             if (needsPremium) {
                 let vc = BuyPremiumDialogViewController()
-                                
+                
                 present(vc, animated: true)
                 
                 vc.finished = { hasPurchased in
@@ -316,7 +320,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        let sections = meditationService.meditation.sections
+        guard let sections = timiesDataService?.meditation?.sections else { return 0.0 }
                 
         if indexPath.section == TableViewSections.general.rawValue {
             return 44.0
@@ -326,7 +330,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     }
     
     func tableView(_ tableView: UITableView, editingStyleForRowAt indexPath: IndexPath) -> UITableViewCell.EditingStyle {
-        let sections = meditationService.meditation.sections
+        let sections = timiesDataService!.meditation!.sections
         
         return indexPath.row < sections.count ? .delete : .none
     }
@@ -347,7 +351,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
         guard destinationIndexPath.section == 1 else {  return  }
         
-        let sections = meditationService.meditation.sections
+        let sections = timiesDataService!.meditation!.sections
         
         // TODO: Change design if the sourceIndexPath was the last row
         
@@ -358,10 +362,10 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             }
         } else {
             if sourceIndexPath.section == TableViewSections.sections.rawValue && destinationIndexPath.section == TableViewSections.sections.rawValue {
-                let sourceSection = meditationService.meditation.sections[sourceIndexPath.row]
+                let sourceSection = timiesDataService!.meditation!.sections[sourceIndexPath.row]
                 
-                meditationService.meditation.sections.remove(at: sourceIndexPath.row)
-                meditationService.meditation.sections.insert(sourceSection, at: destinationIndexPath.row)
+                timiesDataService?.meditation?.sections.remove(at: sourceIndexPath.row)
+                timiesDataService?.meditation?.sections.insert(sourceSection, at: destinationIndexPath.row)
                
                 // ugly solution. but it works. it fix a design issues, means. when we don't reload the table and we
                 // swaped the last cell (which has a shadow) with another cell the shadow is not more on the last cell
@@ -376,12 +380,13 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     
     func tableView(_ tableView: UITableView, targetIndexPathForMoveFromRowAt sourceIndexPath: IndexPath, toProposedIndexPath proposedDestinationIndexPath: IndexPath) -> IndexPath {
     
-        let sections = meditationService.meditation.sections
-        
-        if proposedDestinationIndexPath.row == sections.count || proposedDestinationIndexPath.section != TableViewSections.sections.rawValue {
-            return sourceIndexPath
+        if let sections = timiesDataService?.meditation?.sections {
+            if proposedDestinationIndexPath.row == sections.count || proposedDestinationIndexPath.section != TableViewSections.sections.rawValue {
+                return sourceIndexPath
+            }
+            
         }
-        
+   
         return proposedDestinationIndexPath
     }
     
@@ -391,7 +396,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if isEditing {
-            let meditation = meditationService.meditation
+            let meditation = timiesDataService!.meditation!
             
             if indexPath.section == TableViewSections.sections.rawValue {
                 if indexPath.row < meditation.sections.count {
@@ -407,22 +412,22 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return section <= 0 ? 1 : meditationService.meditation.sections.count + 1
+        return section <= 0 ? 1 : timiesDataService.meditation!.sections.count + 1
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         if indexPath.section == TableViewSections.general.rawValue {
             generalCell = tableView.dequeueReusableCell(withIdentifier: GeneralCell.identifier, for: indexPath) as? GeneralCell
             
-            generalCell?.configure(with: meditationService.meditation)
+            generalCell?.configure(with: timiesDataService.meditation!)
             
-            if isCreatingNew && meditationService.meditation.sections.count == 0 {
+            if isCreatingNew && timiesDataService.meditation!.sections.count == 0 {
                 generalCell?.titleTextField.becomeFirstResponder()
             }
             
             return generalCell!
         } else if indexPath.section == TableViewSections.sections.rawValue {
-            let sections = meditationService.meditation.sections
+            let sections = timiesDataService!.meditation!.sections
             
             if indexPath.row < sections.count {
                 let cell = tableView.dequeueReusableCell(withIdentifier: SectionItemPreviewCell.identifier, for: indexPath) as! SectionItemPreviewCell
@@ -445,7 +450,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
         if indexPath.section == TableViewSections.sections.rawValue {
             let cell = (cell as? SectionItemPreviewCell)
-            let sections = meditationService.meditation.sections
+            let sections = timiesDataService.meditation!.sections
             
             if sections.count > 1 {
                 if indexPath.row == 0 {
