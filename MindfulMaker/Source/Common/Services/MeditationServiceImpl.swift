@@ -415,7 +415,6 @@ class MeditationServiceImpl: MeditationService {
     }
     
     func createMeditation() {
-        
         repository.create(meditation: meditation)
     }
     

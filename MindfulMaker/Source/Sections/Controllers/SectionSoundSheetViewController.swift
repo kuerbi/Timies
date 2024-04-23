@@ -24,7 +24,7 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
         
         audioService = SwinjectStoryboard.defaultContainer.resolve(AudioService.self)!
         
-        service?.loadData()
+        service?.load()
 
         setupTableView()
     }

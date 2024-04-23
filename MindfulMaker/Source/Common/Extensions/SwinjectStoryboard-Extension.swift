@@ -40,6 +40,15 @@ extension SwinjectStoryboard {
             return service
         }.inObjectScope(.container)
         
+        defaultContainer.register((any TimiesDataService).self) { r in
+            let vc = TimiesDataServiceImpl(
+                repository: r.resolve(MeditationRepository.self)
+            )
+        
+            return vc
+        }
+        
+        
         defaultContainer.register(MeditationService.self) { r in
             let vc = MeditationServiceImpl(
                 audioService: r.resolve(AudioService.self)!,
@@ -171,7 +180,7 @@ extension SwinjectStoryboard {
         }
         
         defaultContainer.storyboardInitCompleted(MeditationOverviewViewController.self) { r, vc in
-            vc.repository = r.resolve(MeditationRepository.self)
+            vc.timiesDataService = r.resolve((any TimiesDataService).self)
             vc.meditationService = r.resolve(MeditationService.self)
         }
         

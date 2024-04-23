@@ -12,7 +12,7 @@ class MusicSoundService: DataService {
     
     var data: [SoundMusic]?
     
-    func loadData() {
+    func load() {
         // TODO: Dies sollte später aus MusicRepository kommen
         data = [
             SoundMusic(displayName: "Silence", filename: ""),
@@ -21,5 +21,17 @@ class MusicSoundService: DataService {
             SoundMusic(displayName: "Perfect Beauty", filename: "perfect-beauty-191271"),
             SoundMusic(displayName: "Please Calm", filename: "please-calm-my-mind-125566"),
         ]
+    }
+    
+    func create() {
+        
+    }
+    
+    func update() {
+        
+    }
+    
+    func delete() {
+        
     }
 }

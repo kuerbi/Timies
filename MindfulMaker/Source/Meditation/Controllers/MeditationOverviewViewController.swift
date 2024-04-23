@@ -14,24 +14,21 @@ import Toast
 final class MeditationOverviewViewController: MasterViewController {
     static let storyboardID = "MeditationOverview"
     
+    let preloadViewController = PreloadViewController()
     let container = SwinjectStoryboard.defaultContainer
     
     @IBOutlet weak var tableView: UITableView!
     @IBOutlet weak var createMeditationButton: UIButton!
     
     // Dependencies
-    var repository: MeditationRepository!
     var meditationService: MeditationService!
-    
-    var meditations: [Meditation] = []
+    var timiesDataService: (any TimiesDataService)!
     
     var selectedMeditation: Meditation = Meditation.empty() {
         didSet {
             container.resolve(MeditationService.self)?.meditation = selectedMeditation
         }
     }
-    
-    let preloadViewController = PreloadViewController()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -47,8 +44,8 @@ final class MeditationOverviewViewController: MasterViewController {
         
         navigationController?.navigationBar.isHidden = false
         navigationItem.hidesBackButton = true
-         
-        meditations = repository.getMeditations(isArchived: false)
+                 
+        timiesDataService?.load(isArchived: false)
         
         // reload table after we have the data for meditations
         tableView.reloadData()
@@ -125,7 +122,7 @@ final class MeditationOverviewViewController: MasterViewController {
 //MARK: - TableView
 extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return meditations.count
+        return timiesDataService.data!.count
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
@@ -135,10 +132,10 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: MeditationCell.identifier, for: indexPath) as! MeditationCell
         
-        cell.setMeditation(meditations[indexPath.row])
+        cell.setMeditation(timiesDataService.data![indexPath.row])
         
         cell.didTapOnMeditationEdit = {
-            self.selectedMeditation = self.meditations[indexPath.row]
+            self.selectedMeditation = self.timiesDataService.data![indexPath.row]
             self.performSegue(withIdentifier: K.Segues.goToMeditationDetail, sender: self)
         }
         

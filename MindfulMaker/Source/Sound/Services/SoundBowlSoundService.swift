@@ -12,7 +12,7 @@ class SoundBowlSoundService: DataService {
     
     typealias Data = SoundBowl
     
-    func loadData() {
+    func load() {
         // TODO: Dies sollte später aus dem SoundBowlRepository kommen
         data = [
             SoundBowl(displayName: "Zen Gong", filename: "zen-gong-199844"),
@@ -23,5 +23,17 @@ class SoundBowlSoundService: DataService {
             SoundBowl(displayName: "Gong", filename: "gong-106628"),
             SoundBowl(displayName: "Bowl", filename: "singing-bowl-low-and-loud-76401"),
         ]
+    }
+    
+    func create() {
+        
+    }
+    
+    func update() {
+        
+    }
+    
+    func delete() {
+        
     }
 }

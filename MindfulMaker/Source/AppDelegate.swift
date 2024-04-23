@@ -70,6 +70,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
     
     private func preloadFiles() {
+        // TODO: Schöner machen
         let meditationService = container.resolve(MeditationService.self)!
         let meditations = meditationService.repository.getMeditations(isArchived: false)
         
