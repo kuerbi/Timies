@@ -78,14 +78,14 @@ extension SwinjectStoryboard {
             MeditationReasonRepositoryImpl()
         }.inObjectScope(.container)
         
-        defaultContainer.register(SectionChangerSoundView.self) { r, section in
-            let v = SectionChangerSoundView(
-                section: section,
-                repository: r.resolve(AudioRepository.self)!
-            )
-            
-            return v
-        }
+//        defaultContainer.register(SectionChangerSoundView.self) { r, section in
+//            let v = SectionChangerSoundView(
+//                section: section,
+//                repository: r.resolve(AudioRepository.self)!
+//            )
+//            
+//            return v
+//        }
         
         defaultContainer.register(SessionRepository.self) { _ in
             SessionRepositoryImpl()
@@ -186,6 +186,7 @@ extension SwinjectStoryboard {
         
         defaultContainer.storyboardInitCompleted(MeditationDetailViewController.self) { r, vc in
             vc.meditationService = r.resolve(MeditationService.self)
+            vc.timiesDataService = r.resolve((any TimiesDataService).self)
         }
         
         defaultContainer.storyboardInitCompleted(MeditationViewController.self) { r, vc in

@@ -392,14 +392,6 @@ class MeditationServiceImpl: MeditationService {
         executeSections()
     }
     
-    func delete(section: MeditationSection?) {
-        guard let section = section else { return }
-        
-        meditation.sections.removeAll { s in
-            s.id == section.id
-        }
-    }
-    
     func makeCopyOfMeditation() {
         copyOfMeditation = meditation.copy()
     }
@@ -412,38 +404,5 @@ class MeditationServiceImpl: MeditationService {
         if meditation != copyOfMeditation {
             repository.update(meditation: meditation)
         }
-    }
-    
-    func createMeditation() {
-        repository.create(meditation: meditation)
-    }
-    
-    func createOrUpdateMeditation(update: Bool, completion: (Bool) -> Void) {
-        let hasPremium = InAppPurchaseManager.shared.hasPurchased(product: .premium)
-        
-        if !hasPremium && meditation.totalDuration > K.Features.maxMeditationDuration {
-            completion(true)
-            return
-        }
-        
-        if (update) {
-            updateMeditation()
-        } else {
-            createMeditation()
-        }
-        
-        completion(false)
-    }
-
-    func insertSectionAt(_ section: MeditationSection, at: Int) {
-        meditation.sections.insert(section, at: at)
-    }
-    
-    func updateSectionAt(_ section: MeditationSection, at: Int) {
-        meditation.sections[at] = section
-    }
-    
-    func archiveMeditation() {
-        repository.archive(meditation: meditation, true)
     }
 }

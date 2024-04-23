@@ -25,15 +25,15 @@ class SoundBowlSoundService: DataService {
         ]
     }
     
-    func create() {
+    func create(data: SoundBowl) {
         
     }
     
-    func update() {
+    func update(data: SoundBowl) {
         
     }
     
-    func delete() {
+    func delete(data: SoundBowl) {
         
     }
 }

@@ -7,13 +7,13 @@
 
 import Foundation
 
-protocol DataService {
+protocol DataService: AnyObject {
     associatedtype Data
 
     var data: [Data]? { get }
 
     func load()
-    func create()
-    func update()
-    func delete()
+    func create(data: Data)
+    func update(data: Data)
+    func delete(data: Data)
 }

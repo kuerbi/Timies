@@ -8,10 +8,10 @@
 import RealmSwift
 
 protocol MeditationRepository: AnyObject {
-    func create(meditation: Meditation)
+    func create(meditation: Meditation?)
     func getMeditations(isArchived: Bool) -> [Meditation]
     func getAllSectionsFrom(meditation: Meditation) -> [MeditationSection]
-    func update(meditation: Meditation)
+    func update(meditation: Meditation?)
     func deleteSectionFrom(meditation: Meditation, section: MeditationSection)
     func deleteAll()
     func archive(meditation: Meditation, _ yes: Bool)
@@ -46,7 +46,9 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
     }
     
     // replaces the sections in a meditation
-    func update(meditation: Meditation) {
+    func update(meditation: Meditation?) {
+        guard let meditation = meditation else { return }
+        
         if let object = realm.object(ofType: MeditationObject.self, forPrimaryKey: meditation.id) {
         do {
             try realm.write {
@@ -85,7 +87,9 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
         }
     }
     
-    func create(meditation: Meditation) {
+    func create(meditation: Meditation?) {
+        guard let meditation = meditation else { return }
+        
         do {
             try realm.write {
                 let object = MeditationObject()

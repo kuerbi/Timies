@@ -23,15 +23,15 @@ class MusicSoundService: DataService {
         ]
     }
     
-    func create() {
+    func create(data: SoundMusic) {
         
     }
     
-    func update() {
+    func update(data: SoundMusic) {
         
     }
     
-    func delete() {
+    func delete(data: SoundMusic) {
         
     }
 }

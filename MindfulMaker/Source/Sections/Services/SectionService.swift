@@ -12,6 +12,8 @@ protocol SectionService {
     var repository: AudioRepository { get }
     var inputSection:  MeditationSection? { get set }
     var outputSection:  MeditationSection? { get set }
+    
+    func delete(section: MeditationSection?)
 }
 
 class SectionServiceImpl: SectionService {
@@ -31,5 +33,9 @@ class SectionServiceImpl: SectionService {
     
     func loadData() {
         
+    }
+    
+    func delete(section: MeditationSection?) {
+        print("TODO DELETE SECTION")
     }
 }

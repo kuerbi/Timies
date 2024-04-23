@@ -70,7 +70,7 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
     @IBAction func deleteSectionTapped(_ sender: UIButton) {
         dismiss(animated: true)
         
-        SwinjectStoryboard.defaultContainer.resolve(MeditationService.self)?.delete(section: inputSection)
+        sectionService.delete(section: inputSection)
         
         completion?(nil)
     }

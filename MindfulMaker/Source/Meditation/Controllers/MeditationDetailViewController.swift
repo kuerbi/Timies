@@ -27,7 +27,9 @@ final class MeditationDetailViewController: MasterViewController {
     var generalHeader: UIView!
     
     var meditationService: MeditationService!
-    
+        
+    var timiesDataService: (any TimiesDataService)?
+
     var selectedSection: MeditationSection?
     
     var sectionItemAdd: SectionItemAdd!
@@ -214,14 +216,14 @@ final class MeditationDetailViewController: MasterViewController {
         seshAlert.bodyText =  "archive_meditation_body".localized()
         
         seshAlert.yesPressed = {
-            self.meditationService.archiveMeditation()
+            self.timiesDataService?.archiveMeditation(meditation: self.meditationService.meditation)
             self.navigationController?.popViewController(animated: true)
         }
     }
     
     
     @objc func doneButtonPressed() {
-        meditationService.createOrUpdateMeditation(update: !isCreatingNew) { needsPremium in
+        timiesDataService?.createOrUpdateMeditation(update: !isCreatingNew) { needsPremium in
             if (needsPremium) {
                 let vc = BuyPremiumDialogViewController()
                                 
@@ -248,9 +250,9 @@ final class MeditationDetailViewController: MasterViewController {
         ) { section in
             if let section = section {
                 if (update) {
-                    self.meditationService.updateSectionAt(section, at: position)
+                    self.timiesDataService?.updateSectionAt(section, at: position)
                 } else {
-                    self.meditationService.insertSectionAt(section, at: position)
+                    self.timiesDataService?.insertSectionAt(section, at: position)
                 }
             }
             
@@ -268,8 +270,6 @@ final class MeditationDetailViewController: MasterViewController {
                 shadowConfiguration: .default
             )
         )
-        
-   
     }
     
     private func showSectionChangerWith(
@@ -333,8 +333,9 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     
     func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         if editingStyle == .delete {
-            let section = meditationService.meditation.sections[indexPath.row]
-            meditationService.delete(section: section)
+            guard let section = timiesDataService?.meditation?.sections[indexPath.row] else { return }
+            
+            timiesDataService?.delete(section: section)
             tableView.deleteRows(at: [indexPath], with: .fade)
         }
     }

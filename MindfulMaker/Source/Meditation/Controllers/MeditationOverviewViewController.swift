@@ -98,6 +98,7 @@ final class MeditationOverviewViewController: MasterViewController {
         } else if (segue.identifier == K.Segues.goToMeditationDetail) {
             let vc = segue.destination as! MeditationDetailViewController
             
+            vc.timiesDataService?.meditation = selectedMeditation
             vc.meditationService = container.resolve(MeditationService.self)!
         }
         else if (segue.identifier == K.Segues.goToMeditationCreate) {
