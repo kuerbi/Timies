@@ -93,13 +93,10 @@ final class MeditationOverviewViewController: MasterViewController {
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == K.Segues.goToMeditation {
             let vc = segue.destination as! MeditationViewController
-                        
-            vc.meditationService = container.resolve(MeditationService.self)
             
+            vc.meditationService = container.resolve(MeditationService.self)
         } else if (segue.identifier == K.Segues.goToMeditationDetail) {
             let vc = segue.destination as! MeditationDetailViewController
-            
-            container.resolve(MeditationService.self)?.meditation = selectedMeditation
             
             vc.meditationService = container.resolve(MeditationService.self)!
         }
