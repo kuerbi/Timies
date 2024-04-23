@@ -52,8 +52,7 @@ extension ArchivedMeditationsViewController: UITableViewDataSource, UITableViewD
         let cell = tableView.dequeueReusableCell(withIdentifier: MeditationCell.identifier, for: indexPath) as! MeditationCell
         let meditation = meditations[indexPath.row]
         
-        
-        cell.setMeditation(meditation)
+        cell.configure(with: meditation)
         cell.isArchivItem = true
         
         cell.deleteButtonWasPressed = {

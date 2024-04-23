@@ -30,14 +30,8 @@ final class MeditationCell: UITableViewCell {
         }
     }
     
-    private var _meditation: Meditation!
+    public private(set) var meditation: Meditation?
     
-    var meditation: Meditation {
-        get {
-            return _meditation
-        }
-    }
-
     override var frame: CGRect {
         get {
             return super.frame
@@ -85,12 +79,11 @@ final class MeditationCell: UITableViewCell {
         
         contentView.layer.cornerRadius = 16.0
         
-        
         archiveOptions.isHidden = !isArchivItem
     }
     
-    func setMeditation(_ meditation: Meditation) {
-        self._meditation = meditation
+    func configure(with meditation: Meditation) {
+        self.meditation = meditation
 
         titleLabel.text = meditation.title
         subtitleLabel.text = meditation.reason?.title

@@ -63,18 +63,14 @@ final class MeditationOverviewViewController: MasterViewController {
         UITableViewCell.appearance().selectedBackgroundView = UIView()
     }
     
-    func startMeditation(cell: MeditationCell) {
-        selectedMeditation = cell.meditation
+    func startMeditation(_ meditation : Meditation) {
+        selectedMeditation = meditation
         
-        if !cell.meditation.sections.isEmpty {
-            let meditationService = container.resolve(MeditationService.self)!
-           
-          //  meditationService.meditation = selectedMeditation
-            
+        if !meditation.sections.isEmpty {
             if meditationService.hasLoads() {
                 present(preloadViewController, animated: false) {
                     let measureA = Date().timeIntervalSince1970
-                    meditationService.preloadAllAudioSections()
+                    self.meditationService.preloadAllAudioSections()
                     let measureB = Date().timeIntervalSince1970
                     let wait = min(1.5, measureB - measureA)
                     
@@ -132,7 +128,7 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: MeditationCell.identifier, for: indexPath) as! MeditationCell
         
-        cell.setMeditation(timiesDataService.data![indexPath.row])
+        cell.configure(with: (timiesDataService.data![indexPath.row]))
         
         cell.didTapOnMeditationEdit = {
             self.selectedMeditation = self.timiesDataService.data![indexPath.row]
@@ -143,6 +139,6 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        self.startMeditation(cell: tableView.cellForRow(at: indexPath) as! MeditationCell)
+        self.startMeditation(timiesDataService.data![indexPath.row])
     }
 }
