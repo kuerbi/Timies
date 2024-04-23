@@ -15,7 +15,6 @@ final class MeditationCell: UITableViewCell {
     @IBOutlet weak var durationLabel: UILabel!
     @IBOutlet weak var indicatorImage: UIImageView!
     @IBOutlet weak var archiveOptions: UIStackView!
-    
     @IBOutlet weak var deleteButton: UIButton!
     @IBOutlet weak var unarchiveButton: UIButton!
     @IBOutlet weak var editMeditationButton: UIButton!
@@ -29,9 +28,7 @@ final class MeditationCell: UITableViewCell {
             self.editMeditationButton.isHidden = isArchivItem
         }
     }
-    
-    public private(set) var meditation: Meditation?
-    
+        
     override var frame: CGRect {
         get {
             return super.frame
@@ -83,8 +80,6 @@ final class MeditationCell: UITableViewCell {
     }
     
     func configure(with meditation: Meditation) {
-        self.meditation = meditation
-
         titleLabel.text = meditation.title
         subtitleLabel.text = meditation.reason?.title
         durationLabel.text = Utils.toMinuteOrSecondsString(meditation.totalDuration)
