@@ -170,10 +170,6 @@ final class TimerView: UIView {
         let duration = timerType == .total ? totalDuration : sectionDuration
         let percentage = 1 - (CGFloat(seconds) / CGFloat(duration))
         
-        print("percentage: \(percentage)")
-        print("seconds: \(seconds)")
-        print("totalDuration: \(totalDuration)")
-
         let endAngle = -CGFloat.pi / 2 + 2 * CGFloat.pi * percentage
 
         // Der Kreis zeichnen

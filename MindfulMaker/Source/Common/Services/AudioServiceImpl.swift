@@ -23,8 +23,6 @@ final class AudioServiceImpl: AudioService {
     deinit {
         for key in players.keys {
             players[key] = nil
-            
-            print("release player \(key)")
         }
     }
 
