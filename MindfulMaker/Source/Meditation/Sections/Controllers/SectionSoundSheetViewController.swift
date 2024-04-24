@@ -42,9 +42,7 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
             row = (service as? MusicSoundService)?.data?.firstIndex(where: { $0.displayName == section?.path })
         }
         
-        guard let row = row else { return }
-        
-        let indexPath: IndexPath = IndexPath(row: row, section: 0)
+        let indexPath: IndexPath = IndexPath(row: row ?? 0, section: 0)
         tableView.selectRow(at: indexPath, animated: false, scrollPosition: .bottom)
     }
     
