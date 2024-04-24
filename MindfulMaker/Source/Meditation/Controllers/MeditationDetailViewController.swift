@@ -254,12 +254,11 @@ final class MeditationDetailViewController: MasterViewController {
             sectionPosition: position
         ) { section in
             if let section = section {
-                print(section.path)
-                
                 if (update) {
                     self.timiesDataService?.updateSectionAt(section, at: position)
                 } else {
-                    self.timiesDataService?.insertSectionAt(section, at: position)
+                    let lastPos = self.timiesDataService.meditation?.sections.count ?? 0
+                    self.timiesDataService?.insertSectionAt(section, at: lastPos)
                 }
             }
             

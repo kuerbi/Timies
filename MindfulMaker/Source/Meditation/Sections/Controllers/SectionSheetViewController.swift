@@ -32,8 +32,6 @@ class SectionSheetViewController: SheetViewController {
     
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
-        
-        print("??? \(section?.path)")
 
         completion?(section)
     }
@@ -49,7 +47,6 @@ class SectionSheetViewController: SheetViewController {
     }
     
     @objc func doneItemTapped() {
-        completion?(section)
         dismiss(animated: true)
     }
 }
