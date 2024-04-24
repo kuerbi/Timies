@@ -1,12 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <g id="Gong" transform="translate(-289 -101)">
-    <circle id="Ellipse_5" data-name="Ellipse 5" cx="27" cy="27" r="27" transform="translate(294.463 106.463)" fill="#d9be2b"/>
-    <path id="Ellipse_2" data-name="Ellipse 2" d="M32,7A25,25,0,1,0,57,32,25.028,25.028,0,0,0,32,7m0-7A32,32,0,1,1,0,32,32,32,0,0,1,32,0Z" transform="translate(289 101)" fill="#707070"/>
-    <circle id="Ellipse_3" data-name="Ellipse 3" cx="12" cy="12" r="12" transform="translate(309 121.463)" fill="#707070"/>
-    <path id="Ellipse_6" data-name="Ellipse 6" d="M15,1A14,14,0,0,0,5.1,24.9,14,14,0,1,0,24.9,5.1,13.908,13.908,0,0,0,15,1m0-1A15,15,0,1,1,0,15,15,15,0,0,1,15,0Z" transform="translate(306 118.463)" fill="#c3ac33"/>
-    <path id="Ellipse_7" data-name="Ellipse 7" d="M17,1A16,16,0,0,0,5.686,28.314,16,16,0,0,0,28.314,5.686,15.9,15.9,0,0,0,17,1m0-1A17,17,0,1,1,0,17,17,17,0,0,1,17,0Z" transform="translate(304 116.463)" fill="#c3ac33"/>
-    <path id="Ellipse_8" data-name="Ellipse 8" d="M19,1A18,18,0,0,0,6.272,31.728,18,18,0,1,0,31.728,6.272,17.882,17.882,0,0,0,19,1m0-1A19,19,0,1,1,0,19,19,19,0,0,1,19,0Z" transform="translate(302 114.463)" fill="#c3ac33"/>
-    <path id="Ellipse_9" data-name="Ellipse 9" d="M22,1a21.006,21.006,0,0,0-8.174,40.35A21.006,21.006,0,0,0,30.174,2.65,20.868,20.868,0,0,0,22,1m0-1A22,22,0,1,1,0,22,22,22,0,0,1,22,0Z" transform="translate(299 111.463)" fill="#c3ac33"/>
-    <path id="Ellipse_10" data-name="Ellipse 10" d="M25,1a24.007,24.007,0,0,0-9.342,46.114A24.006,24.006,0,0,0,34.342,2.886,23.849,23.849,0,0,0,25,1m0-1A25,25,0,1,1,0,25,25,25,0,0,1,25,0Z" transform="translate(296 108.463)" fill="#c3ac33"/>
+    <circle id="Ellipse_5" data-name="Ellipse 5" cx="27" cy="27" r="27" transform="translate(294.463 106.463)" fill="none"/>
+    <path id="Ellipse_2" data-name="Ellipse 2" d="M32,5.5A26.5,26.5,0,1,0,58.5,32,26.53,26.53,0,0,0,32,5.5M32,0A32,32,0,1,1,0,32,32,32,0,0,1,32,0Z" transform="translate(289 101)" fill="#707070"/>
+    <circle id="Ellipse_3" data-name="Ellipse 3" cx="13" cy="13" r="13" transform="translate(308 120.463)" fill="#707070"/>
   </g>
 </svg>
