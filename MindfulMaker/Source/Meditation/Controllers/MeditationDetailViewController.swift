@@ -248,6 +248,7 @@ final class MeditationDetailViewController: MasterViewController {
 
     private func showSectionSheet(section: MeditationSection?, position: Int) {
         let update = section != nil
+        
         let sheet = SectionOverviewSheetViewController(
             inputSection: section,
             sectionPosition: position
@@ -262,9 +263,7 @@ final class MeditationDetailViewController: MasterViewController {
             
             self.reloadData()
         }
-        
-        let device = UIDevice.current.userInterfaceIdiom
-        
+                
         // TODO: Sollte auf ipad in ein fenster angezeigt werden
         presentBottomSheetInsideNavigationController(
             viewController: sheet,
@@ -397,13 +396,12 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         if isEditing {
             let meditation = timiesDataService!.meditation!
+            let sections = meditation.sections
             
             if indexPath.section == TableViewSections.sections.rawValue {
-                if indexPath.row < meditation.sections.count {
-                    selectedSection = meditation.sections[indexPath.row]
-                    
-                    // Edit a Section
-                    showSectionSheet(section: selectedSection!, position: indexPath.row)
+                if indexPath.row < sections.count {
+                    selectedSection = sections[indexPath.row]
+                    showSectionSheet(section: selectedSection, position: indexPath.row)
                 } else {
                     selectedSection = nil
                 }

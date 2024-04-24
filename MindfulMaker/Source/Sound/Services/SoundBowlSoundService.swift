@@ -8,10 +8,10 @@
 import Foundation
 
 class SoundBowlSoundService: DataService {
-    var data: [SoundBowl]?
-    
     typealias Data = SoundBowl
-    
+
+    var data: [SoundBowl]?
+        
     func load() {
         // TODO: Dies sollte später aus dem SoundBowlRepository kommen
         data = [

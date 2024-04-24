@@ -74,7 +74,7 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                     let meditationSectionObject = SectionObject()
         
                     meditationSectionObject.type = section.type
-                    meditationSectionObject.ressource = section.ressource
+                    meditationSectionObject.path = section.path
                     meditationSectionObject.source = section.source
                     meditationSectionObject.duration = section.duration
                     
@@ -114,7 +114,7 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
                     let sectionObject = SectionObject()
                     
                     sectionObject.duration = section.duration
-                    sectionObject.ressource = section.ressource
+                    sectionObject.path = section.path
                     sectionObject.type = section.type
         
                     object.sectionObjects.append(sectionObject)

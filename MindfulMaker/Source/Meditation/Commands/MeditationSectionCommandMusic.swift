@@ -10,10 +10,10 @@ import SwinjectStoryboard
 
 final class MeditationSectionCommandMusic: MeditationSectionCommandAudio {
     override func execute(_ meditationService: MeditationService, completionHandler: @escaping ()->Void) {
-        if section.ressource == "Silence" {
+        if section.path == "Silence" {
             audioService?.stopAudio(playerType: .music)
         } else {
-            audioService?.loadSound(ressource: section.ressource, playerType: .music, isLocal: section.source == .local)
+            audioService?.loadSound(ressource: section.path, playerType: .music, isLocal: section.source == .local)
        
             audioService?.setCorrectVolumeForAll()
             audioService?.playSound(playerType: .music, useFade: true)

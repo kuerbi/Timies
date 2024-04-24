@@ -230,7 +230,7 @@ class MeditationServiceImpl: MeditationService {
         for section in meditation.sections {
             if (section.type == .music) {
                 DispatchQueue.global(qos: .userInteractive).async { [unowned self] in
-                    audioService.loadSound(ressource: section.ressource, playerType: .previewMusic, isLocal: section.source == .local)
+                    audioService.loadSound(ressource: section.path, playerType: .previewMusic, isLocal: section.source == .local)
                     audioService.setVolume(1.0, playerType: .previewMusic, fadeDuration: 0.0)
                     audioService.playSound(playerType: .previewMusic, useFade: false)
                 }
@@ -270,7 +270,7 @@ class MeditationServiceImpl: MeditationService {
         
         for i in 0...numSections {
             if let cmd = (sections[i].command as? MeditationSectionCommandAudio) {
-                if (!audioService.audioPreloaded(ressource: cmd.section.ressource)) {
+                if (!audioService.audioPreloaded(ressource: cmd.section.path)) {
                     r = true
                     break
                 }

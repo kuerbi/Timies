@@ -34,7 +34,7 @@ final class DevelopHelpers {
             type: .timer,
             duration: Int.random(in: 0...300),
             source: .local,
-            ressource: ""
+            path: ""
         )
         
         return section

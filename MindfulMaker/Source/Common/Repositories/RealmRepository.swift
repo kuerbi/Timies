@@ -19,15 +19,22 @@ class RealmRepository {
     static var documentsURL: URL? = nil
     static var encryptedRealmURL: URL? = nil
     static var unencryptedRealmURL: URL? = nil
-    static let schemaVersion: UInt64 = 5
+    static let schemaVersion: UInt64 = 6
     
     var realm: Realm!
     
     static var newRealmConfig: Realm.Configuration {
+        let migrationBlock: MigrationBlock = { migration, oldSchemaVersion in
+            if oldSchemaVersion < Self.schemaVersion {
+                migration.renameProperty(onType: SectionObject.className(), from: "ressource", to: "path")
+            }
+        }
+        
         return Realm.Configuration(
             fileURL: Self.encryptedRealmURL,
             encryptionKey: Self.encryptionKey,
-            schemaVersion: Self.schemaVersion
+            schemaVersion: Self.schemaVersion,
+            migrationBlock: migrationBlock
         )
     }
     
@@ -60,7 +67,7 @@ class RealmRepository {
             schemaVersion: Self.schemaVersion,
             seedFilePath: URL(fileURLWithPath: Self.seedFilePath)
         )
-        
+    
         let newFileExists = Realm.fileExists(for: Self.newRealmConfig)
         
         if !newFileExists {

@@ -29,6 +29,25 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
         setupTableView()
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        // Markiere den ausgewählten Sound
+        
+        var row: Int? = 0
+        
+        if service is SoundBowlSoundService {
+            row = (service as? SoundBowlSoundService)?.data?.firstIndex(where: { $0.displayName == section?.path })
+        } else if service is MusicSoundService {
+            row = (service as? MusicSoundService)?.data?.firstIndex(where: { $0.displayName == section?.path })
+        }
+        
+        guard let row = row else { return }
+        
+        let indexPath: IndexPath = IndexPath(row: row, section: 0)
+        tableView.selectRow(at: indexPath, animated: false, scrollPosition: .bottom)
+    }
+    
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         
@@ -39,6 +58,7 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(UINib(nibName: SectionSoundCell.identifier, bundle: nil), forCellReuseIdentifier: SectionSoundCell.identifier)
+     
     }
 }
 

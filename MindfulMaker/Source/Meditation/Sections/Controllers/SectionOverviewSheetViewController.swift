@@ -11,10 +11,10 @@ import SwinjectStoryboard
 
 class SectionOverviewSheetViewController: SectionSheetViewController {
     static let cellHeight = 52.0
+        
+    @IBOutlet weak var tableView: UITableView!
     
     let container = SwinjectStoryboard.defaultContainer
-    
-    @IBOutlet weak var tableView: UITableView!
     
     var sectionService: SectionService!
     
@@ -39,7 +39,6 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-    
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -114,7 +113,13 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
 
 //MARK: - TableViewDelegate
 extension SectionOverviewSheetViewController:  UITableViewDelegate {
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        models[indexPath.row].handler()
+    }
     
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return Self.cellHeight
+    }
 }
 
 //MARK: - TableViewDataSource
@@ -123,20 +128,12 @@ extension SectionOverviewSheetViewController:  UITableViewDataSource {
         return models.count
     }
     
-    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return Self.cellHeight
-    }
-    
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: LinkViewCell.identifier, for: indexPath) as! LinkViewCell
         
         cell.configure(with: models[indexPath.row])
         
         return cell
-    }
-    
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        models[indexPath.row].handler()
     }
 }
 
