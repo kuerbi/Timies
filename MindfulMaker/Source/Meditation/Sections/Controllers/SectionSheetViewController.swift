@@ -49,7 +49,7 @@ class SectionSheetViewController: SheetViewController {
     }
     
     @objc func doneItemTapped() {
-        print("UIBarButtonItem wurde gedrückt!")
-        // Hier kannst du den Code platzieren, der ausgeführt werden soll, wenn das UIBarButtonItem gedrückt wird
+        completion?(section)
+        dismiss(animated: true)
     }
 }

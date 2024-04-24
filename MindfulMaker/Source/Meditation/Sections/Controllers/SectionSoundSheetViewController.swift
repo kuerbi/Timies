@@ -53,10 +53,6 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
         audioService.stopAll()
     }
     
-    @objc override func doneItemTapped() {
-        print("JOOO SAVE SOUND")
-    }
-
     private func setupTableView() {
         tableView.delegate = self
         tableView.dataSource = self

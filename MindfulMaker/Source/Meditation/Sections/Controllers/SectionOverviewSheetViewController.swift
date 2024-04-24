@@ -65,11 +65,12 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
         }
     }
     
-    
     @IBAction func deleteSectionTapped(_ sender: UIButton) {
         dismiss(animated: true)
         
-        sectionService.delete(section: inputSection)
+        print("INPUT SECTION \(inputSection)")
+        
+        // sectionService.delete(section: inputSection)
         
         completion?(nil)
     }
