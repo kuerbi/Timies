@@ -13,12 +13,17 @@ class SectionTimerSheetViewController: SectionSheetViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+                
         title = "Timer".localized()
         preferredContentSize.height = 300.0
         
         setupTimerView()
         setupSlider()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        setupNavigation()
     }
     
     override func viewDidDisappear(_ animated: Bool) {

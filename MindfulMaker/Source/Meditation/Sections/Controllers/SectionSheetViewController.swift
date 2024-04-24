@@ -29,4 +29,19 @@ class SectionSheetViewController: SheetViewController {
         
         preferredContentSize.height = 300
     }
+    
+    func setupNavigation() {
+        let backItem = UIBarButtonItem()
+        backItem.title = ""
+        
+        let doneItem = UIBarButtonItem(title: "Done".localized(), style: .plain, target: self, action: #selector(doneItemTapped))
+        
+        navigationItem.backBarButtonItem = backItem
+        navigationItem.rightBarButtonItem = doneItem
+    }
+    
+    @objc func doneItemTapped() {
+        print("UIBarButtonItem wurde gedrückt!")
+        // Hier kannst du den Code platzieren, der ausgeführt werden soll, wenn das UIBarButtonItem gedrückt wird
+    }
 }

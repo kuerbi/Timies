@@ -21,7 +21,7 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+                
         audioService = SwinjectStoryboard.defaultContainer.resolve(AudioService.self)!
         
         service?.load()
@@ -32,7 +32,7 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
-        // Markiere den ausgewählten Sound
+        setupNavigation()
         
         var row: Int? = 0
         
@@ -53,12 +53,15 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
         
         audioService.stopAll()
     }
+    
+    @objc override func doneItemTapped() {
+        print("JOOO SAVE SOUND")
+    }
 
     private func setupTableView() {
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(UINib(nibName: SectionSoundCell.identifier, bundle: nil), forCellReuseIdentifier: SectionSoundCell.identifier)
-     
     }
 }
 
