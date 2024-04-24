@@ -46,7 +46,6 @@ class GeneralCell: UITableViewCell {
         myIsEditing = editing
         
         titleTextField.isUserInteractionEnabled = editing
-        titleTextField.clearsOnBeginEditing = true
         titleTextField.textColor = color
         titleTextField.setPlaceholder(string: titleTextField.placeholder ?? "", color: color.withAlphaComponent(0.6))
         
@@ -98,7 +97,6 @@ extension GeneralCell: UITextFieldDelegate {
     
     func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
         storedText = textField.text
-        textField.text = ""
         return true
     }
     

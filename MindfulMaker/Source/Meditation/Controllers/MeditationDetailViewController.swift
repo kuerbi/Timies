@@ -61,11 +61,7 @@ final class MeditationDetailViewController: MasterViewController {
         navigationController?.interactivePopGestureRecognizer?.isEnabled = true
                 
         isPreviewMusicPaused = UserDefaults.standard.bool(forKey: K.UserDefaults.previewMusicPaused)
-        
-//        if !isPreviewMusicPaused {
-//            meditationService.playPreviewMusic()
-//        }
-        
+                
         setEditing(true)
 
         if isCreatingNew {
@@ -153,9 +149,11 @@ final class MeditationDetailViewController: MasterViewController {
     }
     
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {
-        performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
+        if let meditation = timiesDataService.meditation {
+            meditationService.meditation = meditation
+            performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
+        }
     }
-    
     
     @objc func editButtonPressed(_ sender: UIBarButtonItem) {
         setEditing(true)
@@ -414,7 +412,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return section <= 0 ? 1 : timiesDataService.meditation!.sections.count + 1
+        return section <= 0 ? 1 : (timiesDataService.meditation?.sections.count ?? 1) + 1
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -431,6 +429,8 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         } else if indexPath.section == TableViewSections.sections.rawValue {
             let sections = timiesDataService!.meditation!.sections
             
+            print("FOO \(sections.count)")
+            
             if indexPath.row < sections.count {
                 let cell = tableView.dequeueReusableCell(withIdentifier: SectionItemPreviewCell.identifier, for: indexPath) as! SectionItemPreviewCell
                 
@@ -442,6 +442,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 
                 return cell
             } else {
+                print("SECTION ITEM ADD?")
                 return sectionItemAdd
             }
         }
