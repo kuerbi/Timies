@@ -43,7 +43,7 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        preferredContentSize.height = 220
+        preferredContentSize.height = 160
         
         if inputSection == nil {
             title = "section_new_title".localized()
@@ -67,9 +67,7 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
     
     @IBAction func deleteSectionTapped(_ sender: UIButton) {
         dismiss(animated: true)
-        
-        print("INPUT SECTION \(inputSection)")
-        
+                
         // sectionService.delete(section: inputSection)
         
         completion?(nil)
@@ -80,7 +78,6 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
         tableView.delegate = self
         tableView.dataSource = self
     }
-    
     
     private func openTimerSheet() {
         let timerSheetVC = SectionTimerSheetViewController()
@@ -95,7 +92,7 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
         soundSheetVC.section = inputSection
         soundSheetVC.completion = completion
         soundSheetVC.service = container.resolve(SoundBowlSoundService.self)
-        soundSheetVC.title = "Sound".localized()
+        soundSheetVC.title = "Sound Bowl".localized()
         
         navigationController?.pushViewController(soundSheetVC, animated: false)
     }
