@@ -89,11 +89,9 @@ class TimiesDataServiceImpl: TimiesDataService {
     }
     
     func delete(section: MeditationSection?) {
-        guard let section = section else { return }
+      guard let section = section else { return }
         
-        meditation?.sections.removeAll { s in
-            s.id == section.id
-        }
+        meditation?.sections.removeAll { $0.id == section.id }
     }
     
     func insertSectionAt(_ section: MeditationSection, at: Int) {

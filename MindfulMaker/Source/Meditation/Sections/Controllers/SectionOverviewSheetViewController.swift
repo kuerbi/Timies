@@ -28,7 +28,7 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
         return models
     }()
     
-    init(inputSection: MeditationSection?, sectionPosition: Int, completion: ((_ section: MeditationSection?) -> Void)?) {
+    init(inputSection: MeditationSection?, sectionPosition: Int, completion: ((_ section: MeditationSection?, _ position: Int) -> Void)?) {
         super.init()
         
         self.completion = completion
@@ -70,7 +70,7 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
                 
         // sectionService.delete(section: inputSection)
         
-        completion?(nil)
+        completion?(nil, sectionPosition)
     }
     
     private func setupTableView() {
@@ -82,6 +82,7 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
     private func openTimerSheet() {
         let timerSheetVC = SectionTimerSheetViewController()
         timerSheetVC.section = inputSection
+        timerSheetVC.sectionPosition = sectionPosition
         timerSheetVC.completion = completion
         
         navigationController?.pushViewController(timerSheetVC, animated: false)
@@ -89,9 +90,10 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
     
     private func openSoundSheet() {
         let soundSheetVC = SectionSoundSheetViewController()
-        soundSheetVC.section = inputSection
-        soundSheetVC.completion = completion
         soundSheetVC.service = container.resolve(SoundBowlSoundService.self)
+        soundSheetVC.section = inputSection
+        soundSheetVC.sectionPosition = sectionPosition
+        soundSheetVC.completion = completion
         soundSheetVC.title = "Sound Bowl".localized()
         
         navigationController?.pushViewController(soundSheetVC, animated: false)
@@ -99,9 +101,10 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
     
     private func openMusicSheet() {
         let soundSheetVC = SectionSoundSheetViewController()
-        soundSheetVC.section = inputSection
-        soundSheetVC.completion = completion
         soundSheetVC.service = container.resolve(MusicSoundService.self)
+        soundSheetVC.section = inputSection
+        soundSheetVC.sectionPosition = sectionPosition
+        soundSheetVC.completion = completion
         soundSheetVC.title = "Background Music".localized()
 
         navigationController?.pushViewController(soundSheetVC, animated: false)

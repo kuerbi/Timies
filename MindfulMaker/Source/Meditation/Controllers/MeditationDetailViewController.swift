@@ -252,13 +252,19 @@ final class MeditationDetailViewController: MasterViewController {
         let sheet = SectionOverviewSheetViewController(
             inputSection: section,
             sectionPosition: position
-        ) { section in
+        ) { section, position in
             if let section = section {
+                // Lösche wenn es Timer ist und 0 Sekunden
+                
+                if section.type == .timer && section.duration == 0 {
+                    self.timiesDataService?.delete(section: section)
+                    return
+                }
+                
                 if (update) {
                     self.timiesDataService?.updateSectionAt(section, at: position)
                 } else {
-                    let lastPos = self.timiesDataService.meditation?.sections.count ?? 0
-                    self.timiesDataService?.insertSectionAt(section, at: lastPos)
+                    self.timiesDataService?.insertSectionAt(section, at: position)
                 }
             }
             

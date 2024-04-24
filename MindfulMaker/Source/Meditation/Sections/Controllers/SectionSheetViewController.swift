@@ -9,7 +9,7 @@ import UIKit
 
 class SectionSheetViewController: SheetViewController {
     var section: MeditationSection?
-    var completion: ((_ section: MeditationSection?) -> Void)?
+    var completion: ((_ section: MeditationSection?, _ position: Int) -> Void)?
     var inputSection: MeditationSection?
     var sectionPosition: Int = 0
     
@@ -33,7 +33,7 @@ class SectionSheetViewController: SheetViewController {
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
 
-        completion?(section)
+        completion?(section, sectionPosition)
     }
     
     func setupNavigation() {
