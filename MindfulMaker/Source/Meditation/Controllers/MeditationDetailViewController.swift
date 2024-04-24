@@ -257,7 +257,11 @@ final class MeditationDetailViewController: MasterViewController {
                 if (update) {
                     self.timiesDataService?.updateSectionAt(section, at: position)
                 } else {
-                    self.timiesDataService?.insertSectionAt(section, at: position)
+                    if position == self.timiesDataService?.meditation?.sections.count {
+                        self.timiesDataService?.insertSectionAt(section, at: position)
+                    } else {
+                        self.timiesDataService?.updateSectionAt(section, at: position)
+                    }
                 }
             }
             
