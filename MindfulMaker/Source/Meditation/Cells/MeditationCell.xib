@@ -57,13 +57,13 @@
                                 </subviews>
                             </stackView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="S2M-vf-J1v" userLabel="Gong">
-                                <rect key="frame" x="123.33333333333334" y="57.333333333333336" width="97" height="96.333333333333314"/>
-                                <color key="tintColor" name="MyBlack"/>
+                                <rect key="frame" x="139.66666666666666" y="73.666666666666671" width="64" height="64.000000000000014"/>
+                                <color key="tintColor" name="Gold"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain">
-                                    <imageReference key="image" image="circle.dotted.circle.fill" catalog="system" symbolScale="large"/>
-                                    <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="54" scale="large"/>
-                                    <directionalEdgeInsets key="contentInsets" top="16" leading="16" bottom="16" trailing="0.0"/>
+                                    <imageReference key="image" image="Gong" symbolScale="large"/>
+                                    <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage"/>
+                                    <directionalEdgeInsets key="contentInsets" top="0.0" leading="0.0" bottom="0.0" trailing="0.0"/>
                                 </buttonConfiguration>
                                 <connections>
                                     <action selector="editMeditationTouchUpInside:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="1vQ-Pj-aap"/>
@@ -134,14 +134,17 @@
                 <outlet property="titleLabel" destination="BXR-gO-SPt" id="zFr-rb-EhB"/>
                 <outlet property="unarchiveButton" destination="o3h-6S-rBa" id="QW8-WZ-3BJ"/>
             </connections>
-            <point key="canvasLocation" x="92" y="85"/>
+            <point key="canvasLocation" x="91.603053435114504" y="84.859154929577471"/>
         </tableViewCell>
     </objects>
     <resources>
+        <image name="Gong" width="64" height="64"/>
         <image name="archivebox.circle" catalog="system" width="128" height="123"/>
         <image name="chevron.right" catalog="system" width="97" height="128"/>
-        <image name="circle.dotted.circle.fill" catalog="system" width="128" height="123"/>
         <image name="trash.circle" catalog="system" width="128" height="123"/>
+        <namedColor name="Gold">
+            <color red="1" green="0.84313725490196079" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <namedColor name="MyBlack">
             <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>

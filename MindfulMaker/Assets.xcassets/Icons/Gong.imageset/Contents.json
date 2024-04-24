@@ -1,7 +1,8 @@
 {
   "images" : [
     {
-      "filename" : "gong-instrument-svgrepo-com (2).svg",
+      "compression-type" : "lossless",
+      "filename" : "Gong.svg",
       "idiom" : "universal"
     }
   ],
@@ -10,6 +11,7 @@
     "version" : 1
   },
   "properties" : {
-    "template-rendering-intent" : "template"
+    "preserves-vector-representation" : true,
+    "template-rendering-intent" : "original"
   }
 }
