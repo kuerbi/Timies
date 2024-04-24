@@ -128,15 +128,18 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
         
         cell.configure(with: (timiesDataService.data![indexPath.row]))
         
-        cell.didTapOnMeditationEdit = {
+        cell.didTapOnGong = {
             self.selectedMeditation = self.timiesDataService.data![indexPath.row]
-            self.performSegue(withIdentifier: K.Segues.goToMeditationDetail, sender: self)
+            
+            self.startMeditation(self.selectedMeditation)
+           // self.performSegue(withIdentifier: K.Segues.goToMeditationDetail, sender: self)
         }
         
         return cell
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        self.startMeditation(timiesDataService.data![indexPath.row])
+        // self.startMeditation(timiesDataService.data![indexPath.row])
+        self.performSegue(withIdentifier: K.Segues.goToMeditationDetail, sender: self)
     }
 }

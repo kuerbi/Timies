@@ -21,7 +21,7 @@ final class MeditationCell: UITableViewCell {
     
     var deleteButtonWasPressed: (() -> Void) = {}
     var unarchiveButtonWasPressed: (() -> Void) = {}
-    var didTapOnMeditationEdit: (() -> Void)?
+    var didTapOnGong: (() -> Void)?
 
     var isArchivItem: Bool = false {
         didSet {
@@ -58,7 +58,7 @@ final class MeditationCell: UITableViewCell {
     
         
     @IBAction func editMeditationTouchUpInside(_ sender: UIButton) {
-        didTapOnMeditationEdit?()
+        didTapOnGong?()
     }
     
     override func layoutSubviews() {
