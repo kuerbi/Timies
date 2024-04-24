@@ -61,19 +61,40 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
     
     private func selectSound(_ sound: Sound?) {
         guard let selectedSound = sound else { return }
+        
+        let source: Source = selectedSound.isLocal ? Source.local : Source.server
                 
         if service is SoundBowlSoundService {
-            let source: Source = selectedSound.isLocal ? Source.local : Source.server
-            
             section = MeditationSection.sound(path: selectedSound.displayName, source: source)
             return
         }
         
         if service is MusicSoundService {
-            let source: Source = selectedSound.isLocal ? Source.local : Source.server
-            
             section = MeditationSection.music(path: selectedSound.displayName, source: source)
         }
+    }
+    
+    func play(sound: Sound?, cell: SectionSoundCell, lastCell: SectionSoundCell?)  {
+        guard let sound = sound else { return  }
+        
+        currentPlayingCell = cell
+        
+        audioService.stop(sound: lastPlayedSound)
+        lastCell?.isSoundPlaying = false
+        
+        audioService.load(sound: sound)
+        audioService.play(sound: sound)
+        currentPlayingCell?.isSoundPlaying = true
+        currentPlayer = audioService.getPlayerFor(sound: sound)
+        currentPlayer?.delegate = self
+        
+        lastPlayedSound = sound
+    }
+    
+
+    func stop(sound: Sound?, cell: SectionSoundCell, lastCell: SectionSoundCell?) {
+        audioService.stop(sound: sound)
+        lastCell?.isSoundPlaying = false
     }
 }
 
@@ -102,29 +123,6 @@ extension SectionSoundSheetViewController: UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         selectSound(service.data?[indexPath.row] as? Sound)
-    }
-    
-    func play(sound: Sound?, cell: SectionSoundCell, lastCell: SectionSoundCell?)  {
-        guard let sound = sound else { return  }
-        
-        currentPlayingCell = cell
-        
-        audioService.stop(sound: lastPlayedSound)
-        lastCell?.isSoundPlaying = false
-        
-        audioService.load(sound: sound)
-        audioService.play(sound: sound)
-        currentPlayingCell?.isSoundPlaying = true
-        currentPlayer = audioService.getPlayerFor(sound: sound)
-        currentPlayer?.delegate = self
-        
-        lastPlayedSound = sound
-    }
-    
-
-    func stop(sound: Sound?, cell: SectionSoundCell, lastCell: SectionSoundCell?) {
-        audioService.stop(sound: sound)
-        lastCell?.isSoundPlaying = false
     }
 }
 

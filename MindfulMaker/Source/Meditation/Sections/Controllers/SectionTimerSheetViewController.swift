@@ -41,8 +41,8 @@ class SectionTimerSheetViewController: SectionSheetViewController {
     }
     
     @IBAction func FindAdjustmentButtonTapped(_ sender: UIButton) {
-        setSliderValue(value: slider.value + (Float(sender.tag) * 60), animated: true)
-        print(slider.value)
+        let newValue = slider.value + (Float(sender.tag) * 60)
+        setSliderValue(value: newValue < 0 ? 0 : newValue, animated: true)
     }
     
     private func setupSlider() {
