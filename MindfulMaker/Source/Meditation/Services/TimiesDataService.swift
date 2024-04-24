@@ -103,6 +103,8 @@ class TimiesDataServiceImpl: TimiesDataService {
     }
     
     func resetTimie() {
-        meditation = meditationCopy
+        if meditationCopy != nil {
+            meditation = meditationCopy
+        }
     }
 }

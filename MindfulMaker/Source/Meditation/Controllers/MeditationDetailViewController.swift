@@ -419,7 +419,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
         if indexPath.section == TableViewSections.general.rawValue {
             generalCell = tableView.dequeueReusableCell(withIdentifier: GeneralCell.identifier, for: indexPath) as? GeneralCell
             
-            generalCell?.configure(with: timiesDataService.meditation!)
+            generalCell?.configure(with: timiesDataService.meditation)
             
             if isCreatingNew && timiesDataService.meditation!.sections.count == 0 {
                 generalCell?.titleTextField.becomeFirstResponder()
@@ -428,9 +428,7 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
             return generalCell!
         } else if indexPath.section == TableViewSections.sections.rawValue {
             let sections = timiesDataService!.meditation!.sections
-            
-            print("FOO \(sections.count)")
-            
+                        
             if indexPath.row < sections.count {
                 let cell = tableView.dequeueReusableCell(withIdentifier: SectionItemPreviewCell.identifier, for: indexPath) as! SectionItemPreviewCell
                 

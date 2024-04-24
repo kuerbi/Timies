@@ -59,9 +59,11 @@ class GeneralCell: UITableViewCell {
 //        }
 //    }
  
-    func configure(with meditation: Meditation) {
+    func configure(with meditation: Meditation?) {
+        guard let meditation = meditation else { return }
+        
         self.meditation = meditation
-                
+        
         titleTextField.text = meditation.title
         titleTextField.placeholder = meditation.title
        // reasonButton.setText(meditation.reason?.title)
