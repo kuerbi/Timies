@@ -254,6 +254,8 @@ final class MeditationDetailViewController: MasterViewController {
             sectionPosition: position
         ) { section in
             if let section = section {
+                print(section.path)
+                
                 if (update) {
                     self.timiesDataService?.updateSectionAt(section, at: position)
                 } else {

@@ -106,7 +106,6 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
         soundSheetVC.service = container.resolve(MusicSoundService.self)
         soundSheetVC.title = "Background Music".localized()
 
-        
         navigationController?.pushViewController(soundSheetVC, animated: false)
     }
 }

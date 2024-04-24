@@ -44,6 +44,7 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
         
         let indexPath: IndexPath = IndexPath(row: row ?? 0, section: 0)
         tableView.selectRow(at: indexPath, animated: false, scrollPosition: .bottom)
+        selectSound(service.data?[indexPath.row] as? Sound)
     }
     
     override func viewDidDisappear(_ animated: Bool) {
@@ -60,6 +61,23 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(UINib(nibName: SectionSoundCell.identifier, bundle: nil), forCellReuseIdentifier: SectionSoundCell.identifier)
+    }
+    
+    private func selectSound(_ sound: Sound?) {
+        guard let selectedSound = sound else { return }
+                
+        if service is SoundBowlSoundService {
+            let source: Source = selectedSound.isLocal ? Source.local : Source.server
+            
+            section = MeditationSection.sound(path: selectedSound.displayName, source: source)
+            return
+        }
+        
+        if service is MusicSoundService {
+            let source: Source = selectedSound.isLocal ? Source.local : Source.server
+            
+            section = MeditationSection.music(path: selectedSound.displayName, source: source)
+        }
     }
 }
 
@@ -87,7 +105,7 @@ extension SectionSoundSheetViewController: UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        selectedSound = service.data?[indexPath.row] as? Sound
+        selectSound(service.data?[indexPath.row] as? Sound)
     }
     
     func play(sound: Sound?, cell: SectionSoundCell, lastCell: SectionSoundCell?)  {

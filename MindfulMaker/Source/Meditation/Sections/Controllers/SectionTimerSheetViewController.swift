@@ -26,11 +26,6 @@ class SectionTimerSheetViewController: SectionSheetViewController {
         setupNavigation()
     }
     
-    override func viewDidDisappear(_ animated: Bool) {
-        super.viewDidDisappear(animated)
-        completion?(section)
-    }
-    
     @IBAction func sliderChanged(_ sender: UISlider) {
         setSliderValue(value: sender.value, animated: false)
     }

@@ -30,6 +30,14 @@ class SectionSheetViewController: SheetViewController {
         preferredContentSize.height = 300
     }
     
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        
+        print("??? \(section?.path)")
+
+        completion?(section)
+    }
+    
     func setupNavigation() {
         let backItem = UIBarButtonItem()
         backItem.title = ""
