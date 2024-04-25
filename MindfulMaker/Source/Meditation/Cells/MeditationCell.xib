@@ -7,6 +7,7 @@
         <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -57,8 +58,8 @@
                                 </subviews>
                             </stackView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="S2M-vf-J1v" userLabel="Gong">
-                                <rect key="frame" x="145.66666666666666" y="79.666666666666671" width="52" height="52.000000000000014"/>
-                                <color key="tintColor" name="MyBlack"/>
+                                <rect key="frame" x="139.66666666666666" y="73.666666666666671" width="64" height="64.000000000000014"/>
+                                <color key="tintColor" systemColor="systemOrangeColor"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain">
                                     <imageReference key="image" image="Gong" symbolScale="large"/>
@@ -128,8 +129,8 @@
                 <outlet property="archiveOptions" destination="RTs-6o-dv8" id="Got-hr-0oi"/>
                 <outlet property="deleteButton" destination="8FI-3a-SCZ" id="Lfp-qy-S3G"/>
                 <outlet property="durationLabel" destination="rYT-lT-ELA" id="Urv-VN-QF2"/>
-                <outlet property="editMeditationButton" destination="S2M-vf-J1v" id="1J7-1D-cZq"/>
                 <outlet property="indicatorImage" destination="5My-FC-Xt9" id="QIS-wI-VZY"/>
+                <outlet property="startMeditationButton" destination="S2M-vf-J1v" id="1J7-1D-cZq"/>
                 <outlet property="subtitleLabel" destination="AwE-95-pj7" id="VmP-sl-2mP"/>
                 <outlet property="titleLabel" destination="BXR-gO-SPt" id="zFr-rb-EhB"/>
                 <outlet property="unarchiveButton" destination="o3h-6S-rBa" id="QW8-WZ-3BJ"/>
@@ -138,7 +139,7 @@
         </tableViewCell>
     </objects>
     <resources>
-        <image name="Gong" width="52" height="52"/>
+        <image name="Gong" width="64" height="64"/>
         <image name="archivebox.circle" catalog="system" width="128" height="123"/>
         <image name="chevron.right" catalog="system" width="97" height="128"/>
         <image name="trash.circle" catalog="system" width="128" height="123"/>
@@ -148,5 +149,8 @@
         <namedColor name="MyWhite">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
+        <systemColor name="systemOrangeColor">
+            <color red="1" green="0.58431372550000005" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
     </resources>
 </document>
