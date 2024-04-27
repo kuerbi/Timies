@@ -77,7 +77,12 @@ final class AudioServiceImpl: AudioService {
     func play(sound: Sound?) {
         guard let sound = sound else { return }
         guard let player = players[sound.filename] else { return }
-        player?.play()
+        
+        if !sound.filename.isEmpty {
+            player?.play()
+        } else {
+            player?.stop()
+        }
     }
     
     func stop(sound: Sound?) {
