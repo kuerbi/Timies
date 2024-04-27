@@ -73,7 +73,7 @@
 "No Title" = "Kein Titel";
 "No Subtitle" = "Kein Untertitel";
 
-"section_x/x" = "Timer %1d / %1d";
+"section_x/x" = "%1d von %1d";
 
 "archive_meditation_title" = "Meditation Archivieren?";
 "archive_meditation_body" = "Möchtest du diese Meditation Archivieren?. Du siehst Sie dann nicht mehr unter Meditation sondern in den Einstellungen. Dort kannst du Sie dann endgültig Löschen, wenn du willst";

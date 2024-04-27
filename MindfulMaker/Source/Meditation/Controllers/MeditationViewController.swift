@@ -86,7 +86,6 @@ final class MeditationViewController: MasterViewController {
  
         sectionLabel.text = String(format: "section_x/x".localized(), (meditationService.currentDurationSectionNumber + 1), (meditationService.lastDurationSectionNumber() + 1))
  
-                      
         meditationService.delegate = self
         
         timerView.totalDuration = meditationService.totalMeditationDuration

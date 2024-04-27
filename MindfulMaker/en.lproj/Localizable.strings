@@ -26,7 +26,7 @@
 
 "okay_mood" = "Oh well";
 
-"section_x/x" = "Section %1d / %1d";
+"section_x/x" = "%1d of %1d";
 "x_min" = "%1d min";
 "x_minutes" = "%1d Minutes";
 "x_minute" = "%1d Minute";

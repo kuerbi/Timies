@@ -757,6 +757,18 @@
         }
       }
     },
+    "Vd7-a5-WGa.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"1 of 2\"; ObjectID = \"Vd7-a5-WGa\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "1 of 2"
+          }
+        }
+      }
+    },
     "wAL-Zm-g4t.text" : {
       "comment" : "Class = \"UILabel\"; text = \"1\"; ObjectID = \"wAL-Zm-g4t\";",
       "extractionState" : "extracted_with_value",
