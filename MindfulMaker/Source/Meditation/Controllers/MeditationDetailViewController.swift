@@ -251,18 +251,18 @@ final class MeditationDetailViewController: MasterViewController {
         
         let sheet = SectionOverviewSheetViewController(
             inputSection: section,
-            sectionPosition: position
-        ) { section, position in
-            if let section = section {
-                if (update) {
-                    self.timiesDataService?.updateSectionAt(section, at: position)
-                } else {
-                    self.timiesDataService?.insertSectionAt(section, at: position)
+            sectionPosition: position,
+            onDismiss: {
+                self.reloadData()
+            }) { section, position in
+                if let section = section {
+                    if (update) {
+                        self.timiesDataService?.updateSectionAt(section, at: position)
+                    } else {
+                        self.timiesDataService?.insertSectionAt(section, at: position)
+                    }
                 }
             }
-            
-            self.reloadData()
-        }
                 
         // TODO: Sollte auf ipad in ein fenster angezeigt werden
         presentBottomSheetInsideNavigationController(
@@ -438,7 +438,6 @@ extension MeditationDetailViewController: UITableViewDelegate, UITableViewDataSo
                 
                 return cell
             } else {
-                print("SECTION ITEM ADD?")
                 return sectionItemAdd
             }
         }

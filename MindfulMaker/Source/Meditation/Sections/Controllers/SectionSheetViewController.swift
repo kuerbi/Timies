@@ -10,6 +10,8 @@ import UIKit
 class SectionSheetViewController: SheetViewController {
     var section: MeditationSection?
     var completion: ((_ section: MeditationSection?, _ position: Int) -> Void)?
+    var onDismiss: (() -> Void)?
+
     var inputSection: MeditationSection?
     var sectionPosition: Int = 0
     
@@ -28,6 +30,11 @@ class SectionSheetViewController: SheetViewController {
         super.viewDidLoad()
         
         preferredContentSize.height = 320
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        onDismiss?()
     }
     
     func setupNavigation() {

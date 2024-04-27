@@ -28,9 +28,10 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
         return models
     }()
     
-    init(inputSection: MeditationSection?, sectionPosition: Int, completion: ((_ section: MeditationSection?, _ position: Int) -> Void)?) {
+    init(inputSection: MeditationSection?, sectionPosition: Int, onDismiss: (() -> Void)?, completion: ((_ section: MeditationSection?, _ position: Int) -> Void)?) {
         super.init()
         
+        self.onDismiss = onDismiss
         self.completion = completion
         self.inputSection = inputSection
         self.sectionPosition = sectionPosition
@@ -84,6 +85,8 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
         timerSheetVC.section = inputSection
         timerSheetVC.sectionPosition = sectionPosition
         timerSheetVC.completion = completion
+        timerSheetVC.onDismiss = onDismiss
+
         
         navigationController?.pushViewController(timerSheetVC, animated: false)
     }
@@ -94,6 +97,8 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
         soundSheetVC.section = inputSection
         soundSheetVC.sectionPosition = sectionPosition
         soundSheetVC.completion = completion
+        soundSheetVC.onDismiss = onDismiss
+
         soundSheetVC.title = "Sound Bowl".localized()
         
         navigationController?.pushViewController(soundSheetVC, animated: false)
@@ -105,6 +110,8 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
         soundSheetVC.section = inputSection
         soundSheetVC.sectionPosition = sectionPosition
         soundSheetVC.completion = completion
+        soundSheetVC.onDismiss = onDismiss
+
         soundSheetVC.title = "Background Music".localized()
 
         navigationController?.pushViewController(soundSheetVC, animated: false)
