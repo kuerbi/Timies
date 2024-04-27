@@ -51,7 +51,4 @@ class MoodRepository {
         Mood2(id: 15, name: "Relaxed", emoticon: "😌"),
         Mood2(id: 16, name: "Serene", emoticon: "🌿")
     ]
-    
-
-
 }

@@ -30,15 +30,9 @@ class SectionSheetViewController: SheetViewController {
         preferredContentSize.height = 300
     }
     
-    override func viewDidDisappear(_ animated: Bool) {
-        super.viewDidDisappear(animated)
-
-        completion?(section, sectionPosition)
-    }
-    
     func setupNavigation() {
         let backItem = UIBarButtonItem()
-        backItem.title = ""
+        backItem.title = nil
         
         let doneItem = UIBarButtonItem(title: "Done".localized(), style: .plain, target: self, action: #selector(doneItemTapped))
         
@@ -47,6 +41,7 @@ class SectionSheetViewController: SheetViewController {
     }
     
     @objc func doneItemTapped() {
+        completion?(section, sectionPosition)
         dismiss(animated: true)
     }
 }
