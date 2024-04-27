@@ -24,7 +24,7 @@ class GeneralCell: UITableViewCell {
         
         // Initialization code
         layer.masksToBounds = false
-        layer.cornerRadius = 16.0
+        layer.cornerRadius = K.cornerRadius
         
         clipsToBounds = false
         layer.isOpaque = true
@@ -33,7 +33,7 @@ class GeneralCell: UITableViewCell {
         layer.applyDefaultShadow()
         layer.masksToBounds = false
         
-        contentView.layer.cornerRadius = 16.0
+        contentView.layer.cornerRadius = K.cornerRadius
         
         defaultTextColor = titleTextField.textColor
         

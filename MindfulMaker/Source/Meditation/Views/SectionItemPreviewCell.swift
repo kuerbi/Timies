@@ -14,9 +14,7 @@ final class SectionItemPreviewCell: UITableViewCell {
     @IBOutlet weak var titleLabel: UILabel!
     @IBOutlet weak var valueLabel: UILabel!
     @IBOutlet weak var actionButton: UIButton!
-    
-    private let cornerRadius = 16.0
-        
+            
     var defaultTextColor: UIColor?
         
     var section: MeditationSection!
@@ -107,7 +105,7 @@ final class SectionItemPreviewCell: UITableViewCell {
     }
       
     func applyDesignForFirstCell() {
-        let maskPath = UIBezierPath(roundedRect: bounds, byRoundingCorners: [.topLeft, .topRight], cornerRadii: CGSize(width: cornerRadius, height: cornerRadius))
+        let maskPath = UIBezierPath(roundedRect: bounds, byRoundingCorners: [.topLeft, .topRight], cornerRadii: CGSize(width: K.cornerRadius, height: K.cornerRadius))
 
         let maskLayer = CAShapeLayer()
         maskLayer.path = maskPath.cgPath
@@ -118,8 +116,8 @@ final class SectionItemPreviewCell: UITableViewCell {
     func applyDesignForLastCell() {
         layer.applyDefaultShadow()
 
-        layer.cornerRadius = cornerRadius
-        contentView.layer.cornerRadius = cornerRadius
+        layer.cornerRadius = K.cornerRadius
+        contentView.layer.cornerRadius = K.cornerRadius
         layer.maskedCorners = [.layerMinXMaxYCorner, .layerMaxXMaxYCorner]
         contentView.layer.maskedCorners = layer.maskedCorners
     }
@@ -127,7 +125,7 @@ final class SectionItemPreviewCell: UITableViewCell {
     func applyDesignForOnlyOneCell() {
         layer.applyDefaultShadow()
 
-        layer.cornerRadius = cornerRadius
-        contentView.layer.cornerRadius = cornerRadius
+        layer.cornerRadius = K.cornerRadius
+        contentView.layer.cornerRadius = K.cornerRadius
     }
 }

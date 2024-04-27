@@ -77,7 +77,7 @@ final class MeditationCell: ButtonCell {
         layer.applyDefaultShadow()
         layer.masksToBounds = false
         
-        contentView.layer.cornerRadius = 16.0
+        contentView.layer.cornerRadius = K.cornerRadius
         
         archiveOptions.isHidden = !isArchivItem
     }

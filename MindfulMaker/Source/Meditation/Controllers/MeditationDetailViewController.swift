@@ -190,7 +190,6 @@ final class MeditationDetailViewController: MasterViewController {
         timiesDataService?.resetTimie()
         
         if isCreatingNew {
-            print("WAS?")
             self.navigationController?.popToRootViewController(animated: true)
         }
         

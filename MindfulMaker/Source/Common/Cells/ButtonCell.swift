@@ -16,7 +16,7 @@ class ButtonCell: UITableViewCell {
         view.frame = contentView.frame
         view.backgroundColor = K.Colors.myWhite
         view.alpha = 0.5
-        view.layer.cornerRadius = 16.0
+        view.layer.cornerRadius = K.cornerRadius
 
         return view
     }()
