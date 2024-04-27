@@ -53,6 +53,12 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
         audioService.stopAll()
     }
     
+    
+    @IBAction func saveSoundTapped(_ sender: UIButton) {
+        completion?(section, sectionPosition)
+        dismiss(animated: true)
+    }
+    
     private func setupTableView() {
         tableView.delegate = self
         tableView.dataSource = self

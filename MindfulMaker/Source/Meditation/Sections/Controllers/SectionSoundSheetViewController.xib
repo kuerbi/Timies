@@ -17,24 +17,40 @@
         </placeholder>
         <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
         <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
-            <rect key="frame" x="0.0" y="0.0" width="375" height="307"/>
+            <rect key="frame" x="0.0" y="0.0" width="375" height="377"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="default" allowsSelectionDuringEditing="YES" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="fs6-Dh-Yfe">
-                    <rect key="frame" x="0.0" y="59" width="375" height="214"/>
-                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                </tableView>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="djc-c7-Rvm">
+                    <rect key="frame" x="0.0" y="59" width="375" height="318"/>
+                    <subviews>
+                        <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="default" allowsSelectionDuringEditing="YES" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="fs6-Dh-Yfe">
+                            <rect key="frame" x="0.0" y="0.0" width="375" height="266"/>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        </tableView>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JfE-Mo-NLq">
+                            <rect key="frame" x="0.0" y="266" width="375" height="52"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="52" id="Y89-Dw-Mg1"/>
+                            </constraints>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" title="Save Sound"/>
+                            <connections>
+                                <action selector="saveSoundTapped:" destination="-1" eventType="touchUpInside" id="ZCW-Og-ArS"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                </stackView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
             <constraints>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="bottom" secondItem="fs6-Dh-Yfe" secondAttribute="bottom" id="2eB-mr-RWi"/>
-                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="fs6-Dh-Yfe" secondAttribute="trailing" id="4U5-xf-JQU"/>
-                <constraint firstItem="fs6-Dh-Yfe" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="QeN-vp-c8G"/>
-                <constraint firstItem="fs6-Dh-Yfe" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="vZm-ne-r8Z"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="djc-c7-Rvm" secondAttribute="trailing" id="8KM-hv-4By"/>
+                <constraint firstItem="djc-c7-Rvm" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="BtV-zG-1Tr"/>
+                <constraint firstItem="djc-c7-Rvm" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="HIg-0E-cQG"/>
+                <constraint firstAttribute="bottom" secondItem="djc-c7-Rvm" secondAttribute="bottom" id="Hfu-yo-Ouv"/>
             </constraints>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
-            <point key="canvasLocation" x="20.610687022900763" y="-127.11267605633803"/>
+            <point key="canvasLocation" x="20.610687022900763" y="-102.46478873239437"/>
         </view>
     </objects>
     <resources>
