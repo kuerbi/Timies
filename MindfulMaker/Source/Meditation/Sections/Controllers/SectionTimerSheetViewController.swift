@@ -15,7 +15,7 @@ class SectionTimerSheetViewController: SectionSheetViewController {
         super.viewDidLoad()
                 
         title = "Timer".localized()
-        preferredContentSize.height = 320.0
+        preferredContentSize.height = 350.0
         
         setupSlider()
         setupTimerView()
@@ -53,8 +53,8 @@ class SectionTimerSheetViewController: SectionSheetViewController {
     private func setupSlider() {
         slider.minimumValue = 60
         slider.maximumValue = K.maxTime
-        slider.minimumTrackTintColor = timerView.strokeColor
-        slider.maximumTrackTintColor = timerView.color
+        slider.maximumTrackTintColor = timerView.strokeColor
+        slider.minimumTrackTintColor = timerView.color
         
         if let duration = section?.duration {
             setSliderValue(value: Float(duration), animated: false)

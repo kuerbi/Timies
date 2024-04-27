@@ -12,7 +12,7 @@
 "8M9-0a-xEr.normalTitle" = "Button";
 
 /* Class = "UILabel"; text = "Section 1"; ObjectID = "jUS-5x-9Qk"; */
-"jUS-5x-9Qk.text" = "Abschnitt 1";
+"jUS-5x-9Qk.text" = "Aktion 1";
 
 /* Class = "UIButton"; configuration.title = "Timer"; ObjectID = "lux-kt-fbE"; */
 "lux-kt-fbE.configuration.title" = "Timer";
@@ -21,7 +21,7 @@
 "lux-kt-fbE.normalTitle" = "Button";
 
 /* Class = "UIButton"; configuration.title = "Delete Section"; ObjectID = "q0o-G8-n43"; */
-"NQF-I9-Yb2.configuration.title" = "Abschnitt löschen";
+"NQF-I9-Yb2.configuration.title" = "Aktion löschen";
 
 "Hj6-Zg-CNd.configuration.title" = "Vorschau abspielen";
 
