@@ -4,6 +4,7 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -20,20 +21,25 @@
             <rect key="frame" x="0.0" y="0.0" width="375" height="377"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="djc-c7-Rvm">
-                    <rect key="frame" x="0.0" y="59" width="375" height="318"/>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="djc-c7-Rvm">
+                    <rect key="frame" x="0.0" y="59" width="375" height="310"/>
                     <subviews>
                         <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="default" allowsSelectionDuringEditing="YES" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="fs6-Dh-Yfe">
-                            <rect key="frame" x="0.0" y="0.0" width="375" height="266"/>
+                            <rect key="frame" x="0.0" y="0.0" width="375" height="250"/>
                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         </tableView>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JfE-Mo-NLq">
-                            <rect key="frame" x="0.0" y="266" width="375" height="52"/>
+                            <rect key="frame" x="0.0" y="258" width="375" height="52"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="52" id="Y89-Dw-Mg1"/>
                             </constraints>
+                            <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <state key="normal" title="Button"/>
-                            <buttonConfiguration key="configuration" style="plain" title="Save Sound"/>
+                            <buttonConfiguration key="configuration" style="plain" title="Save">
+                                <backgroundConfiguration key="background">
+                                    <color key="backgroundColor" name="MyGreen"/>
+                                </backgroundConfiguration>
+                            </buttonConfiguration>
                             <connections>
                                 <action selector="saveSoundTapped:" destination="-1" eventType="touchUpInside" id="ZCW-Og-ArS"/>
                             </connections>
@@ -47,13 +53,16 @@
                 <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="djc-c7-Rvm" secondAttribute="trailing" id="8KM-hv-4By"/>
                 <constraint firstItem="djc-c7-Rvm" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="BtV-zG-1Tr"/>
                 <constraint firstItem="djc-c7-Rvm" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="HIg-0E-cQG"/>
-                <constraint firstAttribute="bottom" secondItem="djc-c7-Rvm" secondAttribute="bottom" id="Hfu-yo-Ouv"/>
+                <constraint firstAttribute="bottom" secondItem="djc-c7-Rvm" secondAttribute="bottom" constant="8" id="Hfu-yo-Ouv"/>
             </constraints>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
             <point key="canvasLocation" x="20.610687022900763" y="-102.46478873239437"/>
         </view>
     </objects>
     <resources>
+        <namedColor name="MyGreen">
+            <color red="0.19599999487400055" green="0.72899997234344482" blue="0.48199999332427979" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

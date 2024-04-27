@@ -31,12 +31,9 @@ class SectionSheetViewController: SheetViewController {
     }
     
     func setupNavigation() {
-        let backItem = UIBarButtonItem()
-        backItem.title = nil
-        
         let doneItem = UIBarButtonItem(title: "Done".localized(), style: .plain, target: self, action: #selector(doneItemTapped))
         
-        navigationItem.backBarButtonItem = backItem
+        navigationItem.backButtonTitle = "HALLO"
         navigationItem.rightBarButtonItem = doneItem
     }
     

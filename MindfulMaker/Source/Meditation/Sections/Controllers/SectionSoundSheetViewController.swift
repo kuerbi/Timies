@@ -21,6 +21,8 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        preferredContentSize.height = 360
                 
         audioService = SwinjectStoryboard.defaultContainer.resolve(AudioService.self)!
         
