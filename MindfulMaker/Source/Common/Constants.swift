@@ -40,12 +40,12 @@ struct K {
     
     struct Features {
         #if RELEASE
-            static let maxHistory = 14
-            static let minSessionsBeforeSeePremium = 10
+            static let maxHistory = 30
+            static let minSessionsBeforeSeePremium = 30
             static let maxMeditationDuration = 60 * 30
         #else
-            static let maxHistory = 7
-            static let minSessionsBeforeSeePremium = 3
+            static let maxHistory = 30
+            static let minSessionsBeforeSeePremium = 30
             static let maxMeditationDuration = 60 * 30
         #endif
     }
@@ -60,7 +60,6 @@ struct K {
         static let note = UIColor(named: "Note")!
         static let timeViewColor = UIColor(named: "MyBlack")!
         static let timeViewTintColor = tintColor
-
     }
     
     struct UserDefaults {
@@ -77,7 +76,6 @@ struct K {
         static let preloading = "Preloading"
     }
 
-    
     struct Segues {
         static let goToMeditation = "GoToMeditation"
         static let goToMeditationDetail = "GoToMeditationDetail"

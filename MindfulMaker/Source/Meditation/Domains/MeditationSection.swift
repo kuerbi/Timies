@@ -131,19 +131,19 @@ struct MeditationSection: Equatable {
     var title: String {
         switch type {
             case .pause:
-                return "Start Pause:".localized()
+                return "Start Pause".localized()
             case .timer:
-                return "Start Timer:".localized()
+                return "Start Timer".localized()
             case .sound:
-                return "Play Sound:".localized()
+                return "Play Sound".localized()
             case .music:
-                return "Play Music:".localized()
+                return "Play Music".localized()
             case .picture:
-                return "Show Picture:".localized()
+                return "Show Picture".localized()
             case .affirmation:
-                return "Play Affirmation:".localized()
+                return "Play Affirmation".localized()
             case .guide:
-                return "Play Guide:".localized()
+                return "Play Guide".localized()
         }
     }
     
