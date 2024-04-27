@@ -31,17 +31,11 @@ class SectionSheetViewController: SheetViewController {
     }
     
     func setupNavigation() {
-//        let doneItem = UIBarButtonItem(title: "Done".localized(), style: .plain, target: self, action: #selector(doneItemTapped))
-        
         navigationItem.leftBarButtonItem = nil
         navigationItem.backBarButtonItem = nil
         
-        navigationItem.backButtonTitle = "HALLO"
-//        navigationItem.rightBarButtonItem = doneItem
+        navigationController?.navigationItem.leftBarButtonItem = nil
+        navigationController?.navigationItem.backBarButtonItem = nil
+        navigationController?.navigationItem.backButtonTitle = "j"
     }
-    
-//    @objc func doneItemTapped() {
-//        completion?(section, sectionPosition)
-//        dismiss(animated: true)
-//    }
 }

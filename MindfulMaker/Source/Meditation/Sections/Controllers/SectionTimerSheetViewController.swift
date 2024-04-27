@@ -57,13 +57,14 @@ class SectionTimerSheetViewController: SectionSheetViewController {
         slider.minimumTrackTintColor = timerView.strokeColor
         slider.maximumTrackTintColor = timerView.color
         
-        
-        
         if let duration = section?.duration {
-            slider.value = Float(duration)
+            setSliderValue(value: Float(duration), animated: false)
+        } else {
+            setSliderValue(value: 0, animated: false)
         }
         
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
+        
         slider.addGestureRecognizer(tapGesture)
     }
     
