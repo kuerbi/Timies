@@ -68,6 +68,7 @@ final class MeditationDetailViewController: MasterViewController {
         
         if isCreatingNew {
             timiesDataService?.meditation = Meditation.empty()
+            setEditing(true, animated: false)
         }
         
         previewPauseButton.setImage(UIImage(systemName: isPreviewMusicPaused ? "play.circle": "pause.circle"), for: .normal)
@@ -188,12 +189,13 @@ final class MeditationDetailViewController: MasterViewController {
     private func cancelChanges() {
         timiesDataService?.resetTimie()
         
-        self.setEditing(false)
-        self.reloadData()
-
-        if self.isCreatingNew {
-            self.navigationController?.popViewController(animated: true)
+        if isCreatingNew {
+            print("WAS?")
+            self.navigationController?.popToRootViewController(animated: true)
         }
+        
+        setEditing(false)
+        reloadData()
     }
     
     @objc func cancelButtonPressed() {

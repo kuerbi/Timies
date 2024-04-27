@@ -104,8 +104,6 @@ final class MeditationOverviewViewController: MasterViewController {
         else if (segue.identifier == K.Segues.goToMeditationCreate) {
             let vc = segue.destination as! MeditationDetailViewController
             
-            container.resolve(MeditationService.self)?.meditation = Meditation.empty()
-
             vc.meditationService = container.resolve(MeditationService.self)!
             
             vc.isCreatingNew = true
