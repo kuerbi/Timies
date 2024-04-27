@@ -38,31 +38,31 @@ class HistoryViewController: UIViewController {
         setupTableView()
         
         #if DEBUG
-        sessionRepository.deleteAll()
-        
-        let startDate = Date.date(day: 1, month: 4, year: 2024)
-        let days = 20
-        
-        let moods = [4,4,3,3,2,2,2,3,3,3,3,2,2,2,2,2,2,2,2,2,2]
-        
-        var meditationSession: MeditationSession?
-        
-        for i in 0...days {
-            meditationSession = MeditationSession(
-                meditationId: "0",
-                name: "Good Morning".localized(),
-                startDate: startDate!.addDays(-i),
-                endDate: Date(),
-                duration: 60 * 10,
-                mood: moods[i % moods.count],
-                notes: [],
-                numPaused: 0,
-                canceled: false,
-                canceledReason: ""
-            )
-            
-            sessionRepository.save(meditationSession: meditationSession)
-        }
+//        sessionRepository.deleteAll()
+//        
+//        let startDate = Date.date(day: 1, month: 4, year: 2024)
+//        let days = 20
+//        
+//        let moods = [4,4,3,3,2,2,2,3,3,3,3,2,2,2,2,2,2,2,2,2,2]
+//        
+//        var meditationSession: MeditationSession?
+//        
+//        for i in 0...days {
+//            meditationSession = MeditationSession(
+//                meditationId: "0",
+//                name: "Good Morning".localized(),
+//                startDate: startDate!.addDays(-i),
+//                endDate: Date(),
+//                duration: 60 * 10,
+//                mood: moods[i % moods.count],
+//                notes: [],
+//                numPaused: 0,
+//                canceled: false,
+//                canceledReason: ""
+//            )
+//            
+//            sessionRepository.save(meditationSession: meditationSession)
+//        }
 #endif
 
         

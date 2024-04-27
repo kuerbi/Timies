@@ -7,7 +7,7 @@
 
 import UIKit
 
-final class MeditationCell: UITableViewCell {
+final class MeditationCell: ButtonCell {
     static let height: CGFloat = 100
     
     @IBOutlet weak var titleLabel: UILabel!
@@ -46,6 +46,10 @@ final class MeditationCell: UITableViewCell {
  
     }
     
+    override func setSelected(_ selected: Bool, animated: Bool) {
+        super.setSelected(selected, animated: animated)
+        print(selected)
+    }
     
     @IBAction private func unarchiveButtonPressed(_ sender: UIButton) {
         unarchiveButtonWasPressed()

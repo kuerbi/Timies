@@ -164,6 +164,7 @@
 		4CAE0A982BC00D8100B1E968 /* rainy-day-in-town-with-birds-singing-194011.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 4CAE0A872BC00D8100B1E968 /* rainy-day-in-town-with-birds-singing-194011.mp3 */; };
 		4CB027252BC9216200B37131 /* SessionRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB027242BC9216200B37131 /* SessionRepository.swift */; };
 		4CB027272BC9217400B37131 /* SessionRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB027262BC9217400B37131 /* SessionRepositoryImpl.swift */; };
+		4CB0B8662BDD661F0037E5F0 /* ButtonCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB0B8652BDD661F0037E5F0 /* ButtonCell.swift */; };
 		4CC262212BC96B7700B3286A /* NoteViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC2621F2BC96B7700B3286A /* NoteViewController.swift */; };
 		4CC8EA832BC57AA500FCA3FF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4CC8EA822BC57AA500FCA3FF /* PrivacyInfo.xcprivacy */; };
 		4CCF08192BD5570C00F2EB10 /* SoundBowlSoundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CCF08182BD5570C00F2EB10 /* SoundBowlSoundService.swift */; };
@@ -418,6 +419,7 @@
 		4CAE0A872BC00D8100B1E968 /* rainy-day-in-town-with-birds-singing-194011.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "rainy-day-in-town-with-birds-singing-194011.mp3"; sourceTree = "<group>"; };
 		4CB027242BC9216200B37131 /* SessionRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRepository.swift; sourceTree = "<group>"; };
 		4CB027262BC9217400B37131 /* SessionRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRepositoryImpl.swift; sourceTree = "<group>"; };
+		4CB0B8652BDD661F0037E5F0 /* ButtonCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonCell.swift; sourceTree = "<group>"; };
 		4CC2621F2BC96B7700B3286A /* NoteViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteViewController.swift; sourceTree = "<group>"; };
 		4CC8EA822BC57AA500FCA3FF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		4CCF08182BD5570C00F2EB10 /* SoundBowlSoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBowlSoundService.swift; sourceTree = "<group>"; };
@@ -578,6 +580,7 @@
 		4C30C3DB2BD39FD700AE9793 /* Cells */ = {
 			isa = PBXGroup;
 			children = (
+				4CB0B8652BDD661F0037E5F0 /* ButtonCell.swift */,
 				4C7BD73B2B35AC2E009316B6 /* LinkViewCell.swift */,
 				4C7BD73E2B35AC2F009316B6 /* LinkViewCell.xib */,
 			);
@@ -1598,6 +1601,7 @@
 				4CFB723B2BCA55C300FA2335 /* Note.swift in Sources */,
 				4CF895C62A4EC2C500D25774 /* MeditationStats.swift in Sources */,
 				4C6CC2932A56F8A800FF689B /* GeneralCell.swift in Sources */,
+				4CB0B8662BDD661F0037E5F0 /* ButtonCell.swift in Sources */,
 				4C66BC062BCE62E2006CA726 /* WhatsNewViewController.swift in Sources */,
 				4CFFC03A2A508C9100872DE7 /* UIView+Extension.swift in Sources */,
 				4CFD7E762A4D76F500DC230D /* MeditationSectionDTO.swift in Sources */,
