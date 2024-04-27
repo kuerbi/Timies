@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
-    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
         <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -56,14 +57,14 @@
                                     </label>
                                 </subviews>
                             </stackView>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="S2M-vf-J1v" userLabel="editMeditationButton">
-                                <rect key="frame" x="139.66666666666666" y="70.666666666666671" width="64.333333333333343" height="70.000000000000014"/>
-                                <color key="tintColor" name="TintColor"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="S2M-vf-J1v" userLabel="Gong">
+                                <rect key="frame" x="139.66666666666666" y="73.666666666666671" width="64" height="64.000000000000014"/>
+                                <color key="tintColor" systemColor="systemOrangeColor"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain">
-                                    <imageReference key="image" image="pencil.circle" catalog="system" symbolScale="large"/>
-                                    <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="32" scale="large"/>
-                                    <directionalEdgeInsets key="contentInsets" top="16" leading="16" bottom="16" trailing="0.0"/>
+                                    <imageReference key="image" image="Gong" symbolScale="large"/>
+                                    <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage"/>
+                                    <directionalEdgeInsets key="contentInsets" top="0.0" leading="0.0" bottom="0.0" trailing="0.0"/>
                                 </buttonConfiguration>
                                 <connections>
                                     <action selector="editMeditationTouchUpInside:" destination="KGk-i7-Jjw" eventType="touchUpInside" id="1vQ-Pj-aap"/>
@@ -128,19 +129,19 @@
                 <outlet property="archiveOptions" destination="RTs-6o-dv8" id="Got-hr-0oi"/>
                 <outlet property="deleteButton" destination="8FI-3a-SCZ" id="Lfp-qy-S3G"/>
                 <outlet property="durationLabel" destination="rYT-lT-ELA" id="Urv-VN-QF2"/>
-                <outlet property="editMeditationButton" destination="S2M-vf-J1v" id="1J7-1D-cZq"/>
                 <outlet property="indicatorImage" destination="5My-FC-Xt9" id="QIS-wI-VZY"/>
+                <outlet property="startMeditationButton" destination="S2M-vf-J1v" id="1J7-1D-cZq"/>
                 <outlet property="subtitleLabel" destination="AwE-95-pj7" id="VmP-sl-2mP"/>
                 <outlet property="titleLabel" destination="BXR-gO-SPt" id="zFr-rb-EhB"/>
                 <outlet property="unarchiveButton" destination="o3h-6S-rBa" id="QW8-WZ-3BJ"/>
             </connections>
-            <point key="canvasLocation" x="92" y="85"/>
+            <point key="canvasLocation" x="91.603053435114504" y="84.859154929577471"/>
         </tableViewCell>
     </objects>
     <resources>
+        <image name="Gong" width="64" height="64"/>
         <image name="archivebox.circle" catalog="system" width="128" height="123"/>
         <image name="chevron.right" catalog="system" width="97" height="128"/>
-        <image name="pencil.circle" catalog="system" width="128" height="123"/>
         <image name="trash.circle" catalog="system" width="128" height="123"/>
         <namedColor name="MyBlack">
             <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
@@ -148,8 +149,8 @@
         <namedColor name="MyWhite">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
-        <namedColor name="TintColor">
-            <color red="0.3449999988079071" green="0.33700001239776611" blue="0.83899998664855957" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-        </namedColor>
+        <systemColor name="systemOrangeColor">
+            <color red="1" green="0.58431372550000005" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
     </resources>
 </document>

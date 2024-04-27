@@ -61,9 +61,7 @@ final class MeditationDetailViewController: MasterViewController {
         navigationController?.interactivePopGestureRecognizer?.isEnabled = true
                 
         isPreviewMusicPaused = UserDefaults.standard.bool(forKey: K.UserDefaults.previewMusicPaused)
-                
-        setEditing(true)
-
+        
         if isCreatingNew {
             timiesDataService?.meditation = Meditation.empty()
         }

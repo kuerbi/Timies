@@ -17,15 +17,15 @@ final class MeditationCell: UITableViewCell {
     @IBOutlet weak var archiveOptions: UIStackView!
     @IBOutlet weak var deleteButton: UIButton!
     @IBOutlet weak var unarchiveButton: UIButton!
-    @IBOutlet weak var editMeditationButton: UIButton!
+    @IBOutlet weak var startMeditationButton: UIButton!
     
     var deleteButtonWasPressed: (() -> Void) = {}
     var unarchiveButtonWasPressed: (() -> Void) = {}
-    var didTapOnMeditationEdit: (() -> Void)?
+    var didTapOnGong: (() -> Void)?
 
     var isArchivItem: Bool = false {
         didSet {
-            self.editMeditationButton.isHidden = isArchivItem
+            self.startMeditationButton.isHidden = isArchivItem
         }
     }
         
@@ -43,7 +43,9 @@ final class MeditationCell: UITableViewCell {
     
     override func awakeFromNib() {
         super.awakeFromNib()
-        
+    
+        startMeditationButton.setImage(UIImage(named: "Gong-Highlighted"), for: .highlighted)
+        startMeditationButton.setImage(UIImage(named: "Gong"), for: .normal)
     }
     
     
@@ -58,7 +60,7 @@ final class MeditationCell: UITableViewCell {
     
         
     @IBAction func editMeditationTouchUpInside(_ sender: UIButton) {
-        didTapOnMeditationEdit?()
+        didTapOnGong?()
     }
     
     override func layoutSubviews() {
