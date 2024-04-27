@@ -45,12 +45,7 @@ final class MeditationCell: ButtonCell {
         super.awakeFromNib()
  
     }
-    
-    override func setSelected(_ selected: Bool, animated: Bool) {
-        super.setSelected(selected, animated: animated)
-        print(selected)
-    }
-    
+        
     @IBAction private func unarchiveButtonPressed(_ sender: UIButton) {
         unarchiveButtonWasPressed()
     }
@@ -60,7 +55,6 @@ final class MeditationCell: ButtonCell {
         deleteButtonWasPressed()
     }
     
-        
     @IBAction func editMeditationTouchUpInside(_ sender: UIButton) {
         didTapOnGong?()
     }
