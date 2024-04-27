@@ -21,7 +21,7 @@
             <rect key="frame" x="0.0" y="0.0" width="375" height="377"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="djc-c7-Rvm">
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="djc-c7-Rvm">
                     <rect key="frame" x="0.0" y="59" width="375" height="310"/>
                     <subviews>
                         <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="default" allowsSelectionDuringEditing="YES" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="fs6-Dh-Yfe">
@@ -29,7 +29,7 @@
                             <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         </tableView>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JfE-Mo-NLq">
-                            <rect key="frame" x="0.0" y="258" width="375" height="52"/>
+                            <rect key="frame" x="16" y="258" width="343" height="52"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="52" id="Y89-Dw-Mg1"/>
                             </constraints>
@@ -45,6 +45,12 @@
                             </connections>
                         </button>
                     </subviews>
+                    <constraints>
+                        <constraint firstItem="fs6-Dh-Yfe" firstAttribute="leading" secondItem="djc-c7-Rvm" secondAttribute="leading" id="8ai-57-hi1"/>
+                        <constraint firstAttribute="trailing" secondItem="JfE-Mo-NLq" secondAttribute="trailing" constant="16" id="JCT-Qt-vuw"/>
+                        <constraint firstItem="JfE-Mo-NLq" firstAttribute="leading" secondItem="djc-c7-Rvm" secondAttribute="leading" constant="16" id="T54-hE-iWV"/>
+                        <constraint firstAttribute="trailing" secondItem="fs6-Dh-Yfe" secondAttribute="trailing" id="jnR-sb-UVa"/>
+                    </constraints>
                 </stackView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>

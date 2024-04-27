@@ -27,18 +27,21 @@ class SectionSheetViewController: SheetViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        preferredContentSize.height = 300
+        preferredContentSize.height = 320
     }
     
     func setupNavigation() {
-        let doneItem = UIBarButtonItem(title: "Done".localized(), style: .plain, target: self, action: #selector(doneItemTapped))
+//        let doneItem = UIBarButtonItem(title: "Done".localized(), style: .plain, target: self, action: #selector(doneItemTapped))
+        
+        navigationItem.leftBarButtonItem = nil
+        navigationItem.backBarButtonItem = nil
         
         navigationItem.backButtonTitle = "HALLO"
-        navigationItem.rightBarButtonItem = doneItem
+//        navigationItem.rightBarButtonItem = doneItem
     }
     
-    @objc func doneItemTapped() {
-        completion?(section, sectionPosition)
-        dismiss(animated: true)
-    }
+//    @objc func doneItemTapped() {
+//        completion?(section, sectionPosition)
+//        dismiss(animated: true)
+//    }
 }
