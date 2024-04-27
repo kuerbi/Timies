@@ -22,7 +22,6 @@
 		4C30C3D52BD39DE700AE9793 /* SectionOverviewSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C30C3D22BD39DE600AE9793 /* SectionOverviewSheetViewController.swift */; };
 		4C30C3D92BD39F4A00AE9793 /* SectionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C30C3D82BD39F4A00AE9793 /* SectionCell.xib */; };
 		4C30C3DA2BD39F4A00AE9793 /* SectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C30C3D72BD39F4A00AE9793 /* SectionCell.swift */; };
-		4C30C3DF2BD3A5EC00AE9793 /* SectionTimerSheetViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C30C3DE2BD3A5EC00AE9793 /* SectionTimerSheetViewController.xib */; };
 		4C30C3E02BD3A5EC00AE9793 /* SectionTimerSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C30C3DD2BD3A5EC00AE9793 /* SectionTimerSheetViewController.swift */; };
 		4C30C3E42BD3B35300AE9793 /* SectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C30C3E32BD3B35300AE9793 /* SectionService.swift */; };
 		4C373DAE2A555B8100F3BAB8 /* SeshAlertViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C373DAC2A555B8100F3BAB8 /* SeshAlertViewController.swift */; };
@@ -39,7 +38,6 @@
 		4C4714102A52AFE40005428B /* SectionChangerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C47140F2A52AFE40005428B /* SectionChangerView.swift */; };
 		4C4714122A52B2160005428B /* SectionChangerTimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4714112A52B2160005428B /* SectionChangerTimerView.swift */; };
 		4C4714142A52B2550005428B /* SectionChangerSoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4714132A52B2550005428B /* SectionChangerSoundView.swift */; };
-		4C475D2A2BD3D4B8006C021D /* SectionSoundSheetViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4C475D292BD3D4B8006C021D /* SectionSoundSheetViewController.xib */; };
 		4C475D2B2BD3D4B8006C021D /* SectionSoundSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D282BD3D4B8006C021D /* SectionSoundSheetViewController.swift */; };
 		4C475D2F2BD3D545006C021D /* SectionSheetViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D2C2BD3D545006C021D /* SectionSheetViewController.swift */; };
 		4C475D312BD3EAB5006C021D /* SectionSoundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C475D302BD3EAB5006C021D /* SectionSoundService.swift */; };
@@ -165,6 +163,8 @@
 		4CB027252BC9216200B37131 /* SessionRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB027242BC9216200B37131 /* SessionRepository.swift */; };
 		4CB027272BC9217400B37131 /* SessionRepositoryImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB027262BC9217400B37131 /* SessionRepositoryImpl.swift */; };
 		4CB0B8662BDD661F0037E5F0 /* ButtonCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB0B8652BDD661F0037E5F0 /* ButtonCell.swift */; };
+		4CB0B8692BDD6D8C0037E5F0 /* SectionSoundSheetViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CB0B8682BDD6D8C0037E5F0 /* SectionSoundSheetViewController.xib */; };
+		4CB0B86D2BDD6DA40037E5F0 /* SectionTimerSheetViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CB0B86C2BDD6DA40037E5F0 /* SectionTimerSheetViewController.xib */; };
 		4CC262212BC96B7700B3286A /* NoteViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC2621F2BC96B7700B3286A /* NoteViewController.swift */; };
 		4CC8EA832BC57AA500FCA3FF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4CC8EA822BC57AA500FCA3FF /* PrivacyInfo.xcprivacy */; };
 		4CCF08192BD5570C00F2EB10 /* SoundBowlSoundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CCF08182BD5570C00F2EB10 /* SoundBowlSoundService.swift */; };
@@ -260,7 +260,6 @@
 		4C30C3D72BD39F4A00AE9793 /* SectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionCell.swift; sourceTree = "<group>"; };
 		4C30C3D82BD39F4A00AE9793 /* SectionCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionCell.xib; sourceTree = "<group>"; };
 		4C30C3DD2BD3A5EC00AE9793 /* SectionTimerSheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionTimerSheetViewController.swift; sourceTree = "<group>"; };
-		4C30C3DE2BD3A5EC00AE9793 /* SectionTimerSheetViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionTimerSheetViewController.xib; sourceTree = "<group>"; };
 		4C30C3E32BD3B35300AE9793 /* SectionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionService.swift; sourceTree = "<group>"; };
 		4C373DAC2A555B8100F3BAB8 /* SeshAlertViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SeshAlertViewController.swift; sourceTree = "<group>"; };
 		4C373DB32A55694900F3BAB8 /* SettingsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
@@ -277,7 +276,6 @@
 		4C4714112A52B2160005428B /* SectionChangerTimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionChangerTimerView.swift; sourceTree = "<group>"; };
 		4C4714132A52B2550005428B /* SectionChangerSoundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionChangerSoundView.swift; sourceTree = "<group>"; };
 		4C475D282BD3D4B8006C021D /* SectionSoundSheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionSoundSheetViewController.swift; sourceTree = "<group>"; };
-		4C475D292BD3D4B8006C021D /* SectionSoundSheetViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SectionSoundSheetViewController.xib; sourceTree = "<group>"; };
 		4C475D2C2BD3D545006C021D /* SectionSheetViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionSheetViewController.swift; sourceTree = "<group>"; };
 		4C475D302BD3EAB5006C021D /* SectionSoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionSoundService.swift; sourceTree = "<group>"; };
 		4C475D332BD3F38F006C021D /* Audio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audio.swift; sourceTree = "<group>"; };
@@ -420,6 +418,10 @@
 		4CB027242BC9216200B37131 /* SessionRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRepository.swift; sourceTree = "<group>"; };
 		4CB027262BC9217400B37131 /* SessionRepositoryImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRepositoryImpl.swift; sourceTree = "<group>"; };
 		4CB0B8652BDD661F0037E5F0 /* ButtonCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonCell.swift; sourceTree = "<group>"; };
+		4CB0B8672BDD6D8C0037E5F0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/SectionSoundSheetViewController.xib; sourceTree = "<group>"; };
+		4CB0B86A2BDD6D8C0037E5F0 /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = mul; path = mul.lproj/SectionSoundSheetViewController.xcstrings; sourceTree = "<group>"; };
+		4CB0B86B2BDD6DA40037E5F0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/SectionTimerSheetViewController.xib; sourceTree = "<group>"; };
+		4CB0B86E2BDD6DA40037E5F0 /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = mul; path = mul.lproj/SectionTimerSheetViewController.xcstrings; sourceTree = "<group>"; };
 		4CC2621F2BC96B7700B3286A /* NoteViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteViewController.swift; sourceTree = "<group>"; };
 		4CC8EA822BC57AA500FCA3FF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		4CCF08182BD5570C00F2EB10 /* SoundBowlSoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBowlSoundService.swift; sourceTree = "<group>"; };
@@ -604,9 +606,9 @@
 				4C30C3D32BD39DE600AE9793 /* SectionOverviewSheetViewController.xib */,
 				4C475D2C2BD3D545006C021D /* SectionSheetViewController.swift */,
 				4C30C3DD2BD3A5EC00AE9793 /* SectionTimerSheetViewController.swift */,
-				4C30C3DE2BD3A5EC00AE9793 /* SectionTimerSheetViewController.xib */,
+				4CB0B86C2BDD6DA40037E5F0 /* SectionTimerSheetViewController.xib */,
 				4C475D282BD3D4B8006C021D /* SectionSoundSheetViewController.swift */,
-				4C475D292BD3D4B8006C021D /* SectionSoundSheetViewController.xib */,
+				4CB0B8682BDD6D8C0037E5F0 /* SectionSoundSheetViewController.xib */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -1511,7 +1513,7 @@
 				4C8FAE0C2A39C2C0000FBFE0 /* LaunchScreen.storyboard in Resources */,
 				4C99ECB32A55AD1D002FC0AC /* YesNoDialogViewController.xib in Resources */,
 				4C7BD7432B35AC2F009316B6 /* SettingsSwitchViewCell.xib in Resources */,
-				4C30C3DF2BD3A5EC00AE9793 /* SectionTimerSheetViewController.xib in Resources */,
+				4CB0B86D2BDD6DA40037E5F0 /* SectionTimerSheetViewController.xib in Resources */,
 				4CAE0A8D2BC00D8100B1E968 /* deep-meditation-bell-hit-heart-chakra-4-186970.mp3 in Resources */,
 				4CAE0A8C2BC00D8100B1E968 /* zen-gong-199844.mp3 in Resources */,
 				4CAE0A8F2BC00D8100B1E968 /* deep-meditation-192828.mp3 in Resources */,
@@ -1531,7 +1533,7 @@
 				4C7B8A0D2BCD03A20040E075 /* MoodViewController.xib in Resources */,
 				4CAE0A982BC00D8100B1E968 /* rainy-day-in-town-with-birds-singing-194011.mp3 in Resources */,
 				4C99EC842A559119002FC0AC /* Localizable.strings in Resources */,
-				4C475D2A2BD3D4B8006C021D /* SectionSoundSheetViewController.xib in Resources */,
+				4CB0B8692BDD6D8C0037E5F0 /* SectionSoundSheetViewController.xib in Resources */,
 				4CFF8D6A2BC17EAF003ABD3D /* licenses.html in Resources */,
 				4C99ECA52A55AAD7002FC0AC /* ReasonsBoxViewController.xib in Resources */,
 				4C99EC9D2A559CF0002FC0AC /* StatsCell.xib in Resources */,
@@ -1872,6 +1874,24 @@
 				4C99ECC72A55B15C002FC0AC /* en */,
 			);
 			name = SectionItemAdd.xib;
+			sourceTree = "<group>";
+		};
+		4CB0B8682BDD6D8C0037E5F0 /* SectionSoundSheetViewController.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				4CB0B8672BDD6D8C0037E5F0 /* Base */,
+				4CB0B86A2BDD6D8C0037E5F0 /* mul */,
+			);
+			name = SectionSoundSheetViewController.xib;
+			sourceTree = "<group>";
+		};
+		4CB0B86C2BDD6DA40037E5F0 /* SectionTimerSheetViewController.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				4CB0B86B2BDD6DA40037E5F0 /* Base */,
+				4CB0B86E2BDD6DA40037E5F0 /* mul */,
+			);
+			name = SectionTimerSheetViewController.xib;
 			sourceTree = "<group>";
 		};
 		4CD5768A2BD01DAF000969DD /* BuyPremiumDialogViewController.xib */ = {
