@@ -17,8 +17,8 @@ class SectionTimerSheetViewController: SectionSheetViewController {
         title = "Timer".localized()
         preferredContentSize.height = 320.0
         
-        setupTimerView()
         setupSlider()
+        setupTimerView()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -30,7 +30,6 @@ class SectionTimerSheetViewController: SectionSheetViewController {
         setSliderValue(value: sender.value, animated: false)
     }
     
-    
     @IBAction func saveButtonTapped(_ sender: UIButton) {
         completion?(section, sectionPosition)
         dismiss(animated: true)
@@ -40,7 +39,7 @@ class SectionTimerSheetViewController: SectionSheetViewController {
         let step: Float = 60
         let duration = round(value / step) * step
         
-        timerView.seconds = max(60, Int(duration))
+        timerView.seconds = Int(duration)
         section = MeditationSection.timer(duration: Int(duration))
         
         slider.setValue(duration, animated: animated)
@@ -52,7 +51,7 @@ class SectionTimerSheetViewController: SectionSheetViewController {
     }
     
     private func setupSlider() {
-        slider.minimumValue = 0
+        slider.minimumValue = 60
         slider.maximumValue = K.maxTime
         slider.minimumTrackTintColor = timerView.strokeColor
         slider.maximumTrackTintColor = timerView.color
@@ -60,7 +59,7 @@ class SectionTimerSheetViewController: SectionSheetViewController {
         if let duration = section?.duration {
             setSliderValue(value: Float(duration), animated: false)
         } else {
-            setSliderValue(value: 0, animated: false)
+            section = MeditationSection.timer(duration: 60)
         }
         
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
