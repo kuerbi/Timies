@@ -573,7 +573,7 @@
     },
     "OHD-FH-gHt.configuration.title" : {
       "comment" : "Class = \"UIButton\"; configuration.title = \"Start\"; ObjectID = \"OHD-FH-gHt\";",
-      "extractionState" : "extracted_with_value",
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -585,18 +585,6 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Start"
-          }
-        }
-      }
-    },
-    "OHD-FH-gHt.normalTitle" : {
-      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"OHD-FH-gHt\";",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Button"
           }
         }
       }

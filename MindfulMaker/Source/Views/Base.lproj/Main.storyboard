@@ -153,18 +153,17 @@
                                     <action selector="previewPauseButtonPressed:" destination="BEJ-HY-tYW" eventType="touchUpInside" id="NvB-LW-fex"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OHD-FH-gHt" userLabel="Start Meditation Button">
-                                <rect key="frame" x="112.5" y="567" width="150" height="64"/>
+                            <button opaque="NO" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OHD-FH-gHt" userLabel="Start Meditation Button">
+                                <rect key="frame" x="123.5" y="503" width="128" height="128"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="64" id="epY-ZS-IzQ"/>
-                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="150" id="pAD-F0-SQV"/>
+                                    <constraint firstAttribute="width" secondItem="OHD-FH-gHt" secondAttribute="height" multiplier="1:1" id="S9P-Ms-cTl"/>
+                                    <constraint firstAttribute="height" constant="128" id="epY-ZS-IzQ"/>
                                 </constraints>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="filled" title="Start" cornerStyle="capsule">
-                                    <fontDescription key="titleFontDescription" type="system" pointSize="22"/>
-                                </buttonConfiguration>
+                                <fontDescription key="fontDescription" type="system" pointSize="22"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <size key="titleShadowOffset" width="-1" height="0.0"/>
+                                <state key="normal" image="Gong"/>
                                 <connections>
-                                    <action selector="createMeditationButtonPressed:" destination="87p-vR-WoU" eventType="touchUpInside" id="uYh-ch-xnL"/>
                                     <action selector="startMeditationButtonPressed:" destination="BEJ-HY-tYW" eventType="touchUpInside" id="sIs-iL-AhC"/>
                                 </connections>
                             </button>
@@ -1000,6 +999,7 @@ Michael</string>
     </inferredMetricsTieBreakers>
     <color key="tintColor" name="TintColor"/>
     <resources>
+        <image name="Gong" width="64" height="64"/>
         <image name="book.pages" catalog="system" width="107" height="128"/>
         <image name="checkmark" catalog="system" width="128" height="114"/>
         <image name="clock" catalog="system" width="128" height="123"/>
@@ -1033,7 +1033,7 @@ Michael</string>
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemBlueColor">
-            <color red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

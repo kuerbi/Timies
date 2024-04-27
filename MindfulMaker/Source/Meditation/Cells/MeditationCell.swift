@@ -43,9 +43,7 @@ final class MeditationCell: UITableViewCell {
     
     override func awakeFromNib() {
         super.awakeFromNib()
-    
-        startMeditationButton.setImage(UIImage(named: "Gong-Highlighted"), for: .highlighted)
-        startMeditationButton.setImage(UIImage(named: "Gong"), for: .normal)
+ 
     }
     
     
@@ -66,7 +64,6 @@ final class MeditationCell: UITableViewCell {
     override func layoutSubviews() {
         super.layoutSubviews()
         
-        layer.masksToBounds = false
         layer.cornerRadius = 16.0
         
         clipsToBounds = false

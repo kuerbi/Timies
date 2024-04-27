@@ -39,7 +39,11 @@ final class MeditationDetailViewController: MasterViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-                
+        
+        startMeditationButton.contentVerticalAlignment = .fill
+        startMeditationButton.contentHorizontalAlignment = .fill
+        startMeditationButton.configuration?.imagePadding = .zero
+        
         setupTableView()
         
         startMeditationButton.isEnabled = timiesDataService?.meditation?.sections.count != 0
