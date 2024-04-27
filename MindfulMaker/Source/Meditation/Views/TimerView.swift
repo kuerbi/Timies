@@ -31,7 +31,7 @@ final class TimerView: UIView {
             UserDefaults.standard.setValue(newValue?.rawValue, forKey: K.UserDefaults.timerType)
             
             if timerType == .section {
-                titleLabel.text = "Section".localized()
+                titleLabel.text = "Current".localized()
             } else {
                 titleLabel.text = "Total".localized()
             }
@@ -103,7 +103,7 @@ final class TimerView: UIView {
     
     func updateTypeLabel() {
         if timerType == .section {
-            titleLabel.text = "Section".localized()
+            titleLabel.text = "Current".localized()
         } else {
             titleLabel.text = "Total".localized()
         }

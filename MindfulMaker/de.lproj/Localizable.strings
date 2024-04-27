@@ -73,7 +73,7 @@
 "No Title" = "Kein Titel";
 "No Subtitle" = "Kein Untertitel";
 
-"section_x/x" = "Aktion %1d / %1d";
+"section_x/x" = "Timer %1d / %1d";
 
 "archive_meditation_title" = "Meditation Archivieren?";
 "archive_meditation_body" = "Möchtest du diese Meditation Archivieren?. Du siehst Sie dann nicht mehr unter Meditation sondern in den Einstellungen. Dort kannst du Sie dann endgültig Löschen, wenn du willst";
@@ -212,7 +212,7 @@ Vielen Dank für deine Unterstützung!
 "feature_send_not_possible_title" = "Kann Feature-Idee nicht senden";
 "feature_send_not_possible_body" = "Oh, es scheint, dass du uns mit diesem Gerät keine E-Mails senden kannst. Alternativ kannst du auch ein anderes Gerät verwenden und eine E-Mail an feature@baumapps.com senden.";
 
-"Section" = "Aktion";
+"Current" = "Aktuell";
 "Total" = "Gesamt";
 
 "No Answer" = "Keine Angabe";
