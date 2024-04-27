@@ -14,9 +14,7 @@ class HistoryCell: UITableViewCell {
     @IBOutlet weak var dateLabel: UILabel!
     @IBOutlet weak var durationLabel: UILabel!
     @IBOutlet weak var titleLabel: UILabel!
-    
-    @IBOutlet weak var moodLabel: UILabel!
-    
+        
     override var frame: CGRect {
         get {
             return super.frame
@@ -47,11 +45,13 @@ class HistoryCell: UITableViewCell {
     }
     
     public func configure(with session: MeditationSession, mood: Mood2, dateFormatter: DateFormatter) {
+        let m = mood.id == 0 ? "" : " ➔ \(mood.name.localized())"
+        
         dateLabel.text = dateFormatter.string(from: session.startDate)
-        durationLabel.text = Utils.toMinuteOrSecondsString(session.duration)
+        durationLabel.text = "\(Utils.toMinuteOrSecondsString(session.duration))\(m)"
         titleLabel.text = session.name
         
         moodImage.image = mood.id == 0 ? nil : UIImage.emojiToImage(emoji: mood.emoticon, size: moodImage.bounds.size)
-        moodLabel.text = mood.id == 0 ? "" : mood.name.localized()
+        // moodLabel.text = mood.id == 0 ? "" : mood.name.localized()
     }
 }
