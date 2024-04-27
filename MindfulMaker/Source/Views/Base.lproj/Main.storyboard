@@ -394,18 +394,18 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" role="cancel" translatesAutoresizingMaskIntoConstraints="NO" id="qkG-1N-oiD">
-                                <rect key="frame" x="0.0" y="0.0" width="78" height="79.5"/>
+                                <rect key="frame" x="0.0" y="0.0" width="78" height="63.5"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" image="multiply" catalog="system">
                                     <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="26"/>
-                                    <directionalEdgeInsets key="contentInsets" top="16" leading="16" bottom="32" trailing="32"/>
+                                    <directionalEdgeInsets key="contentInsets" top="16" leading="16" bottom="16" trailing="32"/>
                                 </buttonConfiguration>
                                 <connections>
                                     <action selector="cancelButtonPressed:" destination="vVO-As-tjC" eventType="touchUpInside" id="CkJ-y2-AvK"/>
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Summary" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="20" translatesAutoresizingMaskIntoConstraints="NO" id="Zcq-0y-q27" userLabel="Title">
-                                <rect key="frame" x="122" y="23" width="131.5" height="33.5"/>
+                                <rect key="frame" x="122" y="15" width="131.5" height="33.5"/>
                                 <fontDescription key="fontDescription" type="system" weight="heavy" pointSize="28"/>
                                 <color key="textColor" name="MyBlack"/>
                                 <nil key="highlightedColor"/>
@@ -995,7 +995,7 @@ Michael</string>
     <inferredMetricsTieBreakers>
         <segue reference="v4i-gN-TKf"/>
         <segue reference="Lwu-CO-ZR3"/>
-        <segue reference="btH-NJ-kTQ"/>
+        <segue reference="LI7-LZ-7PA"/>
     </inferredMetricsTieBreakers>
     <color key="tintColor" name="TintColor"/>
     <resources>
