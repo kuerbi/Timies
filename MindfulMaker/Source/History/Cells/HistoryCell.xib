@@ -52,7 +52,7 @@
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Cmd-Pe-37g">
                                 <rect key="frame" x="333" y="31" width="52" height="52"/>
                                 <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="mood-very_happy" translatesAutoresizingMaskIntoConstraints="NO" id="kbj-CW-OEo">
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="kbj-CW-OEo">
                                         <rect key="frame" x="0.0" y="0.0" width="52" height="52"/>
                                         <color key="tintColor" name="MyBlack"/>
                                         <constraints>
@@ -85,7 +85,6 @@
         </tableViewCell>
     </objects>
     <resources>
-        <image name="mood-very_happy" width="48" height="48"/>
         <namedColor name="MyBlack">
             <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>

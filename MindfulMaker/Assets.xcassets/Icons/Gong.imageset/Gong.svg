@@ -1,14 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="66" height="66" viewBox="0 0 66 66">
   <defs>
     <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
-      <stop offset="0" stop-color="#ffdb00"/>
+      <stop offset="0" stop-color="#c3ac33"/>
       <stop offset="0.546" stop-color="#c4b454"/>
-      <stop offset="1" stop-color="#c3ac33"/>
+      <stop offset="1" stop-color="#ffdb00"/>
     </linearGradient>
   </defs>
-  <g id="Gong" transform="translate(-288.6 -100.6)">
+  <g id="Gong" transform="translate(-287.6 -99.6)">
     <circle id="Ellipse_6" data-name="Ellipse 6" cx="26" cy="26" r="26" transform="translate(294.6 106.6)" fill="url(#linear-gradient)"/>
-    <path id="Ellipse_2" data-name="Ellipse 2" d="M32,6A26,26,0,1,0,58,32,26.029,26.029,0,0,0,32,6m0-6A32,32,0,1,1,0,32,32,32,0,0,1,32,0Z" transform="translate(288.6 100.6)" fill="#626262"/>
+    <path id="Ellipse_2" data-name="Ellipse 2" d="M32,6A26,26,0,1,0,58,32,26,26,0,0,0,32,6m0-6A32,32,0,1,1,0,32,32,32,0,0,1,32,0Z" transform="translate(288.6 100.6)" fill="#626262"/>
+    <path id="Ellipse_2_-_Outline" data-name="Ellipse 2 - Outline" d="M32-1A33.008,33.008,0,0,1,44.845,62.406,33.008,33.008,0,0,1,19.155,1.594,32.794,32.794,0,0,1,32-1Zm0,64A31.008,31.008,0,0,0,44.066,3.436,30.805,30.805,0,0,0,32,1h0A31.008,31.008,0,0,0,19.934,60.564,30.805,30.805,0,0,0,32,63ZM32,5A26.919,26.919,0,1,1,21.49,7.122,26.863,26.863,0,0,1,32,5Zm0,52a24.919,24.919,0,1,0-9.731-1.964A24.843,24.843,0,0,0,32,57Z" transform="translate(288.6 100.6)" fill="#616261"/>
     <circle id="Ellipse_3" data-name="Ellipse 3" cx="11" cy="11" r="11" transform="translate(309.6 121.6)" fill="#626262"/>
   </g>
 </svg>

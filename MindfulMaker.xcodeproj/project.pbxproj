@@ -1143,7 +1143,6 @@
 			isa = PBXGroup;
 			children = (
 				4CF85A052A587F43009AD481 /* Domains */,
-				4CF85A112A58994C009AD481 /* Objects */,
 				4CF85A0C2A5886B4009AD481 /* DTOs */,
 				4CF85A0D2A5886F7009AD481 /* Repositories */,
 				4CF85A002A587DBC009AD481 /* Controllers */,
@@ -1245,13 +1244,6 @@
 				4CFD7E672A4D6EB100DC230D /* StatsRepositoryImpl.swift */,
 			);
 			path = Repositories;
-			sourceTree = "<group>";
-		};
-		4CF85A112A58994C009AD481 /* Objects */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Objects;
 			sourceTree = "<group>";
 		};
 		4CFAC9C02BD53697003216AF /* Sound */ = {
