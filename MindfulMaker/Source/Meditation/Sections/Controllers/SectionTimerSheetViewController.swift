@@ -34,7 +34,7 @@ class SectionTimerSheetViewController: SectionSheetViewController {
         let step: Float = 60
         let duration = round(value / step) * step
         
-        timerView.seconds = Int(duration)
+        timerView.seconds = max(60, Int(duration))
         section = MeditationSection.timer(duration: Int(duration))
         
         slider.setValue(duration, animated: animated)
