@@ -17,14 +17,10 @@ final class SectionItemAdd: UITableViewCell {
         // Initialization code
         
         backgroundColor = .clear
-        
-        addSectionButton.tintColor = UIColor(named: "MyGreen")
     }
 
     @IBAction func sectionButtonPressed(_ sender: UIButton) {
-        if let pressedActionButton = pressedActionButton {
-            pressedActionButton()
-        }
+        pressedActionButton?()
     }
     
 }
