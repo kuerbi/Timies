@@ -85,7 +85,7 @@ final class MeditationOverviewViewController: MasterViewController {
     
             
         } else {
-            let toast = Toast.text("Zero Sections".localized())
+            let toast = Toast.text("Zero Actions".localized())
             toast.show()
         }
     }

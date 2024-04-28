@@ -80,7 +80,7 @@
 
 "Reminder" = "Erinnerung";
 "Instructions" = "Anweisungen";
-"Sections" = "Aktionen";
+"Actions" = "Aktionen";
 
 "meditation_finish_title" = "Meditation Beenden";
 "meditation_finish_body_format" = "Deine Meditation wurde pausiert. Du meditierst bereits seit %@. Möchtest du die Meditation vorzeitig beenden?";
@@ -94,7 +94,7 @@
 "Meditation" = "Meditation";
 "Archived Meditations" = "Archiv";
 
-"Zero Sections" = "Null Sektionen";
+"Zero Actions" = "Keine Aktionen";
 
 "Language" = "Sprache";
 "Notifications" = "Benachrichtungen";
