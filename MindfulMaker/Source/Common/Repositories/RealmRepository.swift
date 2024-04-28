@@ -19,23 +19,36 @@ class RealmRepository {
     static var documentsURL: URL? = nil
     static var encryptedRealmURL: URL? = nil
     static var unencryptedRealmURL: URL? = nil
-    static let schemaVersion: UInt64 = 6
+    static let schemaVersion: UInt64 = 7
     
     var realm: Realm!
     
     static var newRealmConfig: Realm.Configuration {
         let migrationBlock: MigrationBlock = { migration, oldSchemaVersion in
-            if oldSchemaVersion < Self.schemaVersion {
+            if oldSchemaVersion < 6 {
                 migration.renameProperty(onType: SectionObject.className(), from: "ressource", to: "path")
+            }
+            
+            if oldSchemaVersion < 7 {
+                
             }
         }
         
+        #if RELEASE
         return Realm.Configuration(
             fileURL: Self.encryptedRealmURL,
             encryptionKey: Self.encryptionKey,
             schemaVersion: Self.schemaVersion,
-            migrationBlock: migrationBlock
+            migrationBlock: migrationBlock,
+            seedFilePath: URL(fileURLWithPath: Self.seedFilePath)
         )
+        #else
+        return Realm.Configuration(
+            schemaVersion: Self.schemaVersion,
+            migrationBlock: migrationBlock,
+            seedFilePath: URL(fileURLWithPath: Self.seedFilePath)
+        )
+        #endif
     }
     
     
@@ -62,6 +75,7 @@ class RealmRepository {
     
     /// Initialize the new realm
     static func initRealm() {
+        #if RELEASE
         let oldConfig = Realm.Configuration(
             fileURL: Self.unencryptedRealmURL,
             schemaVersion: Self.schemaVersion,
@@ -87,6 +101,7 @@ class RealmRepository {
             _ = try! Realm.deleteFiles(for: oldConfig)
             print("delete old")
         }
+        #endif
     }
         
     init() {
