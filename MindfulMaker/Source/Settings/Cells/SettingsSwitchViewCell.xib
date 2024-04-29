@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22155" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="32700.99.1234" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22131"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -19,7 +19,7 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="T7I-IV-uS2">
-                        <rect key="frame" x="16" y="8" width="296" height="28"/>
+                        <rect key="frame" x="16" y="8" width="288" height="28"/>
                         <subviews>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d1L-wJ-baP">
                                 <rect key="frame" x="0.0" y="4" width="33" height="20.333333333333332"/>
@@ -28,7 +28,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ag4-iz-h0o">
-                                <rect key="frame" x="247" y="0.0" width="51" height="28"/>
+                                <rect key="frame" x="239" y="0.0" width="51" height="28"/>
                                 <connections>
                                     <action selector="switchChanged:" destination="KGk-i7-Jjw" eventType="valueChanged" id="Af3-gk-0w3"/>
                                 </connections>
@@ -38,7 +38,7 @@
                 </subviews>
                 <constraints>
                     <constraint firstAttribute="bottom" secondItem="T7I-IV-uS2" secondAttribute="bottom" constant="8" id="Egz-gr-DLg"/>
-                    <constraint firstAttribute="trailing" secondItem="T7I-IV-uS2" secondAttribute="trailing" constant="8" id="Q04-9b-D8i"/>
+                    <constraint firstAttribute="trailing" secondItem="T7I-IV-uS2" secondAttribute="trailing" constant="16" id="Q04-9b-D8i"/>
                     <constraint firstItem="T7I-IV-uS2" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="16" id="izV-hu-fCU"/>
                     <constraint firstItem="T7I-IV-uS2" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="8" id="qHQ-94-Ph1"/>
                 </constraints>
