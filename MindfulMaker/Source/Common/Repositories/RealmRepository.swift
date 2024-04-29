@@ -19,18 +19,28 @@ class RealmRepository {
     static var documentsURL: URL? = nil
     static var encryptedRealmURL: URL? = nil
     static var unencryptedRealmURL: URL? = nil
-    static let schemaVersion: UInt64 = 7
+    static let schemaVersion: UInt64 = 15
     
     var realm: Realm!
     
+    static var counter = 0
+    
     static var newRealmConfig: Realm.Configuration {
+        Self.counter = 0
+        
         let migrationBlock: MigrationBlock = { migration, oldSchemaVersion in
+            print(oldSchemaVersion)
+            
             if oldSchemaVersion < 6 {
                 migration.renameProperty(onType: SectionObject.className(), from: "ressource", to: "path")
             }
             
-            if oldSchemaVersion < 7 {
-                
+            if oldSchemaVersion < 16 {
+                migration.enumerateObjects(ofType: MeditationObject.className()) { oldObject, newObject in
+                    newObject?["position"] = Self.counter
+                    
+                    Self.counter += 1;
+                }
             }
         }
         

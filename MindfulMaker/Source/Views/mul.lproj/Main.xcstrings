@@ -247,6 +247,24 @@
         }
       }
     },
+    "ebo-UN-Sof.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Your meditation starts in\"; ObjectID = \"ebo-UN-Sof\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Meditation beginnt in"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Your meditation starts in"
+          }
+        }
+      }
+    },
     "Eln-B0-1D8.text" : {
       "comment" : "Class = \"UILabel\"; text = \"10 Minutes\"; ObjectID = \"Eln-B0-1D8\";",
       "extractionState" : "extracted_with_value",
@@ -453,6 +471,30 @@
     },
     "K6w-2r-scy.normalTitle" : {
       "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"K6w-2r-scy\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
+          }
+        }
+      }
+    },
+    "kwU-zF-nut.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"Change\"; ObjectID = \"kwU-zF-nut\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Change"
+          }
+        }
+      }
+    },
+    "kwU-zF-nut.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"kwU-zF-nut\";",
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "en" : {
@@ -721,6 +763,42 @@
         }
       }
     },
+    "SVa-Wr-rDZ.configuration.title" : {
+      "comment" : "Class = \"UIButton\"; configuration.title = \"Start Now\"; ObjectID = \"SVa-Wr-rDZ\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beginne Sofort"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Start Now"
+          }
+        }
+      }
+    },
+    "SVa-Wr-rDZ.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Start Now\"; ObjectID = \"SVa-Wr-rDZ\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beginne Sofort"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Start Now"
+          }
+        }
+      }
+    },
     "TAB-xq-OaD.normalTitle" : {
       "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"TAB-xq-OaD\";",
       "extractionState" : "extracted_with_value",
@@ -753,6 +831,48 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Author"
+          }
+        }
+      }
+    },
+    "ubL-Le-xGA.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"?\"; ObjectID = \"ubL-Le-xGA\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "?"
+          }
+        }
+      }
+    },
+    "UMy-xD-IpM.text" : {
+      "comment" : "Class = \"UILabel\"; text = \"Let go of all thoughts and focus on being present in the moment.\"; ObjectID = \"UMy-xD-IpM\";",
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lasse alle Gedanken los und konzentriere dich darauf, im Hier und Jetzt zu sein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Let go of all thoughts and focus on being present in the moment."
+          }
+        }
+      }
+    },
+    "v4q-7D-0ST.normalTitle" : {
+      "comment" : "Class = \"UIButton\"; normalTitle = \"Button\"; ObjectID = \"v4q-7D-0ST\";",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Button"
           }
         }
       }

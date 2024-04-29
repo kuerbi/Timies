@@ -94,7 +94,7 @@
 "Meditation" = "Meditation";
 "Archived Meditations" = "Archiv";
 
-"Zero Actions" = "Keine Aktionen";
+"Zero Timer" = "Keine Timer";
 
 "Language" = "Sprache";
 "Notifications" = "Benachrichtungen";
@@ -228,3 +228,6 @@ Vielen Dank für deine Unterstützung!
 "Timer" = "Timer";
 "Sound Bowl" = "Klangschale";
 "Background Music" = "Hintergrundmusik";
+
+"Begins Dark" = "Beginnt Dunkel";
+"Preparation Time" = "Vorbereitungszeit";

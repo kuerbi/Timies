@@ -29,6 +29,9 @@ final class MeditationDetailViewController: MasterViewController {
     var meditationService: MeditationService!
         
     var timiesDataService: (any TimiesDataService)!
+    
+    // TODO:
+    var prepareMeditationService: PrepareMeditationService = PrepareMeditationService()
 
     var selectedSection: MeditationSection?
     
@@ -154,7 +157,12 @@ final class MeditationDetailViewController: MasterViewController {
     @IBAction func startMeditationButtonPressed(_ sender: UIButton) {
         if let meditation = timiesDataService.meditation {
             meditationService.meditation = meditation
-            performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
+            
+            if prepareMeditationService.hasPrepare() {
+                performSegue(withIdentifier: K.Segues.goToPrepareMeditation, sender: self)
+            } else {
+                performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
+            }
         }
     }
     
@@ -264,33 +272,26 @@ final class MeditationDetailViewController: MasterViewController {
                     }
                 }
             }
-                
+    
         // TODO: Sollte auf ipad in ein fenster angezeigt werden
         presentBottomSheetInsideNavigationController(
             viewController: sheet,
             configuration: .init(
                 cornerRadius: K.cornerRadius,
-                pullBarConfiguration: .hidden,
+                pullBarConfiguration: .default,
                 shadowConfiguration: .default
             )
         )
     }
     
-    private func showSectionChangerWith(
-        section: MeditationSection?,
-        sectionNumber: Int,
-        completion: @escaping (_ section: MeditationSection?) -> Void) {
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        super.prepare(for: segue, sender: sender)
         
-//        let sheetController = SectionChangerSheetViewController(
-//            section: section,
-//            meditationService: meditationService,
-//            action: action,
-//            sectionNumber: sectionNumber,
-//            numSections: meditationService.meditation.sections.count
-//        )
-//        
-//        sheetController.showSheet(animated: true, completion: completion)
-        
+        if (segue.identifier == K.Segues.goToPrepareMeditation) {
+            let vc = segue.destination as! PrepareMeditationViewController
+            
+            vc.meditation = meditationService.meditation
+        }
     }
 }
 

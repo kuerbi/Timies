@@ -4,6 +4,7 @@
     <dependencies>
         <deployment identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -19,10 +20,12 @@
                 <autoresizingMask key="autoresizingMask"/>
                 <subviews>
                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="auP-yh-rkc">
-                        <rect key="frame" x="16" y="12" width="288" height="66"/>
+                        <rect key="frame" x="0.0" y="12" width="304" height="66"/>
                         <color key="tintColor" name="AccentColor"/>
                         <state key="normal" title="Button"/>
-                        <buttonConfiguration key="configuration" style="filled" title="New Action" cornerStyle="medium">
+                        <buttonConfiguration key="configuration" style="filled" imagePlacement="leading" title="Action" imagePadding="6" cornerStyle="medium">
+                            <imageReference key="image" image="plus.circle" catalog="system" symbolScale="large"/>
+                            <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" configurationType="pointSize" pointSize="18"/>
                             <fontDescription key="titleFontDescription" type="system" pointSize="22"/>
                         </buttonConfiguration>
                         <connections>
@@ -31,11 +34,11 @@
                     </button>
                 </subviews>
                 <constraints>
+                    <constraint firstItem="auP-yh-rkc" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="EOF-8w-d4d"/>
                     <constraint firstItem="auP-yh-rkc" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="ERd-zu-OSj"/>
                     <constraint firstAttribute="bottom" secondItem="auP-yh-rkc" secondAttribute="bottom" constant="12" id="Gad-wf-Mj5"/>
-                    <constraint firstItem="auP-yh-rkc" firstAttribute="centerX" secondItem="H2p-sc-9uM" secondAttribute="centerX" id="P4j-QW-KF2"/>
-                    <constraint firstItem="auP-yh-rkc" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="16" id="UQe-3g-xiY"/>
                     <constraint firstItem="auP-yh-rkc" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="12" id="Zef-FN-gnr"/>
+                    <constraint firstAttribute="trailing" secondItem="auP-yh-rkc" secondAttribute="trailing" constant="16" id="dd4-UC-bfY"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
@@ -46,6 +49,7 @@
         </tableViewCell>
     </objects>
     <resources>
+        <image name="plus.circle" catalog="system" width="128" height="123"/>
         <namedColor name="AccentColor">
             <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>

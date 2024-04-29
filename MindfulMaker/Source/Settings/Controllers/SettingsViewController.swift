@@ -32,6 +32,8 @@ final class SettingsViewController: MasterViewController {
     
     var settingsService = SettingsService()
     
+    var prepareMeditationService = PrepareMeditationService()
+    
     private let tableView: UITableView = UITableView(frame: .zero, style: .insetGrouped)
     
     var models: [Section] = []
@@ -102,6 +104,10 @@ final class SettingsViewController: MasterViewController {
                     .linkCell(model: LinkCellModel(title: "Archived Meditations".localized()) {
                         self.performSegue(withIdentifier: K.Segues.goToArchive, sender: self)
                     }),
+                    .valueCell(model: SettingsValueOption(title: "Preparation Time".localized(), value: Utils.toMinuteOrSecondsString(prepareMeditationService.duration), handler: changePrepareDurationHandler)),
+                    .switchCell(model: SettingsSwitchOption(title: "Begins Dark".localized(), isOn: settingsService.beginsDark, handler: { bool in
+                        self.settingsService.beginsDark = bool
+                    }))
 //                    .linkCell(model: SettingsLinkOption(title: "How To Meditate") {
 //                        self.performSegue(withIdentifier: K.Segues.goToArchive, sender: self)
 //                    })
@@ -217,6 +223,16 @@ final class SettingsViewController: MasterViewController {
         }
     }
     
+    private func changePrepareDurationHandler() {
+        let vc = PrepareDurationViewController()
+        
+        
+        self.tabBarController?.presentBottomSheetInsideNavigationController(viewController: vc, configuration: .default, dismissCompletion: {
+            self.prepareMeditationService.duration = Int(vc.slider.value)
+            self.configureModel()
+            self.tableView.reloadRows(at: [IndexPath(row: 1, section: 1)], with: .none)
+        })
+    }
 
     private func languageHandler() {
         let vc = LanguageViewController()

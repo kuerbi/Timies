@@ -32,4 +32,10 @@ class ButtonCell: UITableViewCell {
                 
         overview.removeFromSuperview()
     }
+    
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        super.touchesCancelled(touches, with: event)
+        
+        overview.removeFromSuperview()
+    }
 }

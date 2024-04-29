@@ -68,7 +68,7 @@ final class MeditationCell: ButtonCell {
         layer.isOpaque = true
         layer.shouldRasterize = false
         
-        layer.applyDefaultShadow()
+        // layer.applyDefaultShadow()
         layer.masksToBounds = false
         
         contentView.layer.cornerRadius = K.cornerRadius

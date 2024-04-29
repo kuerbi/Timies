@@ -114,7 +114,7 @@ final class SectionItemPreviewCell: UITableViewCell {
     }
 
     func applyDesignForLastCell() {
-        layer.applyDefaultShadow()
+        // layer.applyDefaultShadow()
 
         layer.cornerRadius = K.cornerRadius
         contentView.layer.cornerRadius = K.cornerRadius
@@ -123,7 +123,7 @@ final class SectionItemPreviewCell: UITableViewCell {
     }
     
     func applyDesignForOnlyOneCell() {
-        layer.applyDefaultShadow()
+        // layer.applyDefaultShadow()
 
         layer.cornerRadius = K.cornerRadius
         contentView.layer.cornerRadius = K.cornerRadius

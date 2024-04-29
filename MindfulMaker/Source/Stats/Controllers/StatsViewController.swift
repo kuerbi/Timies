@@ -9,7 +9,7 @@ import UIKit
 import RealmSwift
 import SwinjectStoryboard
 
-final class StatsViewController: UIViewController {
+final class StatsViewController: MasterViewController {
     static let storyboardID = "StatsView"
         
     @IBOutlet weak var tableView: UITableView!

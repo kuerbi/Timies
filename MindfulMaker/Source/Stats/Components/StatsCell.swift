@@ -25,7 +25,7 @@ class StatsCell: UITableViewCell {
         layer.isOpaque = true
         layer.shouldRasterize = false
         
-        layer.applyDefaultShadow()
+       // layer.applyDefaultShadow()
         layer.masksToBounds = false
         
         contentView.layer.cornerRadius = 16.0

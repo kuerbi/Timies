@@ -38,7 +38,7 @@ class HistoryCell: UITableViewCell {
         layer.cornerRadius = 16.0
         layer.borderWidth = 0.0
         
-        layer.applyDefaultShadow()
+        // layer.applyDefaultShadow()
         layer.masksToBounds = false
         
         contentView.layer.cornerRadius = 16.0

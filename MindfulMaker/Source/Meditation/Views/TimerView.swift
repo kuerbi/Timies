@@ -14,9 +14,6 @@ enum TimerType: Int {
 }
 
 final class TimerView: UIView {
-    var meditationService: MeditationService!
-    var parent: MasterViewController?
-    
     private let lineWidth = 5.0
     private let timeLabel = UILabel()
     private let titleLabel = UILabel()
@@ -112,9 +109,7 @@ final class TimerView: UIView {
     private func setupViews() {
         backgroundColor = UIColor.clear
         color = UIColor(named: "MyBlack")!
-        
-        meditationService = SwinjectStoryboard.defaultContainer.resolve(MeditationService.self)!
-        
+                
         timeLabel.text = Utils.secondsToClockFormat(seconds)
         timeLabel.textAlignment = .center
         timeLabel.textColor = color
@@ -168,7 +163,7 @@ final class TimerView: UIView {
 
         // Calculate percentage
         let duration = timerType == .total ? totalDuration : sectionDuration
-        let percentage = 1 - (CGFloat(seconds) / CGFloat(duration))
+        let percentage = CGFloat(seconds) / CGFloat(duration)
         
         let endAngle = -CGFloat.pi / 2 + 2 * CGFloat.pi * percentage
 

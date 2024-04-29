@@ -35,11 +35,13 @@ class RootViewController: UITabBarController {
     }
     
     private func showNewUpdatesIfExists() {
+        #if RELEASE
         self.informerService?.checkForNewVersion() { hasUpdate, version in
             if hasUpdate {
                 self.showMessage(version: version)
             }
         }
+        #endif
     }
     
     deinit {

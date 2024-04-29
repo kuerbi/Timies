@@ -24,6 +24,8 @@ final class MeditationViewController: MasterViewController {
     // Dependencies
     var meditationService: MeditationService!
     
+    var settingsService: SettingsService = SettingsService.shared
+    
     // Notification Manager
     var notificationManager = NotificationManager()
     
@@ -71,6 +73,8 @@ final class MeditationViewController: MasterViewController {
         super.viewDidLoad()
         
         meditationService.prestart()
+        
+        lightOn = !settingsService.beginsDark
         
         // Finish Button
         let finishLongGesture = UILongPressGestureRecognizer(target: self, action: #selector(finishButtonLongPressed))
@@ -191,12 +195,15 @@ final class MeditationViewController: MasterViewController {
     
     @IBAction func cancelButtonPressed(_ sender: UIButton) {
         let meditationDuration = Utils.toMinuteOrSecondsString(meditationService.meditationDuration)
-        disruptMeditationAlert.show()
+        
+        present(disruptMeditationAlert, animated: true)
+        
         disruptMeditationAlert.configure(
             title: "meditation_cancel_title".localized(),
             body: String(format: "meditation_cancel_body_format".localized(), meditationDuration),
             tipp: "cancel_tipp".localized()
         )
+        
         meditationService.interrupted()
         
         disruptMeditationAlert.actionPressed = { action in
@@ -351,7 +358,14 @@ extension MeditationViewController: MeditationServiceDelegate {
             UIScreen.main.brightness = lastBrightness
             performSegue(withIdentifier: "GoToFinishMeditation", sender: self)
         } else if newState == .canceled {
-            navigationController?.popViewController(animated: false)
+            if let viewControllers = navigationController?.viewControllers {
+                if viewControllers.count >= 3 {
+                    let viewControllerToPopTo = viewControllers[viewControllers.count - 3]
+                    navigationController?.popToViewController(viewControllerToPopTo, animated: true)
+                } else {
+                    navigationController?.popViewController(animated: true)
+                }
+            }
         }
     }
 }

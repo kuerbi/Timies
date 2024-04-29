@@ -33,30 +33,27 @@
                             </constraints>
                         </containerView>
                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillProportionally" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="x4x-BK-0Pi">
-                            <rect key="frame" x="13" y="212" width="597" height="185"/>
+                            <rect key="frame" x="0.0" y="212" width="623" height="185"/>
                             <subviews>
-                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="sQZ-tr-cyS">
-                                    <rect key="frame" x="0.0" y="0.0" width="597" height="117"/>
+                                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="sQZ-tr-cyS">
+                                    <rect key="frame" x="0.0" y="0.0" width="623" height="117"/>
                                     <subviews>
-                                        <button opaque="NO" tag="-1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="buy-kB-Xn9" userLabel="MinusButton">
-                                            <rect key="frame" x="0.0" y="41.5" width="50" height="34"/>
+                                        <button opaque="NO" tag="-1" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="buy-kB-Xn9" userLabel="MinusButton">
+                                            <rect key="frame" x="0.0" y="41.5" width="20" height="34"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" image="minus.circle" catalog="system"/>
                                             <connections>
                                                 <action selector="FindAdjustmentButtonTapped:" destination="-1" eventType="touchUpInside" id="l4m-K4-GJ1"/>
                                             </connections>
                                         </button>
-                                        <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="ZA4-8p-GAn" userLabel="Slider">
-                                            <rect key="frame" x="60" y="43.5" width="477" height="31"/>
-                                            <constraints>
-                                                <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="299" id="aZS-Ad-0bw"/>
-                                            </constraints>
+                                        <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="ZA4-8p-GAn" userLabel="Slider" customClass="TimiesSlider" customModule="MindfulMaker" customModuleProvider="target">
+                                            <rect key="frame" x="18" y="43.5" width="557" height="31"/>
                                             <connections>
                                                 <action selector="sliderChanged:" destination="-1" eventType="valueChanged" id="VFp-QZ-Bct"/>
                                             </connections>
                                         </slider>
-                                        <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Uvl-vU-EPj" userLabel="PlusButton">
-                                            <rect key="frame" x="547" y="41.5" width="50" height="34"/>
+                                        <button opaque="NO" tag="1" contentMode="scaleToFill" contentHorizontalAlignment="right" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Uvl-vU-EPj" userLabel="PlusButton">
+                                            <rect key="frame" x="573" y="41.5" width="50" height="34"/>
                                             <state key="normal" title="Button"/>
                                             <buttonConfiguration key="configuration" style="plain" image="plus.circle" catalog="system"/>
                                             <connections>
@@ -65,12 +62,12 @@
                                         </button>
                                     </subviews>
                                     <constraints>
-                                        <constraint firstItem="ZA4-8p-GAn" firstAttribute="centerY" secondItem="sQZ-tr-cyS" secondAttribute="centerY" id="IWO-ms-B4K"/>
-                                        <constraint firstItem="ZA4-8p-GAn" firstAttribute="centerX" secondItem="sQZ-tr-cyS" secondAttribute="centerX" id="SrY-Zv-vXe"/>
+                                        <constraint firstItem="ZA4-8p-GAn" firstAttribute="leading" secondItem="buy-kB-Xn9" secondAttribute="trailing" id="GTv-9o-uf6"/>
+                                        <constraint firstItem="Uvl-vU-EPj" firstAttribute="leading" secondItem="ZA4-8p-GAn" secondAttribute="trailing" id="Hax-WF-lF9"/>
                                     </constraints>
                                 </stackView>
                                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="LPV-5c-TwC">
-                                    <rect key="frame" x="0.0" y="133" width="597" height="52"/>
+                                    <rect key="frame" x="0.0" y="133" width="623" height="52"/>
                                     <constraints>
                                         <constraint firstAttribute="height" constant="52" id="l5v-i3-4la"/>
                                     </constraints>
@@ -88,6 +85,10 @@
                             </subviews>
                         </stackView>
                     </subviews>
+                    <constraints>
+                        <constraint firstItem="x4x-BK-0Pi" firstAttribute="leading" secondItem="fSk-ja-AA6" secondAttribute="leading" id="7pr-hs-wV3"/>
+                        <constraint firstAttribute="trailing" secondItem="x4x-BK-0Pi" secondAttribute="trailing" id="yr2-2e-lWE"/>
+                    </constraints>
                 </stackView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="mag-Vp-qKq"/>
@@ -101,7 +102,7 @@
             <nil key="simulatedTopBarMetrics"/>
             <nil key="simulatedBottomBarMetrics"/>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
-            <point key="canvasLocation" x="-649.61832061068696" y="117.25352112676057"/>
+            <point key="canvasLocation" x="-646" y="117"/>
         </view>
     </objects>
     <resources>

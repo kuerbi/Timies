@@ -22,6 +22,9 @@ final class MeditationOverviewViewController: MasterViewController {
     
     // Dependencies
     var meditationService: MeditationService!
+    // TODO:
+    var prepareMeditationService: PrepareMeditationService = PrepareMeditationService()
+    
     var timiesDataService: (any TimiesDataService)!
     
     var selectedMeditation: Meditation = Meditation.empty() {
@@ -57,6 +60,7 @@ final class MeditationOverviewViewController: MasterViewController {
     private func setupTableView() {
         tableView.delegate = self
         tableView.dataSource = self
+        tableView.dragDelegate = self
         tableView.register(UINib(nibName: MeditationCell.identifier, bundle: nil), forCellReuseIdentifier: MeditationCell.identifier)
         tableView.backgroundColor = UIColor.clear
         tableView.contentInset.bottom = 16
@@ -75,17 +79,25 @@ final class MeditationOverviewViewController: MasterViewController {
                     let wait = min(1.5, measureB - measureA)
                     
                     DispatchQueue.main.asyncAfter(deadline: .now() + wait) {
-                        self.performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
+                        if self.prepareMeditationService.hasPrepare() {
+                            self.performSegue(withIdentifier: K.Segues.goToPrepareMeditation, sender: self)
+                        } else {
+                            self.performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
+                        }
                         self.preloadViewController.dismiss(animated: false)
                     }
                 }
             } else {
-                self.performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
+                if prepareMeditationService.hasPrepare() {
+                    self.performSegue(withIdentifier: K.Segues.goToPrepareMeditation, sender: self)
+                } else {
+                    self.performSegue(withIdentifier: K.Segues.goToMeditation, sender: self)
+                }
             }
     
             
         } else {
-            let toast = Toast.text("Zero Actions".localized())
+            let toast = Toast.text("Zero Timer".localized())
             toast.show()
         }
     }
@@ -107,6 +119,10 @@ final class MeditationOverviewViewController: MasterViewController {
             vc.meditationService = container.resolve(MeditationService.self)!
             
             vc.isCreatingNew = true
+        } else if (segue.identifier == K.Segues.goToPrepareMeditation) {
+            let vc = segue.destination as! PrepareMeditationViewController
+            
+            vc.meditation = selectedMeditation
         }
     }
 }
@@ -140,5 +156,16 @@ extension MeditationOverviewViewController: UITableViewDataSource, UITableViewDe
         // self.startMeditation(timiesDataService.data![indexPath.row])
         selectedMeditation = timiesDataService.data![indexPath.row]
         self.performSegue(withIdentifier: K.Segues.goToMeditationDetail, sender: self)
+    }
+}
+
+//MARK: - UITableViewDragDelegate
+extension MeditationOverviewViewController: UITableViewDragDelegate {
+    func tableView(_ tableView: UITableView, itemsForBeginning session: UIDragSession, at indexPath: IndexPath) -> [UIDragItem] {
+        return [UIDragItem(itemProvider: NSItemProvider())]
+    }
+    
+    func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
+        timiesDataService?.reorder(from: sourceIndexPath.row, to: destinationIndexPath.row)
     }
 }

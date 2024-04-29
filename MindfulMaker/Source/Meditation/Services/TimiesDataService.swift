@@ -20,6 +20,7 @@ protocol TimiesDataService: AnyObject, DataService where Data == Meditation {
     func updateSectionAt(_ section: MeditationSection, at: Int)
     func delete(section: MeditationSection?)
     func resetTimie()
+    func reorder(from: Int, to: Int)
 }
 
 class TimiesDataServiceImpl: TimiesDataService {
@@ -106,5 +107,9 @@ class TimiesDataServiceImpl: TimiesDataService {
         if meditationCopy != nil {
             meditation = meditationCopy
         }
+    }
+    
+    func reorder(from sourceIndex: Int, to destinationIndex: Int) {
+        repository?.reorder(from: sourceIndex, to: destinationIndex)
     }
 }

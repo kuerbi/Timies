@@ -87,7 +87,6 @@ class SectionOverviewSheetViewController: SectionSheetViewController {
         timerSheetVC.completion = completion
         timerSheetVC.onDismiss = onDismiss
 
-        
         navigationController?.pushViewController(timerSheetVC, animated: false)
     }
     

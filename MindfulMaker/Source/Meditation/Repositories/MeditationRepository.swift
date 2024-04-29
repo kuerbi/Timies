@@ -16,9 +16,40 @@ protocol MeditationRepository: AnyObject {
     func deleteAll()
     func archive(meditation: Meditation, _ yes: Bool)
     func delete(meditation: Meditation)
+    func reorder(from: Int, to: Int)
 }
 
 class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
+    func reorder(from sourceIndex: Int, to destinationIndex: Int) {
+        let objects = realm.objects(MeditationObject.self).sorted { $0.position < $1.position }
+        
+        // Stelle sicher, dass die Indizes innerhalb des gültigen Bereichs liegen
+        guard sourceIndex < objects.count, destinationIndex < objects.count else {
+            return
+        }
+        
+        try! realm.write {
+             let sourceObject = objects[sourceIndex]
+             let destinationObject = objects[destinationIndex]
+
+             let destinationObjectOrder = destinationObject.position
+
+             if sourceIndex < destinationIndex {
+                 for index in sourceIndex...destinationIndex {
+                     let object = objects[index]
+                     object.position -= 1
+                 }
+             } else {
+                 for index in (destinationIndex..<sourceIndex) {
+                     let object = objects[index]
+                     object.position += 1
+                 }
+             }
+        
+             sourceObject.position = destinationObjectOrder
+        }
+    }
+    
     func getAllSectionsFrom(meditation: Meditation) -> [MeditationSection] {
         var meditationSections: [MeditationSection] = []
         
@@ -34,7 +65,7 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
     func getMeditations(isArchived: Bool = false) -> [Meditation] {
         let results: Results<MeditationObject> = realm.objects(MeditationObject.self).where { query in
             query.isArchived == isArchived
-        }
+        }.sorted(byKeyPath: "position")
         
         var meditations: [Meditation] = []
                     
@@ -93,6 +124,10 @@ class MeditationRepositoryImpl: RealmRepository, MeditationRepository {
         do {
             try realm.write {
                 let object = MeditationObject()
+                
+                if let lastPosition = realm.objects(MeditationObject.self).sorted(byKeyPath: "position").last?.position {
+                    object.position = lastPosition + 1
+                }
                 
                 object.title = meditation.title
                 

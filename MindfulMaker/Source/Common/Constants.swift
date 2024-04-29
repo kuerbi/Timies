@@ -74,6 +74,8 @@ struct K {
         static let timerType = "TimerType"
         static let shareMeditationDialogShown = "ShareMeditationDialogShown"
         static let preloading = "Preloading"
+        static let prepareDuration = "PrepareDuration"
+        static let beginnsDark = "BeginsDark"
     }
 
     struct Segues {
@@ -84,6 +86,7 @@ struct K {
         static let goToLicenses = "GoToLicenses"
         static let goToAuthor = "GoToAuthor"
         static let embedNote = "embedNote"
+        static let goToPrepareMeditation = "GoToPrepareMeditation"
     }
     
     struct Notifications {

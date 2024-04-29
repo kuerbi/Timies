@@ -13,6 +13,7 @@ final class MeditationObject: Object {
     @objc dynamic var reason: ReasonObject?
     @objc dynamic var title = ""
     @objc dynamic var isArchived: Bool = false
+    @objc dynamic var position: Int = 0
     
     var sectionObjects = List<SectionObject>()
     

@@ -50,6 +50,7 @@ final class AudioServiceImpl: AudioService {
     
     func load(sound: Sound?) {
         guard let sound = sound else { return  }
+        guard !preloadList.contains(sound.filename) else { return }
         
         guard let url = Bundle.main.url(forResource: sound.filename, withExtension: "mp3") else {
             print("Audio file not found")
@@ -90,6 +91,7 @@ final class AudioServiceImpl: AudioService {
         guard let player = players[sound.filename] else { return }
 
         player?.stop()
+        player?.currentTime = 0
     }
     
     func getPlayerFor(sound: Sound?) -> AVAudioPlayer? {

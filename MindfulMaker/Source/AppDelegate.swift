@@ -104,7 +104,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             K.UserDefaults.releaseNumber: 2,
             K.UserDefaults.timerType: TimerType.total.rawValue,
             K.UserDefaults.mood: 0,
-            K.UserDefaults.preloading: true
+            K.UserDefaults.preloading: true,
+            K.UserDefaults.prepareDuration: 5,
         ]
         
         defaults.register(defaults: defaultValues)

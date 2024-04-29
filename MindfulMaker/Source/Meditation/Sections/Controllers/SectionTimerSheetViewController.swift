@@ -9,7 +9,7 @@ import UIKit
 
 class SectionTimerSheetViewController: SectionSheetViewController {
     @IBOutlet weak var timerView: TimerView!
-    @IBOutlet weak var slider: UISlider!
+    @IBOutlet weak var slider: TimiesSlider!
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -19,11 +19,6 @@ class SectionTimerSheetViewController: SectionSheetViewController {
         
         setupSlider()
         setupTimerView()
-    }
-    
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        setupNavigation()
     }
     
     @IBAction func sliderChanged(_ sender: UISlider) {
@@ -53,8 +48,6 @@ class SectionTimerSheetViewController: SectionSheetViewController {
     private func setupSlider() {
         slider.minimumValue = 60
         slider.maximumValue = K.maxTime
-        slider.maximumTrackTintColor = timerView.strokeColor
-        slider.minimumTrackTintColor = timerView.color
         
         if let duration = section?.duration {
             setSliderValue(value: Float(duration), animated: false)

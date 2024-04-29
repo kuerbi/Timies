@@ -37,6 +37,16 @@ struct SettingsService {
         }
     }
     
+    var beginsDark: Bool {
+        set {
+            UserDefaults.standard.setValue(newValue, forKey: K.UserDefaults.beginnsDark)
+        }
+        
+        get {
+            UserDefaults.standard.bool(forKey: K.UserDefaults.beginnsDark)
+        }
+    }
+    
     var notificationOn: Bool {
         set {
             UserDefaults.standard.setValue(newValue, forKey: K.UserDefaults.notification)

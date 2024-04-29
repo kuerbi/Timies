@@ -34,8 +34,6 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
-        setupNavigation()
-        
         var row: Int? = 0
         
         if service is SoundBowlSoundService {
@@ -90,6 +88,7 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
         audioService.stop(sound: lastPlayedSound)
         lastCell?.isSoundPlaying = false
         
+        audioService.stop(sound: sound)
         audioService.load(sound: sound)
         audioService.play(sound: sound)
         currentPlayingCell?.isSoundPlaying = true

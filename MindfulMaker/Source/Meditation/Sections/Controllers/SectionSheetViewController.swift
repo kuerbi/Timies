@@ -30,19 +30,12 @@ class SectionSheetViewController: SheetViewController {
         super.viewDidLoad()
         
         preferredContentSize.height = 320
+        
+        navigationItem.backButtonTitle = "Actions".localized()
     }
-    
+        
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         onDismiss?()
-    }
-    
-    func setupNavigation() {
-        navigationItem.leftBarButtonItem = nil
-        navigationItem.backBarButtonItem = nil
-        
-        navigationController?.navigationItem.leftBarButtonItem = nil
-        navigationController?.navigationItem.backBarButtonItem = nil
-        navigationController?.navigationItem.backButtonTitle = "j"
     }
 }

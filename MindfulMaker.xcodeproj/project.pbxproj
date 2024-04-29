@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		4C0484B92BC6846A00B57B1B /* MasterViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0484B82BC6846A00B57B1B /* MasterViewController.swift */; };
+		4C0CF54F2BDE6F61001C31E7 /* PrepareDurationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C0CF54C2BDE6F61001C31E7 /* PrepareDurationViewController.swift */; };
 		4C17A3372A531C95009B6936 /* SectionChangerMusicView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C17A3362A531C95009B6936 /* SectionChangerMusicView.swift */; };
 		4C17A3392A531FD3009B6936 /* DevelopHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C17A3382A531FD3009B6936 /* DevelopHelpers.swift */; };
 		4C1B7F7C2BCE50B200C385DD /* WhatsNew.plist in Resources */ = {isa = PBXBuildFile; fileRef = 4C1B7F7B2BCE50B200C385DD /* WhatsNew.plist */; };
@@ -165,6 +166,10 @@
 		4CB0B8662BDD661F0037E5F0 /* ButtonCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB0B8652BDD661F0037E5F0 /* ButtonCell.swift */; };
 		4CB0B8692BDD6D8C0037E5F0 /* SectionSoundSheetViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CB0B8682BDD6D8C0037E5F0 /* SectionSoundSheetViewController.xib */; };
 		4CB0B86D2BDD6DA40037E5F0 /* SectionTimerSheetViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CB0B86C2BDD6DA40037E5F0 /* SectionTimerSheetViewController.xib */; };
+		4CB0B8702BDE4B3B0037E5F0 /* PrepareMeditationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB0B86F2BDE4B3B0037E5F0 /* PrepareMeditationService.swift */; };
+		4CB0B8722BDE4CC50037E5F0 /* PrepareMeditationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB0B8712BDE4CC50037E5F0 /* PrepareMeditationViewController.swift */; };
+		4CBD03472BDF864B0015C6FE /* TimiesSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CBD03462BDF864B0015C6FE /* TimiesSlider.swift */; };
+		4CBD034A2BDF89E70015C6FE /* PrepareDurationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4CBD03492BDF89E70015C6FE /* PrepareDurationViewController.xib */; };
 		4CC262212BC96B7700B3286A /* NoteViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CC2621F2BC96B7700B3286A /* NoteViewController.swift */; };
 		4CC8EA832BC57AA500FCA3FF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4CC8EA822BC57AA500FCA3FF /* PrivacyInfo.xcprivacy */; };
 		4CCF08192BD5570C00F2EB10 /* SoundBowlSoundService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CCF08182BD5570C00F2EB10 /* SoundBowlSoundService.swift */; };
@@ -246,6 +251,7 @@
 
 /* Begin PBXFileReference section */
 		4C0484B82BC6846A00B57B1B /* MasterViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MasterViewController.swift; sourceTree = "<group>"; };
+		4C0CF54C2BDE6F61001C31E7 /* PrepareDurationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrepareDurationViewController.swift; sourceTree = "<group>"; };
 		4C17A3362A531C95009B6936 /* SectionChangerMusicView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionChangerMusicView.swift; sourceTree = "<group>"; };
 		4C17A3382A531FD3009B6936 /* DevelopHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevelopHelpers.swift; sourceTree = "<group>"; };
 		4C1B7F7B2BCE50B200C385DD /* WhatsNew.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = WhatsNew.plist; sourceTree = "<group>"; };
@@ -422,6 +428,11 @@
 		4CB0B86A2BDD6D8C0037E5F0 /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = mul; path = mul.lproj/SectionSoundSheetViewController.xcstrings; sourceTree = "<group>"; };
 		4CB0B86B2BDD6DA40037E5F0 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/SectionTimerSheetViewController.xib; sourceTree = "<group>"; };
 		4CB0B86E2BDD6DA40037E5F0 /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = mul; path = mul.lproj/SectionTimerSheetViewController.xcstrings; sourceTree = "<group>"; };
+		4CB0B86F2BDE4B3B0037E5F0 /* PrepareMeditationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrepareMeditationService.swift; sourceTree = "<group>"; };
+		4CB0B8712BDE4CC50037E5F0 /* PrepareMeditationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrepareMeditationViewController.swift; sourceTree = "<group>"; };
+		4CBD03462BDF864B0015C6FE /* TimiesSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimiesSlider.swift; sourceTree = "<group>"; };
+		4CBD03482BDF89E70015C6FE /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/PrepareDurationViewController.xib; sourceTree = "<group>"; };
+		4CBD034B2BDF89E70015C6FE /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = mul; path = mul.lproj/PrepareDurationViewController.xcstrings; sourceTree = "<group>"; };
 		4CC2621F2BC96B7700B3286A /* NoteViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteViewController.swift; sourceTree = "<group>"; };
 		4CC8EA822BC57AA500FCA3FF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		4CCF08182BD5570C00F2EB10 /* SoundBowlSoundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBowlSoundService.swift; sourceTree = "<group>"; };
@@ -565,8 +576,12 @@
 		4C30C3D62BD39F2E00AE9793 /* Cells */ = {
 			isa = PBXGroup;
 			children = (
+				4CFD7E582A4C35DF00DC230D /* SectionItemAdd.swift */,
+				4C99ECC32A55B15A002FC0AC /* SectionItemAdd.xib */,
 				4C30C3D72BD39F4A00AE9793 /* SectionCell.swift */,
 				4C30C3D82BD39F4A00AE9793 /* SectionCell.xib */,
+				4CA1B8062A46F9EF007061A5 /* SectionItemPreviewCell.swift */,
+				4CA1B8072A46F9EF007061A5 /* SectionItemPreviewCell.xib */,
 				4C5CEED62A3F41E300B8CD98 /* MeditationCell.swift */,
 				4C5CEED72A3F41E300B8CD98 /* MeditationCell.xib */,
 				4C7BF7612A49836B000034BC /* ReminderCell.swift */,
@@ -729,6 +744,7 @@
 			children = (
 				4C7B8A222BCD236A0040E075 /* SummaryService.swift */,
 				4C3E11622BD81BDD009A7471 /* TimiesDataService.swift */,
+				4CB0B86F2BDE4B3B0037E5F0 /* PrepareMeditationService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -872,6 +888,14 @@
 			path = "Section Changers";
 			sourceTree = "<group>";
 		};
+		4CBD03452BDF86300015C6FE /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				4CBD03462BDF864B0015C6FE /* TimiesSlider.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 		4CC2621B2BC96B0000B3286A /* Notes */ = {
 			isa = PBXGroup;
 			children = (
@@ -972,9 +996,9 @@
 		4CE9FC052A3F9020001775D5 /* Source */ = {
 			isa = PBXGroup;
 			children = (
-				4CFAC9C02BD53697003216AF /* Sound */,
 				4C991E6F2A37169000C0102A /* AppDelegate.swift */,
 				4C991E712A37169000C0102A /* SceneDelegate.swift */,
+				4CFAC9C02BD53697003216AF /* Sound */,
 				4C475D352BD402EE006C021D /* Timer */,
 				4CF859F32A587BD3009AD481 /* Common */,
 				4C77936A2BD0FD05003FCD61 /* Informers */,
@@ -1032,6 +1056,7 @@
 				4CEFD0D72A41D94200A02FB2 /* Services */,
 				4CF85A032A587E9C009AD481 /* Controllers */,
 				4C30C3DB2BD39FD700AE9793 /* Cells */,
+				4CBD03452BDF86300015C6FE /* Views */,
 				4CF859FA2A587CE4009AD481 /* Misc */,
 			);
 			path = Common;
@@ -1069,6 +1094,7 @@
 				4C7B8A0C2BCD03A20040E075 /* MoodViewController.xib */,
 				4C3EB46F2BD2D1DB00AF5FBE /* PreloadViewController.swift */,
 				4C3EB4742BD2D6E700AF5FBE /* PreloadViewController.xib */,
+				4CB0B8712BDE4CC50037E5F0 /* PrepareMeditationViewController.swift */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -1174,6 +1200,8 @@
 				4CFF8D672BC17D26003ABD3D /* LicensesViewController.swift */,
 				4C7DE9442BCD5BEE003F1363 /* AuthorViewController.swift */,
 				4C7DE9492BCD6A82003F1363 /* AuthorViewController.xib */,
+				4C0CF54C2BDE6F61001C31E7 /* PrepareDurationViewController.swift */,
+				4CBD03492BDF89E70015C6FE /* PrepareDurationViewController.xib */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -1208,10 +1236,6 @@
 			isa = PBXGroup;
 			children = (
 				4CB44DE02A5037CE0083D892 /* Section Changers */,
-				4CA1B8062A46F9EF007061A5 /* SectionItemPreviewCell.swift */,
-				4CA1B8072A46F9EF007061A5 /* SectionItemPreviewCell.xib */,
-				4CFD7E582A4C35DF00DC230D /* SectionItemAdd.swift */,
-				4C99ECC32A55B15A002FC0AC /* SectionItemAdd.xib */,
 				4CA3E21D2A3CBD8F00BE9E2F /* TimerView.swift */,
 			);
 			path = Views;
@@ -1484,6 +1508,7 @@
 				4C5CEED92A3F41E300B8CD98 /* MeditationCell.xib in Resources */,
 				4CD5768B2BD01DAF000969DD /* BuyPremiumDialogViewController.xib in Resources */,
 				4CAE0A882BC00D8100B1E968 /* impulse-perfect-beauty-191271-license.txt in Resources */,
+				4CBD034A2BDF89E70015C6FE /* PrepareDurationViewController.xib in Resources */,
 				4C99ECBA2A55AF22002FC0AC /* SectionChangerSheetViewController.xib in Resources */,
 				4C7DE94A2BCD6A82003F1363 /* AuthorViewController.xib in Resources */,
 				4CC8EA832BC57AA500FCA3FF /* PrivacyInfo.xcprivacy in Resources */,
@@ -1578,6 +1603,7 @@
 				4CEFD0D62A41CCDF00A02FB2 /* Utils.swift in Sources */,
 				4C4D275C2BC97F2D0027DA26 /* NoteCell.swift in Sources */,
 				4C7BD7542B35B4C9009316B6 /* SettingsService.swift in Sources */,
+				4CB0B8702BDE4B3B0037E5F0 /* PrepareMeditationService.swift in Sources */,
 				4C475D342BD3F38F006C021D /* Audio.swift in Sources */,
 				4C475D372BD40573006C021D /* TimerController.swift in Sources */,
 				4C5CEEDB2A3F4BDB00B8CD98 /* MeditationOverviewViewController.swift in Sources */,
@@ -1587,6 +1613,7 @@
 				4C90C7F62A46E58F00964C45 /* MeditationDetailViewController.swift in Sources */,
 				4CFAC9C32BD536FC003216AF /* SoundObject.swift in Sources */,
 				4CF85A152A589974009AD481 /* SessionObject.swift in Sources */,
+				4C0CF54F2BDE6F61001C31E7 /* PrepareDurationViewController.swift in Sources */,
 				4CA3E21E2A3CBD8F00BE9E2F /* TimerView.swift in Sources */,
 				4CCF08192BD5570C00F2EB10 /* SoundBowlSoundService.swift in Sources */,
 				4CFD7E642A4D6C1500DC230D /* MeditationRepository.swift in Sources */,
@@ -1609,6 +1636,7 @@
 				4CFD7E762A4D76F500DC230D /* MeditationSectionDTO.swift in Sources */,
 				4C0484B92BC6846A00B57B1B /* MasterViewController.swift in Sources */,
 				4CA33C6C2A543C530095A53F /* SwinjectStoryboard-Extension.swift in Sources */,
+				4CBD03472BDF864B0015C6FE /* TimiesSlider.swift in Sources */,
 				4CEFD0C22A40748D00A02FB2 /* SpecialButton.swift in Sources */,
 				4C3E11632BD81BDE009A7471 /* TimiesDataService.swift in Sources */,
 				4CFD7E7B2A4D7AF000DC230D /* MeditationSectionCommand.swift in Sources */,
@@ -1663,6 +1691,7 @@
 				4CA1B80D2A477D29007061A5 /* AudioService.swift in Sources */,
 				4CD63D3F2BD0E015006E2616 /* MoodService.swift in Sources */,
 				4CFB723E2BCA562700FA2335 /* NoteObject.swift in Sources */,
+				4CB0B8722BDE4CC50037E5F0 /* PrepareMeditationViewController.swift in Sources */,
 				4C7BF7692A4ACF57000034BC /* MeditationSectionCommandSound.swift in Sources */,
 				4CFB72442BCA5AD500FA2335 /* NoteServiceImpl.swift in Sources */,
 				4CEFD0BF2A405F8F00A02FB2 /* YesNoDialogViewController.swift in Sources */,
@@ -1892,6 +1921,15 @@
 				4CB0B86E2BDD6DA40037E5F0 /* mul */,
 			);
 			name = SectionTimerSheetViewController.xib;
+			sourceTree = "<group>";
+		};
+		4CBD03492BDF89E70015C6FE /* PrepareDurationViewController.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				4CBD03482BDF89E70015C6FE /* Base */,
+				4CBD034B2BDF89E70015C6FE /* mul */,
+			);
+			name = PrepareDurationViewController.xib;
 			sourceTree = "<group>";
 		};
 		4CD5768A2BD01DAF000969DD /* BuyPremiumDialogViewController.xib */ = {
