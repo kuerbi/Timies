@@ -21,6 +21,11 @@ final class MeditationViewController: MasterViewController {
     @IBOutlet weak var sectionLabel: UILabel!
     @IBOutlet weak var pauseButton: UIButton!
     
+    override var prefersStatusBarHidden: Bool {
+        UIApplication.shared.isStatusBarHidden = true
+        return true
+    }
+    
     // Dependencies
     var meditationService: MeditationService!
     
@@ -119,9 +124,9 @@ final class MeditationViewController: MasterViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         UIApplication.shared.isIdleTimerDisabled = true
-        
+    
         hasFinishTouchesEndedFinished = false
-        
+    
         // Set skip button
         if meditationService.currentDurationSectionNumber == meditationService.lastDurationSectionNumber() {
             skipButton.alpha = 0.5

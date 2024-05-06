@@ -8,7 +8,7 @@
 import Foundation
 import UIKit
 
-class ButtonCell: UITableViewCell {
+class ButtonCell: TimiesViewCell {
     // MARK: - Touch Handling
     lazy var overview = {
         let view = UIView()

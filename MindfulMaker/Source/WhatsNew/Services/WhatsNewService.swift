@@ -27,6 +27,9 @@ class WhatsNewService {
             let currentRelease = K.releaseNumber
             let userRelease = UserDefaults.standard.integer(forKey: K.UserDefaults.releaseNumber)
             
+            print("Current Release: \(currentRelease)")
+            print("User Release Release: \(userRelease)")
+
             for i in (userRelease+1)...currentRelease {
                 if let features = whatsNew.releases[String(i)] {
                     news.append(contentsOf: features)

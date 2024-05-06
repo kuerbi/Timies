@@ -28,19 +28,7 @@ final class MeditationCell: ButtonCell {
             self.startMeditationButton.isHidden = isArchivItem
         }
     }
-        
-    override var frame: CGRect {
-        get {
-            return super.frame
-        }
-        set (newFrame) {
-            var frame = newFrame
-            frame.origin.y += 6
-            frame.size.height -= 2 * 6    
-            super.frame = frame
-        }
-    }
-    
+            
     override func awakeFromNib() {
         super.awakeFromNib()
  

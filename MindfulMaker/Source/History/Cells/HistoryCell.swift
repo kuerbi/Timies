@@ -7,29 +7,14 @@
 
 import UIKit
 
-class HistoryCell: UITableViewCell {
+class HistoryCell: TimiesViewCell {
     static let height: CGFloat = 112
     
     @IBOutlet weak var moodImage: UIImageView!
     @IBOutlet weak var dateLabel: UILabel!
     @IBOutlet weak var durationLabel: UILabel!
     @IBOutlet weak var titleLabel: UILabel!
-        
-    override var frame: CGRect {
-        get {
-            return super.frame
-        }
-        set (newFrame) {
-            var frame = newFrame
-            frame.origin.y += 6
-            frame.origin.x += 5
-            frame.size.height -= 2 * 6
-            frame.size.width -= 10
-            super.frame = frame
-        }
-    }
-    
-    
+            
     override func awakeFromNib() {
         super.awakeFromNib()
         

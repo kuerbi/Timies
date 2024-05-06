@@ -112,3 +112,6 @@ Thank you so much for your support!
 
 "section_new_title" = "New Action";
 "section_update_title" = "Action %1d";
+
+"hours_minutes_seconds" = "%@ Hrs %1d Min %1d Sec";
+"hours_minutes" = "%@ Hrs %1d Min";

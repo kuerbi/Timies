@@ -64,6 +64,8 @@ final class MeditationOverviewViewController: MasterViewController {
         tableView.register(UINib(nibName: MeditationCell.identifier, bundle: nil), forCellReuseIdentifier: MeditationCell.identifier)
         tableView.backgroundColor = UIColor.clear
         tableView.contentInset.bottom = 16
+        tableView.showsVerticalScrollIndicator = false
+        tableView.showsHorizontalScrollIndicator = false
         UITableViewCell.appearance().selectedBackgroundView = UIView()
     }
     
@@ -167,5 +169,6 @@ extension MeditationOverviewViewController: UITableViewDragDelegate {
     
     func tableView(_ tableView: UITableView, moveRowAt sourceIndexPath: IndexPath, to destinationIndexPath: IndexPath) {
         timiesDataService?.reorder(from: sourceIndexPath.row, to: destinationIndexPath.row)
+        tableView.reloadData()
     }
 }

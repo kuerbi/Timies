@@ -8,12 +8,30 @@
 import Foundation
 
 struct MeditationStats {
+    private(set) var firstMeditation: Date?
     private(set) var lastMeditated: Date?
     private(set) var sessions: Int
+    private(set) var lastSessionDuration: TimeInterval
+    private(set) var longestSessionDuration: Int
+    private(set) var currentStreak: Int
+    private(set) var longestStreak: Int
+    private(set) var lastMood: Int
+    private(set) var mostCommonMood: Int
     private(set) var totalMeditationTime: Seconds
     
     static func empty() -> MeditationStats {
-        return MeditationStats(lastMeditated: nil, sessions: 0, totalMeditationTime: 0)
+        return MeditationStats(
+            firstMeditation: nil,
+            lastMeditated: nil,
+            sessions: 0,
+            lastSessionDuration: 0,
+            longestSessionDuration: 0,
+            currentStreak: 0,
+            longestStreak: 0,
+            lastMood: 0,
+            mostCommonMood: 0,
+            totalMeditationTime: 0
+        )
     }
     
     var lastMeditatedValue: String {

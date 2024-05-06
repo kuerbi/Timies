@@ -11,7 +11,7 @@ import UIKit
 final class Utils {
     /// Expects an Integer in seconds and returns "00:00"
     /// Example: SecondsToClockFormat(60) returns "01:00"
-    static func secondsToClockFormat(_ seconds: Int) -> String {
+    static func secondsToClockFormat(_ seconds: Seconds) -> String {
         let hours = seconds / 3600
         let minutes = durationInMinutes(seconds)
         let remainingSeconds = durationInSeconds(seconds)
@@ -31,7 +31,36 @@ final class Utils {
         return (duration % 3600) / 60
     }
     
-    static func toMinuteOrSecondsString(_ seconds: Int) -> String {
+    static func noneYetOrDate(_ date: Date?) -> String {
+        if date == nil {
+            return "None Yet".localized()
+        }
+        
+        return date!.asDateString
+    }
+    
+    static func toHourOrMinuteOrSecondsString(_ seconds: Seconds) -> String {
+        if seconds < 3600 {
+            return toMinuteOrSecondsString(seconds)
+        }
+                
+        let hours = seconds / 3600
+        let minutes = (seconds % 3600) / 60
+        let restSeconds = (seconds % 60)
+
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+
+        let formattedHoursString = formatter.string(from: NSNumber(value: hours))!
+
+        if restSeconds != 0 {
+            return String(format: "hours_minutes_seconds".localized(), formattedHoursString, minutes, restSeconds)
+        } else {
+            return String(format: "hours_minutes".localized(), formattedHoursString, minutes, restSeconds)
+        }
+    }
+    
+    static func toMinuteOrSecondsString(_ seconds: Seconds) -> String {
         if seconds < 60 {
             if seconds == 0 {
                 return "zero_seconds".localized()

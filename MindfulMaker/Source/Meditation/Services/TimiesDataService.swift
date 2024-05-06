@@ -110,6 +110,10 @@ class TimiesDataServiceImpl: TimiesDataService {
     }
     
     func reorder(from sourceIndex: Int, to destinationIndex: Int) {
+        if let element = data?.remove(at: sourceIndex) {
+            data?.insert(element, at: destinationIndex)
+        }
+        
         repository?.reorder(from: sourceIndex, to: destinationIndex)
     }
 }

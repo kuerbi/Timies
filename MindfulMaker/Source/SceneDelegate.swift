@@ -16,7 +16,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
         // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
         guard let windowScene = (scene as? UIWindowScene) else { return }
-        
+                
         Bundle.setLanguage(UserDefaults.standard.string(forKey: K.UserDefaults.language) ?? "en")
         let storyboard = UIStoryboard.init(name: "Main", bundle: nil)
         let vc = storyboard.instantiateInitialViewController() as! RootViewController
@@ -42,6 +42,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             
             window.overrideUserInterfaceStyle = interfaceStyle
         }
+        
+        print("Release Number: \(UserDefaults.standard.integer(forKey: K.UserDefaults.releaseNumber))")
         
         // Show WhatsNew one time (if user hadn't see it)
         if UserDefaults.standard.integer(forKey: K.UserDefaults.releaseNumber) < K.releaseNumber {

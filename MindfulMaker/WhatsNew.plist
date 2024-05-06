@@ -37,6 +37,27 @@
 				<string>clearer_progress_body</string>
 			</dict>
 		</array>
+		<key>4</key>
+		<array>
+			<dict>
+				<key>title</key>
+				<string>meditation_prepare_title</string>
+				<key>body</key>
+				<string>meditation_prepare_body</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>meditation_sortable_title</string>
+				<key>body</key>
+				<string>meditation_sortable_body</string>
+			</dict>
+			<dict>
+				<key>title</key>
+				<string>more_statistic_title</string>
+				<key>body</key>
+				<string>more_statistic_body</string>
+			</dict>
+		</array>
 	</dict>
 </dict>
 </plist>

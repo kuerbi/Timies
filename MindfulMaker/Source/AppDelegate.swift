@@ -22,7 +22,34 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         RealmRepository.initRealm()
         
         setUserDefaults()
-            
+        
+//        let sessionRepository = SessionRepositoryImpl()
+//        
+//        var date = Date.now
+//        
+//        if sessionRepository.count < 1000 {
+//            for i in 1...15000 {
+//                sessionRepository.save(
+//                    meditationSession:
+//                        MeditationSession(
+//                            meditationId: "0",
+//                            name: "Guter Start",
+//                            startDate: date,
+//                            endDate: date.addingTimeInterval(60*20),
+//                            duration: Seconds(60*20),
+//                            mood: Int.random(in: 0...8),
+//                            notes: [],
+//                            numPaused: 0,
+//                            canceled: false,
+//                            canceledReason: ""
+//                        )
+//                )
+//                
+//                date = date.addDays(-1)
+//            }
+//        }
+        
+
         if let realmURL = Realm.Configuration.defaultConfiguration.fileURL {
             print("Realm-Datenbankpfad: \(realmURL.path)")
         }
@@ -109,11 +136,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         ]
         
         defaults.register(defaults: defaultValues)
-        
-        #if DEBUG
-//            UserDefaults.standard.setValue(2, forKey: K.UserDefaults.releaseNumber)
-//            UserDefaults.standard.setValue(false, forKey: K.UserDefaults.shareMeditationDialogShown)
-        #endif
     }
 }
 

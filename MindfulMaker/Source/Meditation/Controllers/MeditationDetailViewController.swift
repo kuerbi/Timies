@@ -125,6 +125,8 @@ final class MeditationDetailViewController: MasterViewController {
         tableView.allowsSelectionDuringEditing = true
         tableView.delegate = self
         tableView.dataSource = self
+        tableView.showsVerticalScrollIndicator = false
+        tableView.showsHorizontalScrollIndicator = false
         
         sectionItemAdd = tableView.dequeueReusableCell(withIdentifier: SectionItemAdd.identifier) as? SectionItemAdd
         sectionItemAdd.isHidden = true

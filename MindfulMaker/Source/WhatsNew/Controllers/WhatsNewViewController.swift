@@ -37,6 +37,8 @@ class WhatsNewViewController: UIViewController {
         tableView.rowHeight = UITableView.automaticDimension;
         tableView.estimatedRowHeight = WhatsNewCell.height
         tableView.register(UINib(nibName: WhatsNewCell.identifier, bundle: nil), forCellReuseIdentifier: WhatsNewCell.identifier)
+        tableView.showsVerticalScrollIndicator = false
+        tableView.showsHorizontalScrollIndicator = false
     }
     
     

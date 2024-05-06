@@ -23,12 +23,17 @@ class NoteViewController: UIViewController {
         tableView.estimatedRowHeight = NoteCell.height
         tableView.bounces = false
         
+        // TODO: Man sollte bei der statistik auch die Uhrzeit sehen
+        // Beispiel: Heute, um 09:00
+        
         // No Seperator
         tableView.separatorStyle = .none
         tableView.separatorColor = .clear
         tableView.separatorInset = .zero
         tableView.separatorEffect = .none
         tableView.backgroundColor = K.Colors.note
+        tableView.showsVerticalScrollIndicator = false
+        tableView.showsHorizontalScrollIndicator = false
         
         return tableView
     }()

@@ -63,6 +63,8 @@ class SectionSoundSheetViewController: SectionSheetViewController, SectionSoundD
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(UINib(nibName: SectionSoundCell.identifier, bundle: nil), forCellReuseIdentifier: SectionSoundCell.identifier)
+        tableView.showsVerticalScrollIndicator = false
+        tableView.showsHorizontalScrollIndicator = false
     }
     
     private func selectSound(_ sound: Sound?) {

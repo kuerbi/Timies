@@ -35,9 +35,7 @@
         <scene sceneID="Kgq-yr-blU">
             <objects>
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="9I1-kP-Hyo" customClass="MyNavigationController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Meditation" id="HSD-6J-X7o">
-                        <imageReference key="image" image="sun.horizon" catalog="system" symbolScale="large"/>
-                    </tabBarItem>
+                    <tabBarItem key="tabBarItem" title="Meditation" image="sun.horizon" catalog="system" id="HSD-6J-X7o"/>
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="32d-da-PKG">
                         <rect key="frame" x="0.0" y="20" width="320" height="92.5"/>
@@ -71,7 +69,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="4r8-Uq-ulh">
-                                <rect key="frame" x="16" y="0.0" width="288" height="568"/>
+                                <rect key="frame" x="16" y="0.0" width="288" height="519"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </tableView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qSL-jH-egp" userLabel="Create Meditation Button">
@@ -130,7 +128,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" bouncesZoom="NO" dataMode="prototypes" style="grouped" separatorStyle="none" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="FQG-0J-hvJ" userLabel="Sections Table View">
-                                <rect key="frame" x="16" y="20" width="288" height="548"/>
+                                <rect key="frame" x="16" y="64" width="288" height="504"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                             </tableView>
                             <button opaque="NO" contentMode="scaleAspectFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="owd-cj-MEX">
@@ -160,9 +158,10 @@
                                     <constraint firstAttribute="height" constant="96" id="epY-ZS-IzQ"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="system" pointSize="22"/>
+                                <color key="tintColor" name="MyBlack"/>
                                 <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                 <size key="titleShadowOffset" width="-1" height="0.0"/>
-                                <state key="normal" image="Gong"/>
+                                <state key="normal" image="Meditation"/>
                                 <connections>
                                     <action selector="startMeditationButtonPressed:" destination="BEJ-HY-tYW" eventType="touchUpInside" id="sIs-iL-AhC"/>
                                 </connections>
@@ -253,18 +252,18 @@
                                 </connections>
                             </button>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="vQo-fo-mt4">
-                                <rect key="frame" x="67.5" y="253" width="185" height="62.5"/>
+                                <rect key="frame" x="40.5" y="249.5" width="239.5" height="69.5"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Your meditation starts in" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ebo-UN-Sof">
-                                        <rect key="frame" x="0.0" y="0.0" width="185" height="20.5"/>
-                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                        <color key="textColor" name="MyBlack"/>
+                                        <rect key="frame" x="0.0" y="0.0" width="239.5" height="27.5"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="23"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="?" textAlignment="center" lineBreakMode="tailTruncation" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ubL-Le-xGA" userLabel="Duration">
-                                        <rect key="frame" x="84" y="20.5" width="17" height="42"/>
+                                        <rect key="frame" x="111" y="27.5" width="17" height="42"/>
                                         <fontDescription key="fontDescription" type="system" weight="light" pointSize="35"/>
-                                        <color key="textColor" name="MyBlack"/>
+                                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                 </subviews>
@@ -484,7 +483,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="vk5-5R-HKB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-3246" y="3927"/>
+            <point key="canvasLocation" x="-3247.5" y="3926.4084507042253"/>
         </scene>
         <!--Meditation Prefinish View Controller-->
         <scene sceneID="hI5-zc-xer">
@@ -863,7 +862,7 @@
                 <navigationController id="I4T-yj-5dC" customClass="MyNavigationController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="Statistic" image="book.pages" catalog="system" id="r5M-yZ-qLL"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="9iT-4L-IOZ">
-                        <rect key="frame" x="0.0" y="20" width="320" height="92.5"/>
+                        <rect key="frame" x="0.0" y="20" width="320" height="98.5"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <textAttributes key="titleTextAttributes">
                             <color key="textColor" name="MyBlack"/>
@@ -889,7 +888,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" style="grouped" separatorStyle="none" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="JK8-YU-zj2">
-                                <rect key="frame" x="16" y="64" width="288" height="455"/>
+                                <rect key="frame" x="16" y="112.5" width="288" height="406.5"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <inset key="separatorInset" minX="15" minY="0.0" maxX="0.0" maxY="0.0"/>
                                 <sections/>
@@ -979,7 +978,7 @@ Michael</string>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="5ec-7v-4qm" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2146" y="2921"/>
+            <point key="canvasLocation" x="2528" y="2921"/>
         </scene>
         <!--Licenses-->
         <scene sceneID="vfK-sS-kzm">
@@ -1075,7 +1074,7 @@ Michael</string>
                 <navigationController id="RgO-qQ-Di6" customClass="MyNavigationController" customModule="MindfulMaker" customModuleProvider="target" sceneMemberID="viewController">
                     <tabBarItem key="tabBarItem" title="History" image="clock" catalog="system" id="F7J-T3-5hl"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" largeTitles="YES" id="qcL-o7-Air">
-                        <rect key="frame" x="0.0" y="20" width="320" height="92.5"/>
+                        <rect key="frame" x="0.0" y="20" width="320" height="98.5"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <textAttributes key="titleTextAttributes">
                             <color key="textColor" name="MyBlack"/>
@@ -1094,14 +1093,14 @@ Michael</string>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="uIB-5y-Idf"/>
-        <segue reference="Z6O-OQ-KgW"/>
+        <segue reference="qaZ-P1-2AT"/>
+        <segue reference="M1e-N7-g0D"/>
         <segue reference="Lwu-CO-ZR3"/>
-        <segue reference="ogr-lb-ws8"/>
+        <segue reference="YVJ-QC-yiw"/>
     </inferredMetricsTieBreakers>
     <color key="tintColor" name="TintColor"/>
     <resources>
-        <image name="Gong" width="66" height="66"/>
+        <image name="Meditation" width="512" height="512"/>
         <image name="book.pages" catalog="system" width="107" height="128"/>
         <image name="checkmark" catalog="system" width="128" height="114"/>
         <image name="clock" catalog="system" width="128" height="123"/>
@@ -1114,7 +1113,7 @@ Michael</string>
         <image name="plus" catalog="system" width="128" height="113"/>
         <image name="sun.horizon" catalog="system" width="128" height="79"/>
         <namedColor name="Background">
-            <color red="0.94499999284744263" green="0.97600001096725464" blue="0.95300000905990601" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+            <color red="0.71700000762939453" green="0.86799997091293335" blue="0.75599998235702515" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
         </namedColor>
         <namedColor name="MyBlack">
             <color red="0.43900001049041748" green="0.43900001049041748" blue="0.43900001049041748" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>

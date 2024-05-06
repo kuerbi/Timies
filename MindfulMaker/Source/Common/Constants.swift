@@ -15,7 +15,7 @@ struct K {
     static let maxTime: Float = 60 * 60
     
     static let animationDuration = 0.25
-    static let releaseNumber = 3
+    static let releaseNumber = 4
     static let cornerRadius = 12.0
     
     #if DEBUG

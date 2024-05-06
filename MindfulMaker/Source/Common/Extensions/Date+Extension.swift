@@ -19,6 +19,17 @@ extension Date {
         return dateFormatter.string(from: self)
     }
     
+    var asDateString: String {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "date_history_format".localized()
+        return dateFormatter.string(from: self)
+    }
+    
+    var isToday: Bool {
+        let calendar = Calendar.current
+        return calendar.isDateInToday(self)
+    }
+    
     static func date(day: Int, month: Int, year: Int) -> Self? {
         var dateComponents = DateComponents()
         dateComponents.hour = 9

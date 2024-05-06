@@ -231,3 +231,17 @@ Vielen Dank für deine Unterstützung!
 
 "Begins Dark" = "Beginnt Dunkel";
 "Preparation Time" = "Vorbereitungszeit";
+
+"hours_minutes_seconds" = "%@ Std %1d Min %1d Sek";
+"hours_minutes" = "%@ Std %1d Min";
+
+"First Meditation" = "Erste Meditation";
+"Last Meditated" = "Letzte Meditation";
+"Total Meditation Time" = "Gesamte Meditationszeit";
+"Sessions" = "Sitzungen";
+"Last Session Duration" = "Dauer der letzten Sitzung";
+"Longest Session Duration" = "Längste Sitzungsdauer";
+"Current Streak" = "Aktuelle Serie";
+"Longest Streak" = "Längste Serie";
+
+"None Yet" = "Noch Keine";

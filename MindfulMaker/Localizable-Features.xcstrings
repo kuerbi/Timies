@@ -1,6 +1,40 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "begins_dark_body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst nun in den Einstellungen festlegen, dass die Meditation dunkel beginnt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can now set in the settings that the meditation begins dark."
+          }
+        }
+      }
+    },
+    "begins_dark_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beginnt Dunkel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Begins Dark"
+          }
+        }
+      }
+    },
     "clearer_progress_body" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -137,6 +171,74 @@
         }
       }
     },
+    "meditation_prepare_body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lege in den Einstellungen eine Vorbereitungszeit für jede Meditation fest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set a preparation Time for every Meditation in the Settings"
+          }
+        }
+      }
+    },
+    "meditation_prepare_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meditation Vorbereiten "
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prepare Meditation 🧘"
+          }
+        }
+      }
+    },
+    "meditation_sortable_body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst deine Meditationen jetzt per Drag-and-Drop sortieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can now sort your meditations by drag-and-drop."
+          }
+        }
+      }
+    },
+    "meditation_sortable_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sortierbare Meditaitonen ✔️"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sortable Meditations ✔️"
+          }
+        }
+      }
+    },
     "mindful_notes_body" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -167,6 +269,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mindful Notes 🗒️"
+          }
+        }
+      }
+    },
+    "more_statistic_body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Statistikbildschirm hat jetzt mehr Werte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The statistic screen has now more values"
+          }
+        }
+      }
+    },
+    "more_statistic_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr Statistik 📊"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More Statistics 📊"
           }
         }
       }
