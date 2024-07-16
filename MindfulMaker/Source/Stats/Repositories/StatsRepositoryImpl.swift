@@ -68,13 +68,14 @@ final class StatsRepositoryImpl: RealmRepository, StatsRepository {
             return lastMeditatedToday ? 1 : 0
         }
         
-        var currentStreakCounter = lastMeditatedToday ? 1 : 0
-        
-        for i in 0...objects.count - 2 {
+        // var currentStreakCounter = lastMeditatedToday ? 1 : 0
+        var currentStreakCounter = 1
+
+        for i in 0...objects.count - 1 {
             let date1 = objects[i].startDate
-            let date2 = objects[i+1].startDate
+            let date2 = (i + 1) >= objects.count ? Date.now : objects[i+1].startDate
             
-            if isOneDayApart(date1: date1, date2: date2) {
+            if !isMoreThanOneDayApart(date1: date1, date2: date2) {
                 currentStreakCounter += 1
             } else {
                 currentStreakCounter = 0
@@ -93,8 +94,9 @@ final class StatsRepositoryImpl: RealmRepository, StatsRepository {
             lastMeditatedToday = lastMeditated.isToday
         }
         
-        var currentStreakCounter = lastMeditatedToday ? 1 : 0
-        var longestStreakCounter = currentStreakCounter
+        // var currentStreakCounter = lastMeditatedToday ? 1 : 0
+        var currentStreakCounter = 1
+        var longestStreakCounter = 0
         
         if objects.count == 1 {
             return lastMeditatedToday ? 1 : 0
@@ -104,7 +106,7 @@ final class StatsRepositoryImpl: RealmRepository, StatsRepository {
             let date1 = objects[i].startDate
             let date2 = objects[i+1].startDate
             
-            if isOneDayApart(date1: date1, date2: date2) {
+            if !isMoreThanOneDayApart(date1: date1, date2: date2) {
                 currentStreakCounter += 1
                 
                 if currentStreakCounter > longestStreakCounter {
@@ -136,5 +138,18 @@ final class StatsRepositoryImpl: RealmRepository, StatsRepository {
     private func isOneDayApart(date1: Date, date2: Date) -> Bool {
         let calendar = Calendar.current
         return calendar.isDate(date2, inSameDayAs: calendar.date(byAdding: .day, value: 1, to: date1)!)
+    }
+    
+    private func isMoreThanOneDayApart(date1: Date, date2: Date) -> Bool {
+        let calendar = Calendar.current
+        let components = calendar.dateComponents([.day], from: date1, to: date2)
+        
+        // Prüfe, ob der Unterschied in Tagen größer als 1 ist
+        if let dayDifference = components.day {
+            return abs(dayDifference) > 1
+        } else {
+            // Falls die Berechnung der Tage fehlgeschlagen ist, kann eine alternative Behandlung erfolgen
+            return false
+        }
     }
 }
